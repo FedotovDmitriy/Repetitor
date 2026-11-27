@@ -25827,12 +25827,30 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.77.0';
+var APP_VERSION = '2.78.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.77.0",
+ "current": "2.78.0",
  "versions": [
+  {
+   "v": "2.78.0",
+   "date": "2026-11-27",
+   "title": "Со страницы убран публичный раздел «Версии»",
+   "titleEn": "The public “Versions” page has been removed from the site",
+   "items": [
+    "По прямой просьбе пользователя («Удали версии из сайта») публичный раздел «Версии» полностью убран: кнопка в верхней навигации и в предвходовом минимальном баре, ссылки «Версии и планы» на публичном лендинге (viewMarketing()) и на странице входа (viewLanding()), сама страница viewVersions() и её резолверы verTitle()/verWhen()/verItems()/verLater()/ruDateStr() — всё удалено как мёртвый код.",
+    "Внутренний объект CHANGELOG (current/next/versions) намеренно НЕ удалён — он остаётся техническим журналом версий для разработки (этим документом я продолжаю пользоваться между сессиями), просто больше нигде не выводится пользователю на сайте.",
+    "Упрощена гейтинг-логика go()/paintBar(): убраны все особые случаи для name==='versions' (три места), убрана запись из массива нижней навигации nav=[...] и диспетчер render()'а.",
+    "Проверено: `node --check` на извлечённом основном скрипте; jsdom-тест подтверждает, что viewVersions/verTitle/verItems/verWhen/verLater/ruDateStr стали undefined, что go('versions') не бросает исключение и не рендерит старую страницу, что верхняя навигация и предвходовые экраны (viewMarketing/viewLanding) больше не содержат ссылок на versions, и что обычный рендеринг главной страницы (viewHome) не пострадал."
+   ],
+   "itemsEn": [
+    "At the user's direct request (\u201cremove versions from the site\u201d), the public \u201cVersions\u201d page has been fully removed: the button in the top navigation and in the pre-login minimal bar, the \u201cVersions and plans\u201d links on the public landing (viewMarketing()) and the sign-in page (viewLanding()), the viewVersions() page itself, and its resolvers verTitle()/verWhen()/verItems()/verLater()/ruDateStr() \u2014 all removed as dead code.",
+    "The internal CHANGELOG object (current/next/versions) was intentionally NOT removed \u2014 it remains the technical version log used for development (I keep using this document across sessions); it simply is no longer shown to users on the site.",
+    "Simplified the go()/paintBar() gating logic: removed every special case for name==='versions' (three spots), removed its entry from the bottom-nav array nav=[...], and removed its dispatch in render().",
+    "Verified: `node --check` on the extracted main script; a jsdom test confirms viewVersions/verTitle/verItems/verWhen/verLater/ruDateStr are now undefined, that go('versions') doesn't throw or render the old page, that the top nav and pre-login screens (viewMarketing/viewLanding) no longer link to versions, and that ordinary home-page rendering (viewHome) is unaffected."
+   ]
+  },
   {
    "v": "2.77.0",
    "date": "2026-11-27",
@@ -27338,23 +27356,23 @@ var CHANGELOG = {
  ],
  "next": {
   "v": "—",
-  "title": "Олимпиада на всех 8 классах — задача завершена; монетизация ждёт шагов Дмитрия",
-  "titleEn": "The olympiad track now covers all 8 grades — task complete; monetization awaits Dmitriy's steps",
+  "title": "«Версии» убраны с сайта; дизайн-концепт одобрен, ждёт своей версии",
+  "titleEn": "“Versions” removed from the site; design concept approved, awaiting its own version",
   "when": "по мере необходимости",
   "whenEn": "as needed",
   "items": [
-   "**Олимпиадный трек полностью завершён версией 2.77.0 — задачи есть для всех 8 классов (2–9).** История: 2.65.0 — пилот на 5 классе; 2.70.0 — исправлен критический баг недоступности раздела; 2.71.0–2.77.0 — последовательно добавлены классы 2, 3, 4, 6, 7, 8, 9. Дальнейших версий по этой задаче не планируется.",
-   "Сверка с учебником Л. Г. Петерсона, 4 класс, завершена версией 2.69.0: все 7 найденных пробелов закрыты. Следующих запланированных пробелов по этому учебнику нет.",
-   "Монетизация (инфраструктура готова версией 2.64.0) упёрлась в шаги САМОГО Дмитрия: Stripe-аккаунт, Product/Price для каждого тарифа, переменные окружения Cloudflare Pages (точный список — в шапке functions/api/[[route]].js). Без этого оплата не заработает на живом сайте — дальше по ней не продвинуться.",
-   "Когда цены определены: заполнить их в var PLANS вместо «Цена скоро»; решить число бесплатных тем/заданий для пробного доступа; подключить паywall-проверку families.plan/paid_until на ограничиваемых разделах — ничего из этого НЕ сделано, это следующий шаг после появления цен.",
-   "Пересмотр дизайна, шрифта и фона сайта — с участием дизайнера (запрошено 06.10.2026)."
+   "Публичный раздел «Версии» (кнопка в навигации, страница с историей изменений и анонсом следующей версии) полностью убран версией 2.78.0 по прямой просьбе пользователя — подробности в разделе версии 2.78.0 ниже.",
+   "Первый драфт-концепт редизайна (поле, печать учителя, обведённый номер задачи, обрез листа — канва на claude.ai от 27.11.2026) одобрен пользователем («мне понравилось»), но перенос в index.html сознательно отложен на одну из будущих версий — срок не определён.",
+   "Сверка с учебником Л. Г. Петерсона (4 класс) и олимпиадный трек (все 8 классов) полностью завершены — новых задач по ним не запланировано.",
+   "Монетизация (инфраструктура готова версией 2.64.0) по-прежнему упёрлась в шаги САМОГО Дмитрия: Stripe-аккаунт, Product/Price для каждого тарифа, переменные окружения Cloudflare Pages (точный список — в шапке functions/api/[[route]].js). Без этого оплата не заработает на живом сайте.",
+   "Когда цены определены: заполнить их в var PLANS вместо «Цена скоро»; решить число бесплатных тем/заданий для пробного доступа; подключить paywall-проверку families.plan/paid_until на ограничиваемых разделах — ничего из этого НЕ сделано."
   ],
   "itemsEn": [
-   "**The olympiad track is now fully complete as of version 2.77.0 — problems exist for all 8 grades (2–9).** History: 2.65.0 — a Grade 5 pilot; 2.70.0 — fixed a critical bug that made the section unreachable; 2.71.0–2.77.0 — Grades 2, 3, 4, 6, 7, 8, 9 added one after another. No further versions are planned for this task.",
-   "The check against L. G. Peterson's Grade 4 textbook was completed in version 2.69.0: all 7 gaps found have been closed. No further gaps are planned for this textbook.",
-   "Monetization (the infrastructure is ready as of 2.64.0) is stuck on steps that only Dmitriy himself can take: a Stripe account, a Product/Price for each plan, Cloudflare Pages environment variables (the exact list is in the header comment of functions/api/[[route]].js). Payment won't work on the live site without this — there's nowhere further to take it until then.",
-   "Once prices are set: fill them into var PLANS instead of “Price coming soon”; decide the number of free topics/tasks for the trial; wire up a paywall check on families.plan/paid_until for the gated sections — none of this is done yet, it's the next step once prices exist.",
-   "A redesign of the site's look, font, and background, with a designer's input (requested 2026-10-06)."
+   "The public “Versions” page (the nav button, the version-history page, and the “coming next” box) was fully removed in version 2.78.0 at the user’s direct request — see the 2.78.0 section below for details.",
+   "A first draft design concept (the margin rule, a teacher’s stamp, a hand-circled task number, a perforated page edge — a claude.ai canvas from 2026-11-27) was approved by the user (“I like it”), but moving it into index.html has been deliberately deferred to a future version, with no date set yet.",
+   "The check against L. G. Peterson’s Grade 4 textbook and the olympiad track (all 8 grades) are both fully complete — no further work is planned on either.",
+   "Monetization (the infrastructure is ready as of 2.64.0) is still stuck on steps that only Dmitriy himself can take: a Stripe account, a Product/Price for each plan, Cloudflare Pages environment variables (the exact list is in the header comment of functions/api/[[route]].js). Payment won’t work on the live site without this.",
+   "Once prices are set: fill them into var PLANS instead of “Price coming soon”; decide the number of free topics/tasks for the trial; wire up a paywall check on families.plan/paid_until for the gated sections — none of this is done yet."
   ],
   "later": [],
   "laterEn": []
@@ -27590,7 +27608,6 @@ function viewMarketing(){
     +'<h2 style="margin:24px 0 2px">'+TL('Тарифы','Plans')+'</h2>'
     +'<p class="legend" style="margin:0">'+TL('Несколько тем и заданий доступны сразу бесплатно, без оплаты.','A few topics and tasks are free right away, no payment needed.')+'</p>'
     +'<div class="planGrid">'+PLANS.map(planCardHTML).join('')+'</div>'
-    +'<p style="margin-top:14px"><button class="btn ghost small" data-nav="versions">'+TL('Версии и планы','Versions and plans')+'</button></p>'
     +'</div></div>';
 }
 function planCardHTML(p){
@@ -27611,7 +27628,6 @@ function viewLanding(){
     +(CLOUD.yandex?'<button type="button" class="btn primary gbtn" data-yandex-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 17l3-10 3 10"/></svg>'+TL('Войти через Яндекс','Sign in with Yandex')+'</button>':'')
     +(CLOUD.yahoo?'<button type="button" class="btn primary gbtn" data-yahoo-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l4 5.2V17M16 8l-4 5.2"/></svg>'+TL('Войти через Yahoo','Sign in with Yahoo')+'</button>':'')
     +'<p class="goal" style="font-size:14.5px;margin-inline:auto;max-width:48ch">'+TL('Родитель входит со своей почты, принимает условия и создаёт семью. Ученик входит со своей почтой и отправляет родителю запрос — после подтверждения выбирает свой значок и вводит PIN.','A parent signs in with their own email, accepts the terms, and creates a family. A student signs in with their own email and sends the parent a request — once approved, the student picks an icon and sets a PIN.')+'</p>'
-    +'<p style="margin-top:14px"><button class="btn ghost small" data-nav="versions">'+TL('Версии и планы','Versions and plans')+'</button></p>'
     +'</div></div>';
 }
 function familyStrip(){
@@ -27770,32 +27786,6 @@ function joinDecide(id,approve,btn){
   });
 }
 
-/* ---- Версии ---- */
-/* в. 2.63.0 — резолверы по тому же приёму TL(ru,en), что badgeLabel()/bookName() и т.п.;
-   применяются и к CHANGELOG.next, и к каждой записи CHANGELOG.versions[]. */
-function verTitle(v){ return TL(v.title,v.titleEn); }
-function verWhen(v){ return TL(v.when,v.whenEn); }
-function verItems(v){ return (getLang()==='en' && v.itemsEn && v.itemsEn.length===v.items.length) ? v.itemsEn : v.items; }
-function verLater(v){ return (getLang()==='en' && v.laterEn && v.laterEn.length===v.later.length) ? v.laterEn : v.later; }
-function viewVersions(){
-  var N=CHANGELOG.next, back=activeKid?'home':(CLOUD.on&&!CLOUD.me?'landing':(needsGate()?needsGate():'pickkid'));
-  var h='<div class="sheet"><div class="crumb"><button data-nav="'+back+'">← '+TL('Назад','Back')+'</button></div>'
-    +'<h1>'+TL('Версии','Versions')+'</h1><p class="goal">'+TL('Сейчас у вас версия','You’re on version')+' <span class="vtag">'+esc(CHANGELOG.current)+'</span>. '+TL('Здесь записано, что менялось, и что ждать дальше.','This page records what changed and what’s coming next.')+'</p></div>';
-  h+='<div class="sheet" style="margin-top:16px"><div class="nextbox"><h2><span class="vtag next">'+TL('ожидается','expected')+' '+esc(N.v)+'</span>'+esc(verTitle(N))+'</h2>'
-    +'<p style="color:var(--muted);margin:4px 0">'+TL('Когда','When')+': '+esc(verWhen(N))+'</p><ul>'+verItems(N).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
-    +(verLater(N).length?'<h3>'+TL('Дальше в планах','Further down the road')+'</h3><ul>'+verLater(N).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div></div>';
-  h+='<div class="sheet" style="margin-top:16px"><h2>'+TL('История версий','Version history')+'</h2>'
-    +CHANGELOG.versions.map(function(v){
-      return '<div class="ver"><h3><span class="vtag">'+esc(v.v)+'</span>'+esc(verTitle(v))+(v.date?' <span style="color:var(--muted);font-weight:400;font-size:14px">· '+esc(ruDateStr(v.date))+'</span>':'')+'</h3><ul>'+verItems(v).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
-    }).join('')+'</div>';
-  return h;
-}
-function ruDateStr(iso){
-  var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso); if(!m) return iso;
-  if(getLang()==='en'){ var monEn=['January','February','March','April','May','June','July','August','September','October','November','December'][+m[2]-1]; return monEn+' '+(+m[3])+', '+m[1]; }
-  var mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+m[2]-1];
-  return (+m[3])+' '+mon+' '+m[1];
-}
 
 /* ======================= СОСТОЯНИЕ ======================= */
 var LS_PPASS='mvk-parentpass-v1';
@@ -29521,15 +29511,14 @@ function kidName(id){var k=KIDS.filter(function(x){return x.id===id})[0]; return
    но нигде не показывается и не выбирается — это «мягкое» отключение, а не удаление. */
 function visibleKids(){return KIDS.filter(function(k){return k.active!==false})}
 function paintBar(){
-  if(view.name==='marketing'||view.name==='pickkid'||view.name==='landing'||view.name==='welcome'||view.name==='terms'||(view.name==='versions'&&!activeKid)){
+  if(view.name==='marketing'||view.name==='pickkid'||view.name==='landing'||view.name==='welcome'||view.name==='terms'){
     $('#bar').innerHTML='<button class="brand" data-nav="'+(view.name==='marketing'?'marketing':view.name==='landing'?'landing':'pickkid')+'"><span class="hand">'+TL('Математика','Math')+'</span><b>'+TL('в клетку','in a Grid')+'</b></button>'
       +'<button class="btn small ghost" style="margin-left:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'
-      +'<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>'
-      +'<button class="btn small ghost" data-nav="versions">'+TL('Версии','Versions')+'</button>';
+      +'<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>';
     return;
   }
   var o=overall();
-  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')],['versions',TL('Версии','Versions')]];
+  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')]];
   var cur=view.name==='topic'||view.name==='soon'?'home':(view.name==='cheatsheet'?'cheats':view.name);
   var sync=dbState==='ok'?TL('сохраняется','saving online'):dbState==='err'?TL('не сохранено онлайн','not saved online'):dbState==='off'?TL('только в этом браузере','only in this browser'):'';
   $('#bar').innerHTML=
@@ -29559,7 +29548,6 @@ function render(){
   else if(view.name==='landing') h=viewLanding();
   else if(view.name==='welcome') h=viewWelcome();
   else if(view.name==='terms') h=viewTerms();
-  else if(view.name==='versions') h=viewVersions();
   else if(view.name==='pickkid') h=viewPickKid();
   else if(view.name==='home') h=viewHome();
   else if(view.name==='diag') h=viewDiag();
@@ -29580,8 +29568,8 @@ function go(name,extra){
   if(TTEST && !(name==='topic' && extra && extra.id===TTEST.topic && extra.tab==='test')){ ttestStop(); TTEST=null; } // то же самое для теста на время — уход со страницы прерывает попытку
   stopReading(); // навигация останавливает чтение вслух (в. 2.14.0), чтобы голос не продолжал говорить на новом экране
   var gate=needsGate();
-  if(gate && name!=='versions'){ view={name:gate}; render(); try{window.scrollTo(0,0)}catch(e){} return; }
-  if(name!=='pickkid' && name!=='parent' && name!=='versions' && name!=='landing' && !activeKid){ view={name:'pickkid'}; render(); try{window.scrollTo(0,0)}catch(e){} return; }
+  if(gate){ view={name:gate}; render(); try{window.scrollTo(0,0)}catch(e){} return; }
+  if(name!=='pickkid' && name!=='parent' && name!=='landing' && !activeKid){ view={name:'pickkid'}; render(); try{window.scrollTo(0,0)}catch(e){} return; }
   // подстраховка (в. 2.17.0): кнопки на ещё не готовый раздел теперь неактивны и клика не дают,
   // но если какой-то путь в коде всё же попросит открыть такой раздел — показываем заглушку, а не пустую тему
   if(name==='topic' && extra && extra.id && !avail(extra.id)) name='soon';
@@ -30416,7 +30404,7 @@ document.addEventListener('click',function(ev){
   }
   var nav=t.getAttribute('data-nav');
   if(nav){
-    if(nav==='home'||nav==='diag'||nav==='status'||nav==='cheats'||nav==='parent'||nav==='versions'||nav==='report'||nav==='olympiad') go(nav);
+    if(nav==='home'||nav==='diag'||nav==='status'||nav==='cheats'||nav==='parent'||nav==='report'||nav==='olympiad') go(nav);
     else if(nav==='landing'){ view={name:'landing'}; render(); try{window.scrollTo(0,0)}catch(e){} }
     else if(nav==='marketing'){ view={name:'marketing'}; render(); try{window.scrollTo(0,0)}catch(e){} }
     else if(nav==='pickkid'){ pkReset(); go('pickkid'); }
