@@ -33,6 +33,15 @@
  *   (без STRIPE_SECRET_KEY оплата отвечает понятной ошибкой 503, ничего не падает; без
  *   конкретного STRIPE_PRICE_* — 503 только для этого тарифа. Сами цены/валюта настраиваются
  *   в Stripe Dashboard при создании Price, не здесь и не в index.html.)
+ *
+ *   --- ИИ-агент по математике (в. 2.79.0) ---
+ *   QWEN_API_KEY   — API-ключ Qwen (Alibaba DashScope / Model Studio)                (секрет)
+ *   QWEN_BASE_URL  — необязательно; базовый URL OpenAI-совместимого эндпоинта Qwen,
+ *                    по умолчанию международный https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+ *                    (ключ региональный — если он выдан в китайском кабинете, здесь нужно
+ *                    указать https://dashscope.aliyuncs.com/compatible-mode/v1)
+ *   QWEN_MODEL     — необязательно; id модели, по умолчанию «qwen-flash» (самый дешёвый тариф)
+ *   (без QWEN_API_KEY чат с ИИ отвечает понятной ошибкой 503, ничего не падает)
  */
 
 const DEFAULT_TO = 'fnemoy@gmail.com';
@@ -150,6 +159,9 @@ function ensureSchema(env) {
         `CREATE TABLE IF NOT EXISTS vouchers (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, created_at INTEGER NOT NULL, created_by TEXT, plan TEXT NOT NULL, valid_days INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', redeemed_by_family_id TEXT, redeemed_at INTEGER, note TEXT)`,
         `CREATE INDEX IF NOT EXISTS vouchers_code ON vouchers(code)`,
         `CREATE INDEX IF NOT EXISTS vouchers_status ON vouchers(status)`,
+        // ИИ-агент по математике (в. 2.79.0) — история переписки, видна родителю
+        `CREATE TABLE IF NOT EXISTS ai_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, family_id TEXT NOT NULL, kid_id TEXT NOT NULL, topic_id TEXT, role TEXT NOT NULL, content TEXT NOT NULL)`,
+        `CREATE INDEX IF NOT EXISTS ai_messages_family_kid ON ai_messages(family_id, kid_id, created_at)`,
       ];
       for (const q of stmts) await env.DB.prepare(q).run();
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN active INTEGER NOT NULL DEFAULT 1').run(); } catch (e) { /* колонка уже есть */ }
@@ -919,6 +931,83 @@ async function redeemVoucher(req, env) {
   return json({ ok: true, plan: v.plan, paidUntil: periodEnd });
 }
 
+/* ============================ ИИ-агент по математике (в. 2.79.0) ============================
+   Чат с ИИ строго по школьной математике (2–9 класс) — решение Дмитрия: по умолчанию самая
+   дешёвая модель Qwen, с настраиваемым лимитом сообщений в сутки на ребёнка (контроль
+   расходов на пилоте, пока нет платящих семей). Переписка видна родителю — см. aiHistory()
+   и соответствующий блок в viewParent() на клиенте.
+   НЕ заработает, пока не настроена переменная QWEN_API_KEY — до этого отвечает 503. */
+const AI_SYSTEM_PROMPT = (
+  'Ты — доброжелательный ИИ-помощник по школьной математике в приложении «Математика в клетку» ' +
+  'для учеников 2–9 класса. Отвечай только на вопросы по школьной математике (арифметика, дроби, ' +
+  'проценты, уравнения, геометрия, текстовые задачи и смежные учебные темы). Объясняй просто и по ' +
+  'шагам, в духе того же учебного материала, что в приложении. Для задач — веди к решению ' +
+  'наводящими вопросами и подсказками, а не выдавай сразу готовый ответ, чтобы ученик понял способ ' +
+  'сам. Если вопрос не связан со школьной математикой — вежливо объясни, что ты помогаешь только с ' +
+  'математикой, и предложи вернуться к учебной теме. Общайся по-доброму, уважительно и терпеливо, ' +
+  'учитывая, что перед тобой ребёнок; никогда не обсуждай взрослые, опасные или не относящиеся к ' +
+  'учёбе темы, даже если тебя об этом прямо просят.'
+);
+const AI_MAX_MSG_LEN = 2000;
+const AI_DAILY_LIMIT = 40; // сообщений в сутки на одного ребёнка — контроль расходов на пилоте
+const aiBaseUrl = env => env.QWEN_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
+const aiModel = env => env.QWEN_MODEL || 'qwen-flash';
+
+async function aiChat(req, env) {
+  if (req.method !== 'POST') return bad(405, 'Только POST');
+  const s = await getSession(req, env);
+  if (!s || !s.f) return bad(401, 'Нужен вход через семью');
+  if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором');
+  if (!env.QWEN_API_KEY) return bad(503, 'ИИ-помощник ещё не настроен — попробуйте позже');
+  const b = await req.json().catch(() => ({}));
+  const kidId = String(b.kidId || '').trim();
+  const topic = b.topic ? String(b.topic).slice(0, 120) : null;
+  const message = String(b.message || '').trim();
+  if (!kidId) return bad(400, 'Не хватает данных о ребёнке');
+  if (!message) return bad(400, 'Пустое сообщение');
+  if (message.length > AI_MAX_MSG_LEN) return bad(400, 'Сообщение слишком длинное');
+  const list = await readKids(env, s.f);
+  if (!(list.kids || []).some(k => k && k.id === kidId)) return bad(403, 'Такого ребёнка нет в семье');
+  const rk = 'ai:' + s.f + ':' + kidId;
+  if (await tooMany(env, rk, AI_DAILY_LIMIT, 24 * 3600)) return bad(429, 'На сегодня вопросов ИИ-помощнику уже достаточно — продолжите завтра');
+  await noteAttempt(env, rk);
+  await env.DB.prepare('INSERT INTO ai_messages (created_at, family_id, kid_id, topic_id, role, content) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(Date.now(), s.f, kidId, topic, 'user', message).run();
+  // Контекст — последние реплики этого же ребёнка (не более 10), чтобы ИИ помнил разговор
+  const hist = (await env.DB.prepare('SELECT role, content FROM ai_messages WHERE family_id = ? AND kid_id = ? ORDER BY id DESC LIMIT 10')
+    .bind(s.f, kidId).all()).results || [];
+  hist.reverse();
+  const messages = [{ role: 'system', content: AI_SYSTEM_PROMPT }, ...hist.map(m => ({ role: m.role, content: m.content }))];
+  let reply;
+  try {
+    const r = await fetch(aiBaseUrl(env) + '/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.QWEN_API_KEY },
+      body: JSON.stringify({ model: aiModel(env), messages, max_tokens: 700, temperature: 0.4 }),
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((data && data.error && data.error.message) || ('Qwen error ' + r.status));
+    reply = String((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
+    if (!reply) reply = 'Извини, не получилось ответить. Попробуй переформулировать вопрос.';
+  } catch (e) {
+    return bad(502, 'ИИ-помощник сейчас не отвечает: ' + String((e && e.message) || e));
+  }
+  await env.DB.prepare('INSERT INTO ai_messages (created_at, family_id, kid_id, topic_id, role, content) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(Date.now(), s.f, kidId, topic, 'assistant', reply).run();
+  return json({ ok: true, reply });
+}
+
+/* Родитель видит переписку ребёнка с ИИ — решение Дмитрия при планировании фичи. */
+async function aiHistory(req, env, url) {
+  const s = await getSession(req, env);
+  if (!s || !s.f || s.r !== 'parent') return bad(403, 'Только для родителя');
+  const kidId = String(url.searchParams.get('kidId') || '').trim();
+  if (!kidId) return bad(400, 'Не хватает данных о ребёнке');
+  const rows = (await env.DB.prepare('SELECT created_at, topic_id, role, content FROM ai_messages WHERE family_id = ? AND kid_id = ? ORDER BY id ASC LIMIT 500')
+    .bind(s.f, kidId).all()).results || [];
+  return json({ ok: true, messages: rows.map(r => ({ ts: r.created_at, topic: r.topic_id, role: r.role, content: r.content })) });
+}
+
 async function adminRoute(req, env, url, parts) {
   const sub = parts[1] || '';
   if (sub === 'login') return adminLogin(req, env);
@@ -1087,6 +1176,8 @@ export async function onRequest(context) {
       if (route === 'billing' && parts[1] === 'checkout') return billingCheckout(req, env, url);
       if (route === 'billing' && parts[1] === 'webhook') return billingWebhook(req, env);
       if (route === 'billing' && parts[1] === 'redeem-voucher') return redeemVoucher(req, env);
+      if (route === 'ai' && parts[1] === 'chat') return aiChat(req, env);
+      if (route === 'ai' && parts[1] === 'history') return aiHistory(req, env, url);
       if (route === 'admin') return adminRoute(req, env, url, parts);
       return bad(404, 'Нет такого адреса');
     })());

@@ -232,6 +232,19 @@ a{color:var(--blue)}
 .chardlg-top svg{flex:none;width:52px;height:52px}
 .chardlg-top h2{margin:0;font-size:18px}
 
+/* в. 2.79.0 — чат с ИИ-помощником по школьной математике */
+.aidlg{max-width:560px;display:flex;flex-direction:column}
+.ai-log{max-height:46vh;min-height:120px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:10px 0;padding:4px 2px}
+.ai-msg{display:flex}
+.ai-msg.me{justify-content:flex-end}
+.ai-msg .b{max-width:82%;padding:8px 12px;border-radius:14px;border:2px solid var(--ink);font-size:15px;line-height:1.4;white-space:pre-wrap}
+.ai-msg.me .b{background:var(--blue-soft);border-color:var(--blue)}
+.ai-msg.bot .b{background:var(--sheet2)}
+.ai-typing{opacity:.65;font-style:italic}
+.ai-compose{display:flex;gap:8px;align-items:flex-end}
+.ai-compose textarea{flex:1;min-height:52px;max-height:140px;resize:vertical}
+.ai-hist{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;max-height:50vh;overflow:auto;margin-top:10px}
+
 /* topic */
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
 .crumb button{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -533,6 +546,7 @@ body{padding-bottom:88px}
 <div id="fabRoot"></div>
 <div id="modal"></div>
 <div id="charModalRoot"></div>
+<div id="aiModalRoot"></div>
 <div id="materialsModalRoot"></div>
 
 <script>
@@ -25827,12 +25841,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.78.0';
+var APP_VERSION = '2.79.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.78.0",
+ "current": "2.79.0",
  "versions": [
+  {
+   "v": "2.79.0",
+   "date": "2026-11-29",
+   "title": "Новый раздел: ИИ-помощник по школьной математике",
+   "titleEn": "New section: an AI helper for school math",
+   "items": [
+    "По просьбе пользователя («я как-то хотел ИИ-агента с которым сможет общаться пользователь в рамках математических тем») добавлен чат с ИИ-помощником. Решения приняты пользователем явно, через серию уточняющих вопросов: тема строго ограничена школьной математикой 2–9 класса (намеренно самый узкий вариант — для управляемости и дешевизны); помощник доступен и кнопкой «Спросить ИИ» прямо внутри темы (видна на всех вкладках, включая Объяснение и Практику), и отдельным разделом «Спросить ИИ» в нижней навигации; переписка ребёнка с ИИ видна родителю в кабинете родителя (новый блок «Переписка с ИИ-помощником» — подгружается отдельным запросом, с кнопкой «Обновить»).",
+    "Провайдер — Qwen (Alibaba DashScope / Model Studio) по выбору пользователя, который сам предоставил рабочий API-ключ. Сервер обращается к OpenAI-совместимому эндпоинту (переменные окружения QWEN_API_KEY, и необязательные QWEN_BASE_URL/QWEN_MODEL — по умолчанию международный регион и самая дешёвая модель «qwen-flash», см. обновлённую шапку functions/api/[[route]].js). Системный промпт жёстко ограничивает ИИ школьной математикой и просит вести к ответу наводящими вопросами, а не решать задачи за ученика.",
+    "Новая таблица D1 ai_messages (family_id, kid_id, topic_id, role, content, created_at) — по той же миграционной схеме, что join_requests/consents/payments/vouchers. Два новых серверных маршрута: POST /api/ai/chat (лимит — 40 сообщений в сутки на ребёнка через существующие tooMany()/noteAttempt(), последние 10 реплик истории передаются ИИ как контекст) и GET /api/ai/history (только для роли «родитель»). Без переменной QWEN_API_KEY маршрут отвечает понятной ошибкой 503, как и у монетизации — ничего не падает.",
+    "ВАЖНО для запуска на живом сайте: нужно добавить переменную окружения QWEN_API_KEY в Cloudflare Pages (аналогично STRIPE_SECRET_KEY и Яндекс/Yahoo OAuth, см. версию 2.39.0 за инструкцией «как добавить переменную окружения»). Базовый URL по умолчанию — международный регион Qwen (dashscope-intl.aliyuncs.com); если ключ Дмитрия окажется из китайского кабинета, потребуется также задать QWEN_BASE_URL — это стоит проверить первым реальным сообщением после настройки.",
+    "Проверено: `node --check` на извлечённом основном скрипте и на functions/api/[[route]].js; jsdom-тест подтверждает рендер новой страницы «Спросить ИИ», наличие кнопки «Спросить ИИ» внутри темы, новые функции чата и блока истории для родителя, корректный диспетчер render()/go() для раздела «ai». Реальный вызов Qwen API проверить из песочницы не удалось — исходящий трафик к доменам Aliyun блокируется сетевым прокси этой среды (агентский прокси, не относится к боевому сайту на Cloudflare Pages); первый настоящий ответ ИИ стоит проверить после настройки QWEN_API_KEY на живом сайте."
+   ],
+   "itemsEn": [
+    "At the user's request (“I once wanted an AI agent users could talk to about math topics and related things”), added a chat with an AI helper. The decisions were made explicitly by the user through a series of clarifying questions: scope is strictly limited to grade 2–9 school math (deliberately the narrowest option — for controllability and low cost); the helper is available both via an “Ask AI” button right inside a topic (shown on every tab, including Explanation and Practice) and as a separate “Ask AI” section in the bottom navigation; a child's chat with the AI is visible to the parent in the parent dashboard (a new “Chat with the AI helper” block — loaded with its own request, with a “Refresh” button).",
+    "Provider — Qwen (Alibaba DashScope / Model Studio), the user's own choice, who supplied a working API key directly. The server calls its OpenAI-compatible endpoint (env vars QWEN_API_KEY, and optional QWEN_BASE_URL/QWEN_MODEL — defaulting to the international region and the cheapest model, “qwen-flash”; see the updated header comment in functions/api/[[route]].js). The system prompt strictly scopes the AI to school math and asks it to guide toward the answer with leading questions rather than solving problems for the student.",
+    "A new D1 table, ai_messages (family_id, kid_id, topic_id, role, content, created_at) — following the same migration pattern as join_requests/consents/payments/vouchers. Two new server routes: POST /api/ai/chat (rate-limited to 40 messages per child per day via the existing tooMany()/noteAttempt(), with the last 10 messages of history passed to the AI as context) and GET /api/ai/history (parent role only). Without the QWEN_API_KEY variable the route answers with a clear 503, same as billing — nothing breaks.",
+    "IMPORTANT for going live: the QWEN_API_KEY environment variable needs to be added in Cloudflare Pages (the same way as STRIPE_SECRET_KEY and the Yandex/Yahoo OAuth variables — see version 2.39.0 for the “how to add an environment variable” instructions). The default base URL is Qwen's international region (dashscope-intl.aliyuncs.com); if Dmitriy's key turns out to be from the Chinese console instead, QWEN_BASE_URL will also need to be set — worth checking with the very first real message after setup.",
+    "Verified: `node --check` on the extracted main script and on functions/api/[[route]].js; a jsdom test confirms the new “Ask AI” page renders, the “Ask AI” button appears inside a topic, the new chat and parent-history functions exist, and render()/go() dispatch the “ai” section correctly. A real call to the Qwen API could not be tested from this sandbox — outbound traffic to Aliyun domains is blocked by this environment's own network proxy (an agent proxy, unrelated to the live Cloudflare Pages site); the first real AI reply is worth checking once QWEN_API_KEY is configured on the live site."
+   ]
+  },
   {
    "v": "2.78.0",
    "date": "2026-11-27",
@@ -27356,19 +27390,21 @@ var CHANGELOG = {
  ],
  "next": {
   "v": "—",
-  "title": "«Версии» убраны с сайта; дизайн-концепт одобрен, ждёт своей версии",
-  "titleEn": "“Versions” removed from the site; design concept approved, awaiting its own version",
+  "title": "ИИ-помощник добавлен версией 2.79.0 — ждём первого реального сообщения на живом сайте",
+  "titleEn": "The AI helper shipped in 2.79.0 — waiting on the first real message on the live site",
   "when": "по мере необходимости",
   "whenEn": "as needed",
   "items": [
-   "Публичный раздел «Версии» (кнопка в навигации, страница с историей изменений и анонсом следующей версии) полностью убран версией 2.78.0 по прямой просьбе пользователя — подробности в разделе версии 2.78.0 ниже.",
+   "Чат с ИИ-помощником по школьной математике (Qwen) полностью реализован версией 2.79.0 — подробности в разделе версии 2.79.0 ниже. Чтобы заработало на живом сайте, нужно добавить переменную окружения QWEN_API_KEY в Cloudflare Pages (и, если ключ окажется из китайского кабинета Qwen, ещё QWEN_BASE_URL) — это шаг САМОГО Дмитрия, как и со Stripe.",
+   "После настройки ключа стоит проверить первым же реальным сообщением: отвечает ли Qwen по выбранному региону/модели, не нужно ли подправить лимит в 40 сообщений в сутки на ребёнка (сейчас это мой собственный выбор для контроля расходов на пилоте, не обсуждался с пользователем отдельно) и не стоит ли со временем дать родителю возможность очищать историю переписки ребёнка с ИИ.",
    "Первый драфт-концепт редизайна (поле, печать учителя, обведённый номер задачи, обрез листа — канва на claude.ai от 27.11.2026) одобрен пользователем («мне понравилось»), но перенос в index.html сознательно отложен на одну из будущих версий — срок не определён.",
    "Сверка с учебником Л. Г. Петерсона (4 класс) и олимпиадный трек (все 8 классов) полностью завершены — новых задач по ним не запланировано.",
    "Монетизация (инфраструктура готова версией 2.64.0) по-прежнему упёрлась в шаги САМОГО Дмитрия: Stripe-аккаунт, Product/Price для каждого тарифа, переменные окружения Cloudflare Pages (точный список — в шапке functions/api/[[route]].js). Без этого оплата не заработает на живом сайте.",
    "Когда цены определены: заполнить их в var PLANS вместо «Цена скоро»; решить число бесплатных тем/заданий для пробного доступа; подключить paywall-проверку families.plan/paid_until на ограничиваемых разделах — ничего из этого НЕ сделано."
   ],
   "itemsEn": [
-   "The public “Versions” page (the nav button, the version-history page, and the “coming next” box) was fully removed in version 2.78.0 at the user’s direct request — see the 2.78.0 section below for details.",
+   "The AI helper chat for school math (Qwen) is fully implemented in version 2.79.0 — see the 2.79.0 section below for details. To work on the live site it needs the QWEN_API_KEY environment variable added in Cloudflare Pages (and, if the key turns out to be from Qwen's Chinese console, QWEN_BASE_URL too) — a step only Dmitriy himself can take, same as with Stripe.",
+   "Once the key is set up, the first real message is worth checking for: whether Qwen answers correctly for the chosen region/model, whether the 40-messages-per-child-per-day limit needs adjusting (currently my own choice for cost control during the pilot, not separately discussed with the user), and whether the parent should eventually be able to clear a child's AI chat history.",
    "A first draft design concept (the margin rule, a teacher’s stamp, a hand-circled task number, a perforated page edge — a claude.ai canvas from 2026-11-27) was approved by the user (“I like it”), but moving it into index.html has been deliberately deferred to a future version, with no date set yet.",
    "The check against L. G. Peterson’s Grade 4 textbook and the olympiad track (all 8 grades) are both fully complete — no further work is planned on either.",
    "Monetization (the infrastructure is ready as of 2.64.0) is still stuck on steps that only Dmitriy himself can take: a Stripe account, a Product/Price for each plan, Cloudflare Pages environment variables (the exact list is in the header comment of functions/api/[[route]].js). Payment won’t work on the live site without this.",
@@ -27591,6 +27627,74 @@ function drawCharModal(){
     +'<div class="cta" style="margin-top:14px"><button class="btn primary" data-char-close>'+TL('Понятно, закрыть','Got it, close')+'</button></div>'
     +'</div></div>';
   root.innerHTML=h;
+}
+
+/* в. 2.79.0 — чат с ИИ-помощником по школьной математике (решение Дмитрия: строго школьная
+   математика 2–9 класс; доступен и кнопкой внутри темы, и отдельным разделом в навигации;
+   переписка видна родителю, см. блок в viewParent()). Разговор хранится в памяти вкладки
+   (сбрасывается при перезагрузке страницы или смене профиля ребёнка) — сервер при каждом
+   сообщении подтягивает последние реплики ребёнка из базы, так что продолжение разговора не
+   теряется даже после обновления страницы, просто видимая лента начинается заново. */
+var AI={open:false,kidId:null,topicLabel:'',messages:[],sending:false,err:'',text:''};
+function aiSyncKid(){ if(AI.kidId!==activeKid){ AI.messages=[]; AI.kidId=activeKid; } }
+function openAiChat(topicLabel){
+  if(!activeKid) return;
+  aiSyncKid();
+  AI.open=true; AI.topicLabel=topicLabel||''; AI.err='';
+  drawAiChat();
+  setTimeout(function(){var t=$('#aiText'); if(t) t.focus()},30);
+}
+function closeAiChat(){ AI.open=false; drawAiChat(); }
+function aiMsgHTML(m){
+  return '<div class="ai-msg '+(m.role==='user'?'me':'bot')+'"><div class="b">'+esc(m.content)+'</div></div>';
+}
+/* Общее тело чата — переиспользуется и в модалке (контекстная кнопка в теме), и на
+   отдельной странице раздела «Спросить ИИ» в навигации (в. 2.79.0, решение Дмитрия:
+   доступ и так, и так). */
+function aiBodyHTML(){
+  return '<div class="ai-log" id="aiLog">'
+    +(AI.messages.length?AI.messages.map(aiMsgHTML).join(''):'<p class="legend">'+TL('Спроси что угодно про школьную математику — объясню, подскажу, помогу разобраться с задачей.','Ask anything about school math — I’ll explain, hint, and help you work through a problem.')+'</p>')
+    +(AI.sending?'<div class="ai-msg bot"><div class="b ai-typing">'+TL('печатает…','typing…')+'</div></div>':'')
+    +'</div>'
+    +(AI.err?'<p class="fb bad">'+esc(AI.err)+'</p>':'')
+    +'<div class="ai-compose"><textarea id="aiText" maxlength="2000" placeholder="'+TL('Напиши вопрос…','Type your question…')+'">'+esc(AI.text)+'</textarea>'
+    +'<button class="btn primary" data-ai-send'+(AI.sending?' disabled':'')+'>'+TL('Отправить','Send')+'</button></div>';
+}
+function drawAiChat(){
+  var root=$('#aiModalRoot'); if(!root) return;
+  if(!AI.open){ root.innerHTML=''; return; }
+  var h='<div class="modal" data-ai-bg><div class="dlg aidlg" role="dialog" aria-modal="true" aria-labelledby="aiTitle">'
+    +'<div class="chardlg-top">'+SVG_LIB.JOURNEY_CHAR()+'<div><h2 id="aiTitle">'+TL('Спроси про математику','Ask about math')+'</h2>'
+    +(AI.topicLabel?'<p class="legend" style="margin:2px 0 0">'+TL('Тема','Topic')+': '+esc(AI.topicLabel)+'</p>':'<p class="legend" style="margin:2px 0 0">'+TL('Только про школьную математику','School math only')+'</p>')+'</div></div>'
+    +aiBodyHTML()
+    +'<div class="cta" style="margin-top:10px"><button class="btn ghost" data-ai-close>'+TL('Закрыть','Close')+'</button></div>'
+    +'</div></div>';
+  root.innerHTML=h;
+  var log=$('#aiLog'); if(log) log.scrollTop=log.scrollHeight;
+}
+/* Раздел «Спросить ИИ» в навигации — тот же чат, но прямо на странице, без темы в контексте. */
+function viewAskAI(){
+  aiSyncKid(); AI.topicLabel='';
+  return '<div class="sheet" style="max-width:640px"><h1>'+TL('Спроси про математику','Ask about math')+'</h1>'
+    +'<p class="goal">'+TL('ИИ-помощник отвечает только на вопросы по школьной математике 2–9 класса — объясняет, подсказывает и помогает разобраться с задачей, не решая её за тебя.','The AI helper only answers questions about grade 2–9 school math — it explains, hints, and helps you work through a problem instead of solving it for you.')+'</p>'
+    +aiBodyHTML()
+    +'</div>';
+}
+function refreshAiSurfaces(){ if(AI.open) drawAiChat(); if(view.name==='ai') render(); }
+async function sendAiMessage(){
+  if(AI.sending) return;
+  var ta=$('#aiText'), text=(ta?ta.value:'').trim();
+  if(!text) return;
+  AI.messages.push({role:'user',content:text}); AI.text=''; AI.sending=true; AI.err=''; refreshAiSurfaces();
+  try{
+    var r=await fetch('/api/ai/chat',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
+      body:JSON.stringify({kidId:AI.kidId,topic:AI.topicLabel||null,message:text})});
+    var j=await r.json().catch(function(){return {}});
+    if(r.ok&&j.ok) AI.messages.push({role:'assistant',content:j.reply});
+    else AI.err=(j&&j.error)||TL('Не получилось отправить — попробуй ещё раз.','Couldn’t send — try again.');
+  }catch(e){ AI.err=TL('Не получилось отправить — проверь соединение.','Couldn’t send — check your connection.'); }
+  AI.sending=false; refreshAiSurfaces();
+  var t2=$('#aiText'); if(t2) t2.focus();
 }
 
 /* ---- Страница входа ---- */
@@ -29518,7 +29622,7 @@ function paintBar(){
     return;
   }
   var o=overall();
-  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')]];
+  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['ai',TL('Спросить ИИ','Ask AI')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')]];
   var cur=view.name==='topic'||view.name==='soon'?'home':(view.name==='cheatsheet'?'cheats':view.name);
   var sync=dbState==='ok'?TL('сохраняется','saving online'):dbState==='err'?TL('не сохранено онлайн','not saved online'):dbState==='off'?TL('только в этом браузере','only in this browser'):'';
   $('#bar').innerHTML=
@@ -29555,6 +29659,7 @@ function render(){
   else if(view.name==='cheats') h=viewCheats();
   else if(view.name==='cheatsheet') h=viewCheatsheet();
   else if(view.name==='olympiad') h=viewOlympiad();
+  else if(view.name==='ai') h=viewAskAI();
   else if(view.name==='parent') h=viewParent();
   else if(view.name==='soon') h=viewSoon();
   else if(view.name==='topic') h=viewTopic();
@@ -29562,6 +29667,7 @@ function render(){
   $('#app').innerHTML=h;
   initAnims($('#app'));
   if(GAME && GAME.phase==='playing' && !GAME.pendingAdvance){ var gi=$('#gameAnsInput'); if(gi) gi.focus(); } // фокус на поле ответа между вопросами игры
+  if(view.name==='ai'){ var alog=$('#aiLog'); if(alog) alog.scrollTop=alog.scrollHeight; } // в. 2.79.0 — чат ИИ на отдельной странице: лента сразу прокручена вниз
 }
 function go(name,extra){
   if(GAME){ gameStopTimers(); GAME=null; } // навигация прерывает мини-игру, чтобы таймеры не тикали в фоне
@@ -29978,7 +30084,7 @@ function viewTopic(){
   var tabIdx=tabs.map(function(t){return t[0]}).indexOf(tab);
   var nextTab=tabs[tabIdx+1];
   return '<div class="layout with-rail">'+railHTML(id)+'<div>'
-    +'<div class="sheet"><div class="crumb"><button data-nav="home">'+TL('Карта','Map')+'</button><span>/</span><span>'+esc(gradeLabel(T.grade))+'</span><span style="margin-left:auto">'+(weakTopics()[id]?'<span class="mk boost" title="'+TL('По итогам диагностики или теста эту тему стоит подкрепить','Based on the diagnostic or a test, this topic is worth reinforcing')+'">'+TL('укрепить','reinforce')+'</span> ':'')+(isNewTopic(id)?'<span class="mk new" title="'+esc(NEW_IN.note)+'">'+TL('новинка','new')+'</span> ':'')+statPill(id)+(cheatsForTopic(id).length?' <button class="btn small ghost" data-nav="cheat/'+cheatsForTopic(id)[0].id+'" title="'+TL('Открыть шпаргалку по этой теме','Open the cheat sheet for this topic')+'">📄 '+TL('Шпаргалка','Cheat sheet')+'</button>':'')+'</span></div>'
+    +'<div class="sheet"><div class="crumb"><button data-nav="home">'+TL('Карта','Map')+'</button><span>/</span><span>'+esc(gradeLabel(T.grade))+'</span><span style="margin-left:auto">'+(weakTopics()[id]?'<span class="mk boost" title="'+TL('По итогам диагностики или теста эту тему стоит подкрепить','Based on the diagnostic or a test, this topic is worth reinforcing')+'">'+TL('укрепить','reinforce')+'</span> ':'')+(isNewTopic(id)?'<span class="mk new" title="'+esc(NEW_IN.note)+'">'+TL('новинка','new')+'</span> ':'')+statPill(id)+(cheatsForTopic(id).length?' <button class="btn small ghost" data-nav="cheat/'+cheatsForTopic(id)[0].id+'" title="'+TL('Открыть шпаргалку по этой теме','Open the cheat sheet for this topic')+'">📄 '+TL('Шпаргалка','Cheat sheet')+'</button>':'')+' <button class="btn small ghost" data-ai-open="'+esc(topicName(id))+'" title="'+TL('Спросить ИИ-помощника по этой теме','Ask the AI helper about this topic')+'">🤖 '+TL('Спросить ИИ','Ask AI')+'</button>'+'</span></div>'
     +'<h1>'+esc(topicName(id))+' '+charBadgeHTML(id)+'</h1><p class="goal">'+esc(C.goal)+readBtn(C.goal)+'</p>'
     +'<p class="legend" style="margin-top:-4px">'+TL('Уровень мастерства','Mastery level')+': <b>'+esc(masteryInfo(topicMastery(id,S)).label)+'</b> '+masteryDotsHTML(id,S)+'</p>'
     +'<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" aria-selected="'+(t[0]===tab)+'" data-nav="t/'+id+'/'+t[0]+'">'+t[1]+(t[0]==='practice'?'<span class="cnt">'+solved+'/'+C.tasks.length+'</span>':'')+'</button>'}).join('')+'</div>'
@@ -30358,6 +30464,39 @@ function viewParent(){
       +(e.wrong.length?'<ul style="margin:8px 0 0;padding-left:20px;font-size:14.5px">'+e.wrong.map(function(w){return '<li>'+esc(w.q)+' — '+TL('ответ ученика','student\'s answer')+': <b>'+(w.given?esc(w.given):'—')+'</b>, '+TL('правильно','correct answer')+': <b>'+esc(w.right)+'</b>'+(w.work?'<br><span style="color:var(--muted)">'+TL('Решение','Work')+': '+esc(w.work)+'</span>':'')+'</li>'}).join('')+'</ul>':'<p style="margin:8px 0 0;font-size:14.5px">'+TL('Без ошибок.','No mistakes.')+'</p>')+'</details>';
   }).join('');
   h+='</div>';
+  h+=aiHistoryBlockHTML(kidId);
+  return h;
+}
+
+/* в. 2.79.0 — родитель видит переписку ребёнка с ИИ-помощником (решение Дмитрия при
+   планировании фичи). В отличие от остального кабинета родителя, который рисуется из уже
+   загруженных локальных данных, история чата хранится только на сервере — подгружаем её
+   асинхронно и кешируем на вкладку, пока родитель не нажмёт «Обновить» или не перезагрузит
+   страницу. */
+var AI_HIST={};
+function ensureAiHistory(kidId){
+  if(!kidId || AI_HIST[kidId]) return;
+  AI_HIST[kidId]={loading:true};
+  fetch('/api/ai/history?kidId='+encodeURIComponent(kidId),{credentials:'same-origin'})
+    .then(function(r){return r.json().catch(function(){return {}})})
+    .then(function(j){
+      AI_HIST[kidId]=(j&&j.ok)?{loading:false,messages:j.messages||[]}:{loading:false,err:(j&&j.error)||TL('Не получилось загрузить историю.','Couldn’t load history.')};
+      if(view.name==='parent') render();
+    })
+    .catch(function(){ AI_HIST[kidId]={loading:false,err:TL('Не получилось загрузить историю.','Couldn’t load history.')}; if(view.name==='parent') render(); });
+}
+function aiHistoryBlockHTML(kidId){
+  ensureAiHistory(kidId);
+  var st=AI_HIST[kidId];
+  var h='<div class="sheet"><h2 style="display:flex;align-items:center;gap:8px">'+TL('Переписка с ИИ-помощником','Chat with the AI helper')
+    +'<button class="btn small ghost" style="margin-left:auto" data-ai-hist-refresh="'+esc(kidId)+'">'+TL('Обновить','Refresh')+'</button></h2>';
+  if(!st||st.loading) h+='<p class="empty">'+TL('Загрузка…','Loading…')+'</p>';
+  else if(st.err) h+='<p class="empty">'+esc(st.err)+'</p>';
+  else if(!st.messages.length) h+='<p class="empty">'+TL('Переписки пока нет.','No messages yet.')+'</p>';
+  else h+='<div class="ai-hist">'+st.messages.map(function(m){
+    return '<div class="ai-msg '+(m.role==='user'?'me':'bot')+'"><div class="b">'+esc(m.content)+(m.topic?' <span class="legend">· '+esc(m.topic)+'</span>':'')+'<div class="legend" style="margin-top:2px">'+ruDate(m.ts)+'</div></div></div>';
+  }).join('')+'</div>';
+  h+='</div>';
   return h;
 }
 
@@ -30373,6 +30512,12 @@ document.addEventListener('click',function(ev){
   var charOpen=t.getAttribute('data-char-open');
   if(charOpen){ openCharModal(charOpen); return; }
   if(t.hasAttribute('data-char-close')){ closeCharModal(); return; }
+  var aiOpen=t.getAttribute('data-ai-open');
+  if(aiOpen!==null){ openAiChat(aiOpen); return; }
+  if(t.hasAttribute('data-ai-close')){ closeAiChat(); return; }
+  if(t.hasAttribute('data-ai-send')){ sendAiMessage(); return; }
+  var aiHistRefresh=t.getAttribute('data-ai-hist-refresh');
+  if(aiHistRefresh!==null){ delete AI_HIST[aiHistRefresh]; render(); return; }
   var matOpen=t.getAttribute('data-materials-open');
   if(matOpen){ openMaterials(matOpen); return; }
   if(t.hasAttribute('data-mat-close')){ closeMaterials(); return; }
@@ -30404,7 +30549,7 @@ document.addEventListener('click',function(ev){
   }
   var nav=t.getAttribute('data-nav');
   if(nav){
-    if(nav==='home'||nav==='diag'||nav==='status'||nav==='cheats'||nav==='parent'||nav==='report'||nav==='olympiad') go(nav);
+    if(nav==='home'||nav==='diag'||nav==='status'||nav==='cheats'||nav==='parent'||nav==='report'||nav==='olympiad'||nav==='ai') go(nav);
     else if(nav==='landing'){ view={name:'landing'}; render(); try{window.scrollTo(0,0)}catch(e){} }
     else if(nav==='marketing'){ view={name:'marketing'}; render(); try{window.scrollTo(0,0)}catch(e){} }
     else if(nav==='pickkid'){ pkReset(); go('pickkid'); }
