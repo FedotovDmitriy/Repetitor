@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!-- в. 2.80.0 — Paddle.js для оплаты тарифов (оверлей Paddle.Checkout.open), см. billingSectionHTML() -->
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('mvk-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -25841,12 +25843,38 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.79.0';
+var APP_VERSION = '2.80.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.79.0",
+ "current": "2.80.0",
  "versions": [
+  {
+   "v": "2.80.0",
+   "date": "2026-12-01",
+   "title": "Оплата тарифов через Paddle",
+   "titleEn": "Plan payments via Paddle",
+   "items": [
+    "По просьбе пользователя («чем можно заменить Stripe в Грузии» → сравнили варианты → «сейчас применим Paddle, в будущей версии добавим Bank of Georgia если клиент из Грузии») реализована первая настоящая покупка тарифа — раньше карточки тарифов (var PLANS) были только для показа, кнопки «Купить» нигде не было ни на сервере, ни на клиенте.",
+    "Провайдер — Paddle (Merchant of Record: сам считает и платит VAT/налоги с покупателя, в отличие от прямого эквайринга вроде Bank of Georgia — поэтому он и выбран для международных SaaS-подписок; Bank of Georgia осознанно отложен на будущую версию, для клиентов именно из Грузии).",
+    "Архитектура безопасности — как раньше у заготовки под Stripe: клиент никогда не видит price_id и не может его подменить. Сервер создаёт Paddle-транзакцию (там и только там есть секретный ключ) с family_id/plan в custom_data и отдаёт браузеру только непрозрачный transactionId; оверлей Paddle.Checkout.open({transactionId}) сам собирает у покупателя почту, адрес и оплату.",
+    "Новый раздел «Тариф и оплата» в кабинете родителя (viewParent()) — показывает текущий тариф и срок действия (если есть), карточки тарифов с кнопкой «Купить» (или «текущий тариф» / «тариф пока недоступен», если Price ID для него ещё не настроен в Paddle). На публичном лендинге (viewMarketing(), для гостей без сессии) карточки остались как были — только для показа, без оплаты, вход туда не предполагается.",
+    "Сервер: новый маршрут GET /api/billing/config (публичный, отдаёт только безопасные значения — клиентский токен и Price ID по тарифам), маршруты /api/billing/checkout и /api/billing/webhook переписаны под Paddle API вместо Stripe (проверка подписи Paddle-Signature — свой HMAC через Web Crypto, так как в Cloudflare Pages Functions нет Node crypto). Бизнес-логика не менялась: та же разовая оплата на фиксированные 30 дней (families.plan/paid_until) — выбор между разовой оплатой и управляемой подпиской пользователь ранее явно отложил на потом.",
+    "Миграция D1: в payments добавлены колонки provider/provider_ref (вместо Stripe-специфичных stripe_session_id/stripe_payment_intent, которые остаются в таблице неиспользуемыми — ничего не удалялось). Маршрут GET /api/me теперь отдаёт родителю ещё и plan/paidUntil семьи — для карточки тарифа в кабинете.",
+    "ВАЖНО для запуска на живом сайте: нужно (1) завести Paddle-аккаунт, создать непериодическую Price для каждого тарифа и настроить notification destination на /api/billing/webhook с событием transaction.completed; (2) добавить в Cloudflare Pages переменные окружения PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET, PADDLE_CLIENT_TOKEN и PADDLE_PRICE_<ТАРИФ> — без них оплата отвечает понятной ошибкой 503, ничего не падает. Реальные цены по-прежнему не показываются («Цена скоро») — это отдельное решение Дмитрия, ждём обратной связи с пилота, Paddle тут ни при чём.",
+    "Проверено: `node --check` на functions/api/[[route]].js и на извлечённом основном скрипте; jsdom-тест подтверждает рендер блока «Тариф и оплата», переход в состояние ошибки/загрузки и вызов fetch('/api/billing/checkout') с нужным телом (сам Paddle API из песочницы недоступен — вызов замокан). Живую оплату через Paddle проверить можно будет только после настройки переменных окружения на боевом сайте."
+   ],
+   "itemsEn": [
+    "At the user's request (“what can replace Stripe in Georgia” → compared the options → “let's apply Paddle now, in a future version we'll add Bank of Georgia if the client is from Georgia”), built the first real plan purchase — the plan cards (var PLANS) used to be display-only, with no “Buy” button anywhere, neither on the server nor the client.",
+    "Provider — Paddle (a Merchant of Record: it calculates and remits VAT/taxes on the buyer's behalf, unlike direct card acquiring such as Bank of Georgia — which is why it was chosen for international SaaS subscriptions; Bank of Georgia is deliberately deferred to a future version, for clients specifically from Georgia).",
+    "Security architecture — same as the earlier Stripe scaffold: the client never sees a price_id and cannot tamper with it. The server creates a Paddle transaction (only the server holds the secret key) with family_id/plan in custom_data and hands the browser only an opaque transactionId; the Paddle.Checkout.open({transactionId}) overlay itself collects the buyer's email, address and payment.",
+    "New “Plan & billing” section in the parent dashboard (viewParent()) — shows the current plan and its expiry (if any), plan cards with a “Buy” button (or “current plan” / “plan not available yet” if that plan's Price ID isn't configured in Paddle yet). The public landing page (viewMarketing(), for signed-out visitors) keeps its cards as before — display only, no purchase — signing in there isn't expected.",
+    "Server: a new GET /api/billing/config route (public, returns only safe values — the client token and per-plan Price IDs); the /api/billing/checkout and /api/billing/webhook routes were rewritten for the Paddle API instead of Stripe (Paddle-Signature verification — a hand-rolled HMAC via Web Crypto, since Cloudflare Pages Functions has no Node crypto). Business logic is unchanged: the same one-time charge for a fixed 30 days (families.plan/paid_until) — the choice between one-time payment and a managed subscription was explicitly deferred earlier by the user.",
+    "D1 migration: added provider/provider_ref columns to payments (instead of the Stripe-specific stripe_session_id/stripe_payment_intent, which remain in the table unused — nothing was deleted). GET /api/me now also returns the family's plan/paidUntil to a parent — for the plan card in the dashboard.",
+    "IMPORTANT for going live: (1) set up a Paddle account, create a non-recurring Price for each plan, and configure a notification destination at /api/billing/webhook for the transaction.completed event; (2) add the PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET, PADDLE_CLIENT_TOKEN and PADDLE_PRICE_<PLAN> environment variables in Cloudflare Pages — without them, payment answers with a clear 503, nothing breaks. Real prices still aren't shown (“Price coming soon”) — that's a separate decision by Dmitriy, waiting on pilot feedback, unrelated to Paddle.",
+    "Verified: `node --check` on functions/api/[[route]].js and on the extracted main script; a jsdom test confirms the “Plan & billing” block renders, the error/loading states work, and fetch('/api/billing/checkout') is called with the right body (the real Paddle API is unreachable from the sandbox — the call is mocked). Live payment through Paddle can only be checked once the environment variables are configured on the live site."
+   ]
+  },
   {
    "v": "2.79.0",
    "date": "2026-11-29",
@@ -29903,6 +29931,90 @@ function planGradeRange(p){ var g=p.grades; return g[0]+'–'+g[g.length-1]; }
 function planTierLabel(p){ return p.tier==='full' ? TL('Полный','Full') : TL('Базовый','Basic'); }
 function planPriceLabel(p){ return (p.price==null) ? TL('Цена скоро','Price coming soon') : (p.price+' '+(p.currency||'')); }
 function planById(id){ for(var i=0;i<PLANS.length;i++) if(PLANS[i].id===id) return PLANS[i]; return null; }
+
+/* в. 2.80.0 — реальная оплата тарифа через Paddle (решение Дмитрия: «сейчас применим Paddle,
+   в будущей версии добавим Bank of Georgia если клиент из Грузии»). Конфигурация (клиентский
+   токен Paddle.Initialize(), Price ID по тарифам) не нужна на каждой странице — грузится
+   лениво, когда родитель открывает кабинет, и кешируется на вкладку. Сам буй-флоу: сервер
+   создаёт Paddle-транзакцию (там и только там известен секретный ключ и настоящая цена) и
+   отдаёт клиенту только непрозрачный transactionId — Paddle.Checkout.open({transactionId})
+   открывает оверлей Paddle, который сам собирает у покупателя почту/адрес и платёж. */
+var BILLING={config:null, loading:false, buying:null, err:''};
+function ensureBillingConfig(){
+  if(BILLING.config || BILLING.loading) return;
+  BILLING.loading=true;
+  fetch('/api/billing/config',{credentials:'same-origin'})
+    .then(function(r){ return r.json().catch(function(){ return {}; }); })
+    .then(function(j){
+      BILLING.loading=false;
+      BILLING.config=(j&&j.ok)?j:{ok:false};
+      if(BILLING.config.ok && BILLING.config.configured && BILLING.config.clientToken && window.Paddle){
+        try{
+          if(BILLING.config.sandbox) Paddle.Environment.set('sandbox');
+          Paddle.Initialize({token:BILLING.config.clientToken});
+        }catch(e){}
+      }
+      if(view.name==='parent') render();
+    })
+    .catch(function(){ BILLING.loading=false; BILLING.config={ok:false}; if(view.name==='parent') render(); });
+}
+function buyPlan(planId){
+  if(BILLING.buying) return;
+  if(!window.Paddle || !BILLING.config || !BILLING.config.clientToken){
+    BILLING.err=TL('Оплата ещё не настроена — попробуйте позже.','Payments aren’t set up yet — please try later.'); render(); return;
+  }
+  BILLING.buying=planId; BILLING.err=''; render();
+  fetch('/api/billing/checkout',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({plan:planId})})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok,j:j}; }); })
+    .then(function(res){
+      BILLING.buying=null;
+      if(res.ok && res.j && res.j.ok && res.j.transactionId){
+        try{ Paddle.Checkout.open({transactionId:res.j.transactionId}); }
+        catch(e){ BILLING.err=TL('Не получилось открыть окно оплаты.','Could not open checkout.'); }
+      } else {
+        BILLING.err=(res.j&&res.j.error)||TL('Не получилось начать оплату.','Could not start checkout.');
+      }
+      render();
+    })
+    .catch(function(){ BILLING.buying=null; BILLING.err=TL('Не получилось начать оплату.','Could not start checkout.'); render(); });
+}
+function planCardBuyHTML(p, isCurrent){
+  var priceId=BILLING.config && BILLING.config.prices && BILLING.config.prices[p.id];
+  var buying=BILLING.buying===p.id, btn;
+  if(isCurrent) btn='<span class="pill done">'+TL('текущий тариф','current plan')+'</span>';
+  else if(!priceId) btn='<span class="legend" style="margin:0">'+TL('тариф пока недоступен','plan not available yet')+'</span>';
+  else btn='<button class="btn primary small" data-plan-buy="'+esc(p.id)+'"'+(buying?' disabled':'')+'>'+(buying?TL('Открываем оплату…','Opening checkout…'):TL('Купить','Buy'))+'</button>';
+  return '<div class="planCard'+(p.tier==='full'?' full':'')+'">'
+    +'<div class="planGrade">'+esc(planGradeRange(p))+' '+TL('класс','grade')+'</div>'
+    +'<div class="planTier">'+esc(planTierLabel(p))+'</div>'
+    +'<p class="planDesc">'+esc(planDesc(p))+'</p>'
+    +'<div class="planPrice">'+esc(planPriceLabel(p))+'</div>'
+    +'<div class="cta" style="justify-content:center;margin-top:8px">'+btn+'</div>'
+    +'</div>';
+}
+/* Блок «Тариф и оплата» в кабинете родителя — семейный, не зависит от выбранного ребёнка. */
+function billingSectionHTML(){
+  ensureBillingConfig();
+  var plan=CLOUD.me&&CLOUD.me.plan, paidUntil=CLOUD.me&&CLOUD.me.paidUntil;
+  var active=!!(plan && paidUntil && paidUntil>Date.now());
+  var h='<div class="sheet"><h2>'+TL('Тариф и оплата','Plan & billing')+'</h2>';
+  if(active){
+    var po=planById(plan);
+    h+='<p class="goal">'+TL('Текущий тариф:','Current plan:')+' <b>'+esc(po?(planTierLabel(po)+' · '+planGradeRange(po)+' '+TL('класс','grade')):plan)+'</b> · '+TL('действует до','active until')+' '+ruDate(paidUntil)+'</p>';
+  } else {
+    h+='<p class="goal">'+TL('Несколько тем и заданий доступны бесплатно. Полный доступ — по одному из тарифов ниже.','A few topics and tasks are free right away. Full access is one of the plans below.')+'</p>';
+  }
+  if(BILLING.err) h+='<p class="fb bad">'+esc(BILLING.err)+'</p>';
+  if(!BILLING.config){
+    h+='<p class="empty">'+TL('Загрузка тарифов…','Loading plans…')+'</p>';
+  } else if(!BILLING.config.configured){
+    h+='<p class="empty">'+TL('Оплата пока не настроена — зайдите позже.','Payments aren’t set up yet — please check back later.')+'</p>';
+  } else {
+    h+='<div class="planGrid">'+PLANS.map(function(p){ return planCardBuyHTML(p, active && plan===p.id); }).join('')+'</div>';
+  }
+  h+='</div>';
+  return h;
+}
 var MAT_ACCENT={blue:{fill:'var(--blue-soft)',ink:'var(--blue)'},green:{fill:'var(--green-soft)',ink:'var(--green)'},gold:{fill:'var(--gold-soft)',ink:'var(--gold)'}};
 /* Обложка книги — своя простая SVG-карточка «в клетку» (без скриншотов PDF: на титульном листе
    книги напечатана версия приложения на момент сборки PDF, и она неизбежно устареет на обложке). */
@@ -30436,6 +30548,7 @@ function viewParent(){
     h+='<div class="sheet"><h2>'+TL('Вход детей через Gmail','Kids signing in with Gmail')+'</h2><p class="goal">'+TL('Впишите Gmail ребёнка — и он сможет заходить на страницу семьи со своей почты. Затем ему нужно нажать на свой значок и ввести PIN.','Enter the child\'s Gmail — then they can get to the family page from their own mail. They then just tap their icon and enter the PIN.')+'</p>'
       +vk.map(function(k){return '<div class="cta" style="margin:8px 0;flex-wrap:wrap"><b style="min-width:90px">'+esc(k.name)+'</b><input id="km-'+k.id+'" type="email" class="txt" style="padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--sheet);min-width:220px" placeholder="name@gmail.com" value="'+esc(k.email||'')+'"><button class="btn small" data-kidmail="'+k.id+'">'+TL('Сохранить','Save')+'</button><span class="legend" id="kmst-'+k.id+'" style="margin:0"></span></div>'}).join('')
       +'<div style="margin-top:10px">'+pinRequestBtn()+'</div></div>';
+    h+=billingSectionHTML();
   }
   h+='<div class="sheet"><h2>'+TL('Диагностика','Diagnostic')+'</h2>';
   if(d){
@@ -30518,6 +30631,8 @@ document.addEventListener('click',function(ev){
   if(t.hasAttribute('data-ai-send')){ sendAiMessage(); return; }
   var aiHistRefresh=t.getAttribute('data-ai-hist-refresh');
   if(aiHistRefresh!==null){ delete AI_HIST[aiHistRefresh]; render(); return; }
+  var planBuy=t.getAttribute('data-plan-buy');
+  if(planBuy){ buyPlan(planBuy); return; }
   var matOpen=t.getAttribute('data-materials-open');
   if(matOpen){ openMaterials(matOpen); return; }
   if(t.hasAttribute('data-mat-close')){ closeMaterials(); return; }

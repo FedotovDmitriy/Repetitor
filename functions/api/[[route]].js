@@ -22,17 +22,28 @@
  *   MAIL_FROM            — от кого (по умолчанию onboarding@resend.dev)
  *   AUTO_SEND_PINS       — «1»: запрос PIN сразу уходит письмом родителю (нужен свой домен в Resend)
  *
- *   --- Монетизация (в. 2.64.0 — заготовка, см. раздел «Монетизация» в статус-документе) ---
- *   STRIPE_SECRET_KEY       — секретный ключ Stripe (Dashboard → Developers → API keys) (секрет)
- *   STRIPE_WEBHOOK_SECRET   — секрет подписи вебхука (Dashboard → Developers → Webhooks →
- *                             эндпоинт https://<ваш-домен>/api/billing/webhook)            (секрет)
- *   STRIPE_PRICE_BASIC_2_4  — Price ID (Dashboard → Products) для тарифа «Базовый, 2–4 класс»
- *   STRIPE_PRICE_FULL_2_4   — Price ID для тарифа «Полный, 2–4 класс»
- *   STRIPE_PRICE_BASIC_5_9  — Price ID для тарифа «Базовый, 5–9 класс»
- *   STRIPE_PRICE_FULL_5_9   — Price ID для тарифа «Полный, 5–9 класс»
- *   (без STRIPE_SECRET_KEY оплата отвечает понятной ошибкой 503, ничего не падает; без
- *   конкретного STRIPE_PRICE_* — 503 только для этого тарифа. Сами цены/валюта настраиваются
- *   в Stripe Dashboard при создании Price, не здесь и не в index.html.)
+ *   --- Монетизация (в. 2.80.0 — Paddle; решение Дмитрия: «сейчас применим Paddle, в будущей
+ *       версии добавим Bank of Georgia если клиент из Грузии» — см. раздел «Монетизация» в
+ *       статус-документе. Раньше здесь была заготовка под Stripe — полностью заменена) ---
+ *   PADDLE_API_KEY        — API-ключ Paddle, для СЕРВЕРНЫХ вызовов API (Paddle → My account →
+ *                            Settings → Authentication → API keys → New API key; sandbox-ключ
+ *                            начинается с pdl_sdbx_apikey_, боевой — с pdl_live_apikey_)  (секрет)
+ *   PADDLE_WEBHOOK_SECRET — секрет подписи вебхука: НЕ общий для аккаунта, а свой у каждого
+ *                           notification destination (Paddle → Developer tools → Notifications →
+ *                           Edit destination → «secret key», формат pdl_ntfset_...).
+ *                           Эндпоинт: https://<ваш-домен>/api/billing/webhook              (секрет)
+ *   PADDLE_CLIENT_TOKEN   — клиентский токен (НЕ секрет — передаётся в браузер), тоже из
+ *                           Settings → Authentication, для Paddle.Initialize() на фронтенде
+ *   PADDLE_SANDBOX        — «1»: использовать песочницу Paddle (sandbox-api.paddle.com +
+ *                           Paddle.Environment.set('sandbox') на клиенте) вместо боевого режима —
+ *                           полезно для тестовой оплаты, пока не готовы боевые Price
+ *   PADDLE_PRICE_BASIC_2_4 — Paddle Price ID (Catalog → Prices) для тарифа «Базовый, 2–4 класс»
+ *   PADDLE_PRICE_FULL_2_4  — Price ID для тарифа «Полный, 2–4 класс»
+ *   PADDLE_PRICE_BASIC_5_9 — Price ID для тарифа «Базовый, 5–9 класс»
+ *   PADDLE_PRICE_FULL_5_9  — Price ID для тарифа «Полный, 5–9 класс»
+ *   (без PADDLE_API_KEY оплата отвечает понятной ошибкой 503, ничего не падает; без
+ *   конкретного PADDLE_PRICE_* — 503 только для этого тарифа. Сами цены/валюта настраиваются
+ *   в Paddle Dashboard при создании Price, не здесь и не в index.html.)
  *
  *   --- ИИ-агент по математике (в. 2.79.0) ---
  *   QWEN_API_KEY   — API-ключ Qwen (Alibaba DashScope / Model Studio)                (секрет)
@@ -156,6 +167,9 @@ function ensureSchema(env) {
         `CREATE TABLE IF NOT EXISTS payments (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, family_id TEXT NOT NULL, plan TEXT NOT NULL, amount_cents INTEGER, currency TEXT, stripe_session_id TEXT, stripe_payment_intent TEXT, status TEXT NOT NULL DEFAULT 'pending', period_start INTEGER, period_end INTEGER)`,
         `CREATE INDEX IF NOT EXISTS payments_family ON payments(family_id, status)`,
         `CREATE INDEX IF NOT EXISTS payments_session ON payments(stripe_session_id)`,
+        // Paddle (в. 2.80.0) — provider/provider_ref вместо отдельных stripe_* колонок;
+        // старые stripe_session_id/stripe_payment_intent остаются (неиспользуемые, не мешают)
+        `CREATE INDEX IF NOT EXISTS payments_provider_ref ON payments(provider, provider_ref)`,
         `CREATE TABLE IF NOT EXISTS vouchers (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, created_at INTEGER NOT NULL, created_by TEXT, plan TEXT NOT NULL, valid_days INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', redeemed_by_family_id TEXT, redeemed_at INTEGER, note TEXT)`,
         `CREATE INDEX IF NOT EXISTS vouchers_code ON vouchers(code)`,
         `CREATE INDEX IF NOT EXISTS vouchers_status ON vouchers(status)`,
@@ -167,6 +181,8 @@ function ensureSchema(env) {
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN active INTEGER NOT NULL DEFAULT 1').run(); } catch (e) { /* колонка уже есть */ }
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN plan TEXT').run(); } catch (e) { /* колонка уже есть */ }
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN paid_until INTEGER').run(); } catch (e) { /* колонка уже есть */ }
+      try { await env.DB.prepare("ALTER TABLE payments ADD COLUMN provider TEXT").run(); } catch (e) { /* колонка уже есть */ }
+      try { await env.DB.prepare('ALTER TABLE payments ADD COLUMN provider_ref TEXT').run(); } catch (e) { /* колонка уже есть */ }
     })().catch(e => { schemaReady = null; schemaFailedAt = Date.now(); throw e; });
   }
   return schemaReady;
@@ -493,6 +509,11 @@ async function me(req, env) {
   if (s.f && !(await familyActive(env, s.f))) return json({ ok: false, configured: true, ...authFlags(env), disabled: true }, 401);
   const out = { ok: true, email: s.e, role: s.r, familyId: s.f || null, termsVersion: TERMS_VERSION };
   if (s.r === 'parent' || s.r === 'kid') out.consent = await hasConsent(env, s.f); // для ребёнка — принял ли условия его родитель
+  if (s.r === 'parent' && s.f) { // план/срок — только родителю, для карточки оплаты в кабинете
+    const fam = await env.DB.prepare('SELECT plan, paid_until FROM families WHERE id = ?').bind(s.f).first().catch(() => null);
+    out.plan = (fam && fam.plan) || null;
+    out.paidUntil = (fam && fam.paid_until) || null;
+  }
   if (s.r === 'new') out.joinRequest = await lastJoinRequest(env, s.e);
   return json(out, 200, cookie ? { 'set-cookie': cookie } : {});
 }
@@ -799,108 +820,146 @@ async function adminOverview(env) {
     joins: joins.map(j => ({ id: j.id, createdAt: j.created_at, email: j.kid_email, familyId: j.family_id, name: j.name, grade: j.grade, status: j.status, decidedAt: j.decided_at })) });
 }
 
-/* ============================ Монетизация (в. 2.64.0 — заготовка) ============================
-   Stripe Checkout + webhook + ваучеры. См. раздел «Монетизация» в статус-документе проекта.
+/* ============================ Монетизация (в. 2.80.0 — Paddle) ============================
+   Решение Дмитрия: «сейчас применим Paddle, в будущей версии добавим Bank of Georgia если
+   клиент из Грузии» — см. раздел «Монетизация» в статус-документе проекта. Паддл выбран как
+   ближайший аналог Stripe для SaaS-подписок, доступный продавцам из Грузии (Merchant of
+   Record — сам считает и платит VAT/налоги с покупателя, в отличие от прямого эквайринга).
    Тарифы (id, классы, функции, название) описаны в коде клиента — var PLANS в index.html;
-   сервер знает только список допустимых id (PLAN_IDS ниже) и, для каждого, Stripe Price ID
-   из переменной окружения — сама цена настраивается в Stripe Dashboard (Products → Prices),
+   сервер знает только список допустимых id (PLAN_IDS ниже) и, для каждого, Paddle Price ID
+   из переменной окружения — сама цена настраивается в Paddle Dashboard (Catalog → Prices),
    не в этом файле.
-   НЕ заработает на живом сайте, пока Дмитрий не: (1) заведёт Stripe-аккаунт и создаст Product +
-   Price для каждого тарифа; (2) добавит STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET и
-   STRIPE_PRICE_<PLAN_ID большими буквами> (например STRIPE_PRICE_BASIC_2_4) в переменные
+   Архитектура безопасности (как раньше со Stripe Checkout Session): клиент никогда не видит
+   price_id/custom_data и не может их подменить — браузер получает только непрозрачный
+   transactionId уже созданной сервером транзакции (Paddle.Checkout.open({transactionId}),
+   см. https://developer.paddle.com/build/transactions/pass-transaction-checkout/); создать
+   транзакцию может только сервер, у которого есть секретный PADDLE_API_KEY.
+   Модель оплаты пока та же, что была у Stripe-заготовки — разовый платёж на фиксированный
+   период (BILLING_PERIOD_MS), а не управляемая Paddle-подписка: выбор между разовой оплатой
+   и подпиской Дмитрий явно отложил на потом («напишу список возможностей и позже выберу»).
+   НЕ заработает на живом сайте, пока Дмитрий не: (1) заведёт Paddle-аккаунт, создаст Product +
+   непериодическую (one-time) Price для каждого тарифа и настроит notification destination на
+   https://<ваш-домен>/api/billing/webhook с событием transaction.completed; (2) добавит
+   PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET, PADDLE_CLIENT_TOKEN и
+   PADDLE_PRICE_<PLAN_ID большими буквами> (например PADDLE_PRICE_BASIC_2_4) в переменные
    окружения Cloudflare Pages — по аналогии с Яндекс/Yahoo OAuth, см. версию 2.39.0 в
    статус-документе, за точной инструкцией «как добавить переменную окружения». До этого все
-   запросы на оплату отвечают понятной ошибкой 503, ничего не падает. */
+   запросы на оплату отвечают понятной ошибкой 503, ничего не падает. Bank of Georgia —
+   отдельная задача следующей версии, здесь намеренно не реализована. */
 const PLAN_IDS = ['basic_2_4', 'full_2_4', 'basic_5_9', 'full_5_9'];
-const stripeConfigured = env => !!env.STRIPE_SECRET_KEY;
-const planPriceEnvKey = planId => 'STRIPE_PRICE_' + planId.toUpperCase();
+const paddleConfigured = env => !!env.PADDLE_API_KEY;
+const planPriceEnvKey = planId => 'PADDLE_PRICE_' + planId.toUpperCase();
+const paddleSandbox = env => env.PADDLE_SANDBOX === '1';
+const paddleApiBase = env => (paddleSandbox(env) ? 'https://sandbox-api.paddle.com' : 'https://api.paddle.com');
 
-async function stripeCall(env, path, params) {
-  const body = new URLSearchParams();
-  (function flat(obj, prefix) {
-    for (const k in obj) {
-      const key = prefix ? prefix + '[' + k + ']' : k;
-      const v = obj[k];
-      if (v === undefined || v === null) continue;
-      if (Array.isArray(v)) v.forEach((item, i) => flat({ [i]: item }, key));
-      else if (typeof v === 'object') flat(v, key);
-      else body.append(key, v);
-    }
-  })(params || {}, '');
-  const r = await fetch('https://api.stripe.com/v1' + path, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded', authorization: 'Bearer ' + env.STRIPE_SECRET_KEY },
-    body: body.toString(),
+async function paddleCall(env, method, path, bodyObj) {
+  const r = await fetch(paddleApiBase(env) + path, {
+    method,
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.PADDLE_API_KEY },
+    body: bodyObj ? JSON.stringify(bodyObj) : undefined,
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((data && data.error && data.error.message) || 'Stripe error');
+  if (!r.ok) throw new Error((data && data.error && (data.error.detail || data.error.code)) || ('Paddle error ' + r.status));
   return data;
 }
 
-/* Проверка подписи Stripe webhook (HMAC-SHA256, схема t=...,v1=... из заголовка
-   stripe-signature) через Web Crypto — доступен в Cloudflare Pages Functions без SDK. */
-async function verifyStripeSignature(payload, sigHeader, secret) {
-  const parts2 = Object.fromEntries(String(sigHeader || '').split(',').map(p => p.split('=')));
-  const t = parts2.t, v1 = parts2.v1;
-  if (!t || !v1) return false;
-  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(t + '.' + payload));
-  const expected = [...new Uint8Array(sigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  return expected === v1;
+/* Сравнение без короткого замыкания по времени — в Web Crypto нет своего timingSafeEqual
+   (в отличие от Node), поэтому пишем вручную, как и рекомендуют официальные примеры Paddle. */
+function constantTimeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
 }
 
-/* Создаёт Stripe Checkout Session для одного тарифа; сохраняет её в payments со
-   статусом 'pending' — webhook ниже переводит её в 'paid' при подтверждении оплаты. */
+/* Проверка подписи Paddle webhook (заголовок Paddle-Signature, формат
+   «ts=<unix-секунды>;h1=<hex>[;h1=<hex>...]» — несколько h1 возможны при ротации секрета,
+   подходит совпадение с ЛЮБЫМ из них). Алгоритм (см. developer.paddle.com/webhooks/about/
+   signature-verification/): HMAC-SHA256 от строки «ts:сырое_тело», секрет — свой у каждого
+   notification destination (PADDLE_WEBHOOK_SECRET), результат — hex в нижнем регистре.
+   Через Web Crypto — доступен в Cloudflare Pages Functions без SDK. Допуск по времени —
+   5 минут (официальный пример Paddle строже, 5 секунд, но это рискует отбросить легитимный
+   повтор доставки при сетевой задержке; здесь это не защита от replay конкретной покупки,
+   а просто отсев совсем старых/поддельных запросов). */
+async function verifyPaddleSignature(payload, sigHeader, secret) {
+  const parsed = String(sigHeader || '').split(';').reduce((acc, p) => {
+    const i = p.indexOf('=');
+    if (i < 0) return acc;
+    const k = p.slice(0, i), v = p.slice(i + 1);
+    if (k === 'h1') acc.h1.push(v); else if (k === 'ts') acc.ts = v;
+    return acc;
+  }, { ts: null, h1: [] });
+  if (!parsed.ts || !parsed.h1.length) return false;
+  if (Math.abs(Date.now() / 1000 - Number(parsed.ts)) > 300) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sigBuf = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(parsed.ts + ':' + payload));
+  const expected = [...new Uint8Array(sigBuf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  return parsed.h1.some(h1 => constantTimeEqual(expected, h1));
+}
+
+/* Публичная (без сессии) конфигурация для клиента — только безопасные для показа значения:
+   клиентский токен Paddle.Initialize() и Price ID по тарифам (сами цены/валюту клиент не
+   знает и не должен — их показывает Paddle Checkout). */
+async function billingConfig(req, env) {
+  const prices = {};
+  for (const id of PLAN_IDS) prices[id] = env[planPriceEnvKey(id)] || null;
+  return json({ ok: true, configured: paddleConfigured(env), sandbox: paddleSandbox(env), clientToken: env.PADDLE_CLIENT_TOKEN || null, prices });
+}
+
+/* Создаёт Paddle-транзакцию для одного тарифа (сервер — у него есть PADDLE_API_KEY; клиент
+   получает только transactionId и не может подменить price_id/custom_data) и сохраняет её в
+   payments со статусом 'pending' — webhook ниже переводит её в 'paid' при подтверждении оплаты.
+   customer намеренно не передаём — Paddle Checkout сам соберёт у покупателя почту/адрес. */
 async function billingCheckout(req, env, url) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
   if (!s || !s.f) return bad(401, 'Нужен вход через семью');
   if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором');
-  if (!stripeConfigured(env)) return bad(503, 'Оплата ещё не настроена — попробуйте позже');
+  if (!paddleConfigured(env)) return bad(503, 'Оплата ещё не настроена — попробуйте позже');
   const b = await req.json().catch(() => ({}));
   const planId = String(b.plan || '');
   if (!PLAN_IDS.includes(planId)) return bad(400, 'Неизвестный тариф');
   const priceId = env[planPriceEnvKey(planId)];
   if (!priceId) return bad(503, 'Цена этого тарифа ещё не настроена');
-  let session;
+  let txn;
   try {
-    session = await stripeCall(env, '/checkout/sessions', {
-      mode: 'payment',
-      customer_email: s.e,
-      line_items: [{ price: priceId, quantity: 1 }],
-      success_url: url.origin + '/?billing=success',
-      cancel_url: url.origin + '/?billing=cancel',
-      metadata: { family_id: s.f, plan: planId },
+    txn = await paddleCall(env, 'POST', '/transactions', {
+      items: [{ price_id: priceId, quantity: 1 }],
+      custom_data: { family_id: s.f, plan: planId },
     });
   } catch (e) {
-    return bad(502, 'Stripe не ответил: ' + String((e && e.message) || e));
+    return bad(502, 'Paddle не ответил: ' + String((e && e.message) || e));
   }
-  await env.DB.prepare('INSERT INTO payments (created_at, family_id, plan, stripe_session_id, status) VALUES (?, ?, ?, ?, ?)')
-    .bind(Date.now(), s.f, planId, session.id, 'pending').run();
-  return json({ ok: true, url: session.url });
+  const txnId = txn && txn.data && txn.data.id;
+  if (!txnId) return bad(502, 'Paddle не вернул id транзакции');
+  await env.DB.prepare('INSERT INTO payments (created_at, family_id, plan, provider, provider_ref, status) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(Date.now(), s.f, planId, 'paddle', txnId, 'pending').run();
+  return json({ ok: true, transactionId: txnId });
 }
 
-/* Webhook Stripe. Период доступа — пока фиксированные 30 дней от подтверждения оплаты
-   (простая разовая оплата на первую версию); переход на управляемый Stripe Subscription
-   период — следующий шаг, когда появится реальная ценовая модель (месяц/год). */
+/* Webhook Paddle. Период доступа — пока фиксированные 30 дней от подтверждения оплаты
+   (простая разовая оплата на первую версию, см. комментарий в начале раздела); переход на
+   управляемую Paddle-подписку (subscription.* события) — следующий шаг, когда появится
+   реальная периодическая ценовая модель. Доставка у Paddle «минимум один раз» — повторная
+   доставка того же события просто ещё раз запишет те же значения, это безвредно. */
 const BILLING_PERIOD_MS = 30 * 24 * 3600 * 1000;
 async function billingWebhook(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
-  if (!env.STRIPE_WEBHOOK_SECRET) return bad(503, 'Webhook ещё не настроен');
+  if (!env.PADDLE_WEBHOOK_SECRET) return bad(503, 'Webhook ещё не настроен');
   const payload = await req.text();
-  if (!(await verifyStripeSignature(payload, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET))) {
+  if (!(await verifyPaddleSignature(payload, req.headers.get('paddle-signature'), env.PADDLE_WEBHOOK_SECRET))) {
     return bad(400, 'Неверная подпись webhook');
   }
   let evt; try { evt = JSON.parse(payload); } catch (e) { return bad(400, 'Некорректный JSON'); }
-  if (evt.type === 'checkout.session.completed') {
-    const session = evt.data.object;
-    const familyId = session.metadata && session.metadata.family_id;
-    const plan = session.metadata && session.metadata.plan;
-    if (familyId && plan) {
+  if (evt.event_type === 'transaction.completed') {
+    const txn = evt.data || {};
+    const cd = txn.custom_data || {};
+    const familyId = cd.family_id, plan = cd.plan;
+    if (familyId && plan && txn.id) {
       const now = Date.now(), periodEnd = now + BILLING_PERIOD_MS;
       await env.DB.batch([
-        env.DB.prepare("UPDATE payments SET status = 'paid', stripe_payment_intent = ?, period_start = ?, period_end = ? WHERE stripe_session_id = ?")
-          .bind(session.payment_intent || null, now, periodEnd, session.id),
+        env.DB.prepare("UPDATE payments SET status = 'paid', period_start = ?, period_end = ? WHERE provider = 'paddle' AND provider_ref = ?")
+          .bind(now, periodEnd, txn.id),
         env.DB.prepare('UPDATE families SET plan = ?, paid_until = ? WHERE id = ?').bind(plan, periodEnd, familyId),
       ]);
     }
@@ -908,7 +967,7 @@ async function billingWebhook(req, env) {
   return json({ ok: true, received: true });
 }
 
-/* Погашение кода ваучера семьёй — альтернатива оплате через Stripe (пилот, поощрения). */
+/* Погашение кода ваучера семьёй — альтернатива оплате через Paddle (пилот, поощрения). */
 async function redeemVoucher(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
@@ -1173,6 +1232,7 @@ export async function onRequest(context) {
       if (route === 'doc') return docRoute(req, env, url);
       if (route === 'support') return supportRoute(req, env);
       if (route === 'pin-request') return pinRequest(req, env);
+      if (route === 'billing' && parts[1] === 'config') return billingConfig(req, env);
       if (route === 'billing' && parts[1] === 'checkout') return billingCheckout(req, env, url);
       if (route === 'billing' && parts[1] === 'webhook') return billingWebhook(req, env);
       if (route === 'billing' && parts[1] === 'redeem-voucher') return redeemVoucher(req, env);

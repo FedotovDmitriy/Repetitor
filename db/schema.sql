@@ -100,7 +100,10 @@ CREATE INDEX IF NOT EXISTS consents_family ON consents(family_id, role);
 -- Добавляются как ALTER TABLE к уже существующей families — см. ensureSchema()
 -- в functions/api/[[route]].js, который применяет это сам при первом запросе.
 
--- История платежей и Stripe-сессий (для сверки с Stripe и для админки).
+-- История платежей (для сверки с провайдером оплаты и для админки).
+-- provider/provider_ref — в. 2.80.0, провайдер оплаты (сейчас 'paddle') и его id транзакции;
+-- stripe_session_id/stripe_payment_intent остались от более ранней заготовки под Stripe,
+-- не удалены (не мешают, просто не используются новым кодом).
 CREATE TABLE IF NOT EXISTS payments (
   id                     INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at             INTEGER NOT NULL,
@@ -108,14 +111,17 @@ CREATE TABLE IF NOT EXISTS payments (
   plan                   TEXT NOT NULL,                  -- id из PLANS
   amount_cents           INTEGER,                         -- NULL, пока цена не определена
   currency               TEXT,                            -- NULL, пока цена не определена
-  stripe_session_id      TEXT,
-  stripe_payment_intent  TEXT,
+  provider               TEXT,                            -- 'paddle' (в. 2.80.0)
+  provider_ref           TEXT,                            -- id транзакции у провайдера (например Paddle txn_...)
+  stripe_session_id      TEXT,                            -- не используется с в. 2.80.0, оставлено
+  stripe_payment_intent  TEXT,                            -- не используется с в. 2.80.0, оставлено
   status                 TEXT NOT NULL DEFAULT 'pending', -- pending | paid | failed | refunded
   period_start           INTEGER,
   period_end             INTEGER
 );
 CREATE INDEX IF NOT EXISTS payments_family ON payments(family_id, status);
 CREATE INDEX IF NOT EXISTS payments_session ON payments(stripe_session_id);
+CREATE INDEX IF NOT EXISTS payments_provider_ref ON payments(provider, provider_ref);
 
 -- Коды ваучеров — дают доступ к тарифу без оплаты через Stripe (пилот: школа в
 -- Тбилиси, друзья; в будущем — поощрение активных пользователей, см. бэклог).
