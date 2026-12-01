@@ -168,8 +168,11 @@ function ensureSchema(env) {
         `CREATE INDEX IF NOT EXISTS payments_family ON payments(family_id, status)`,
         `CREATE INDEX IF NOT EXISTS payments_session ON payments(stripe_session_id)`,
         // Paddle (в. 2.80.0) — provider/provider_ref вместо отдельных stripe_* колонок;
-        // старые stripe_session_id/stripe_payment_intent остаются (неиспользуемые, не мешают)
-        `CREATE INDEX IF NOT EXISTS payments_provider_ref ON payments(provider, provider_ref)`,
+        // старые stripe_session_id/stripe_payment_intent остаются (неиспользуемые, не мешают).
+        // Индекс по ним — НИЖЕ, после ALTER TABLE, которые их добавляют: на первом же запуске
+        // после обновления колонок provider/provider_ref у payments ещё нет, и CREATE INDEX
+        // прямо здесь упал бы с «no such column» и сломал ensureSchema() для ВСЕГО сайта
+        // (нашлось тестом в ревью безопасности в. 2.80.0, до прода не дошло).
         `CREATE TABLE IF NOT EXISTS vouchers (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT UNIQUE NOT NULL, created_at INTEGER NOT NULL, created_by TEXT, plan TEXT NOT NULL, valid_days INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'active', redeemed_by_family_id TEXT, redeemed_at INTEGER, note TEXT)`,
         `CREATE INDEX IF NOT EXISTS vouchers_code ON vouchers(code)`,
         `CREATE INDEX IF NOT EXISTS vouchers_status ON vouchers(status)`,
@@ -183,6 +186,7 @@ function ensureSchema(env) {
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN paid_until INTEGER').run(); } catch (e) { /* колонка уже есть */ }
       try { await env.DB.prepare("ALTER TABLE payments ADD COLUMN provider TEXT").run(); } catch (e) { /* колонка уже есть */ }
       try { await env.DB.prepare('ALTER TABLE payments ADD COLUMN provider_ref TEXT').run(); } catch (e) { /* колонка уже есть */ }
+      await env.DB.prepare('CREATE INDEX IF NOT EXISTS payments_provider_ref ON payments(provider, provider_ref)').run();
     })().catch(e => { schemaReady = null; schemaFailedAt = Date.now(); throw e; });
   }
   return schemaReady;
@@ -909,13 +913,21 @@ async function billingConfig(req, env) {
 /* Создаёт Paddle-транзакцию для одного тарифа (сервер — у него есть PADDLE_API_KEY; клиент
    получает только transactionId и не может подменить price_id/custom_data) и сохраняет её в
    payments со статусом 'pending' — webhook ниже переводит её в 'paid' при подтверждении оплаты.
-   customer намеренно не передаём — Paddle Checkout сам соберёт у покупателя почту/адрес. */
+   customer намеренно не передаём — Paddle Checkout сам соберёт у покупателя почту/адрес.
+   Оплату оформляет только родитель — экран кабинета родителя защищён PIN-кодом, но это
+   чисто клиентская защита; без явной проверки роли здесь сессия ребёнка (у которой тоже
+   есть family_id) могла бы вызвать этот маршрут напрямую, в обход PIN. (найдено в ревью
+   в. 2.80.0; тот же пробел был и остаётся ниже в redeemVoucher). */
 async function billingCheckout(req, env, url) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
   if (!s || !s.f) return bad(401, 'Нужен вход через семью');
+  if (s.r !== 'parent') return bad(403, 'Оплату может оформить только родитель');
   if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором');
   if (!paddleConfigured(env)) return bad(503, 'Оплата ещё не настроена — попробуйте позже');
+  const ck = 'checkout:' + s.f;
+  if (await tooMany(env, ck, 10, 3600)) return bad(429, 'Слишком много попыток — попробуйте через час');
+  await noteAttempt(env, ck);
   const b = await req.json().catch(() => ({}));
   const planId = String(b.plan || '');
   if (!PLAN_IDS.includes(planId)) return bad(400, 'Неизвестный тариф');
@@ -940,8 +952,14 @@ async function billingCheckout(req, env, url) {
 /* Webhook Paddle. Период доступа — пока фиксированные 30 дней от подтверждения оплаты
    (простая разовая оплата на первую версию, см. комментарий в начале раздела); переход на
    управляемую Paddle-подписку (subscription.* события) — следующий шаг, когда появится
-   реальная периодическая ценовая модель. Доставка у Paddle «минимум один раз» — повторная
-   доставка того же события просто ещё раз запишет те же значения, это безвредно. */
+   реальная периодическая ценовая модель.
+   Доставка у Paddle «минимум один раз» — ИСПРАВЛЕНО в ревью безопасности в. 2.80.0: раньше
+   period_end на каждую доставку события считался заново от Date.now(), так что повторная
+   (не первая) доставка того же transaction.completed сдвигала бы paid_until ещё дальше
+   вперёд от более позднего момента — семья получала бы лишние дни бесплатно при каждом
+   повторе. Теперь period_end фиксируется ТОЛЬКО если это первая успешная обработка именно
+   этой транзакции (проверяем по `changes` от UPDATE ... WHERE status != 'paid' — обновление
+   families идёт только если строка payments реально перешла в 'paid' этим вызовом). */
 const BILLING_PERIOD_MS = 30 * 24 * 3600 * 1000;
 async function billingWebhook(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
@@ -955,23 +973,28 @@ async function billingWebhook(req, env) {
     const txn = evt.data || {};
     const cd = txn.custom_data || {};
     const familyId = cd.family_id, plan = cd.plan;
-    if (familyId && plan && txn.id) {
+    // plan пришёл из custom_data, который сами же туда и положили в billingCheckout, но
+    // перепроверяем на всякий случай (схема могла поменяться, данные могли устареть) —
+    // найдено в том же ревью безопасности.
+    if (familyId && plan && PLAN_IDS.includes(plan) && txn.id) {
       const now = Date.now(), periodEnd = now + BILLING_PERIOD_MS;
-      await env.DB.batch([
-        env.DB.prepare("UPDATE payments SET status = 'paid', period_start = ?, period_end = ? WHERE provider = 'paddle' AND provider_ref = ?")
-          .bind(now, periodEnd, txn.id),
-        env.DB.prepare('UPDATE families SET plan = ?, paid_until = ? WHERE id = ?').bind(plan, periodEnd, familyId),
-      ]);
+      const upd = await env.DB.prepare("UPDATE payments SET status = 'paid', period_start = ?, period_end = ? WHERE provider = 'paddle' AND provider_ref = ? AND status != 'paid'")
+        .bind(now, periodEnd, txn.id).run();
+      if (upd.meta && upd.meta.changes > 0) {
+        await env.DB.prepare('UPDATE families SET plan = ?, paid_until = ? WHERE id = ?').bind(plan, periodEnd, familyId).run();
+      }
     }
   }
   return json({ ok: true, received: true });
 }
 
-/* Погашение кода ваучера семьёй — альтернатива оплате через Paddle (пилот, поощрения). */
+/* Погашение кода ваучера семьёй — альтернатива оплате через Paddle (пилот, поощрения).
+   Как и у billingCheckout — только родитель (найдено в том же ревью безопасности). */
 async function redeemVoucher(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
   if (!s || !s.f) return bad(401, 'Нужен вход через семью');
+  if (s.r !== 'parent') return bad(403, 'Ваучер может погасить только родитель');
   if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором');
   const b = await req.json().catch(() => ({}));
   const code = String(b.code || '').trim().toUpperCase();

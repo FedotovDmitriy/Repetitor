@@ -25843,12 +25843,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.80.0';
+var APP_VERSION = '2.80.1';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.80.0",
+ "current": "2.80.1",
  "versions": [
+  {
+   "v": "2.80.1",
+   "date": "2026-12-01",
+   "title": "Ревью безопасности оплаты (Paddle)",
+   "titleEn": "Payment security review (Paddle)",
+   "items": [
+    "По просьбе пользователя проведён разбор версии 2.80.0 на безопасность и ошибки. Найдено и исправлено пять проблем, две из них — реальные уязвимости/баги, а не гипотетические.",
+    "**Критический баг (нашёлся не ревью, а тестом):** в ensureSchema() индекс `payments_provider_ref` создавался ДО ALTER TABLE, добавляющего колонки provider/provider_ref — на первом же запросе после обновления это уронило бы ensureSchema() для ВСЕГО сайта (она вызывается в начале каждого маршрута /api/*, не только billing), ошибкой «no such column». До продакшена не дошло — поймано интеграционным тестом на настоящем SQLite перед поставкой. Индекс перенесён после ALTER TABLE.",
+    "**Проверка роли «родитель» добавлена в billingCheckout и redeemVoucher.** PIN-экран кабинета родителя — чисто клиентская защита; без проверки на сервере сессия ребёнка (у которой тоже есть family_id) могла напрямую вызвать эти маршруты в обход PIN и оформить покупку или погасить ваучер. Пробел был и в прежнем Stripe-коде, не только в новом Paddle-коде.",
+    "**Идемпотентность вебхука.** period_end раньше считался заново от Date.now() при каждой доставке события — при повторной (не первой) доставке того же transaction.completed (Paddle доставляет «минимум один раз», повторы бывают) семья получала бы лишние дни бесплатно. Теперь families обновляется только если строка payments реально перешла в 'paid' именно этим вызовом (проверка по `changes` из UPDATE ... WHERE status != 'paid').",
+    "Рейт-лимит на billingCheckout (10 попыток в час на семью) — был только у redeemVoucher. Повторная валидация custom_data.plan по PLAN_IDS внутри вебхука — защита на всякий случай, раз уж эти данные приходят по сети, пусть и из собственной же транзакции.",
+    "Проверено: написан отдельный интеграционный тест на реальном коде functions/api/[[route]].js (не переписанная копия) поверх настоящего SQLite (node:sqlite) вместо мока SQL-запросов — именно он поймал баг с индексом. 11 проверок: обе роли (kid отказ/parent успех) на billingCheckout и redeemVoucher, первая доставка вебхука продлевает план, повторная доставка НЕ продлевает повторно, посторонний план из custom_data игнорируется. Все 11 прошли. Плюс повторный node --check и jsdom-тест клиента (не изменялся в этой версии — не затронут).",
+    "Список дальнейших улучшений (не входит в эту версию, см. статус-документ проекта): обработка возвратов/чарджбэков (сейчас отозванный платёж не отзывает доступ до естественного истечения 30 дней), раздел платежей в админке (сейчас есть только ваучеры), защита от двойного клика «Купить» на сервере, нерешённый вопрос «разовый платёж vs подписка»."
+   ],
+   "itemsEn": [
+    "At the user's request, reviewed version 2.80.0 for security and bugs. Found and fixed five issues, two of which are real vulnerabilities/bugs rather than hypothetical ones.",
+    "**Critical bug (found by a test, not by the review itself):** in ensureSchema(), the `payments_provider_ref` index was created BEFORE the ALTER TABLE that adds the provider/provider_ref columns — on the very first request after this update, that would have broken ensureSchema() for the ENTIRE site (it runs at the start of every /api/* route, not just billing) with a “no such column” error. Never reached production — caught by an integration test against real SQLite before shipping. The index now runs after the ALTER TABLE statements.",
+    "**A “parent” role check was added to billingCheckout and redeemVoucher.** The parent dashboard's PIN screen is a client-side-only protection; without a server check, a child's session (which also has a family_id) could call these routes directly, bypassing the PIN, and make a purchase or redeem a voucher. This gap existed in the earlier Stripe code too, not only in the new Paddle code.",
+    "**Webhook idempotency.** period_end used to be recomputed from Date.now() on every event delivery — on a repeat (non-first) delivery of the same transaction.completed event (Paddle delivers “at least once”, repeats happen), the family would get extra free days. Now families is only updated if the payments row actually transitioned to 'paid' in that specific call (checked via `changes` from UPDATE ... WHERE status != 'paid').",
+    "Rate limiting added to billingCheckout (10 attempts/hour per family) — previously only redeemVoucher had it. Re-validating custom_data.plan against PLAN_IDS inside the webhook — defense in depth, since that data arrives over the network even though it originated from our own transaction.",
+    "Verified: wrote a dedicated integration test against the real functions/api/[[route]].js code (not a rewritten copy) on top of real SQLite (node:sqlite) instead of mocked SQL calls — this is exactly what caught the index bug. 11 checks: both roles (kid denied/parent succeeds) on billingCheckout and redeemVoucher, first webhook delivery extends the plan, a repeat delivery does NOT extend it again, a foreign plan in custom_data is ignored. All 11 passed. Plus a re-run of `node --check` and the client jsdom test (unchanged this version — unaffected).",
+    "Further improvements list (not part of this version, see the project status doc): handling refunds/chargebacks (a refunded payment currently doesn't revoke access until the natural 30-day expiry), a payments section in the admin panel (currently only vouchers), server-side double-click protection on “Buy”, the still-open one-time-vs-subscription question."
+   ]
+  },
   {
    "v": "2.80.0",
    "date": "2026-12-01",
