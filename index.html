@@ -459,6 +459,11 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
 @keyframes fabfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .fabtip{position:fixed;right:max(84px,calc(env(safe-area-inset-right) + 84px));bottom:max(30px,calc(env(safe-area-inset-bottom) + 30px));z-index:29;background:var(--ink);color:var(--paper);border-radius:10px;padding:6px 12px;font-size:13.5px;pointer-events:none;opacity:0;transition:opacity .15s}
 .fab:hover + .fabtip,.fab:focus-visible + .fabtip{opacity:1}
+/* Кружок «Спросить ИИ» (в. 2.81.0, решение Дмитрия: убрать из меню, показывать отдельным
+   плавающим кружком над кружком поддержки — задел под будущий говорящий аватар из
+   docs/ai-helper-guide.md; пока иконка условная, не настоящий аватар). */
+.fab-ai{bottom:max(86px,calc(env(safe-area-inset-bottom) + 86px))}
+.fab-ai + .fabtip{bottom:max(100px,calc(env(safe-area-inset-bottom) + 100px))}
 .modal{position:fixed;inset:0;z-index:40;background:rgba(10,16,32,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 @media (min-width:600px){.modal{align-items:center}}
 .dlg{background:var(--sheet);border:2px solid var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:var(--shadow)}
@@ -25843,12 +25848,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.81.0';
+var APP_VERSION = '2.82.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.81.0",
+ "current": "2.82.0",
  "versions": [
+  {
+   "v": "2.82.0",
+   "date": "2026-12-02",
+   "title": "«Спросить ИИ» — плавающий кружок вместо пункта меню",
+   "titleEn": "“Ask AI” — a floating button instead of a menu item",
+   "items": [
+    "По решению пользователя (в рамках подготовки к задаче «говорящий ИИ-аватар», см. docs/ai-helper-guide.md в документах проекта) раздел «Спросить ИИ» убран из нижнего меню.",
+    "Вместо него — плавающий кружок в углу экрана, над уже существующим кружком «Написать в поддержку» (тот же механизм, что у кружка поддержки — просто второй, сверху). Открывает тот же чат с ИИ-помощником, что раньше был на отдельной странице и по кнопке внутри темы — ничего в самом чате не изменилось.",
+    "Иконка кружка — условная (лицо-плейсхолдер), не настоящий аватар: сам говорящий 3D-аватар с липсинком — отдельная, ещё не начатая задача (см. docs/ai-helper-guide.md и раздел «Монетизация»/«ИИ-помощник» в статус-документе), эта версия только готовит для неё место на экране.",
+    "Страница раздела (`view.name==='ai'`) осталась в коде нетронутой — просто больше не открывается кнопкой меню (на случай, если где-то есть прямая ссылка на неё).",
+    "Проверено: node --check; jsdom — кружок ИИ отрисовывается первым (выше) внутри #fabRoot, кружок поддержки — вторым (ниже), оба с правильными data-атрибутами; в массиве нижнего меню пункта «ai» больше нет."
+   ],
+   "itemsEn": [
+    "At the user's request (as prep work for the \"talking AI avatar\" feature, see docs/ai-helper-guide.md in the project docs), the “Ask AI” section was removed from the bottom menu.",
+    "In its place: a floating circular button in the screen corner, stacked above the existing “Contact support” circle (same mechanism as the support circle — just a second one on top). It opens the same AI helper chat that used to live on its own page and behind the in-topic button — the chat itself is unchanged.",
+    "The circle's icon is a placeholder face, not a real avatar: the actual talking 3D avatar with lip-sync is a separate, not-yet-started task (see docs/ai-helper-guide.md and the “AI helper”/“Monetization” section of the status doc) — this version only makes room for it on screen.",
+    "The section's page route (`view.name==='ai'`) was left untouched in the code — it just isn't opened from the menu button anymore (in case something links to it directly).",
+    "Verified: node --check; jsdom — the AI circle renders first (above) inside #fabRoot, the support circle second (below), both with the correct data attributes; the bottom-menu array no longer has an “ai” entry."
+   ]
+  },
   {
    "v": "2.81.0",
    "date": "2026-12-02",
@@ -27611,8 +27636,21 @@ function makeCloudDb(){
 /* ---- Поддержка ---- */
 var SUP={open:false,kind:'question',sending:false,done:'',err:'',text:'',contact:'',mailto:''};
 var KIND_LABEL={question:'Вопрос',idea:'Предложение',bug:'Ошибка'};
+/* в. 2.81.0: кружок «Спросить ИИ» убран из нижнего меню (решение Дмитрия) и показан здесь
+   плавающим кружком над кружком поддержки — открывает тот же чат (openAiChat()), что и
+   раньше работал по кнопке внутри темы и на отдельной странице раздела навигации (страница
+   осталась в коде, просто больше не в меню — вдруг где-то есть прямая ссылка). Иконка —
+   временная (не настоящий аватар); когда появится говорящий 3D-аватар из
+   docs/ai-helper-guide.md, сюда же подставится его превью/иконка. */
 function fabHTML(){
-  return '<button class="fab" data-support aria-label="Написать в поддержку" title="Вопрос или предложение — в поддержку">'
+  return '<button class="fab fab-ai" data-ai-fab aria-label="Спросить ИИ-помощника" title="Вопрос по школьной математике — ИИ-помощник">'
+   +'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+   +'<circle cx="16" cy="18" r="9.5"/>'
+   +'<path d="M11.8 16.3c.3-1 1-1.6 1.9-1.6s1.6.6 1.9 1.6M16.4 16.3c.3-1 1-1.6 1.9-1.6s1.6.6 1.9 1.6"/>'
+   +'<path d="M12.6 21c1.1.9 2.3 1.3 3.4 1.3s2.3-.4 3.4-1.3"/>'
+   +'<path d="M16 8.5v2M13.3 7l1 2M18.7 7l-1 2"/></svg></button>'
+   +'<span class="fabtip">Спросить ИИ-помощника</span>'
+   +'<button class="fab" data-support aria-label="Написать в поддержку" title="Вопрос или предложение — в поддержку">'
    +'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
    +'<path d="M5 6.5h22a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z"/>'
    +'<path d="M12.6 12.4c0-1.9 1.4-3 3.4-3s3.4 1.1 3.4 2.8c0 1.9-2.2 2.2-2.9 3.6"/><circle cx="16.5" cy="18.6" r=".6" fill="currentColor"/></svg></button>'
@@ -29694,7 +29732,10 @@ function paintBar(){
     return;
   }
   var o=overall();
-  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['ai',TL('Спросить ИИ','Ask AI')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')]];
+  // «Спросить ИИ» убран из меню версией 2.81.0 (решение Дмитрия) — теперь это плавающий
+  // кружок над кружком поддержки, см. fabHTML(). Страница view.name==='ai' оставлена в коде
+  // нетронутой — просто больше не открывается кнопкой меню.
+  var nav=[['home',TL('Карта','Map')],['diag',TL('Диагностика','Diagnostic')],['cheats',TL('Шпаргалки','Cheat sheets')],['olympiad',TL('Олимпиада','Olympiad')],['status',TL('Значки','Badges')],['parent',TL('Родителю','For parents')]];
   var cur=view.name==='topic'||view.name==='soon'?'home':(view.name==='cheatsheet'?'cheats':view.name);
   var sync=dbState==='ok'?TL('сохраняется','saving online'):dbState==='err'?TL('не сохранено онлайн','not saved online'):dbState==='off'?TL('только в этом браузере','only in this browser'):'';
   $('#bar').innerHTML=
@@ -30661,6 +30702,7 @@ function aiHistoryBlockHTML(kidId){
 document.addEventListener('click',function(ev){
   var t=ev.target.closest&&ev.target.closest('button,a'); if(!t) return;
 
+  if(t.hasAttribute('data-ai-fab')){ openAiChat(); return; }
   if(t.hasAttribute('data-support')){ openSupport('question'); return; }
   if(t.hasAttribute('data-pin-request')){ openSupport('pin'); return; }
   if(t.hasAttribute('data-support-close')){ closeSupport(); return; }
