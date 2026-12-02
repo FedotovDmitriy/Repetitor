@@ -25843,12 +25843,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.80.1';
+var APP_VERSION = '2.81.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.80.1",
+ "current": "2.81.0",
  "versions": [
+  {
+   "v": "2.81.0",
+   "date": "2026-12-02",
+   "title": "Возвраты, платежи в админке, защита от двойного клика",
+   "titleEn": "Refunds, admin payments view, double-click protection",
+   "items": [
+    "Доделан бэклог, отложенный в версии 2.80.1 «на следующую версию» (по прямому указанию пользователя: «исправляй то что запланированно»). Три пункта из четырёх — вопрос «разовый платёж vs подписка» пользователем пока сознательно не решён и здесь не затрагивается; сценарий настройки Paddle-аккаунта — отдельная внешняя задача, не код.",
+    "**Обработка возвратов и чарджбэков.** Раньше отозванный Paddle-платёж никак не отражался на сайте — доступ оставался до естественного истечения 30 дней. Событие и форма данных для этого — не из памяти, а проверены по developer.paddle.com/webhooks/adjustments/: вебхук теперь подписан также на adjustment.created и adjustment.updated. Доступ отзывается, когда action — «refund» или «chargeback» и status — «approved» (именно так помечается подтверждённый, не отменённый и не ожидающий решения возврат). «chargeback_warning» (это лишь предупреждение о споре, ещё не решённый чарджбэк) доступ не трогает. Если семья с тех пор купила новый тариф — старый, уже перекрытый возврат текущий доступ не отзывает (сверяется по paid_until). Частичные возвраты пока отзывают доступ целиком — разделение «уменьшить срок пропорционально» оставлено на будущее, если понадобится на практике.",
+    "**Раздел «Платежи» в админке** — список всех платежей (семья, тариф, способ, id транзакции, статус, период доступа), аналогично существовавшему разделу «Ваучеры». Только просмотр — статус «возврат» в нём проставляет сам вебхук, руками его менять незачем.",
+    "**Защита от двойного клика «Купить» на сервере.** Раньше каждый клик (в том числе повторный от нетерпеливости или двойная отправка формы) создавал в Paddle новую транзакцию и новую запись в payments. Теперь, если для той же семьи и тарифа уже есть незавершённая покупка (создана в последние 15 минут), сервер отдаёт её же transactionId вместо того, чтобы плодить дубли.",
+    "Проверено: интеграционный тест (тот же файл, что и в 2.80.1, на настоящем SQLite через настоящий functions/api/[[route]].js) расширен с 11 до 24 проверок — добавлены: переиспользование transactionId при двойном клике, отзыв доступа по refund/chargeback, идемпотентность повторной доставки adjustment-события, отсутствие отзыва при pending_approval и при chargeback_warning, отсутствие отзыва более нового (уже перекупленного) доступа. Отдельно проверен новый маршрут /api/admin/payments (прямым вызовом с админ-сессией) и новый раздел в admin/index.html (рендер через jsdom с подменёнными ответами API). node --check — оба файла."
+   ],
+   "itemsEn": [
+    "Finished the backlog deferred in version 2.80.1 \"for the next version\" (per the user's direct instruction: \"fix what was planned\"). Three of four items — the one-time-payment-vs-subscription question remains deliberately unresolved by the user and is untouched here; executing the Paddle account setup scenario is a separate external task, not code.",
+    "**Refund and chargeback handling.** Previously a reversed Paddle payment had no effect on the site — access lasted until the natural 30-day expiry. The event and payload shape for this weren't assumed from memory but verified against developer.paddle.com/webhooks/adjustments/: the webhook now also subscribes to adjustment.created and adjustment.updated. Access is revoked when action is \"refund\" or \"chargeback\" and status is \"approved\" (the status that marks a confirmed, not rejected or still-pending, refund). \"chargeback_warning\" (only a dispute warning, not yet a resolved chargeback) leaves access untouched. If the family has since bought a newer plan, an old, already-superseded refund does not revoke the current access (checked against paid_until). Partial refunds currently still revoke access in full — proportionally shortening it instead is left for later, if it turns out to matter in practice.",
+    "**A \"Payments\" section in the admin panel** — lists every payment (family, plan, method, transaction id, status, access period), mirroring the existing \"Vouchers\" section. View-only — the webhook itself sets the \"refunded\" status, no reason to change it by hand.",
+    "**Server-side protection against double-clicking \"Buy\".** Previously every click — including an impatient repeat click or a double form submission — created a new Paddle transaction and a new payments row. Now, if the same family and plan already has an unfinished purchase (created in the last 15 minutes), the server returns that same transactionId instead of creating duplicates.",
+    "Verified: the integration test (same file as in 2.80.1, against real SQLite through the real functions/api/[[route]].js) was extended from 11 to 24 checks — added: transactionId reuse on a double click, access revocation on refund/chargeback, idempotency of a repeated adjustment-event delivery, no revocation on pending_approval or on chargeback_warning, no revocation of newer (already-repurchased) access. Separately verified the new /api/admin/payments route (direct call with an admin session) and the new admin/index.html section (rendered via jsdom with stubbed API responses). node --check on both files."
+   ]
+  },
   {
    "v": "2.80.1",
    "date": "2026-12-01",

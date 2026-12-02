@@ -843,7 +843,9 @@ async function adminOverview(env) {
    и подпиской Дмитрий явно отложил на потом («напишу список возможностей и позже выберу»).
    НЕ заработает на живом сайте, пока Дмитрий не: (1) заведёт Paddle-аккаунт, создаст Product +
    непериодическую (one-time) Price для каждого тарифа и настроит notification destination на
-   https://<ваш-домен>/api/billing/webhook с событием transaction.completed; (2) добавит
+   https://<ваш-домен>/api/billing/webhook с событиями transaction.completed, adjustment.created
+   и adjustment.updated (последние два — чтобы возврат/чарджбэк корректно отзывал доступ, в. 2.81.0);
+   (2) добавит
    PADDLE_API_KEY, PADDLE_WEBHOOK_SECRET, PADDLE_CLIENT_TOKEN и
    PADDLE_PRICE_<PLAN_ID большими буквами> (например PADDLE_PRICE_BASIC_2_4) в переменные
    окружения Cloudflare Pages — по аналогии с Яндекс/Yahoo OAuth, см. версию 2.39.0 в
@@ -933,6 +935,15 @@ async function billingCheckout(req, env, url) {
   if (!PLAN_IDS.includes(planId)) return bad(400, 'Неизвестный тариф');
   const priceId = env[planPriceEnvKey(planId)];
   if (!priceId) return bad(503, 'Цена этого тарифа ещё не настроена');
+  // Защита от двойного клика «Купить» (в. 2.81.0, из бэклога ревью безопасности в. 2.80.0):
+  // раньше каждый вызов — в том числе повторный клик или двойная отправка формы — создавал
+  // в Paddle новую транзакцию и новую строку payments. Теперь, если для этой же семьи и
+  // тарифа за последние CHECKOUT_DEDUPE_MS уже есть незавершённая ('pending') транзакция,
+  // отдаём её же transactionId — повторный клик просто откроет тот же самый Paddle-чекаут.
+  const recent = await env.DB.prepare(
+    "SELECT provider_ref FROM payments WHERE family_id = ? AND plan = ? AND provider = 'paddle' AND status = 'pending' AND created_at > ? ORDER BY id DESC LIMIT 1"
+  ).bind(s.f, planId, Date.now() - CHECKOUT_DEDUPE_MS).first();
+  if (recent && recent.provider_ref) return json({ ok: true, transactionId: recent.provider_ref });
   let txn;
   try {
     txn = await paddleCall(env, 'POST', '/transactions', {
@@ -961,6 +972,43 @@ async function billingCheckout(req, env, url) {
    этой транзакции (проверяем по `changes` от UPDATE ... WHERE status != 'paid' — обновление
    families идёт только если строка payments реально перешла в 'paid' этим вызовом). */
 const BILLING_PERIOD_MS = 30 * 24 * 3600 * 1000;
+// Защита от двойного клика «Купить» (в. 2.81.0) — см. комментарий в billingCheckout.
+const CHECKOUT_DEDUPE_MS = 15 * 60 * 1000;
+
+/* Возврат/чарджбэк (в. 2.81.0, из бэклога ревью безопасности в. 2.80.0). Событие и форма
+   данных подтверждены по developer.paddle.com/webhooks/adjustments/adjustment-created/ и
+   .../adjustment-updated/ (не угадано — старая заметка в ревью 2.80.0 про «transaction.
+   canceled» была неверной догадкой, без проверки источника):
+   — событие называется adjustment.created (создаётся сразу) и adjustment.updated (когда
+     статус меняется, например pending_approval -> approved); подписываться нужно на ОБА,
+     «created» гарантированно приходит на каждую корректировку, «updated» — когда решение
+     по ранее отложенному возврату принято позже;
+   - data.action: 'credit' | 'refund' | 'chargeback' | 'chargeback_reverse' |
+     'chargeback_warning' | 'chargeback_warning_reverse' | 'credit_reverse';
+   - data.status: 'pending_approval' | 'approved' | 'rejected' | 'reversed';
+   - data.transaction_id — та же транзакция, что мы сохранили как payments.provider_ref.
+   Отзываем доступ ТОЛЬКО когда action — 'refund' или 'chargeback' И status — 'approved'
+   (approved — финальный статус; pending_approval ещё могут отклонить, rejected — уже
+   отклонили, доступ отзывать не за что). chargeback_warning — это только предупреждение
+   о начавшемся споре, а не свершившийся чарджбэк, поэтому сам по себе доступ не отзывает.
+   Частичный возврат (type: 'partial') пока обрабатывается так же, как полный — отзываем
+   доступ целиком; разделение на «уменьшить срок доступа пропорционально» — сознательно
+   не реализовано в этой версии (следующий шаг бэклога, если понадобится на практике).
+   Восстановление доступа при chargeback_reverse/credit_reverse — тоже не реализовано
+   (редкий случай; требует отдельной логики «на чём именно восстанавливать период»). */
+async function billingRefund(env, adj) {
+  const action = adj.action, status = adj.status, txnId = adj.transaction_id;
+  if (!txnId || status !== 'approved' || (action !== 'refund' && action !== 'chargeback')) return;
+  const pay = await env.DB.prepare("SELECT family_id, period_end FROM payments WHERE provider = 'paddle' AND provider_ref = ? AND status = 'paid'").bind(txnId).first();
+  if (!pay) return; // уже обработано раньше (идемпотентность) либо транзакция не найдена/не была оплачена
+  const upd = await env.DB.prepare("UPDATE payments SET status = 'refunded' WHERE provider = 'paddle' AND provider_ref = ? AND status = 'paid'").bind(txnId).run();
+  if (upd.meta && upd.meta.changes > 0) {
+    // Снимаем план с семьи, только если paid_until сейчас равен периоду именно ЭТОЙ оплаты —
+    // если семья с тех пор купила тариф заново (новый paid_until), более новую оплату не трогаем.
+    await env.DB.prepare('UPDATE families SET plan = NULL, paid_until = NULL WHERE id = ? AND paid_until = ?').bind(pay.family_id, pay.period_end).run();
+  }
+}
+
 async function billingWebhook(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   if (!env.PADDLE_WEBHOOK_SECRET) return bad(503, 'Webhook ещё не настроен');
@@ -984,6 +1032,8 @@ async function billingWebhook(req, env) {
         await env.DB.prepare('UPDATE families SET plan = ?, paid_until = ? WHERE id = ?').bind(plan, periodEnd, familyId).run();
       }
     }
+  } else if (evt.event_type === 'adjustment.created' || evt.event_type === 'adjustment.updated') {
+    await billingRefund(env, evt.data || {});
   }
   return json({ ok: true, received: true });
 }
@@ -1211,6 +1261,16 @@ async function adminRoute(req, env, url, parts) {
     const b = await req.json().catch(() => ({}));
     await env.DB.prepare("UPDATE vouchers SET status = 'revoked' WHERE id = ? AND status = 'active'").bind(+b.id || 0).run();
     return json({ ok: true });
+  }
+  /* Платежи (в. 2.81.0, из бэклога ревью безопасности в. 2.80.0) — только просмотр,
+     никаких действий здесь не делается: статус 'refunded' сюда ставит сам вебхук
+     (billingRefund), вручную его менять незачем. */
+  if (sub === 'payments' && req.method === 'GET') {
+    const rows = (await env.DB.prepare(
+      'SELECT p.id, p.created_at, p.family_id, f.owner_email AS family_email, p.plan, p.provider, p.provider_ref, p.status, p.period_start, p.period_end ' +
+      'FROM payments p LEFT JOIN families f ON f.id = p.family_id ORDER BY p.id DESC LIMIT 300'
+    ).all()).results || [];
+    return json({ ok: true, items: rows, planIds: PLAN_IDS });
   }
   return bad(404, 'Нет такого адреса');
 }
