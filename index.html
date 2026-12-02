@@ -25848,12 +25848,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.82.0';
+var APP_VERSION = '2.82.1';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.82.0",
+ "current": "2.82.1",
  "versions": [
+  {
+   "v": "2.82.1",
+   "date": "2026-12-02",
+   "title": "Перевод на английский: кружки ИИ/поддержки, окно поддержки, «Забыли PIN»",
+   "titleEn": "English translation: AI/support circles, the support dialog, “Forgot PIN”",
+   "items": [
+    "Дмитрий заметил: при переключении на English часть интерфейса оставалась на русском — плавающие кружки «Спросить ИИ» и «Написать в поддержку» (появились в версии 2.82.0), всё окно поддержки и запроса PIN/пароля, кнопка «Забыли PIN или пароль?» в кабинете родителя.",
+    "Подписи и подсказки кружков (`fabHTML()`), весь текст окна поддержки (`drawSupport()` — заголовки, кнопки «Вопрос/Предложение/Ошибка», подписи полей, плейсхолдеры, кнопки «Отправить»/«Отмена»/«Закрыть») и кнопка «Забыли PIN или пароль?» (`pinRequestBtn()`) переведены через существующий `TL(ru,en)` — отдельного словаря не заводили, чтобы не плодить архитектуру.",
+    "Сообщения об ошибках от сервера (лимиты на отправку, «семья отключена», «ИИ-помощник не настроен» и т.п. — из `/api/support`, `/api/pin-request`, `/api/ai/chat`) раньше приходили готовым русским текстом и показывались как есть. Сервер теперь присылает вместе с текстом короткий `code` (`rate_limit`, `family_open_limit`, `not_configured`, `daily_limit` и т.д.), а клиент переводит по коду (`supportErrText()`/`aiErrText()`); код не распознан или ошибка сетевая — показываем текст с сервера как раньше (на русском — лучше, чем ничего).",
+    "Канцелярский fallback-ответ ИИ-помощника на случай пустого ответа модели («Извини, не получилось ответить…») тоже теперь зависит от языка интерфейса — клиент передаёт `lang` в `/api/ai/chat`. Сами ответы ИИ (о чём бы ни спросили) по-прежнему пишет модель на том языке, на котором задан вопрос — это её поведение, не шаблонный текст, и этой версией не трогалось.",
+    "Текст готового письма в `mailto:` (когда отправка с сервера недоступна) сознательно остался на русском — это письмо уходит в личную почту Дмитрия как администратора, а не показывается ребёнку/родителю как часть интерфейса.",
+    "Контент самих тем (объяснения/задачи/тесты) по-прежнему не переведён — это отдельная, гораздо большая задача, обозначенная ещё в версии 2.42.0, этой версией не начата.",
+    "Проверено: node --check (сервер и извлечённый инлайн-скрипт клиента); jsdom — рендер кружков, окна поддержки (все 3 состояния: вопрос, pin, ошибка с кодом) и кнопки «Забыли PIN» на русском и английском, плюс перевод `aiErrText()` по известному и по неизвестному коду."
+   ],
+   "itemsEn": [
+    "Dmitriy noticed that switching to English left part of the interface in Russian — the “Ask AI” and “Contact support” floating circles (added in version 2.82.0), the whole support/PIN-request dialog, and the “Forgot the PIN or password?” button in the parent cabinet.",
+    "The circles' labels and tooltips (`fabHTML()`), all the text in the support dialog (`drawSupport()` — titles, the “Question/Suggestion/Bug” buttons, field labels, placeholders, the “Send”/“Cancel”/“Close” buttons), and the “Forgot the PIN or password?” button (`pinRequestBtn()`) are now translated through the existing `TL(ru,en)` helper — no new dictionary mechanism was introduced.",
+    "Server error messages (sending limits, “family disabled”, “AI helper not configured”, etc. — from `/api/support`, `/api/pin-request`, `/api/ai/chat`) used to arrive as ready-made Russian text and were shown as-is. The server now also sends a short `code` alongside the text (`rate_limit`, `family_open_limit`, `not_configured`, `daily_limit`, etc.), and the client translates by code (`supportErrText()`/`aiErrText()`); an unrecognized code or a network error still falls back to the server's own text (in Russian — better than nothing).",
+    "The canned fallback reply the AI helper gives when the model returns an empty answer (“Sorry, I couldn't answer that…”) now also depends on the interface language — the client sends `lang` to `/api/ai/chat`. The AI's actual answers still come in whatever language the question was asked in — that's the model's own behavior, not template text, and this version didn't touch it.",
+    "The ready-made `mailto:` email text (used when sending from the server isn't available) was deliberately left in Russian — that email goes to Dmitriy's own admin inbox, not shown to a child or parent as part of the interface.",
+    "Topic content itself (explanations/tasks/tests) is still untranslated — that's a separate, much larger task noted back in version 2.42.0 and not started by this version.",
+    "Verified: node --check (the server file and the client's extracted inline script); jsdom — rendering of the circles, the support dialog (all 3 states: question, PIN, an error with a code) and the “Forgot PIN” button in both Russian and English, plus `aiErrText()` translation for both a known and an unknown code."
+   ]
+  },
   {
    "v": "2.82.0",
    "date": "2026-12-02",
@@ -27634,8 +27658,25 @@ function makeCloudDb(){
 }
 
 /* ---- Поддержка ---- */
-var SUP={open:false,kind:'question',sending:false,done:'',err:'',text:'',contact:'',mailto:''};
+var SUP={open:false,kind:'question',sending:false,done:'',err:'',errCode:'',text:'',contact:'',mailto:''};
 var KIND_LABEL={question:'Вопрос',idea:'Предложение',bug:'Ошибка'};
+var KIND_LABEL_EN={question:'Question',idea:'Suggestion',bug:'Bug'};
+function kindLabel(k){ return TL(KIND_LABEL[k],KIND_LABEL_EN[k]); }
+/* в. 2.82.1: серверные ошибки /api/support и /api/pin-request теперь приходят с полем
+   `code` (помимо готового русского текста `error`) — здесь переводим известные коды на
+   оба языка; код не распознан (или это сетевая ошибка) — просто показываем текст с сервера
+   как раньше (на русском, это лучше, чем ничего). */
+var SUP_ERR_TL={
+  too_short: ['Напиши хотя бы пару слов.','Please write at least a few words.'],
+  too_many_links: ['В сообщении слишком много ссылок — оставьте не больше двух.','There are too many links in the message — please leave no more than two.'],
+  rate_limit: ['Слишком много сообщений подряд, попробуйте позже.','Too many messages in a row — please try again later.'],
+  family_open_limit: ['У вашей семьи уже есть 3 открытых обращения в поддержку — дождитесь ответа хотя бы на одно из них, прежде чем писать новое.','Your family already has 3 open support requests — please wait for a reply to at least one before sending a new one.'],
+  family_day_limit: ['Сегодня ваша семья уже отправила 6 сообщений в поддержку — попробуйте написать завтра.','Your family has already sent 6 support messages today — please try again tomorrow.'],
+  need_login: ['Нужно войти через Gmail.','You need to sign in with Gmail.'],
+  not_parent: ['PIN может запросить только родитель.','Only a parent can request the PIN.'],
+  pin_rate_limit: ['Сегодня вы уже отправляли запрос.','You already sent a request today.'],
+};
+function supportErrText(code,fallback){ var t=SUP_ERR_TL[code]; return t?TL(t[0],t[1]):fallback; }
 /* в. 2.81.0: кружок «Спросить ИИ» убран из нижнего меню (решение Дмитрия) и показан здесь
    плавающим кружком над кружком поддержки — открывает тот же чат (openAiChat()), что и
    раньше работал по кнопке внутри темы и на отдельной странице раздела навигации (страница
@@ -27643,20 +27684,20 @@ var KIND_LABEL={question:'Вопрос',idea:'Предложение',bug:'Ош�
    временная (не настоящий аватар); когда появится говорящий 3D-аватар из
    docs/ai-helper-guide.md, сюда же подставится его превью/иконка. */
 function fabHTML(){
-  return '<button class="fab fab-ai" data-ai-fab aria-label="Спросить ИИ-помощника" title="Вопрос по школьной математике — ИИ-помощник">'
+  return '<button class="fab fab-ai" data-ai-fab aria-label="'+TL('Спросить ИИ-помощника','Ask the AI helper')+'" title="'+TL('Вопрос по школьной математике — ИИ-помощник','A question about school math — AI helper')+'">'
    +'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
    +'<circle cx="16" cy="18" r="9.5"/>'
    +'<path d="M11.8 16.3c.3-1 1-1.6 1.9-1.6s1.6.6 1.9 1.6M16.4 16.3c.3-1 1-1.6 1.9-1.6s1.6.6 1.9 1.6"/>'
    +'<path d="M12.6 21c1.1.9 2.3 1.3 3.4 1.3s2.3-.4 3.4-1.3"/>'
    +'<path d="M16 8.5v2M13.3 7l1 2M18.7 7l-1 2"/></svg></button>'
-   +'<span class="fabtip">Спросить ИИ-помощника</span>'
-   +'<button class="fab" data-support aria-label="Написать в поддержку" title="Вопрос или предложение — в поддержку">'
+   +'<span class="fabtip">'+TL('Спросить ИИ-помощника','Ask the AI helper')+'</span>'
+   +'<button class="fab" data-support aria-label="'+TL('Написать в поддержку','Contact support')+'" title="'+TL('Вопрос или предложение — в поддержку','A question or suggestion — contact support')+'">'
    +'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
    +'<path d="M5 6.5h22a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2H14l-6 5v-5H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2z"/>'
    +'<path d="M12.6 12.4c0-1.9 1.4-3 3.4-3s3.4 1.1 3.4 2.8c0 1.9-2.2 2.2-2.9 3.6"/><circle cx="16.5" cy="18.6" r=".6" fill="currentColor"/></svg></button>'
-   +'<span class="fabtip">Написать в поддержку</span>';
+   +'<span class="fabtip">'+TL('Написать в поддержку','Contact support')+'</span>';
 }
-function openSupport(kind){ SUP.open=true; SUP.openedAt=Date.now(); SUP.kind=kind||'question'; SUP.done=''; SUP.err=''; SUP.mailto=''; SUP.sending=false; if(kind==='pin') SUP.text=''; drawSupport(); setTimeout(function(){var t=$('#supText'); if(t) t.focus()},30); }
+function openSupport(kind){ SUP.open=true; SUP.openedAt=Date.now(); SUP.kind=kind||'question'; SUP.done=''; SUP.err=''; SUP.errCode=''; SUP.mailto=''; SUP.sending=false; if(kind==='pin') SUP.text=''; drawSupport(); setTimeout(function(){var t=$('#supText'); if(t) t.focus()},30); }
 function closeSupport(){ SUP.open=false; drawSupport(); }
 function drawSupport(){
   var root=$('#modal'); if(!root) return;
@@ -27664,31 +27705,31 @@ function drawSupport(){
   var pin=SUP.kind==='pin', me=CLOUD.me;
   var h='<div class="modal" data-support-bg><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="supTitle">';
   if(SUP.done){
-    h+='<h2 id="supTitle">Спасибо!</h2><p>'+esc(SUP.done)+'</p><div class="cta"><button class="btn primary" data-support-close>Закрыть</button></div>';
+    h+='<h2 id="supTitle">'+TL('Спасибо!','Thank you!')+'</h2><p>'+esc(SUP.done)+'</p><div class="cta"><button class="btn primary" data-support-close>'+TL('Закрыть','Close')+'</button></div>';
   }else if(SUP.mailto){
-    h+='<h2 id="supTitle">Откроем почту</h2><p>Отправить сообщение прямо отсюда сейчас нельзя. Нажми на кнопку — откроется почтовая программа с готовым письмом на адрес <b>'+esc(SUPPORT_EMAIL)+'</b>.</p>'
-      +'<div class="cta"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(SUP.mailto)+'">Открыть письмо</a><button class="btn ghost" data-support-close>Закрыть</button></div>';
+    h+='<h2 id="supTitle">'+TL('Откроем почту','We’ll open your email')+'</h2><p>'+TL('Отправить сообщение прямо отсюда сейчас нельзя. Нажми на кнопку — откроется почтовая программа с готовым письмом на адрес','Sending a message directly from here isn’t possible right now. Press the button — your email app will open with a ready-made message to')+' <b>'+esc(SUPPORT_EMAIL)+'</b>.</p>'
+      +'<div class="cta"><a class="btn primary" target="_blank" rel="noopener" href="'+esc(SUP.mailto)+'">'+TL('Открыть письмо','Open the email')+'</a><button class="btn ghost" data-support-close>'+TL('Закрыть','Close')+'</button></div>';
   }else{
-    h+='<h2 id="supTitle">'+(pin?'Забыли PIN или пароль?':'Написать в поддержку')+'</h2>';
+    h+='<h2 id="supTitle">'+(pin?TL('Забыли PIN или пароль?','Forgot the PIN or password?'):TL('Написать в поддержку','Contact support'))+'</h2>';
     if(pin){
-      h+='<p class="goal">Запрос могут отправить только родители, вошедшие через Gmail. Поддержка пришлёт PIN-коды детей и пароль кабинета родителя на вашу почту <b>'+esc(me?me.email:'')+'</b>.</p>';
+      h+='<p class="goal">'+TL('Запрос могут отправить только родители, вошедшие через Gmail. Поддержка пришлёт PIN-коды детей и пароль кабинета родителя на вашу почту','Only parents signed in with Gmail can send this request. Support will email the kids’ PIN codes and the parent cabinet password to')+' <b>'+esc(me?me.email:'')+'</b>.</p>';
     }else{
-      h+='<p class="goal">Вопрос, идея или ошибка — всё приходит администратору на почту.</p>'
-       +'<div class="kinds">'+['question','idea','bug'].map(function(k){return '<button class="btn small'+(SUP.kind===k?' primary':' ghost')+'" data-support-kind="'+k+'">'+KIND_LABEL[k]+'</button>'}).join('')+'</div>';
+      h+='<p class="goal">'+TL('Вопрос, идея или ошибка — всё приходит администратору на почту.','A question, a suggestion, or a bug report — it all goes to the admin by email.')+'</p>'
+       +'<div class="kinds">'+['question','idea','bug'].map(function(k){return '<button class="btn small'+(SUP.kind===k?' primary':' ghost')+'" data-support-kind="'+k+'">'+kindLabel(k)+'</button>'}).join('')+'</div>';
     }
-    h+='<label for="supText" class="legend" style="display:block;margin:6px 0 4px">'+(pin?'Комментарий (по желанию)':'Что хочешь написать?')+'</label>'
-      +'<textarea id="supText" maxlength="3000" placeholder="'+(pin?'Например: забыли PIN Саши':'Напиши как есть, можно коротко')+'">'+esc(SUP.text)+'</textarea>';
-    if(!pin && !me) h+='<label for="supContact" class="legend" style="display:block;margin:10px 0 4px">Твоя почта, чтобы мы могли ответить (по желанию)</label><input id="supContact" class="txt" type="email" maxlength="200" placeholder="name@gmail.com" value="'+esc(SUP.contact)+'">';
+    h+='<label for="supText" class="legend" style="display:block;margin:6px 0 4px">'+(pin?TL('Комментарий (по желанию)','Comment (optional)'):TL('Что хочешь написать?','What would you like to write?'))+'</label>'
+      +'<textarea id="supText" maxlength="3000" placeholder="'+(pin?TL('Например: забыли PIN Саши','E.g.: forgot Sasha’s PIN'):TL('Напиши как есть, можно коротко','Write it as it is, even briefly'))+'">'+esc(SUP.text)+'</textarea>';
+    if(!pin && !me) h+='<label for="supContact" class="legend" style="display:block;margin:10px 0 4px">'+TL('Твоя почта, чтобы мы могли ответить (по желанию)','Your email, so we can reply (optional)')+'</label><input id="supContact" class="txt" type="email" maxlength="200" placeholder="name@gmail.com" value="'+esc(SUP.contact)+'">';
     h+='<div class="hp" aria-hidden="true"><input id="supWeb" tabindex="-1" autocomplete="off" placeholder="website"></div>';
-    if(SUP.err) h+='<p class="fb bad">'+esc(SUP.err)+'</p>';
-    h+='<div class="cta" style="margin-top:12px"><button class="btn primary" data-support-send'+(SUP.sending?' disabled':'')+'>'+(SUP.sending?'Отправляю…':'Отправить')+'</button><button class="btn ghost" data-support-close>Отмена</button></div>';
+    if(SUP.err) h+='<p class="fb bad">'+esc(supportErrText(SUP.errCode,SUP.err))+'</p>';
+    h+='<div class="cta" style="margin-top:12px"><button class="btn primary" data-support-send'+(SUP.sending?' disabled':'')+'>'+(SUP.sending?TL('Отправляю…','Sending…'):TL('Отправить','Send'))+'</button><button class="btn ghost" data-support-close>'+TL('Отмена','Cancel')+'</button></div>';
   }
   h+='</div></div>';
   root.innerHTML=h;
 }
 async function sendSupport(){
   var pin=SUP.kind==='pin', text=SUP.text.trim();
-  if(!pin && text.length<3){ SUP.err='Напиши хотя бы пару слов.'; drawSupport(); return; }
+  if(!pin && text.length<3){ SUP.err=TL('Напиши хотя бы пару слов.','Please write at least a few words.'); SUP.errCode=''; drawSupport(); return; }
   var web=$('#supWeb'); var hp=web?web.value:'';
   var ctx={version:APP_VERSION,screen:view.name+(view.id?'/'+view.id:''),kid:activeKid?(kidName(activeKid)+' ('+kidGrade(activeKid)+' кл.)'):''};
   var ok=false;
@@ -27699,14 +27740,14 @@ async function sendSupport(){
         body:JSON.stringify(pin?{what:text}:Object.assign({kind:SUP.kind,message:text,contact:SUP.contact,website:hp,t:Date.now()-(SUP.openedAt||0)},ctx))});
       var j=await r.json().catch(function(){return {}});
       if(r.ok&&j.ok){
-        SUP.done=pin?(j.auto?'PIN-коды отправлены на вашу почту.':'Запрос отправлен. Поддержка пришлёт PIN-коды на вашу почту.'):'Сообщение отправлено. Мы прочитаем его и ответим, если нужно.';
+        SUP.done=pin?(j.auto?TL('PIN-коды отправлены на вашу почту.','The PIN codes have been emailed to you.'):TL('Запрос отправлен. Поддержка пришлёт PIN-коды на вашу почту.','Request sent. Support will email you the PIN codes.')):TL('Сообщение отправлено. Мы прочитаем его и ответим, если нужно.','Message sent. We’ll read it and reply if needed.');
         SUP.text=''; ok=true;
-      }else if(r.status>=400&&r.status<500&&j.error){ SUP.sending=false; SUP.err=j.error; drawSupport(); return; }
+      }else if(r.status>=400&&r.status<500&&j.error){ SUP.sending=false; SUP.err=j.error; SUP.errCode=j.code||''; drawSupport(); return; }
     }catch(e){}
     SUP.sending=false;
   }
   if(!ok){
-    if(pin){ SUP.err='Сейчас запрос отправить не получилось. Попробуйте чуть позже.'; drawSupport(); return; }
+    if(pin){ SUP.err=TL('Сейчас запрос отправить не получилось. Попробуйте чуть позже.','Couldn’t send the request right now. Please try again a bit later.'); SUP.errCode=''; drawSupport(); return; }
     var body=text+'\n\n—\nТип: '+KIND_LABEL[SUP.kind]+'\nВерсия: '+APP_VERSION+'\nЭкран: '+ctx.screen+(ctx.kid?'\nРебёнок: '+ctx.kid:'')+(SUP.contact?'\nМоя почта: '+SUP.contact:'');
     SUP.mailto='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('Математика в клетку — '+KIND_LABEL[SUP.kind])+'&body='+encodeURIComponent(body);
   }
@@ -27714,7 +27755,7 @@ async function sendSupport(){
 }
 function pinRequestBtn(){
   if(!(CLOUD.on&&CLOUD.me&&CLOUD.me.role==='parent')) return '';
-  return '<button class="btn ghost small" data-pin-request>Забыли PIN или пароль? Запросить у поддержки</button>';
+  return '<button class="btn ghost small" data-pin-request>'+TL('Забыли PIN или пароль? Запросить у поддержки','Forgot the PIN or password? Ask support')+'</button>';
 }
 
 /* в. 2.28.0 — по шагам текст в теме стал короче; значок Клетчика у названия темы
@@ -27746,6 +27787,18 @@ function drawCharModal(){
    сообщении подтягивает последние реплики ребёнка из базы, так что продолжение разговора не
    теряется даже после обновления страницы, просто видимая лента начинается заново. */
 var AI={open:false,kidId:null,topicLabel:'',messages:[],sending:false,err:'',text:''};
+/* в. 2.82.1: как и SUP_ERR_TL — переводим известные коды ошибок /api/ai/chat, неизвестный код
+   (или сетевая ошибка) показывает текст с сервера как раньше. */
+var AI_ERR_TL={
+  need_login: ['Нужен вход через семью.','You need to sign in through a family.'],
+  family_disabled: ['Семья отключена администратором.','This family has been disabled by the admin.'],
+  not_configured: ['ИИ-помощник ещё не настроен — попробуйте позже.','The AI helper isn’t set up yet — please try again later.'],
+  daily_limit: ['На сегодня вопросов ИИ-помощнику уже достаточно — продолжите завтра.','That’s enough questions for the AI helper today — continue tomorrow.'],
+  upstream_error: ['ИИ-помощник сейчас не отвечает. Попробуй чуть позже.','The AI helper isn’t responding right now. Please try again a bit later.'],
+  too_long: ['Сообщение слишком длинное.','The message is too long.'],
+  empty_message: ['Пустое сообщение.','Empty message.'],
+};
+function aiErrText(code,fallback){ var t=AI_ERR_TL[code]; return t?TL(t[0],t[1]):fallback; }
 function aiSyncKid(){ if(AI.kidId!==activeKid){ AI.messages=[]; AI.kidId=activeKid; } }
 function openAiChat(topicLabel){
   if(!activeKid) return;
@@ -27798,10 +27851,10 @@ async function sendAiMessage(){
   AI.messages.push({role:'user',content:text}); AI.text=''; AI.sending=true; AI.err=''; refreshAiSurfaces();
   try{
     var r=await fetch('/api/ai/chat',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},
-      body:JSON.stringify({kidId:AI.kidId,topic:AI.topicLabel||null,message:text})});
+      body:JSON.stringify({kidId:AI.kidId,topic:AI.topicLabel||null,message:text,lang:getLang()})});
     var j=await r.json().catch(function(){return {}});
     if(r.ok&&j.ok) AI.messages.push({role:'assistant',content:j.reply});
-    else AI.err=(j&&j.error)||TL('Не получилось отправить — попробуй ещё раз.','Couldn’t send — try again.');
+    else AI.err=aiErrText(j&&j.code,(j&&j.error)||TL('Не получилось отправить — попробуй ещё раз.','Couldn’t send — try again.'));
   }catch(e){ AI.err=TL('Не получилось отправить — проверь соединение.','Couldn’t send — check your connection.'); }
   AI.sending=false; refreshAiSurfaces();
   var t2=$('#aiText'); if(t2) t2.focus();

@@ -73,7 +73,7 @@ function json(obj, status = 200, headers = {}) {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers },
   });
 }
-const bad = (status, error) => json({ ok: false, error }, status);
+const bad = (status, error, code) => json(code ? { ok: false, error, code } : { ok: false, error }, status);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- подпись cookie ---------- */
@@ -692,25 +692,25 @@ async function supportRoute(req, env) {
   if (b.website) return json({ ok: true });                           // ловушка для ботов: невидимое поле заполнено
   if (typeof b.t === 'number' && b.t >= 0 && b.t < 2500) return json({ ok: true });  // форму «заполнили» быстрее, чем за 2,5 с — бот
   const message = String(b.message || '').trim().slice(0, 3000);
-  if (message.length < 3) return bad(400, 'Напишите хотя бы пару слов');
-  if (tooManyLinks(message, 2)) return bad(400, 'В сообщении слишком много ссылок — оставьте не больше двух');
+  if (message.length < 3) return bad(400, 'Напишите хотя бы пару слов', 'too_short');
+  if (tooManyLinks(message, 2)) return bad(400, 'В сообщении слишком много ссылок — оставьте не больше двух', 'too_many_links');
   const ip = clientIp(req);
   const ipKey = 'supip:' + ip;                                        // ограничение по адресу, которое не обойти сменой почты
-  if (await tooMany(env, ipKey, 8, 3600) || await tooMany(env, ipKey, 30, 24 * 3600)) return bad(429, 'Слишком много сообщений подряд, попробуйте позже');
+  if (await tooMany(env, ipKey, 8, 3600) || await tooMany(env, ipKey, 30, 24 * 3600)) return bad(429, 'Слишком много сообщений подряд, попробуйте позже', 'rate_limit');
   const kind = KINDS[b.kind] && b.kind !== 'pin' ? b.kind : 'question';
   const s = await getSession(req, env);
   const contact = String(b.contact || '').trim().slice(0, 200);
   const email = (s && s.e) || (EMAIL_RE.test(contact) ? contact : '');
   const key = 'sup:' + (email || ip);
-  if (await tooMany(env, key, 5, 3600)) return bad(429, 'Слишком много сообщений подряд, попробуйте позже');
+  if (await tooMany(env, key, 5, 3600)) return bad(429, 'Слишком много сообщений подряд, попробуйте позже', 'rate_limit');
   // Лимит на семью (в. 2.16.0): не больше 3 ОТКРЫТЫХ (ещё не отмеченных админом как «done»)
   // обращений одновременно и не больше 6 за сутки — считаем только question/idea/bug
   // (kind != 'pin'), у запроса PIN свой отдельный лимит в pinRequest().
   if (s && s.f) {
     const openRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM support WHERE family_id = ? AND status = 'new' AND kind != 'pin'").bind(s.f).first();
-    if ((openRow && openRow.n) >= 3) return bad(429, 'У вашей семьи уже есть 3 открытых обращения в поддержку — дождитесь ответа хотя бы на одно из них, прежде чем писать новое.');
+    if ((openRow && openRow.n) >= 3) return bad(429, 'У вашей семьи уже есть 3 открытых обращения в поддержку — дождитесь ответа хотя бы на одно из них, прежде чем писать новое.', 'family_open_limit');
     const dayRow = await env.DB.prepare("SELECT COUNT(*) AS n FROM support WHERE family_id = ? AND created_at > ? AND kind != 'pin'").bind(s.f, Date.now() - 24 * 3600 * 1000).first();
-    if ((dayRow && dayRow.n) >= 6) return bad(429, 'Сегодня ваша семья уже отправила 6 сообщений в поддержку — попробуйте написать завтра.');
+    if ((dayRow && dayRow.n) >= 6) return bad(429, 'Сегодня ваша семья уже отправила 6 сообщений в поддержку — попробуйте написать завтра.', 'family_day_limit');
   }
   await noteAttempt(env, key); await noteAttempt(env, ipKey);
   // одинаковое сообщение повторно за час — не дублируем ни в базе, ни в почте
@@ -753,11 +753,11 @@ async function pinMail(env, ownerEmail, famId) {
 async function pinRequest(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
-  if (!s) return bad(401, 'Нужно войти через Gmail');
-  if (s.r !== 'parent') return bad(403, 'PIN может запросить только родитель');
+  if (!s) return bad(401, 'Нужно войти через Gmail', 'need_login');
+  if (s.r !== 'parent') return bad(403, 'PIN может запросить только родитель', 'not_parent');
   let b = {}; try { b = await req.json(); } catch (e) {}
   const key = 'pin:' + s.f;
-  if (await tooMany(env, key, 3, 24 * 3600)) return bad(429, 'Сегодня вы уже отправляли запрос');
+  if (await tooMany(env, key, 3, 24 * 3600)) return bad(429, 'Сегодня вы уже отправляли запрос', 'pin_rate_limit');
   await noteAttempt(env, key);
   const what = String(b.what || '').slice(0, 300);
   const message = 'Родитель просит прислать PIN-коды детей и/или пароль кабинета родителя.' + (what ? '\nКомментарий: ' + what : '');
@@ -1088,20 +1088,21 @@ const aiModel = env => env.QWEN_MODEL || 'qwen-flash';
 async function aiChat(req, env) {
   if (req.method !== 'POST') return bad(405, 'Только POST');
   const s = await getSession(req, env);
-  if (!s || !s.f) return bad(401, 'Нужен вход через семью');
-  if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором');
-  if (!env.QWEN_API_KEY) return bad(503, 'ИИ-помощник ещё не настроен — попробуйте позже');
+  if (!s || !s.f) return bad(401, 'Нужен вход через семью', 'need_login');
+  if (!(await familyActive(env, s.f))) return bad(403, 'Семья отключена администратором', 'family_disabled');
+  if (!env.QWEN_API_KEY) return bad(503, 'ИИ-помощник ещё не настроен — попробуйте позже', 'not_configured');
   const b = await req.json().catch(() => ({}));
   const kidId = String(b.kidId || '').trim();
   const topic = b.topic ? String(b.topic).slice(0, 120) : null;
   const message = String(b.message || '').trim();
-  if (!kidId) return bad(400, 'Не хватает данных о ребёнке');
-  if (!message) return bad(400, 'Пустое сообщение');
-  if (message.length > AI_MAX_MSG_LEN) return bad(400, 'Сообщение слишком длинное');
+  const lang = b.lang === 'en' ? 'en' : 'ru'; // язык интерфейса (TL/getLang на клиенте) — только для канцелярского fallback-ответа ниже, системный промпт/сам ИИ не трогаем
+  if (!kidId) return bad(400, 'Не хватает данных о ребёнке', 'missing_kid');
+  if (!message) return bad(400, 'Пустое сообщение', 'empty_message');
+  if (message.length > AI_MAX_MSG_LEN) return bad(400, 'Сообщение слишком длинное', 'too_long');
   const list = await readKids(env, s.f);
-  if (!(list.kids || []).some(k => k && k.id === kidId)) return bad(403, 'Такого ребёнка нет в семье');
+  if (!(list.kids || []).some(k => k && k.id === kidId)) return bad(403, 'Такого ребёнка нет в семье', 'kid_not_found');
   const rk = 'ai:' + s.f + ':' + kidId;
-  if (await tooMany(env, rk, AI_DAILY_LIMIT, 24 * 3600)) return bad(429, 'На сегодня вопросов ИИ-помощнику уже достаточно — продолжите завтра');
+  if (await tooMany(env, rk, AI_DAILY_LIMIT, 24 * 3600)) return bad(429, 'На сегодня вопросов ИИ-помощнику уже достаточно — продолжите завтра', 'daily_limit');
   await noteAttempt(env, rk);
   await env.DB.prepare('INSERT INTO ai_messages (created_at, family_id, kid_id, topic_id, role, content) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(Date.now(), s.f, kidId, topic, 'user', message).run();
@@ -1120,9 +1121,9 @@ async function aiChat(req, env) {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((data && data.error && data.error.message) || ('Qwen error ' + r.status));
     reply = String((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
-    if (!reply) reply = 'Извини, не получилось ответить. Попробуй переформулировать вопрос.';
+    if (!reply) reply = lang === 'en' ? 'Sorry, I couldn’t answer that. Try rephrasing your question.' : 'Извини, не получилось ответить. Попробуй переформулировать вопрос.';
   } catch (e) {
-    return bad(502, 'ИИ-помощник сейчас не отвечает: ' + String((e && e.message) || e));
+    return bad(502, 'ИИ-помощник сейчас не отвечает: ' + String((e && e.message) || e), 'upstream_error');
   }
   await env.DB.prepare('INSERT INTO ai_messages (created_at, family_id, kid_id, topic_id, role, content) VALUES (?, ?, ?, ?, ?, ?)')
     .bind(Date.now(), s.f, kidId, topic, 'assistant', reply).run();
