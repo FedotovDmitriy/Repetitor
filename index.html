@@ -9,6 +9,9 @@
 </head>
 <body>
 <script>(function(){try{var t=localStorage.getItem('mvk-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<!-- в. 2.83.0 — dir/lang на <html> выставляются как можно раньше (до основного скрипта), чтобы
+     страница на иврите сразу открывалась в RTL, без мерцания слева-направо до первого render(). -->
+<script>(function(){try{var l=localStorage.getItem('mvk-lang');if(l==='en'||l==='he'){document.documentElement.setAttribute('lang',l);if(l==='he')document.documentElement.setAttribute('dir','rtl');}}catch(e){}})();</script>
 <title>Математика в клетку</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -17,7 +20,9 @@
 <meta name="theme-color" content="#2340C8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+<!-- в. 2.83.0 — Rubik: у Golos Text нет ивритских глифов, Rubik поддерживает и иврит, и латиницу/кириллицу,
+     близка по характеру (геометрический гротеск) — используется только для иврита, см. [dir="rtl"] body ниже. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@600;700&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --paper:#EEF2F8; --grid:#D8E0EE; --sheet:#FFFFFF; --sheet2:#F4F6FB;
@@ -69,6 +74,8 @@ body{
   background-size:24px 24px;
   color:var(--ink); font:16px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
+/* в. 2.83.0 — Golos Text не поддерживает иврит; Rubik поддерживает иврит+латиницу/кириллицу. */
+[dir="rtl"] body{font-family:"Rubik",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
 h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
 h1{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.01em}
@@ -90,7 +97,7 @@ a{color:var(--blue)}
 .nav button{background:none;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
 .nav button:hover{background:var(--sheet2);color:var(--ink)}
 .nav button[aria-current="page"]{color:var(--ink);background:var(--blue-soft);font-weight:600}
-.meter{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.meter{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .meter .track{width:96px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .meter .fill{height:100%;background:var(--blue);border-radius:99px}
 
@@ -102,7 +109,7 @@ a{color:var(--blue)}
 @media (min-width:920px){.rail{display:block;position:sticky;top:76px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px}}
 .rail h4{margin:10px 6px 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .rail h4:first-child{margin-top:2px}
-.rail button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3}
+.rail button{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:none;border:0;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3}
 .rail button:hover{background:var(--sheet2)}
 .rail button[aria-current="page"]{background:var(--blue-soft);font-weight:600}
 .rail button[disabled]{color:var(--muted);cursor:default}
@@ -128,7 +135,7 @@ a{color:var(--blue)}
 .btn.small{padding:6px 12px;font-size:14px;border-width:1.5px}
 .btn.ghost{border-color:var(--line);font-weight:500}
 .btn[disabled]{opacity:.5;cursor:default}
-.readbtn{margin-left:8px;vertical-align:middle;white-space:nowrap}
+.readbtn{margin-inline-start:8px;vertical-align:middle;white-space:nowrap}
 .readbtn.reading{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
 .tracks{display:grid;gap:16px}
 @media (min-width:820px){.tracks{grid-template-columns:1fr 1fr}}
@@ -137,12 +144,12 @@ a{color:var(--blue)}
 .track-h .hand{font-size:24px;color:var(--blue)}
 /* в. 2.29.0 — класс на главной как карточка-аккордеон: заголовок кликабелен целиком, шеврон
    поворачивается при открытии; визуально ничего не меняется, когда карта свёрнута. */
-.grade-head{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 2px 2px 0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.grade-head{display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 2px 2px 0;margin:0;cursor:pointer;color:inherit;font:inherit;text-align:start}
 .grade-head h2{margin:0}
 .grade-chevron{flex:none;width:18px;height:18px;color:var(--muted);transition:transform .15s ease}
 .grade-card.open .grade-chevron{transform:rotate(180deg);color:var(--blue)}
 .rows{display:grid;gap:2px}
-.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;cursor:pointer;border-radius:0}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:start;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 4px;cursor:pointer;border-radius:0}
 .rows .row:first-child{border-top:0}
 @media (min-width:820px){.rows.two{grid-template-columns:1fr 1fr;column-gap:28px}.rows.two .row:nth-child(2){border-top:0}}
 .row:hover{background:var(--sheet2)}
@@ -157,22 +164,22 @@ a{color:var(--blue)}
 .pill.red{background:var(--red-soft);color:var(--red);border-color:transparent}
 .pill.rev{background:var(--blue-soft);color:var(--blue);border-color:transparent}
 /* пометки «укрепить» и «новинка» (в. 2.5.0) */
-.mk{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.mk{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;border-radius:99px;padding:1px 8px;margin-inline-start:6px;vertical-align:1px;white-space:nowrap}
 .mk.boost{background:var(--red-soft);color:var(--red)}
 .mk.new{background:var(--blue);color:var(--onblue)}
 .mk.cheat{background:var(--gold-soft);color:var(--gold)}
 .mk.steps{background:var(--blue-soft);color:var(--blue)}
-.railcheat{margin-left:4px;font-size:12px;vertical-align:1px}
+.railcheat{margin-inline-start:4px;font-size:12px;vertical-align:1px}
 .boost-list{display:grid;gap:10px;margin-top:8px}
-.boost-card{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:10px 14px;background:var(--sheet)}
-.boost-card.shaky{border-left-color:var(--gold)}
+.boost-card{border:1px solid var(--line);border-inline-start:4px solid var(--red);border-radius:10px;padding:10px 14px;background:var(--sheet)}
+.boost-card.shaky{border-inline-start-color:var(--gold)}
 .boost-card h4{margin:0 0 2px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.boost-card ul{margin:6px 0 8px;padding-left:18px;font-size:14.5px;color:var(--muted)}
+.boost-card ul{margin:6px 0 8px;padding-inline-start:18px;font-size:14.5px;color:var(--muted)}
 .boost-card li{margin:3px 0}
 .boost-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .how{display:grid;gap:12px;margin-top:0}
 @media (min-width:820px){.how{grid-template-columns:repeat(4,1fr)}}
-.how div{border-left:3px solid var(--blue);padding-left:12px;font-size:14.5px;line-height:1.45}
+.how div{border-inline-start:3px solid var(--blue);padding-inline-start:12px;font-size:14.5px;line-height:1.45}
 .how b{display:block;font-size:15.5px}
 
 /* карта-путь 5 класса (в. 2.27.0, доработано в 2.28.0 — тропа в стиле приключенческой игры) —
@@ -195,21 +202,21 @@ a{color:var(--blue)}
 .jflag.finish{margin:10px 0 0}
 .jflag svg{width:20px;height:20px;flex:none}
 .jpath{position:relative;display:flex;flex-direction:column;gap:22px;padding:4px 0}
-.jpath::before{content:'';position:absolute;top:0;bottom:0;left:32px;width:4px;border-radius:4px;
+.jpath::before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:32px;width:4px;border-radius:4px;
   background:repeating-linear-gradient(180deg,var(--gold) 0 10px,transparent 10px 20px);z-index:0}
 .jnode-wrap{position:relative;z-index:1;width:100%}
-.jnode-wrap::before{content:'';position:absolute;top:18px;left:32px;width:10px;height:10px;margin-left:-3px;
+.jnode-wrap::before{content:'';position:absolute;top:18px;inset-inline-start:32px;width:10px;height:10px;margin-inline-start:-3px;
   border-radius:50%;background:var(--gold);border:2px solid var(--sheet);z-index:2}
 @media (min-width:720px){
   .jpath{gap:30px}
-  .jpath::before{left:50%;margin-left:-2px}
+  .jpath::before{inset-inline-start:50%;margin-inline-start:-2px}
   .jnode-wrap{max-width:47%}
   .jnode-wrap.a{align-self:flex-start}
   .jnode-wrap.b{align-self:flex-end}
-  .jnode-wrap.a::before{left:100%}
-  .jnode-wrap.b::before{left:0}
+  .jnode-wrap.a::before{inset-inline-start:100%}
+  .jnode-wrap.b::before{inset-inline-start:0}
 }
-.jnode{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.jnode{display:flex;gap:12px;align-items:flex-start;text-align:start;width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow)}
 .jnode:hover{background:var(--sheet2)}
 .jnode[disabled]{cursor:default}
 .jnode[disabled]:hover{background:var(--sheet)}
@@ -222,13 +229,13 @@ a{color:var(--blue)}
 .jnode-nm{font-weight:600;line-height:1.3}
 .jnode-sub{display:block;font-size:13px;color:var(--muted);font-weight:400;line-height:1.35;margin-top:2px}
 .jnode-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
-.jnode-foot .mk{margin-left:0}
+.jnode-foot .mk{margin-inline-start:0}
 
 /* в. 2.28.0 — значок Клетчика у названия темы: открывает окно с полным объяснением */
-.char-badge{position:relative;flex:none;width:34px;height:34px;padding:2px;border-radius:50%;border:2px solid var(--blue);background:var(--blue-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;vertical-align:middle}
+.char-badge{position:relative;flex:none;width:34px;height:34px;padding:2px;border-radius:50%;border:2px solid var(--blue);background:var(--blue-soft);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-inline-start:4px;vertical-align:middle}
 .char-badge:hover{background:var(--sheet2)}
 .char-badge svg{width:100%;height:100%}
-.char-badge .excl{position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center;border:1.5px solid var(--sheet)}
+.char-badge .excl{position:absolute;top:-5px;inset-inline-end:-5px;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center;border:1.5px solid var(--sheet)}
 .chardlg{max-width:560px}
 .chardlg-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .chardlg-top svg{flex:none;width:52px;height:52px}
@@ -255,9 +262,9 @@ a{color:var(--blue)}
 .tabs button{background:none;border:2px solid transparent;border-bottom:0;padding:8px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-radius:10px 10px 0 0;margin-bottom:-2px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected="true"]{background:var(--sheet);border-color:var(--ink);color:var(--ink);font-weight:600}
-.tabs .cnt{font-size:12px;color:var(--muted);margin-left:4px}
+.tabs .cnt{font-size:12px;color:var(--muted);margin-inline-start:4px}
 .prose{max-width:68ch}
-.prose ul{padding-left:20px;margin:8px 0}
+.prose ul{padding-inline-start:20px;margin:8px 0}
 .prose li{margin:6px 0}
 .note,.warn{border-radius:10px;padding:12px 16px;margin:14px 0;max-width:68ch}
 .note{background:var(--blue-soft)}
@@ -267,7 +274,7 @@ a{color:var(--blue)}
 .warn .hand{color:var(--red)}
 .ex{border-top:1px dashed var(--line);padding-top:14px;margin-top:14px;max-width:68ch}
 .ex .t{font-weight:600}
-.ex .s{margin-top:6px;color:var(--ink);padding:10px 14px;background:var(--sheet2);border-radius:8px;border-left:3px solid var(--blue)}
+.ex .s{margin-top:6px;color:var(--ink);padding:10px 14px;background:var(--sheet2);border-radius:8px;border-inline-start:3px solid var(--blue)}
 /* в. 2.26.0 — «по шагам» (пилот): объяснение темы экран за экраном, вместо одной длинной страницы */
 .stepper{border:1px solid var(--line);border-radius:14px;background:var(--sheet2);padding:18px clamp(14px,3vw,22px);margin-top:4px}
 .stepper-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
@@ -321,13 +328,13 @@ sup{font-size:.7em;line-height:0}
 @media (prefers-reduced-motion: reduce){.okbadge,.okbadge path,.helpbadge{animation:none;stroke-dashoffset:0}}
 .hintbox,.solbox{margin-top:8px;padding:10px 14px;border-radius:8px;font-size:15px;max-width:68ch}
 .hintbox{background:var(--gold-soft)}
-.solbox{background:var(--sheet2);border-left:3px solid var(--blue)}
+.solbox{background:var(--sheet2);border-inline-start:3px solid var(--blue)}
 .workbox{margin-top:8px;max-width:68ch}
 .workbox label{display:block;font-size:13.5px;color:var(--muted)}
 .workbox textarea{width:100%;margin-top:4px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--sheet2);font-size:14.5px;line-height:1.5;resize:vertical}
 .figure{margin:16px 0;padding:14px;background:var(--sheet2);border-radius:12px;border:1px solid var(--line)}
 .opts{display:grid;gap:8px;margin-top:8px;max-width:520px}
-.opt{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:9px 14px;cursor:pointer}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--sheet);border-radius:10px;padding:9px 14px;cursor:pointer}
 .opt:hover{border-color:var(--ink)}
 .opt.sel{border-color:var(--blue);background:var(--blue-soft)}
 .opt.ok{border-color:var(--green);background:var(--green-soft)}
@@ -341,7 +348,7 @@ sup{font-size:.7em;line-height:0}
 .gamebox .ghead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .gamebox .gtitle{font-weight:700}
 .gamebox .gscore{font-family:Caveat,cursive;font-weight:700;font-size:24px;line-height:1;color:var(--blue)}
-.gamebox .gcombo{font-family:inherit;font-weight:700;font-size:13px;color:var(--gold);vertical-align:middle;margin-left:4px}
+.gamebox .gcombo{font-family:inherit;font-weight:700;font-size:13px;color:var(--gold);vertical-align:middle;margin-inline-start:4px}
 .gamebox .q{font-size:17px}
 .gbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:2px 0 4px}
 .gbar i{display:block;height:100%;border-radius:99px;transition:width .45s linear,background-color .45s linear}
@@ -352,7 +359,7 @@ sup{font-size:.7em;line-height:0}
 @keyframes gfloatup{0%{transform:translateY(4px);opacity:1}100%{transform:translateY(-30px);opacity:0}}
 .gamebox.g-ok{animation:gpop .5s ease}
 .gamebox.g-bad{animation:gshake .4s ease}
-.gfloat{position:absolute;right:20px;top:12px;font-weight:700;color:var(--green);font-size:22px;animation:gfloatup .65s ease forwards;pointer-events:none}
+.gfloat{position:absolute;inset-inline-end:20px;top:12px;font-weight:700;color:var(--green);font-size:22px;animation:gfloatup .65s ease forwards;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.gamebox.g-ok,.gamebox.g-bad{animation:none}.gfloat{animation:none;opacity:0}.gbar i{transition:none}}
 
 /* статусность (в. 2.10.0): уровни мастерства на карте/теме, значки, оформление, аватар */
@@ -378,7 +385,7 @@ sup{font-size:.7em;line-height:0}
 
 /* в. 2.11.0 — Шпаргалки: короткие памятки по формулам и правилам, отдельная страница */
 .cheat-grid{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.cheat-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--sheet2);border:1px solid var(--line);cursor:pointer}
+.cheat-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:14px 16px;border-radius:14px;background:var(--sheet2);border:1px solid var(--line);cursor:pointer}
 .cheat-card:hover{border-color:var(--blue)}
 .cheat-card .cheat-icon{font-size:28px}
 .cheat-card .cheat-title{font-weight:700}
@@ -409,8 +416,8 @@ sup{font-size:.7em;line-height:0}
 .score .big{font-family:Caveat,cursive;font-weight:700;font-size:64px;line-height:1;color:var(--blue)}
 .review{margin-top:14px;display:grid;gap:10px}
 .rv{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:10px 12px;border-radius:10px;background:var(--sheet2)}
-.rv.ok{border-left:4px solid var(--green)}
-.rv.bad{border-left:4px solid var(--red)}
+.rv.ok{border-inline-start:4px solid var(--green)}
+.rv.bad{border-inline-start:4px solid var(--red)}
 .rv b.m{font-weight:700}
 .nodes{display:grid;gap:8px;margin-top:12px}
 .node{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center}
@@ -418,7 +425,7 @@ sup{font-size:.7em;line-height:0}
 .bw{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
 .bw i{display:block;height:100%;border-radius:99px}
 table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .scroll{overflow-x:auto}
 textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--sheet2);font-size:13.5px;line-height:1.5}
@@ -464,6 +471,10 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
    docs/ai-helper-guide.md; пока иконка условная, не настоящий аватар). */
 .fab-ai{bottom:max(86px,calc(env(safe-area-inset-bottom) + 86px))}
 .fab-ai + .fabtip{bottom:max(100px,calc(env(safe-area-inset-bottom) + 100px))}
+/* в. 2.83.0 — иврит/RTL: env(safe-area-inset-*) физические (левый/правый край устройства), а не
+   логические, поэтому их нельзя просто заменить на inset-inline-end — зеркалим явно под [dir="rtl"]. */
+[dir="rtl"] .fab{right:auto;left:max(16px,env(safe-area-inset-left))}
+[dir="rtl"] .fabtip{right:auto;left:max(84px,calc(env(safe-area-inset-left) + 84px))}
 .modal{position:fixed;inset:0;z-index:40;background:rgba(10,16,32,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 @media (min-width:600px){.modal{align-items:center}}
 .dlg{background:var(--sheet);border:2px solid var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:var(--shadow)}
@@ -493,33 +504,33 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
 .gbtn{font-size:18px;padding:13px 24px;margin-top:10px;text-decoration:none}
 .gbtn svg{width:22px;height:22px}
 .famstrip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--blue-soft);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:14.5px}
-.fbox{border-left:4px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
+.fbox{border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
 .ver{border-top:1px solid var(--line);padding:14px 0}.ver:first-of-type{border-top:0}
 .ver h3{margin:0 0 4px}
-.ver ul,.nextbox ul{margin:6px 0 0;padding-left:20px}.ver li,.nextbox li{margin:4px 0}
-.vtag{display:inline-block;background:var(--blue);color:var(--onblue);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;margin-right:8px}
+.ver ul,.nextbox ul{margin:6px 0 0;padding-inline-start:20px}.ver li,.nextbox li{margin:4px 0}
+.vtag{display:inline-block;background:var(--blue);color:var(--onblue);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;margin-inline-end:8px}
 .vtag.next{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
 .nextbox{border:2px dashed var(--gold);border-radius:14px;padding:14px 18px;background:var(--sheet)}
 body{padding-bottom:88px}
 .legalfoot{max-width:980px;margin:28px auto 0;padding:14px 16px 0;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
 .legalfoot a{color:inherit}
-.rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;text-align:left}
-.rolecard{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--sheet);cursor:pointer;font:inherit;font-size:14.5px;color:inherit;text-align:left;line-height:1.45}
+.rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;text-align:start}
+.rolecard{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--sheet);cursor:pointer;font:inherit;font-size:14.5px;color:inherit;text-align:start;line-height:1.45}
 .rolecard:hover,.rolecard:focus-visible{border-color:var(--blue)}
 .rolecard b{display:block;font-size:17px;margin-bottom:6px}
 /* Тарифы на странице-лендинге (в. 2.64.0 — заготовка монетизации, цены пока placeholder) */
-.planGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px;text-align:left}
-.planCard{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--sheet);text-align:left;line-height:1.45}
+.planGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px;text-align:start}
+.planCard{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--sheet);text-align:start;line-height:1.45}
 .planCard.full{border-color:var(--gold)}
 .planGrade{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
 .planTier{font-size:18px;font-weight:700;margin:2px 0 8px}
 .planCard.full .planTier{color:var(--gold)}
 .planDesc{font-size:14px;color:var(--muted);min-height:3.6em}
 .planPrice{margin-top:10px;font-size:15px;font-weight:600}
-.checkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14.5px;text-align:left;line-height:1.45}
+.checkrow{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:14.5px;text-align:start;line-height:1.45}
 .checkrow input{margin-top:3px;width:18px;height:18px;flex:none}
-.termsbox{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--sheet2);text-align:left;font-size:14.5px;line-height:1.5;margin-top:14px}
-.termsbox ul{margin:6px 0;padding-left:20px}.termsbox li{margin:5px 0}
+.termsbox{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--sheet2);text-align:start;font-size:14.5px;line-height:1.5;margin-top:14px}
+.termsbox ul{margin:6px 0;padding-inline-start:20px}.termsbox li{margin:5px 0}
 .joinreq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}
 .joinreq:first-of-type{border-top:0}
 .banner{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -7370,7 +7381,9 @@ function gradeNum(item,raw){
   return true;
 }
 function ruDate(ts){
-  try{return new Date(ts).toLocaleDateString(getLang()==='en'?'en-US':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
+  /* в. 2.83.0 — добавлена иврит-локаль (he-IL) по тому же принципу, что ru-RU/en-US. */
+  var loc=getLang()==='en'?'en-US':(getLang()==='he'?'he-IL':'ru-RU');
+  try{return new Date(ts).toLocaleDateString(loc,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
 }
 function pct(a,b){return b?Math.round(a/b*100):0}
 function okBadge(){return '<span class="okbadge" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5 L8 14.5 L16 5.5"/></svg></span>';}
@@ -25848,12 +25861,42 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.82.1';
+var APP_VERSION = '2.83.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.82.1",
+ "current": "2.83.0",
  "versions": [
+  {
+   "v": "2.83.0",
+   "date": "2026-12-04",
+   "title": "Добавлен иврит (каркас интерфейса) и полный RTL",
+   "titleEn": "Added Hebrew (interface shell) and full RTL",
+   "items": [
+    "По просьбе Дмитрия («Начнём задачу по переводу на иврит, добавим язык иврит») добавлен третий язык интерфейса — иврит. Кнопка языка в шапке теперь переключает RU → EN → HE → RU; выбор, как и раньше, запоминается в этом браузере.",
+    "Дмитрий сам выбрал масштаб через уточняющие вопросы: сначала инфраструктура и каркас — меню/шапка/подвал, лендинг и вход, кабинет родителя, все модалки (ИИ-помощник/поддержка/запрос PIN) — тот же объём, что уже переведён на английский через `TL(ru,en)`. Контент самих тем и шпаргалок (отдельный, более старый приём `var EN=getLang()==='en'`, ~700 блоков внутри иллюстраций и карточек-шпаргалок) сознательно остаётся на русском — следующий, гораздо больший этап, по аналогии с тем, как в своё время поэтапно переводился английский.",
+    "Технически: `TL(ru,en)` расширен — при иврите он ищет русский текст как ключ в новом словаре `HE_DICT` (около 480 строк: все переведённые на английский места интерфейса плюс связанные мини-словари — `KIND_LABEL`, коды ошибок `SUP_ERR_TL`/`AI_ERR_TL`, тарифы `PLANS`, книги `BOOKS`, `MAT_KIND_LABEL`, подписи и описания классов `GRADE_LABEL`/`GRADE_SUB`). Если перевода в словаре ещё нет — показывается русский текст, а не английский: аудитория иврита у этого сайта такая же русскоязычная, как основная, так что русский fallback ближе и понятнее. Дополнять словарь в следующих версиях можно без правок остального кода.",
+    "Иврит — RTL-язык (решение Дмитрия: «Полный RTL (рекомендую)», с точечными правками по ходу, как и в случае с английским). `<html>` получает `dir=\"rtl\"`/`lang=\"he\"` сразу при загрузке (отдельный маленький инлайн-скрипт до основного, чтобы страница не мигала слева-направо до первого рендера) и при каждом переключении языка.",
+    "Бо́льшая часть CSS уже была направленно-нейтральной (flexbox с `gap`/`flex-start`/`flex-end`), так что физических направлений в вёрстке потребовалось поправить немного: `margin-left/right`, `padding-left`, `border-left`, `text-align:left/right` и несколько абсолютных `left/right` переведены на логические CSS-свойства (`margin-inline-*`, `padding-inline-start`, `border-inline-start`, `text-align:start/end`, `inset-inline-*`) — кроме плавающих кружков ИИ/поддержки (`.fab`/`.fabtip`), которые завязаны на физический `env(safe-area-inset-right/bottom)` устройства и поэтому зеркалятся отдельным явным правилом под `[dir=\"rtl\"]`.",
+    "Стрелки «назад»/«далее», нарисованные прямо в тексте кнопок символами ←/→ (а не CSS-иконками), теперь зеркалятся через новые `dirBackArrow()`/`dirFwdArrow()` — на иврите «назад» показывается как →, «далее» — как ←. Попутно нашлись и исправлены две мелкие опечатки того же рода: кнопка «Кабинет родителя →» на экране выбора профиля и карта классов на экране создания нового профиля ребёнка (`pick.mode==='newgrade'`) рисовали подписи в обход `TL()`/`gradeLabel()` своей собственной ru/en-картой — на иврите она откатывалась на русский; переведены на `dirFwdArrow()` и `gradeLabel()` соответственно.",
+    "Шрифт Golos Text не содержит глифов иврита, поэтому для иврита (`[dir=\"rtl\"] body`) подключён дополнительный шрифт Rubik (Google Fonts) — он поддерживает и иврит, и латиницу.",
+    "Заодно (при полной проверке переключения языка по просьбе Дмитрия из версии 2.82.1 — «проверь всё») нашлись и исправлены 4 строки на экране выбора/создания профиля ребёнка, которые не были обёрнуты в `TL()` вообще и поэтому не переводились даже на английский: «Неверный PIN. Попробуй ещё раз.», «PIN не совпадает. Начни заново.», «Введи имя.», «Такое имя уже есть — выбери другое.».",
+    "Подвал сайта (`paintFooter()`) и формат даты (`ruDate()`, список запросов на вступление в семью) — отдельные ru/en-ветки в обход `TL()` — тоже дополнены веткой для иврита (включая иврит-локаль `he-IL` для форматирования дат).",
+    "Проверено: node --check (сервер не менялся в этой версии, но перепроверен; извлечённый инлайн-скрипт клиента); jsdom — `dir=\"rtl\"`/`lang=\"he\"` выставляются сразу при загрузке, цикл RU→EN→HE→RU, перевод через `HE_DICT` и все связанные мини-словари, откат на русский для ещё не переведённых строк, зеркалирование стрелок; Playwright-скриншоты экрана выбора профиля, создания нового профиля ребёнка (имя/класс) и подвала на иврите — вёрстка не ломается, подписи классов и стрелки корректны."
+   ],
+   "itemsEn": [
+    "At Dmitriy's request (“let's start the Hebrew translation task, let's add Hebrew”), added a third interface language — Hebrew. The language button in the header now cycles RU → EN → HE → RU; the choice is remembered in this browser, same as before.",
+    "Dmitriy chose the scope himself through clarifying questions: infrastructure and shell first — menu/header/footer, the landing page and sign-in, the parent dashboard, all modals (AI helper/support/PIN request) — the same scope already translated into English via `TL(ru,en)`. The topics' and cheat sheets' own content (a separate, older pattern, `var EN=getLang()==='en'`, ~700 blocks inside illustrations and cheat-sheet cards) is deliberately left in Russian — a separate, much larger stage next, the same way the English rollout itself was staged.",
+    "Technically: `TL(ru,en)` was extended so that, in Hebrew, it looks up the Russian text as a key in a new `HE_DICT` dictionary (about 480 entries: every interface spot already translated into English, plus the related small dictionaries — `KIND_LABEL`, the `SUP_ERR_TL`/`AI_ERR_TL` error codes, the `PLANS` plans, the `BOOKS` materials, `MAT_KIND_LABEL`, and the grade labels/summaries `GRADE_LABEL`/`GRADE_SUB`). A translation missing from the dictionary falls back to the Russian text, not English — this site's Hebrew audience is just as Russian-speaking as its main one, so a Russian fallback is closer and clearer. The dictionary can be extended in later versions without touching the rest of the code.",
+    "Hebrew is an RTL language (Dmitriy's decision: “Full RTL (recommended)”, with spot fixes along the way, the same approach just used for English). `<html>` gets `dir=\"rtl\"`/`lang=\"he\"` as early as page load (a small separate inline script ahead of the main one, so the page doesn't flash left-to-right before the first render) and on every language switch.",
+    "Most of the CSS was already direction-neutral (flexbox with `gap`/`flex-start`/`flex-end`), so only a modest number of physical-direction declarations needed fixing: `margin-left/right`, `padding-left`, `border-left`, `text-align:left/right`, and a few absolute `left/right` positions were converted to logical CSS properties (`margin-inline-*`, `padding-inline-start`, `border-inline-start`, `text-align:start/end`, `inset-inline-*`) — except the floating AI/support circles (`.fab`/`.fabtip`), which rely on the device's physical `env(safe-area-inset-right/bottom)` and so are mirrored with an explicit `[dir=\"rtl\"]` override instead.",
+    "The back/next arrows drawn directly as ←/→ characters in button text (not CSS icons) are now mirrored through new `dirBackArrow()`/`dirFwdArrow()` helpers — in Hebrew, “back” shows as → and “next” as ←. Along the way, two similar small bugs turned up and were fixed: the “Parent dashboard →” button on the profile picker and the grade grid on the new-child-profile screen (`pick.mode==='newgrade'`) were drawing their labels through their own ru/en map, bypassing `TL()`/`gradeLabel()` — in Hebrew it fell back to Russian; both now use `dirFwdArrow()` and `gradeLabel()` respectively.",
+    "The Golos Text font has no Hebrew glyphs, so for Hebrew (`[dir=\"rtl\"] body`) an additional font, Rubik (Google Fonts), is loaded — it covers both Hebrew and Latin.",
+    "While thoroughly re-checking language switching (per Dmitriy's “check everything” request from version 2.82.1), 4 strings on the child-profile picker/creation screen turned up that weren't wrapped in `TL()` at all and so weren't translated even into English: “Incorrect PIN. Try again.”, “The PINs don't match. Start over.”, “Enter a name.”, “That name is already taken — pick another one.”",
+    "The site footer (`paintFooter()`) and date formatting (`ruDate()`, the family join-request list) — separate ru/en branches bypassing `TL()` — also got a Hebrew branch added (including the `he-IL` locale for date formatting).",
+    "Verified: node --check (the server wasn't changed this version, but re-checked anyway; the client's extracted inline script); jsdom — `dir=\"rtl\"`/`lang=\"he\"` are set right at load, the RU→EN→HE→RU cycle, translation through `HE_DICT` and all the related small dictionaries, falling back to Russian for strings not yet translated, arrow mirroring; Playwright screenshots of the profile picker, the new-child-profile screen (name/grade), and the footer in Hebrew — the layout holds up, and the grade labels and arrows are correct."
+   ]
+  },
   {
    "v": "2.82.1",
    "date": "2026-12-02",
@@ -27944,11 +27987,11 @@ function viewWelcome(){
   if(ONB.mode==='parent'){
     return onbBox(onbStrip()+'<h1>'+TL('Создать семью','Create a family')+'</h1><p class="goal" style="margin-inline:auto">'+TL('Вы создаёте семью как родитель. Потом добавите детей сами или подтвердите их запросы в кабинете родителя.','You’re creating a family as a parent. Afterward you can add children yourself or approve their requests in the parent dashboard.')+'</p>'
       +termsBlock()+'<div style="max-width:560px;margin:10px auto 0">'+termsChecks()+'</div>'+onbErr()
-      +'<div class="cta" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-onb-mode="choose">← '+TL('Назад','Back')+'</button><button class="btn primary" data-onb-parent-submit'+(ONB.busy?' disabled':'')+'>'+TL('Принять условия и создать семью','Accept terms and create family')+'</button></div>');
+      +'<div class="cta" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-onb-mode="choose">'+dirBackArrow()+' '+TL('Назад','Back')+'</button><button class="btn primary" data-onb-parent-submit'+(ONB.busy?' disabled':'')+'>'+TL('Принять условия и создать семью','Accept terms and create family')+'</button></div>');
   }
   if(ONB.mode==='kid'){
     return onbBox(onbStrip()+'<h1>'+TL('Присоединиться к семье','Join a family')+'</h1><p class="goal" style="margin-inline:auto">'+TL('Напиши почту родителя — он получит запрос и подтвердит его в своём кабинете. Пока родитель не подтвердит, заниматься нельзя.','Enter a parent’s email — they’ll get a request and approve it in their dashboard. You can’t study until the parent approves it.')+'</p>'
-      +'<div style="text-align:left;max-width:380px;margin:0 auto">'
+      +'<div style="text-align:start;max-width:380px;margin:0 auto">'
       +'<div class="field"><label>'+TL('Почта родителя','Parent’s email')+'</label><input type="email" data-onb-field="parentEmail" value="'+esc(ONB.parentEmail)+'" placeholder="mama@gmail.com" autocomplete="off"></div>'
       +'<div class="field"><label>'+TL('Как тебя зовут','Your name')+'</label><input data-onb-field="name" maxlength="20" value="'+esc(ONB.name)+'" placeholder="'+TL('Например, Саша','E.g. Alex')+'"></div>'
       +'<div class="field" style="max-width:none"><label>'+TL('Класс','Grade')+'</label><div class="cta" style="flex-wrap:wrap;margin:0">'+[2,3,4,5,6,7,8,9].map(function(g){return '<button class="btn small'+(ONB.grade===g?' primary':'')+'" data-onb-grade="'+g+'">'+g+'</button>'}).join('')+'</div></div>'
@@ -27956,7 +27999,7 @@ function viewWelcome(){
       +'<div class="field"><label>'+TL('Повтори PIN','Repeat the PIN')+'</label><input type="password" inputmode="numeric" maxlength="4" data-onb-field="pin2" value="'+esc(ONB.pin2)+'" autocomplete="new-password"></div>'
       +'<label class="checkrow"><input type="checkbox" data-onb-field="acc"'+(ONB.acc?' checked':'')+'><span>'+TL('Я прочитал(а)','I have read')+' <a href="/legal/terms.html" target="_blank" rel="noopener">'+TL('правила сайта','the site rules')+'</a>'+TL(': занимаюсь сам, не копирую и не пересылаю задания, решения и книги другим людям.',': I study on my own and won’t copy or forward assignments, solutions, or books to other people.')+'</span></label>'
       +'</div>'+onbErr()
-      +'<div class="cta" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-onb-mode="choose">← '+TL('Назад','Back')+'</button><button class="btn primary" data-onb-kid-submit'+(ONB.busy?' disabled':'')+'>'+TL('Отправить запрос родителю','Send request to parent')+'</button></div>');
+      +'<div class="cta" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-onb-mode="choose">'+dirBackArrow()+' '+TL('Назад','Back')+'</button><button class="btn primary" data-onb-kid-submit'+(ONB.busy?' disabled':'')+'>'+TL('Отправить запрос родителю','Send request to parent')+'</button></div>');
   }
   if(jr && jr.status==='pending'){
     return onbBox(onbStrip()+'<h1>'+TL('Запрос отправлен','Request sent')+'</h1><p class="goal" style="margin-inline:auto">'+TL('Мы попросили','We’ve asked')+' <b>'+esc(jr.parentEmail)+'</b> '+TL('добавить в семью','to add to the family')+': <b>'+esc(jr.name)+'</b>, '+esc(jr.grade)+' '+TL('класс','grade')+'. '+TL('Как только родитель подтвердит запрос в кабинете родителя, эта страница сама откроет семью.','As soon as the parent approves the request in their dashboard, this page will open the family automatically.')+'</p>'
@@ -28037,7 +28080,7 @@ function joinSection(){
   loadJoinPending();
   if(!JOIN.items.length) return '';
   return '<div class="sheet"><h2>'+TL('Запросы на вступление в семью','Requests to join the family')+'</h2><p class="goal">'+TL('Эти ученики вошли со своей почтой и просят добавить их в вашу семью. Принимайте только тех, кого знаете: после этого ребёнок увидит страницу семьи и войдёт в свой профиль по PIN, который придумал сам (PIN будет виден в списке детей).','These students signed in with their own email and are asking to join your family. Only approve those you know: once approved, the child will see the family page and sign in to their profile with the PIN they chose (the PIN will be visible in the children list).')+'</p>'
-    +JOIN.items.map(function(r){ return '<div class="joinreq"><b>'+esc(r.name)+'</b><span>'+esc(r.grade)+' '+TL('класс','grade')+'</span><span class="legend" style="margin:0">'+esc(r.email)+' · '+new Date(r.createdAt).toLocaleDateString(getLang()==='en'?'en-US':'ru-RU')+'</span><span style="flex:1"></span>'
+    +JOIN.items.map(function(r){ return '<div class="joinreq"><b>'+esc(r.name)+'</b><span>'+esc(r.grade)+' '+TL('класс','grade')+'</span><span class="legend" style="margin:0">'+esc(r.email)+' · '+ruDate(r.createdAt)+'</span><span style="flex:1"></span>'
       +'<button class="btn small primary" data-join-decide="'+r.id+'" data-approve="1">'+TL('Принять в семью','Add to family')+'</button><button class="btn small ghost" data-join-decide="'+r.id+'" data-approve="0">'+TL('Отклонить','Decline')+'</button></div>'; }).join('')
     +'</div>';
 }
@@ -28074,14 +28117,526 @@ function themeLabel(){var t=getTheme(); return t==='light'?'Светлая те�
    TL(ru,en) — точечный перевод строки прямо в месте использования, без отдельного словаря: так проще
    видеть оба варианта рядом и постепенно переводить остальной интерфейс, не трогая архитектуру.
    Контент тем (объяснения/примеры/шаги/тесты) пока не переведён — переводится по классам в следующих версиях;
-   при LANG='en' он по-прежнему показывается на русском. */
+   при LANG='en' он по-прежнему показывается на русском.
+
+   в. 2.83.0 — добавлен иврит (RTL), по прямой просьбе пользователя («добавим язык иврит»), начиная
+   с инфраструктуры и каркаса (меню/посадочная/кабинет/модалки — решение пользователя). Иврит сделан
+   НЕ третьим аргументом TL(ru,en,he) — это потребовало бы вручную править все ~1685 вызовов TL() по
+   всему файлу. Вместо этого TL() при lang==='he' ищет русский текст (первый аргумент — он и есть
+   естественный уникальный ключ) в словаре HE_DICT; нет перевода — тихо показываем русский (не
+   английский: аудитория иврита у этого сайта — те же русскоязычные семьи, которым русский ближе
+   английского), ничего не ломается, достроить словарь можно в любой следующей версии без правок
+   остального кода. Для мест, которые и раньше были в обход TL() (var EN=getLang()==='en' —
+   ~700 блоков внутри иллюстраций тем и карточек-шпаргалок), иврит сознательно НЕ делается в этой
+   версии — это контент, пользователь попросил начать с каркаса, контент темами последует позже. */
+/* в. 2.83.0 — словарь переводов на иврит для TL(ru,en): ключ — русская строка (как она передаётся
+   первым аргументом в TL() по всему файлу), значение — её перевод на иврит. При lang==='he' TL()
+   сначала ищет здесь, и если не находит — возвращает русский текст как есть (не английский: решение
+   Дмитрия — аудитория иврита у этого сайта такая же русскоязычная, как основная, так что русский
+   fallback ближе и понятнее, чем английский). Покрывает ровно тот же каркас интерфейса (меню,
+   лендинг, кабинет родителя, все модалки — вопрос ИИ-помощнику/поддержка/PIN), который уже переведён
+   на английский через TL(), плюс несколько вспомогательных словарей (KIND_LABEL, SUP_ERR_TL/AI_ERR_TL,
+   PLANS, BOOKS, MAT_KIND_LABEL, GRADE_LABEL/GRADE_SUB), которые тоже резолвятся через TL(). Контент
+   тем и шпаргалок (var EN=getLang()==='en' — отдельный, более старый приём, ~700 блоков) сознательно
+   остаётся на русском в этой версии — по решению Дмитрия, это следующий, более крупный этап. */
+var HE_DICT = {
+  "Анимированная схема": "תרשים מונפש",
+  "Анимация идёт": "האנימציה פועלת",
+  "Показать ещё раз": "להציג שוב",
+  "Спросить ИИ-помощника": "לשאול את עוזר הבינה המלאכותית",
+  "Вопрос по школьной математике — ИИ-помощник": "שאלה במתמטיקה בית-ספרית — עוזר הבינה המלאכותית",
+  "Написать в поддержку": "לפנות לתמיכה",
+  "Вопрос или предложение — в поддержку": "שאלה או הצעה — לתמיכה",
+  "Спасибо!": "תודה!",
+  "Закрыть": "לסגור",
+  "Откроем почту": "נפתח את תוכנת הדוא״ל",
+  "Отправить сообщение прямо отсюда сейчас нельзя. Нажми на кнопку — откроется почтовая программа с готовым письмом на адрес": "אי אפשר לשלוח הודעה ישירות מכאן כרגע. יש ללחוץ על הכפתור — תיפתח תוכנת הדוא״ל עם מכתב מוכן לכתובת",
+  "Открыть письмо": "לפתוח את המכתב",
+  "Забыли PIN или пароль?": "שכחתם PIN או סיסמה?",
+  "Запрос могут отправить только родители, вошедшие через Gmail. Поддержка пришлёт PIN-коды детей и пароль кабинета родителя на вашу почту": "רק הורים שהתחברו דרך Gmail יכולים לשלוח בקשה כזו. התמיכה תשלח את קודי ה-PIN של הילדים ואת סיסמת אזור ההורים לדוא״ל שלכם",
+  "Вопрос, идея или ошибка — всё приходит администратору на почту.": "שאלה, רעיון או תקלה — הכול מגיע למנהל בדוא״ל.",
+  "Комментарий (по желанию)": "הערה (לא חובה)",
+  "Что хочешь написать?": "מה בא לך לכתוב?",
+  "Например: забыли PIN Саши": "לדוגמה: שכחנו את ה-PIN של שרה",
+  "Напиши как есть, можно коротко": "כתבו כמו שזה, אפשר בקצרה",
+  "Твоя почта, чтобы мы могли ответить (по желанию)": "הדוא״ל שלך, כדי שנוכל לענות (לא חובה)",
+  "Отправляю…": "שולח…",
+  "Отправить": "לשלוח",
+  "Отмена": "ביטול",
+  "Напиши хотя бы пару слов.": "כתבו לפחות כמה מילים.",
+  "PIN-коды отправлены на вашу почту.": "קודי ה-PIN נשלחו לדוא״ל שלכם.",
+  "Запрос отправлен. Поддержка пришлёт PIN-коды на вашу почту.": "הבקשה נשלחה. התמיכה תשלח את קודי ה-PIN לדוא״ל שלכם.",
+  "Сообщение отправлено. Мы прочитаем его и ответим, если нужно.": "ההודעה נשלחה. נקרא אותה ונענה אם צריך.",
+  "Сейчас запрос отправить не получилось. Попробуйте чуть позже.": "לא הצלחנו לשלוח את הבקשה כרגע. נסו שוב מאוחר יותר.",
+  "Забыли PIN или пароль? Запросить у поддержки": "שכחתם PIN או סיסמה? לבקש מהתמיכה",
+  "Клетчик: показать полное объяснение": "סלי: להציג את ההסבר המלא",
+  "Показать полное объяснение этой темы": "להציג את ההסבר המלא של הנושא הזה",
+  "Клетчик объясняет подробно": "סלי מסביר בפירוט",
+  "Понятно, закрыть": "הבנתי, לסגור",
+  "Спроси что угодно про школьную математику — объясню, подскажу, помогу разобраться с задачей.": "שאלו כל דבר על מתמטיקה בית-ספרית — אסביר, אתן רמז ואעזור להבין את התרגיל.",
+  "печатает…": "מקליד…",
+  "Напиши вопрос…": "כתבו שאלה…",
+  "Спроси про математику": "לשאול על מתמטיקה",
+  "Тема": "נושא",
+  "Только про школьную математику": "רק על מתמטיקה בית-ספרית",
+  "ИИ-помощник отвечает только на вопросы по школьной математике 2–9 класса — объясняет, подсказывает и помогает разобраться с задачей, не решая её за тебя.": "עוזר הבינה המלאכותית עונה רק על שאלות במתמטיקה בית-ספרית לכיתות ב׳–ט׳ — הוא מסביר, נותן רמזים ועוזר להבין את התרגיל, בלי לפתור אותו במקומכם.",
+  "Не получилось отправить — попробуй ещё раз.": "לא הצלחנו לשלוח — נסו שוב.",
+  "Не получилось отправить — проверь соединение.": "לא הצלחנו לשלוח — בדקו את החיבור.",
+  "Тетрадь открыта — начнём": "המחברת פתוחה — בואו נתחיל",
+  "Математика в клетку": "מתמטיקה במשבצות",
+  "Спокойные занятия по математике для 2–9 классов: находим пробелы, объясняем со схемами, тренируем на задачах с подсказками и проверяем тестами. Для русскоязычных семей по всему миру.": "לימודי מתמטיקה רגועים לכיתות ב׳–ט׳: מאתרים פערים, מסבירים בעזרת תרשימים, מתרגלים בתרגילים עם רמזים ובודקים במבחנים. למשפחות דוברות רוסית בכל העולם.",
+  "Попробовать бесплатно": "לנסות בחינם",
+  "У меня уже есть семья — войти": "כבר יש לי משפחה — להתחבר",
+  "Тарифы": "מסלולים",
+  "Несколько тем и заданий доступны сразу бесплатно, без оплаты.": "כמה נושאים ותרגילים זמינים מיד בחינם, ללא תשלום.",
+  "класс": "כיתה",
+  "Спокойные занятия по математике для 2–9 классов: находим пробелы, объясняем со схемами, тренируем на задачах с подсказками и проверяем тестами.": "לימודי מתמטיקה רגועים לכיתות ב׳–ט׳: מאתרים פערים, מסבירים בעזרת תרשימים, מתרגלים בתרגילים עם רמזים ובודקים במבחנים.",
+  "Не получилось войти.": "ההתחברות נכשלה.",
+  "Войти через Gmail": "להתחבר עם Gmail",
+  "Войти через Яндекс": "להתחבר עם Yandex",
+  "Войти через Yahoo": "להתחבר עם Yahoo",
+  "Родитель входит со своей почты, принимает условия и создаёт семью. Ученик входит со своей почтой и отправляет родителю запрос — после подтверждения выбирает свой значок и вводит PIN.": "הורה מתחבר עם הדוא״ל שלו, מאשר את התנאים ויוצר משפחה. תלמיד מתחבר עם הדוא״ל שלו ושולח בקשה להורה — לאחר האישור הוא בוחר סמל ומזין PIN.",
+  "Семья": "משפחה",
+  "(вход ребёнка)": "(כניסת ילד)",
+  "Выйти": "להתנתק",
+  "Вы вошли как": "מחוברים בתור",
+  "Пользовательское соглашение": "תנאי השימוש",
+  "Политику конфиденциальности": "מדיניות הפרטיות",
+  "и": "וגם",
+  "условия об авторских правах": "תנאי זכויות היוצרים",
+  "Коротко о главном": "בקצרה על העיקר",
+  "Все материалы сайта — объяснения, задачи, решения, схемы, книги в PDF, дизайн и программный код — охраняются авторским правом. Правообладатель — Дмитрий Федотов.": "כל חומרי האתר — הסברים, תרגילים, פתרונות, תרשימים, ספרי PDF, עיצוב וקוד תוכנה — מוגנים בזכויות יוצרים. בעל הזכויות הוא דמיטרי פדוטוב.",
+  "Материалы можно использовать только для личных занятий детей вашей семьи. Нельзя копировать, пересылать, публиковать, продавать, выкладывать в соцсети и чаты или использовать для обучения нейросетей.": "ניתן להשתמש בחומרים רק ללימודים האישיים של ילדי המשפחה שלכם. אסור להעתיק, להעביר הלאה, לפרסם, למכור, להעלות לרשתות חברתיות וצ'אטים או להשתמש בהם לאימון רשתות נוירונים.",
+  "Не передавайте другим людям доступ к семье, PIN-коды, книги и данные из проекта.": "אין להעביר לאנשים אחרים גישה למשפחה, קודי PIN, ספרים ונתונים מהפרויקט.",
+  "Сайт — вспомогательное учебное средство. Он не заменяет школу и учителя и не гарантирует оценок или результатов; ответственность за обучение ребёнка несут родители.": "האתר הוא כלי לימוד מסייע. הוא אינו מחליף את בית הספר והמורה ואינו מבטיח ציונים או תוצאות; האחריות על חינוך הילד חלה על ההורים.",
+  "Вы — родитель или законный представитель ребёнка, даёте согласие на его занятия и на обработку его данных и отвечаете за его действия на сайте.": "אתם ההורה או האפוטרופוס החוקי של הילד, נותנים הסכמה ללימודיו ולעיבוד נתוניו ואחראים לפעולותיו באתר.",
+  "Мы храним почту, имена, классы, PIN-коды и прогресс только для работы сайта. Данные не продаются и не передаются третьим лицам для рекламы.": "אנו שומרים כתובות דוא״ל, שמות, כיתות, קודי PIN והתקדמות רק לצורך תפעול האתר. הנתונים אינם נמכרים ואינם מועברים לצד שלישי לצורכי פרסום.",
+  "При нарушении условий доступ семьи может быть отключён; правообладатель вправе защищать свои права по законодательству Грузии.": "בעת הפרת התנאים ניתן לנתק את גישת המשפחה; בעל הזכויות רשאי להגן על זכויותיו לפי חוקי גאורגיה.",
+  "Полный текст": "הטקסט המלא",
+  "Я родитель или законный представитель ребёнка (детей), которые будут заниматься на сайте.": "אני ההורה או האפוטרופוס החוקי של הילד (הילדים) שילמדו באתר.",
+  "Я прочитал(а) и принимаю": "קראתי ואישרתי",
+  "Обязуюсь не копировать и не распространять материалы и данные проекта.": "התחייבתי שלא להעתיק ולא להפיץ את חומרי הפרויקט ונתוניו.",
+  "Нужно согласие родителя": "דרושה הסכמת הורה",
+  "Обновились условия использования сайта. Попроси родителя войти на сайт со своей почты и принять их — после этого ты сможешь продолжить занятия.": "תנאי השימוש באתר התעדכנו. בקשו מהורה להתחבר לאתר עם הדוא״ל שלו ולאשר אותם — לאחר מכן תוכלו להמשיך ללמוד.",
+  "Проверить ещё раз": "לבדוק שוב",
+  "Условия использования": "תנאי שימוש",
+  "Чтобы продолжить, примите условия использования сайта. Это нужно сделать один раз — и снова, если условия изменятся.": "כדי להמשיך, יש לאשר את תנאי השימוש באתר. זו פעולה חד-פעמית — וצריך לחזור עליה רק אם התנאים ישתנו.",
+  "Принять условия": "לאשר את התנאים",
+  "Создать семью": "ליצור משפחה",
+  "Вы создаёте семью как родитель. Потом добавите детей сами или подтвердите их запросы в кабинете родителя.": "אתם יוצרים משפחה כהורה. אחר כך תוכלו להוסיף ילדים בעצמכם או לאשר את בקשותיהם באזור ההורים.",
+  "Назад": "חזרה",
+  "Принять условия и создать семью": "לאשר את התנאים וליצור משפחה",
+  "Присоединиться к семье": "להצטרף למשפחה",
+  "Напиши почту родителя — он получит запрос и подтвердит его в своём кабинете. Пока родитель не подтвердит, заниматься нельзя.": "כתבו את הדוא״ל של ההורה — הוא יקבל בקשה ויאשר אותה באזור שלו. עד שההורה לא יאשר, אי אפשר ללמוד.",
+  "Почта родителя": "דוא״ל ההורה",
+  "Как тебя зовут": "מה השם שלך",
+  "Например, Саша": "לדוגמה, נועה",
+  "Класс": "כיתה",
+  "Придумай PIN из 4 цифр": "בחרו PIN בן 4 ספרות",
+  "Повтори PIN": "חזרה על ה-PIN",
+  "Я прочитал(а)": "קראתי",
+  "правила сайта": "את כללי האתר",
+  ": занимаюсь сам, не копирую и не пересылаю задания, решения и книги другим людям.": ": אני לומד/ת לבד, לא מעתיק/ה ולא מעביר/ה הלאה תרגילים, פתרונות וספרים לאנשים אחרים.",
+  "Отправить запрос родителю": "לשלוח בקשה להורה",
+  "Запрос отправлен": "הבקשה נשלחה",
+  "Мы попросили": "ביקשנו מ",
+  "добавить в семью": "להוסיף למשפחה את",
+  "Как только родитель подтвердит запрос в кабинете родителя, эта страница сама откроет семью.": "ברגע שההורה יאשר את הבקשה באזור ההורים, הדף הזה יפתח את המשפחה באופן אוטומטי.",
+  "Проверяем каждые 15 секунд.": "בודקים כל 15 שניות.",
+  "Проверить сейчас": "לבדוק עכשיו",
+  "Изменить запрос": "לשנות את הבקשה",
+  "Добро пожаловать!": "ברוכים הבאים!",
+  "Эта почта ещё не связана с семьёй. Кто вы?": "הדוא״ל הזה עדיין לא משויך למשפחה. מי אתם?",
+  "Родитель отклонил запрос. Можно отправить новый — проверь почту родителя.": "ההורה דחה את הבקשה. אפשר לשלוח בקשה חדשה — בדקו את הדוא״ל של ההורה.",
+  "Я родитель": "אני הורה",
+  "Создать семью, добавить детей и видеть их прогресс. Нужно принять условия использования.": "ליצור משפחה, להוסיף ילדים ולראות את ההתקדמות שלהם. יש לאשר את תנאי השימוש.",
+  "Я ученик": "אני תלמיד",
+  "Присоединиться к семье: родитель получит запрос и подтвердит его.": "להצטרף למשפחה: ההורה יקבל בקשה ויאשר אותה.",
+  "Сервер не ответил": "השרת לא הגיב",
+  "Нет связи с сервером": "אין חיבור לשרת",
+  "Отметьте оба пункта, чтобы продолжить.": "סמנו את שני הסעיפים כדי להמשיך.",
+  "Не получилось": "לא הצליח",
+  "Проверь почту родителя.": "בדקו את הדוא״ל של ההורה.",
+  "Это твоя почта — нужна почта родителя.": "זה הדוא״ל שלך — צריך את הדוא״ל של ההורה.",
+  "Напиши своё имя.": "כתבו את השם שלכם.",
+  "Выбери класс.": "בחרו כיתה.",
+  "PIN — ровно 4 цифры.": "ה-PIN חייב להיות בדיוק 4 ספרות.",
+  "PIN не совпадает — повтори его ещё раз.": "ה-PIN לא תואם — נסו להזין אותו שוב.",
+  "Отметь, что прочитал(а) правила.": "סמנו שקראתם את הכללים.",
+  "Запрос на вступление в семью": "בקשה להצטרפות למשפחה",
+  "Подтвердить или отклонить можно в кабинете родителя.": "ניתן לאשר או לדחות באזור ההורים.",
+  "Кабинет родителя": "אזור ההורים",
+  "Запросы на вступление в семью": "בקשות להצטרפות למשפחה",
+  "Эти ученики вошли со своей почтой и просят добавить их в вашу семью. Принимайте только тех, кого знаете: после этого ребёнок увидит страницу семьи и войдёт в свой профиль по PIN, который придумал сам (PIN будет виден в списке детей).": "התלמידים האלה התחברו עם הדוא״ל שלהם ומבקשים להצטרף למשפחה שלכם. אשרו רק מי שאתם מכירים: לאחר מכן הילד יראה את דף המשפחה ויוכל להיכנס לפרופיל שלו באמצעות ה-PIN שבחר בעצמו (ה-PIN יופיע ברשימת הילדים).",
+  "Принять в семью": "לאשר הצטרפות למשפחה",
+  "Отклонить": "לדחות",
+  "Принять": "לאשר",
+  "в вашу семью?": "למשפחה שלכם?",
+  "Отклонить запрос": "לדחות את הבקשה מ",
+  "Карта": "מפה",
+  "Что подкрепить": "מה לחזק",
+  "Входная диагностика": "אבחון כניסה",
+  "из": "מתוך",
+  "Диагностика ещё не пройдена.": "האבחון עדיין לא נערך.",
+  "Сюда попадают темы с ошибками в диагностике и темы, где тест пока не сдан. Пометка «укрепить» на карте исчезнет, когда сдашь тест по теме.": "לכאן מגיעים נושאים עם טעויות באבחון ונושאים שעדיין לא עברו בהם מבחן. הסימון „לחזק” במפה ייעלם לאחר שתעברו את המבחן בנושא.",
+  "Пройти диагностику": "לבצע אבחון",
+  "К карте": "חזרה למפה",
+  "готовится": "בהכנה",
+  "повторить": "לחזור",
+  "освоено": "נלמד",
+  "тест": "מבחן",
+  "задач": "תרגילים",
+  "не начато": "לא התחיל",
+  "Уровень мастерства": "רמת שליטה",
+  "на уровне «уверенно»": "ברמת „בטוח”",
+  "Цветущий сад знаний": "גן ידע פורח",
+  "Крепкое дерево": "עץ איתן",
+  "Растёт стебель": "גבעול צומח",
+  "Первый росток": "הנבט הראשון",
+  "Семечко посажено": "הזרע נשתל",
+  "начни с практики и теста — росток появится после первой темы «уверенно»": "התחילו בתרגול ובמבחן — הנבט יופיע אחרי הנושא הראשון ברמת „בטוח”",
+  "Значки и оформление": "תגים ועיצוב",
+  "Твой прогресс": "ההתקדמות שלך",
+  "Здесь — только про тебя: сравниваем нынешние успехи с твоими же прошлыми, а не с другими ребятами.": "כאן מדובר רק עליך: משווים את ההישגים הנוכחיים להישגים הקודמים שלך, לא לילדים אחרים.",
+  "Значки": "תגים",
+  "Открываются за успехи в занятиях — задачи, тесты, серии дней, мини-игры. Значок нельзя потерять.": "נפתחים בזכות הישגים בלימודים — תרגילים, מבחנים, רצפי ימים, מיני-משחקים. אי אפשר לאבד תג.",
+  "Оформление": "עיצוב",
+  "Разблокируется серией дней подряд с занятиями (личный рекорд серии сейчас —": "נפתח בעזרת רצף ימי לימוד רצופים (השיא האישי כרגע —",
+  "выбрано": "נבחר",
+  "серия": "רצף",
+  "дней": "ימים",
+  "Аватар": "אווטאר",
+  "Часть аватаров открывается вместе со значками выше.": "חלק מהאווטארים נפתחים יחד עם התגים שלמעלה.",
+  "Выбрать аватар": "לבחור אווטאר",
+  "Аватар пока заблокирован": "האווטאר עדיין נעול",
+  "Уровень мастерства по каждой теме": "רמת השליטה בכל נושא",
+  "виден прямо на карте — рядом с каждой темой.": "נראית ישירות על המפה — ליד כל נושא.",
+  "Шпаргалки": "דפי עזר",
+  "Короткие памятки по формулам и правилам — если забыл(а) термин или формулу, загляни сюда вместо того, чтобы искать в объяснении темы заново.": "תזכורות קצרות לנוסחאות וכללים — אם שכחתם מונח או נוסחה, אפשר להציץ כאן במקום לחפש שוב בהסבר הנושא.",
+  "Справочник": "מדריך עזר",
+  "Общие таблицы и памятки — не привязаны к одной теме, пригодятся в любом классе.": "טבלאות ותזכורות כלליות — לא קשורות לנושא אחד, יעזרו בכל כיתה.",
+  "для всех классов, 2–9": "לכל הכיתות, ב׳–ט׳",
+  "Сложность": "רמת קושי",
+  "Показать подсказку": "להציג רמז",
+  "Показать решение и ответ": "להציג פתרון ותשובה",
+  "Олимпиадный трек": "מסלול אולימפיאדה",
+  "Задачи на сообразительность — не из программы класса и не влияют на прогресс по темам. Сюда можно заглянуть в любой момент, когда хочется подумать над чем-то необычным.": "תרגילי חשיבה — לא חלק מתוכנית הלימודים ולא משפיעים על ההתקדמות בנושאים. אפשר להציץ כאן בכל רגע שבא לכם לחשוב על משהו לא שגרתי.",
+  "Математика": "מתמטיקה",
+  "в клетку": "במשבצות",
+  "Тема оформления": "ערכת עיצוב",
+  "Диагностика": "אבחון",
+  "Олимпиада": "אולימפיאדה",
+  "Родителю": "להורה",
+  "сохраняется": "נשמר",
+  "не сохранено онлайн": "לא נשמר אונליין",
+  "только в этом браузере": "רק בדפדפן הזה",
+  "Сменить профиль": "להחליף פרופיל",
+  "сменить": "להחליף",
+  "Освоено": "נלמד",
+  "Пройти входную диагностику": "לבצע אבחון כניסה",
+  "15 минут — и мы узнаем, с чего начинать": "15 דקות — ונדע מאיפה להתחיל",
+  "Продолжить": "להמשיך",
+  "по диагностике здесь есть пробел": "לפי האבחון יש כאן פער",
+  "Следующая тема": "הנושא הבא",
+  "идём по порядку": "ממשיכים בסדר",
+  "Все готовые темы освоены": "כל הנושאים הזמינים נלמדו",
+  "скоро добавим новые": "נוספים חדשים בקרוב",
+  "Введи PIN,": "הזינו PIN,",
+  "Забыл PIN? Скажи родителю: он может запросить PIN у поддержки.": "שכחת PIN? ספרו להורה: הוא יכול לבקש את ה-PIN מהתמיכה.",
+  "Новый профиль": "פרופיל חדש",
+  "Как зовут ребёнка?": "מה השם של הילד?",
+  "Имя": "שם",
+  "Дальше": "הבא",
+  "В каком классе учится": "מה הכיתה של",
+  "?": "?",
+  "По классу мы подберём программу. Начиная с 4 класса, ещё и входная диагностика: она проверит знания за два предыдущих года (например, для 7 класса — за 5 и 6).": "לפי הכיתה נתאים את התוכנית. החל מכיתה ד׳, יתווסף גם אבחון כניסה: הוא בודק ידע משתי השנים הקודמות (למשל, עבור כיתה ז׳ — כיתות ה׳ ו-ו׳).",
+  "Повтори PIN ещё раз": "חזרה נוספת על ה-PIN",
+  "Наша семья": "המשפחה שלנו",
+  "Кто занимается?": "מי לומד?",
+  "Нажми на свой значок и введи PIN.": "לחצו על הסמל שלכם והזינו PIN.",
+  "Выбери свой профиль или создай новый.": "בחרו את הפרופיל שלכם או צרו פרופיל חדש.",
+  "Добавить": "להוסיף",
+  "новый профиль": "פרופיל חדש",
+  "книга": "ספר",
+  "Полный": "מלא",
+  "Базовый": "בסיסי",
+  "Цена скоро": "המחיר יפורסם בקרוב",
+  "Оплата ещё не настроена — попробуйте позже.": "התשלום עדיין לא מוגדר — נסו שוב מאוחר יותר.",
+  "Не получилось открыть окно оплаты.": "לא הצלחנו לפתוח את חלון התשלום.",
+  "Не получилось начать оплату.": "לא הצלחנו להתחיל את התשלום.",
+  "текущий тариф": "המסלול הנוכחי",
+  "тариф пока недоступен": "המסלול עדיין לא זמין",
+  "Открываем оплату…": "פותחים את התשלום…",
+  "Купить": "לרכוש",
+  "Тариф и оплата": "מסלול ותשלום",
+  "Текущий тариф:": "המסלול הנוכחי:",
+  "действует до": "בתוקף עד",
+  "Несколько тем и заданий доступны бесплатно. Полный доступ — по одному из тарифов ниже.": "כמה נושאים ותרגילים זמינים בחינם. גישה מלאה — באחד מהמסלולים שלמטה.",
+  "Загрузка тарифов…": "טוען מסלולים…",
+  "Оплата пока не настроена — зайдите позже.": "התשלום עדיין לא מוגדר — חזרו מאוחר יותר.",
+  "Обложка": "כריכה",
+  "Скачать": "להוריד",
+  "Материалы для скачивания": "חומרים להורדה",
+  "Материалы": "חומרים",
+  "Печатное дополнение к сайту — можно скачать и распечатать.": "תוסף מודפס לאתר — אפשר להוריד ולהדפיס.",
+  "Клетчик": "סלי",
+  "Привет! Это карта ": "היי! זאת מפת ",
+  " — иди по темам в любом порядке, я провожу. Там, где значок «✏️ по шагам», объяснение разбито на кусочки с картинками.": " — אפשר לעבור על הנושאים בכל סדר, אני אלווה אתכם. איפה שמופיע הסמל „✏️ שלב אחרי שלב”, ההסבר מחולק לחלקים קטנים עם תמונות.",
+  "Раздел пока готовится": "האזור עדיין בהכנה",
+  "По итогам диагностики или теста эту тему стоит подкрепить": "לפי תוצאות האבחון או המבחן, כדאי לחזק את הנושא הזה",
+  "укрепить": "לחזק",
+  "новинка": "חדש",
+  "Есть шпаргалка по этой теме": "יש דף עזר לנושא הזה",
+  "шпаргалка": "דף עזר",
+  "Объяснение этой темы можно пройти по шагам": "אפשר לעבור על ההסבר של הנושא הזה שלב אחרי שלב",
+  "по шагам": "שלב אחרי שלב",
+  "старт": "התחלה",
+  "раздел готовится": "האזור בהכנה",
+  "Свернуть карту": "לכווץ את המפה",
+  "по итогам диагностики и тестов": "לפי תוצאות האבחון והמבחנים",
+  "Подробный отчёт": "דוח מפורט",
+  "Сдашь тест по теме — пометка «укрепить» исчезнет.": "אחרי שתעברו את המבחן בנושא, הסימון „לחזק” ייעלם.",
+  "Серия": "רצף",
+  "подряд с занятиями (личный рекорд —": "ימי לימוד רצופים (השיא האישי —",
+  "Сравниваем только с тобой же вчерашним, не с другими ребятами.": "משווים רק אל מול עצמכם מאתמול, לא מול ילדים אחרים.",
+  "Как заниматься": "איך ללמוד",
+  "30–40 минут в день, в каждой теме одно и то же: объяснение со схемами, разобранные примеры, не меньше двадцати задач с подсказками, опыт из жизни и тест.": "30–40 דקות ביום, באותו מבנה בכל נושא: הסבר עם תרשימים, דוגמאות פתורות, לפחות עשרים תרגילים עם רמזים, ניסוי מהחיים ומבחן.",
+  "1. Прочитай": "1. לקרוא",
+  "Вкладка «Объяснение» со схемами и примерами. Повтори примеры своей рукой.": "הלשונית „הסבר” עם תרשימים ודוגמאות. לחזור על הדוגמאות בכתב יד.",
+  "2. Решай": "2. לפתור",
+  "Не меньше двадцати задач. Подсказка есть, но сначала попробуй сам.": "לפחות עשרים תרגילים. יש רמז, אבל כדאי לנסות קודם לבד.",
+  "3. Примени": "3. ליישם",
+  "Один опыт из вкладки «Опыт» — так тема запоминается надолго.": "ניסוי אחד מהלשונית „ניסוי” — כך הנושא נשאר בזיכרון לאורך זמן.",
+  "4. Проверься": "4. לבדוק את עצמך",
+  "Тест без подсказок. Ответ проверяет сайт сразу, а решение увидит родитель.": "מבחן ללא רמזים. האתר בודק את התשובה מיד, וההורה יראה את הפתרון הכתוב.",
+  "Это только подсказка — ниже на карте можно": "זו רק המלצה — למטה על המפה אפשר",
+  "выбрать любую тему самому": "לבחור כל נושא באופן עצמאי",
+  ", в своём порядке.": ", בסדר שנוח לכם.",
+  "Задачи на сообразительность, логику и нестандартные приёмы — отдельно от программы класса, доступны в любой момент, без привязки к прогрессу по темам.": "תרגילים על תושייה, היגיון ושיטות לא שגרתיות — בנפרד מתוכנית הכיתה, זמינים בכל רגע, ללא קשר להתקדמות בנושאים.",
+  "Перейти к задачам": "לעבור לתרגילים",
+  "Раздел готовится. Внутри будет: ": "האזור בהכנה. הוא יכלול: ",
+  "Пока можно пройти готовые темы или сделать диагностику, чтобы понять, с чего начать.": "בינתיים אפשר לעבור על הנושאים הזמינים או לבצע אבחון כדי להבין מאיפה להתחיל.",
+  "Объяснение": "הסבר",
+  "Практика": "תרגול",
+  "Опыт": "ניסוי",
+  "Видео": "וידאו",
+  "Тест": "מבחן",
+  "Открыть шпаргалку по этой теме": "לפתוח דף עזר לנושא הזה",
+  "Шпаргалка": "דף עזר",
+  "Спросить ИИ-помощника по этой теме": "לשאול את עוזר הבינה המלאכותית על הנושא הזה",
+  "Спросить ИИ": "לשאול בינה מלאכותית",
+  "Пример.": "דוגמה.",
+  "Шаг": "שלב",
+  "Готово — к практике": "סיימתי — לתרגול",
+  "Разобранные примеры": "דוגמאות פתורות",
+  "Пример": "דוגמה",
+  "АБВГ": "אבגד",
+  "ответ": "תשובה",
+  "Ответ к задаче": "תשובה לתרגיל",
+  "со звёздочкой": "עם כוכבית",
+  "Проверить": "לבדוק",
+  "Разобрано с подсказкой": "נפתר בעזרת רמז",
+  "Верно!": "נכון!",
+  "Как тебе интереснее сегодня?": "מה יותר מעניין אתכם היום?",
+  "Сначала основные": "קודם הבסיסיים",
+  "Сразу посложнее": "ישר למורכבים יותר",
+  "Экстра": "אקסטרה",
+  "Дополнительные задачи — для тех, кто хочет потренироваться ещё.": "תרגילים נוספים — למי שרוצה להתאמן עוד.",
+  "Дроби пиши через косую черту (например, 3/4), десятичные — через запятую, отрицательные — с минусом (−3). Если дробь нужно сократить, ответ должен быть несократимым.": "שברים כותבים עם קו נטוי (למשל, 3/4), עשרוניים — עם פסיק, שליליים — עם מינוס (−3). אם אפשר לצמצם את השבר, התשובה צריכה להיות מצומצמת.",
+  "Решено верно": "נפתר נכון",
+  "Задача со звёздочкой": "תרגיל עם כוכבית",
+  "Необязательная. Для тех, кто хочет думать глубже — это тренировка перед олимпиадами.": "לא חובה. למי שרוצה לחשוב לעומק — זה תרגול טוב לקראת אולימפיאדות.",
+  "Математика нужна не только в тетради. Выбери один опыт, сделай его руками и запиши результат — это самый быстрый путь к настоящему пониманию.": "מתמטיקה לא נמצאת רק במחברת. בחרו ניסוי אחד, בצעו אותו בעצמכם ורשמו את התוצאה — זו הדרך המהירה ביותר להבנה אמיתית.",
+  "Для этой темы подборка видео пока не готова — используй поиск на YouTube по названию темы.": "עבור הנושא הזה אוסף הסרטונים עדיין לא מוכן — חפשו ביוטיוב לפי שם הנושא.",
+  "Подборка роликов на русском языке по теме. Смотри с бумагой и ручкой рядом — останавливай видео и повторяй пример сам. Если после ролика ты можешь решить похожий пример — он подошёл.": "אוסף סרטונים בשפה הרוסית על הנושא. כדאי לצפות עם דף ועט ביד — לעצור את הסרטון ולחזור על הדוגמה בעצמכם. אם אחרי הסרטון אתם מצליחים לפתור דוגמה דומה — הוא התאים.",
+  "Открыть на YouTube": "לפתוח ביוטיוב",
+  "Смотреть": "לצפות",
+  "Найти": "לחפש",
+  "Ответ": "תשובה",
+  "Покажи решение (по шагам) — это увидит родитель": "הראו את הפתרון (שלב אחרי שלב) — ההורה יראה את זה",
+  "напиши, как ты решал(а)…": "כתבו איך פתרתם…",
+  "Решение к заданию": "פתרון לתרגיל",
+  "Тест на время": "מבחן בזמן",
+  "Подготовь заранее: черновик для вычислений, две ручки (на случай, если одна перестанет писать), и тихое место, где никто не будет мешать.": "הכינו מראש: טיוטה לחישובים, שני עטים (למקרה שאחד יפסיק לכתוב), ומקום שקט שבו אף אחד לא יפריע.",
+  "Лучший результат": "התוצאה הטובה ביותר",
+  "последняя попытка": "ניסיון אחרון",
+  "Готов, начинаю": "מוכן, מתחיל",
+  "Не сейчас": "לא עכשיו",
+  "Тест на время — ответы проверяются только после завершения.": "מבחן בזמן — התשובות נבדקות רק אחרי הסיום.",
+  "Завершить тест": "לסיים את המבחן",
+  "К карте тем": "חזרה למפת הנושאים",
+  "Дроби пиши через косую черту (3/4), десятичные — через запятую. Калькулятор не нужен.": "שברים כותבים עם קו נטוי (3/4), עשרוניים — עם פסיק. לא צריך מחשבון.",
+  "Завершить диагностику": "לסיים את האבחון",
+  "верно": "נכון",
+  "ошибка": "טעות",
+  "ответ ученика": "תשובת התלמיד",
+  "правильно": "תשובה נכונה",
+  "решение ученика": "פתרון התלמיד",
+  "Твоя карта пробелов": "מפת הפערים שלך",
+  "Тема освоена": "הנושא נלמד",
+  "Почти, нужно ещё потренироваться": "כמעט, צריך עוד קצת תרגול",
+  "верных ответов": "תשובות נכונות",
+  "порог": "סף",
+  "Это первая попытка по этой теме — отличное начало, есть с чем сравнивать в следующий раз.": "זה הניסיון הראשון בנושא הזה — התחלה מצוינת, ויהיה עם מה להשוות בפעם הבאה.",
+  "подряд с занятиями (личный рекорд серии —": "ימי לימוד רצופים (השיא האישי ברצף —",
+  "Сравниваем только с тобой же вчерашним.": "משווים רק אל מול עצמכם מאתמול.",
+  "Что показала диагностика": "מה הראה האבחון",
+  "уверенно": "בטוח",
+  "шатко": "רעוע",
+  "пробел": "פער",
+  "По 1–3 заданиям на узел это сигнал, а не приговор: он показывает, с чего стоит начать.": "על בסיס 1–3 תרגילים לכל צומת זהו איתות בלבד ולא פסק דין: הוא מראה מאיפה כדאי להתחיל.",
+  "Что нужно подкрепить": "מה צריך לחזק",
+  "На карте эти темы отмечены пометкой «укрепить». Отчёт всегда можно открыть снова: «Карта» → «Подробный отчёт».": "על המפה הנושאים האלה מסומנים בתיוג „לחזק”. אפשר תמיד לפתוח את הדוח מחדש: „מפה” → „דוח מפורט”.",
+  "Пройти ещё раз": "לעבור שוב",
+  "Ещё потренироваться": "להתאמן עוד",
+  "Разбор": "ניתוח",
+  "Твой ответ": "התשובה שלך",
+  "Решение": "פתרון",
+  "Отправить результат родителю": "לשלוח את התוצאה להורה",
+  "Результат уже виден в разделе «Родителю». Нажми кнопку — откроется письмо с готовым отчётом, останется нажать «Отправить».": "התוצאה כבר נראית באזור „להורה”. לחצו על הכפתור — ייפתח מכתב עם דוח מוכן, יישאר רק ללחוץ על „שליחה”.",
+  "Текст отчёта": "טקסט הדוח",
+  "Скопировать текст": "להעתיק טקסט",
+  "Минимум 4 цифры.": "לפחות 4 ספרות.",
+  "Пароли не совпали. Начни заново.": "הסיסמאות לא תואמות. התחילו מחדש.",
+  "Связь с сервером ещё устанавливается — подожди пару секунд и повтори.": "החיבור לשרת עדיין מתבצע — חכו כמה שניות ונסו שוב.",
+  "Неверный пароль.": "סיסמה שגויה.",
+  "Введи пароль": "הזינו סיסמה",
+  "Повтори пароль ещё раз": "חזרה נוספת על הסיסמה",
+  "Придумай пароль родителя (4–6 цифр). Дети его не должны знать.": "בחרו סיסמת הורה (4–6 ספרות). הילדים לא אמורים לדעת אותה.",
+  "Войти": "להתחבר",
+  "Забыли пароль?": "שכחתם סיסמה?",
+  "Родитель, вошедший через Gmail, может запросить его у поддержки.": "הורה שהתחבר דרך Gmail יכול לבקש אותה מהתמיכה.",
+  "Пока нет ни одного профиля ребёнка. Создай первый на экране выбора профиля или прими запрос ребёнка ниже.": "עדיין אין אף פרופיל ילד. צרו את הראשון במסך בחירת הפרופיל או אשרו בקשת הצטרפות של ילד למטה.",
+  "К профилям": "לפרופילים",
+  "Здесь видно, что сделано, где ошибки и что повторять. Отчёты о тестах также можно получить письмом — кнопка внизу каждого теста.": "כאן רואים מה נעשה, איפה הטעויות ומה כדאי לחזור עליו. אפשר גם לקבל דוחות מבחנים במייל — הכפתור נמצא מתחת לכל מבחן.",
+  "Класс:": "כיתה:",
+  "с 4 класса диагностика подбирается за два предыдущих класса": "החל מכיתה ד׳, האבחון מותאם לשתי הכיתות הקודמות",
+  "Вход детей через Gmail": "כניסת ילדים עם Gmail",
+  "Впишите Gmail ребёнка — и он сможет заходить на страницу семьи со своей почты. Затем ему нужно нажать на свой значок и ввести PIN.": "הזינו את כתובת ה-Gmail של הילד — וכך הוא יוכל להיכנס לדף המשפחה מהדוא״ל שלו. לאחר מכן עליו ללחוץ על הסמל שלו ולהזין PIN.",
+  "Сохранить": "לשמור",
+  "за": "עבור",
+  "классы": "כיתות",
+  "Темы": "נושאים",
+  "Статус": "סטטוס",
+  "лучший": "הטוב ביותר",
+  "попыток": "ניסיונות",
+  "Журнал попыток": "יומן ניסיונות",
+  "Пока нет завершённых тестов.": "עדיין אין מבחנים שהושלמו.",
+  "есть решения": "יש פתרונות",
+  "Без ошибок.": "ללא טעויות.",
+  "Не получилось загрузить историю.": "לא הצלחנו לטעון את ההיסטוריה.",
+  "Переписка с ИИ-помощником": "התכתבות עם עוזר הבינה המלאכותית",
+  "Обновить": "לרענן",
+  "Загрузка…": "טוען…",
+  "Переписки пока нет.": "עדיין אין התכתבות.",
+  "следующая тема на карте": "הנושא הבא במפה",
+  " — интересно будет разобраться. Можно закончить на этом и вернуться в другой раз, а можно продолжить, если есть настроение — решай сам(а).": " — יהיה מעניין להתעמק בו. אפשר לסיים כאן ולחזור בפעם אחרת, ואפשר גם להמשיך אם מתחשק — ההחלטה שלכם.",
+  "Введи ответ.": "הזינו תשובה.",
+  "Решение.": "פתרון.",
+  "Пока не так. Выбери другой вариант.": "עדיין לא. בחרו אפשרות אחרת.",
+  "Подсказка": "רמז",
+  "Показать решение": "להציג פתרון",
+  "Ошибаться — обычная часть решения задач. Посмотри подсказку, если нужно.": "לטעות זה חלק רגיל מפתרון תרגילים. אפשר להסתכל ברמז אם צריך.",
+  "Подсказка.": "רמז.",
+  "Разбей задачу на шаги и проверь каждый.": "חלקו את התרגיל לשלבים ובדקו כל אחד.",
+  "Теперь реши похожую задачу сам(а) и введи ответ — а если разобрался(лась) и хочешь идти дальше, можно отметить задачу разобранной.": "עכשיו פתרו תרגיל דומה בעצמכם והזינו תשובה — ואם הבנתם ורוצים להמשיך הלאה, אפשר לסמן את התרגיל כנלמד.",
+  "Понял(а) — отметить разобранной": "הבנתי — לסמן כנלמד",
+  "Разобрано с подсказкой — в следующий раз попробуй сначала сам(а).": "נפתר בעזרת רמז — בפעם הבאה כדאי לנסות קודם לבד.",
+  "Раунд на время": "סבב בזמן",
+  "Цепочка": "שרשרת",
+  "У тебя 75 секунд. Отвечай на вопросы из этой темы — чем больше верных, тем лучше счёт. Ошибся — не страшно, идём дальше без штрафа.": "יש לכם 75 שניות. ענו על שאלות מהנושא הזה — ככל שיש יותר תשובות נכונות, הניקוד טוב יותר. טעיתם? לא נורא, ממשיכים הלאה בלי קנס.",
+  "Отвечай правильно один за другим — это и есть цепочка. На каждый вопрос — своё время, и оно понемногу сокращается, чем длиннее серия. Одна ошибка или просрочка — и цепочка обрывается.": "עונים נכון אחד אחרי השני — זו בדיוק השרשרת. לכל שאלה יש זמן משלה, שמתקצר בהדרגה ככל שהרצף מתארך. טעות אחת או איחור — והשרשרת נשברת.",
+  "Личный рекорд": "שיא אישי",
+  "Поехали!": "יאללה, מתחילים!",
+  "комбо": "קומבו",
+  "с": "שנ׳",
+  "игра окончена": "המשחק נגמר",
+  "Это первая игра в этом режиме — есть с чем сравнивать в следующий раз.": "זה המשחק הראשון במצב הזה — יהיה עם מה להשוות בפעם הבאה.",
+  "Играть ещё раз": "לשחק שוב",
+  "Вернуться к практике": "חזרה לתרגול",
+  "Устал(а) от обычных задач? Есть мини-игра на этих же задачах:": "נמאס מתרגילים רגילים? יש מיני-משחק על אותם תרגילים:",
+  "рекорд": "שיא",
+  /* доп. словари: KIND_LABEL, SUP_ERR_TL/AI_ERR_TL (коды ошибок), PLANS, BOOKS, MAT_KIND_LABEL, GRADE_LABEL/GRADE_SUB — см. их определения ниже по файлу */
+  "Вопрос": "שאלה",
+  "Предложение": "הצעה",
+  "Ошибка": "תקלה",
+  "В сообщении слишком много ссылок — оставьте не больше двух.": "יש יותר מדי קישורים בהודעה — השאירו לא יותר משניים.",
+  "Слишком много сообщений подряд, попробуйте позже.": "יותר מדי הודעות ברצף, נסו שוב מאוחר יותר.",
+  "У вашей семьи уже есть 3 открытых обращения в поддержку — дождитесь ответа хотя бы на одно из них, прежде чем писать новое.": "למשפחה שלכם כבר יש 3 פניות פתוחות לתמיכה — המתינו לתשובה על לפחות אחת מהן לפני שתשלחו פנייה חדשה.",
+  "Сегодня ваша семья уже отправила 6 сообщений в поддержку — попробуйте написать завтра.": "היום המשפחה שלכם כבר שלחה 6 הודעות לתמיכה — נסו לכתוב שוב מחר.",
+  "Нужно войти через Gmail.": "צריך להתחבר דרך Gmail.",
+  "PIN может запросить только родитель.": "רק הורה יכול לבקש את ה-PIN.",
+  "Сегодня вы уже отправляли запрос.": "כבר שלחתם בקשה היום.",
+  "Нужен вход через семью.": "צריך להתחבר דרך המשפחה.",
+  "Семья отключена администратором.": "המשפחה נוטרלה על ידי המנהל.",
+  "ИИ-помощник ещё не настроен — попробуйте позже.": "עוזר הבינה המלאכותית עדיין לא מוגדר — נסו שוב מאוחר יותר.",
+  "На сегодня вопросов ИИ-помощнику уже достаточно — продолжите завтра.": "להיום כבר מספיק שאלות לעוזר הבינה המלאכותית — תמשיכו מחר.",
+  "ИИ-помощник сейчас не отвечает. Попробуй чуть позже.": "עוזר הבינה המלאכותית לא מגיב כרגע. נסו שוב בעוד קצת.",
+  "Сообщение слишком длинное.": "ההודעה ארוכה מדי.",
+  "Пустое сообщение.": "הודעה ריקה.",
+  "Базовый, 2–4 класс": "בסיסי, כיתות ב׳–ד׳",
+  "Полный, 2–4 класс": "מלא, כיתות ב׳–ד׳",
+  "Базовый, 5–9 класс": "בסיסי, כיתות ה׳–ט׳",
+  "Полный, 5–9 класс": "מלא, כיתות ה׳–ט׳",
+  "Темы, задания, тесты, путешествие по Клетке, профиль и достижения.": "נושאים, תרגילים, מבחנים, מסע במשבצות, פרופיל והישגים.",
+  "Всё из Базового + шпаргалки и скачиваемые материалы.": "כל מה שיש בבסיסי + דפי עזר וחומרים להורדה.",
+  "Всё из Базового + шпаргалки, материалы и входная диагностика.": "כל מה שיש בבסיסי + דפי עזר, חומרים ואבחון כניסה.",
+  "Математика за 9 дней — 2 класс": "מתמטיקה ב-9 ימים — כיתה ב׳",
+  "Математика за 9 дней — 3 класс": "מתמטיקה ב-9 ימים — כיתה ג׳",
+  "Математика за 9 дней — 4 класс": "מתמטיקה ב-9 ימים — כיתה ד׳",
+  "Справочник и сборник задач — 4 класс": "מדריך עזר וקובץ תרגילים — כיתה ד׳",
+  "Справочник и сборник задач — 5 класс": "מדריך עזר וקובץ תרגילים — כיתה ה׳",
+  "Справочник и сборник задач — 6 класс": "מדריך עזר וקובץ תרגילים — כיתה ו׳",
+  "Справочник и сборник задач: Алгебра — 7 класс": "מדריך עזר וקובץ תרגילים: אלגברה — כיתה ז׳",
+  "Справочник и сборник задач: Геометрия — 7 класс": "מדריך עזר וקובץ תרגילים: גאומטריה — כיתה ז׳",
+  "Короткий курс повторения: 9 дней занятий по одной теме в день — правила, разобранные примеры и задания для самостоятельной тренировки с ответами.": "קורס חזרה קצר: 9 ימי לימוד, נושא אחד ביום — כללים, דוגמאות פתורות ותרגילים לתרגול עצמי עם תשובות.",
+  "Краткий справочник по всем темам 4 класса: правила, разобранные примеры и задачи для самостоятельной тренировки.": "מדריך עזר תמציתי לכל נושאי כיתה ד׳: כללים, דוגמאות פתורות ותרגילים לתרגול עצמי.",
+  "Краткий справочник по всем темам 5 класса: правила, разобранные примеры и задачи для самостоятельной тренировки.": "מדריך עזר תמציתי לכל נושאי כיתה ה׳: כללים, דוגמאות פתורות ותרגילים לתרגול עצמי.",
+  "Краткий справочник по всем темам 6 класса: правила, разобранные примеры и задачи для самостоятельной тренировки.": "מדריך עזר תמציתי לכל נושאי כיתה ו׳: כללים, דוגמאות פתורות ותרגילים לתרגול עצמי.",
+  "Краткий справочник по алгебре 7 класса: правила, разобранные примеры и задачи для самостоятельной тренировки.": "מדריך עזר תמציתי לאלגברה של כיתה ז׳: כללים, דוגמאות פתורות ותרגילים לתרגול עצמי.",
+  "Углы, треугольники, параллельные прямые — правила, разобранные примеры и задачи для самостоятельной тренировки.": "זוויות, משולשים, ישרים מקבילים — כללים, דוגמאות פתורות ותרגילים לתרגול עצמי.",
+  "справочник": "מדריך עזר",
+  "геометрия": "גאומטריה",
+  "9 дней": "9 ימים",
+  "2 класс": "כיתה ב׳",
+  "3 класс": "כיתה ג׳",
+  "4 класс": "כיתה ד׳",
+  "5 класс": "כיתה ה׳",
+  "6 класс": "כיתה ו׳",
+  "7 класс": "כיתה ז׳",
+  "8 класс": "כיתה ח׳",
+  "9 класс": "כיתה ט׳",
+  "числа до 100, умножение и деление: первые шаги, задачи": "מספרים עד 100, כפל וחילוק: צעדים ראשונים, תרגילים",
+  "числа до 1000, таблица умножения, составные задачи, периметр и площадь": "מספרים עד 1000, לוח הכפל, תרגילים מורכבים, היקף ושטח",
+  "многозначные числа, величины, задачи, доли": "מספרים רב-ספרתיים, גדלים, תרגילים, שברים",
+  "числа, делимость, дроби, проценты, величины": "מספרים, חילוקיות, שברים, אחוזים, גדלים",
+  "отношения, координаты, уравнения, окружность, статистика": "יחסים, קואורדינטות, משוואות, מעגל, סטטיסטיקה",
+  "алгебра и геометрия — программа этого года": "אלגברה וגאומטריה — תוכנית השנה",
+  "квадратные корни и уравнения, дроби, неравенства, Пифагор, окружность, четырёхугольники": "שורשים ריבועיים ומשוואות, שברים, אי-שוויונים, פיתגורס, מעגל, מרובעים",
+  "квадратичная функция, системы, прогрессии, статистика, подобие, векторы, тригонометрия": "פונקציה ריבועית, מערכות, סדרות, סטטיסטיקה, דמיון, וקטורים, טריגונומטריה",
+  /* в. 2.83.0 — заодно нашлись и исправлены 4 строки на экране выбора/создания профиля ребёнка,
+     которые не были обёрнуты в TL() и раньше (решение Дмитрия: «проверь всё — при смене языка
+     должен меняться язык везде»), так что у них раньше не было перевода даже на английский. */
+  "Неверный PIN. Попробуй ещё раз.": "PIN שגוי. נסו שוב.",
+  "PIN не совпадает. Начни заново.": "ה-PIN לא תואם. התחילו מחדש.",
+  "Введи имя.": "הזינו שם.",
+  "Такое имя уже есть — выбери другое.": "השם הזה כבר תפוס — בחרו שם אחר.",
+};
+
 var LANG_KEY='mvk-lang';
-function getLang(){ try{ return localStorage.getItem(LANG_KEY)==='en'?'en':'ru'; }catch(e){ return 'ru'; } }
-function setLang(l){ try{ if(l==='en') localStorage.setItem(LANG_KEY,'en'); else localStorage.removeItem(LANG_KEY); }catch(e){} render(); }
-function cycleLang(){ setLang(getLang()==='en'?'ru':'en'); }
-function langIcon(){ return getLang()==='en'?'EN':'RU'; }
-function langLabel(){ return getLang()==='en'?'English — switch to Russian':'Русский — переключить на English'; }
-function TL(ru,en){ return getLang()==='en'?en:ru; }
+function getLang(){ try{ var v=localStorage.getItem(LANG_KEY); return (v==='en'||v==='he')?v:'ru'; }catch(e){ return 'ru'; } }
+function setLang(l){ try{ if(l==='en'||l==='he') localStorage.setItem(LANG_KEY,l); else localStorage.removeItem(LANG_KEY); }catch(e){} applyLangDir(); render(); }
+function cycleLang(){ var l=getLang(); setLang(l==='ru'?'en':l==='en'?'he':'ru'); }
+function langIcon(){ var l=getLang(); return l==='en'?'EN':l==='he'?'HE':'RU'; }
+function langLabel(){ var l=getLang(); return l==='ru'?'Русский — переключить на English':l==='en'?'English — switch to עברית (Hebrew)':'עברית — החלף לרוסית (переключить на русский)'; }
+/* dir/lang на <html> — иврит требует RTL; обновляется при каждой смене языка (setLang) и один раз
+   при самом первом запуске страницы (см. вызов ниже, рядом с применением темы). */
+function applyLangDir(){ var l=getLang(); try{ document.documentElement.setAttribute('lang',l); document.documentElement.setAttribute('dir',l==='he'?'rtl':'ltr'); }catch(e){} }
+function TL(ru,en){ var l=getLang(); if(l==='en') return en; if(l==='he') return (HE_DICT[ru]!==undefined?HE_DICT[ru]:ru); return ru; }
+/* «назад»/«далее» рисуются стрелками ←/→ прямо в тексте кнопок (не CSS-иконками), поэтому при
+   иврите (RTL) их нужно зеркалить явно: «назад» на иврите читается как →, «далее» — как ←. */
+function dirBackArrow(){ return getLang()==='he'?'→':'←'; }
+function dirFwdArrow(){ return getLang()==='he'?'←':'→'; }
 
 var LS_PREFIX='mvk-state-v1-';  // + kidId -> прогресс конкретного ребёнка
 
@@ -29780,7 +30335,7 @@ function visibleKids(){return KIDS.filter(function(k){return k.active!==false})}
 function paintBar(){
   if(view.name==='marketing'||view.name==='pickkid'||view.name==='landing'||view.name==='welcome'||view.name==='terms'){
     $('#bar').innerHTML='<button class="brand" data-nav="'+(view.name==='marketing'?'marketing':view.name==='landing'?'landing':'pickkid')+'"><span class="hand">'+TL('Математика','Math')+'</span><b>'+TL('в клетку','in a Grid')+'</b></button>'
-      +'<button class="btn small ghost" style="margin-left:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'
+      +'<button class="btn small ghost" style="margin-inline-start:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'
       +'<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>';
     return;
   }
@@ -29794,7 +30349,7 @@ function paintBar(){
   $('#bar').innerHTML=
     '<button class="brand" data-nav="home"><span class="hand">'+TL('Математика','Math')+'</span><b>'+TL('в клетку','in a Grid')+'</b></button>'+
     '<nav class="nav">'+nav.map(function(n){return '<button data-nav="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+n[1]+'</button>'}).join('')+'</nav>'+
-    '<button class="btn small ghost" style="margin-left:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'+
+    '<button class="btn small ghost" style="margin-inline-start:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'+
     '<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>'+
     (activeKid?'<button class="btn small ghost" data-nav="pickkid" title="'+TL('Сменить профиль','Switch profile')+'">'+kidAvatarIcon(activeKid)+' '+esc(kidName(activeKid))+' · '+TL('сменить','switch')+'</button>':'')+
     '<div class="meter" title="'+esc(sync)+'"><span>'+TL('Освоено','Mastered')+' '+o.done+' '+TL('из','of')+' '+o.total+'</span><span class="track"><span class="fill" style="display:block;width:'+pct(o.done,o.total)+'%"></span></span></div>';
@@ -29803,8 +30358,11 @@ function paintBar(){
 /* ======================= ВИДЫ ======================= */
 function paintFooter(){
   var el=$('.legalfoot'); if(!el) return;
-  el.innerHTML = getLang()==='en'
+  var l=getLang();
+  el.innerHTML = l==='en'
     ? '© 2026 Dmitriy Fedotov. All rights reserved. Copying, distributing, or publishing the site’s materials without the rights holder’s written permission is prohibited.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Copyright</a><br>© Dmitriy Fedotov, “Math in a Grid”. For personal use only. Copying and distribution are prohibited.'
+    : l==='he'
+    ? '© 2026 דמיטרי פדוטוב. כל הזכויות שמורות. העתקה, הפצה או פרסום של חומרי האתר ללא אישור בכתב מבעל הזכויות אסורים.<br><a href="/legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">זכויות יוצרים</a><br>© דמיטרי פדוטוב, „מתמטיקה במשבצות”. לשימוש אישי בלבד. העתקה והפצה אסורות.'
     : '© 2026 Дмитрий Федотов. Все права защищены. Копирование, распространение и публикация материалов сайта без письменного разрешения правообладателя запрещены.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Авторские права</a><br>© Дмитрий Федотов, «Математика в клетку». Только для личного использования. Копирование и распространение запрещены.';
 }
 function render(){
@@ -29889,31 +30447,31 @@ function kidProgressBrief(id){
 }
 function viewPickKid(){
   if(pick.mode==='pin') return pinScreen(TL('Введи PIN,','Enter PIN,')+' '+esc(kidName(pick.kidId)), pick.pin, pick.err, function(){
-    return '<button class="btn ghost small" data-pk-back>← '+TL('Назад','Back')+'</button>';
+    return '<button class="btn ghost small" data-pk-back>'+dirBackArrow()+' '+TL('Назад','Back')+'</button>';
   }, TL('Забыл PIN? Скажи родителю: он может запросить PIN у поддержки.','Forgot the PIN? Tell a parent: they can request the PIN from support.'));
   if(pick.mode==='newname'){
     return '<div class="kidwrap"><div class="kidbox sheet">'
       +'<h1>'+TL('Новый профиль','New profile')+'</h1><p class="goal">'+TL('Как зовут ребёнка?','What’s the child’s name?')+'</p>'
       +'<div class="field"><label>'+TL('Имя','Name')+'</label><input id="newKidName" maxlength="20" placeholder="'+TL('Например, Саша','E.g. Alex')+'" value="'+esc(pick.name)+'" autofocus></div>'
       +(pick.err?'<p class="fb bad">'+esc(pick.err)+'</p>':'')
-      +'<div class="cta" style="margin-top:14px"><button class="btn ghost" data-pk-back>← '+TL('Назад','Back')+'</button><button class="btn primary" data-pk-name-next>'+TL('Дальше','Next')+' →</button></div>'
+      +'<div class="cta" style="margin-top:14px"><button class="btn ghost" data-pk-back>'+dirBackArrow()+' '+TL('Назад','Back')+'</button><button class="btn primary" data-pk-name-next>'+TL('Дальше','Next')+' '+dirFwdArrow()+'</button></div>'
       +'</div></div>';
   }
   if(pick.mode==='newgrade'){
-    var gl=getLang()==='en'
-      ? {2:'Grade 2',3:'Grade 3',4:'Grade 4',5:'Grade 5',6:'Grade 6',7:'Grade 7',8:'Grade 8',9:'Grade 9'}
-      : {2:'2 класс',3:'3 класс',4:'4 класс',5:'5 класс',6:'6 класс',7:'7 класс',8:'8 класс',9:'9 класс'};
+    /* в. 2.83.0 — раньше тут была своя ru/en-карта подписей классов в обход TL()/gradeLabel(),
+       поэтому иврит у неё не работал (откатывалась на русский); теперь просто переиспользуем
+       общий резолвер gradeLabel(), который уже знает все три языка. */
     return '<div class="kidwrap"><div class="kidbox sheet" style="text-align:center">'
       +'<h1>'+TL('В каком классе учится','What grade is')+' '+esc(pick.name)+TL('?',' in?')+'</h1>'
       +'<p class="goal" style="margin-inline:auto">'+TL('По классу мы подберём программу. Начиная с 4 класса, ещё и входная диагностика: она проверит знания за два предыдущих года (например, для 7 класса — за 5 и 6).','We’ll pick the curriculum based on grade. From grade 4 on, there’s also an initial diagnostic: it checks knowledge from the two previous years (for grade 7, that means grades 5 and 6).')+'</p>'
-      +'<div class="cta" style="justify-content:center;margin-top:14px;flex-wrap:wrap">'+[2,3,4,5,6,7,8,9].map(function(g){return '<button class="btn'+(pick.grade===g?' primary':'')+'" data-pk-grade="'+g+'">'+gl[g]+'</button>'}).join('')+'</div>'
-      +'<div class="cta" style="justify-content:center;margin-top:16px"><button class="btn ghost small" data-pk-back>← '+TL('Назад','Back')+'</button></div>'
+      +'<div class="cta" style="justify-content:center;margin-top:14px;flex-wrap:wrap">'+[2,3,4,5,6,7,8,9].map(function(g){return '<button class="btn'+(pick.grade===g?' primary':'')+'" data-pk-grade="'+g+'">'+esc(gradeLabel(g))+'</button>'}).join('')+'</div>'
+      +'<div class="cta" style="justify-content:center;margin-top:16px"><button class="btn ghost small" data-pk-back>'+dirBackArrow()+' '+TL('Назад','Back')+'</button></div>'
       +'</div></div>';
   }
   if(pick.mode==='newpin' || pick.mode==='newpin2'){
     var title=pick.mode==='newpin'?TL('Придумай PIN из 4 цифр','Make up a 4-digit PIN'):TL('Повтори PIN ещё раз','Repeat the PIN');
     return pinScreen(title, pick.pin, pick.err, function(){
-      return '<button class="btn ghost small" data-pk-back>← '+TL('Назад','Back')+'</button>';
+      return '<button class="btn ghost small" data-pk-back>'+dirBackArrow()+' '+TL('Назад','Back')+'</button>';
     });
   }
   // list
@@ -29928,7 +30486,7 @@ function viewPickKid(){
     +'<div class="kidgrid">'+cards
     +(isKid?'':'<button class="kidcard add" data-pk-new><span class="kidavatar">+</span><b>'+TL('Добавить','Add')+'</b><span class="prog">'+TL('новый профиль','new profile')+'</span></button>')
     +'</div>'
-    +(isKid?'':'<p style="text-align:center;margin-top:26px"><button class="btn primary" data-nav="parentgate">'+TL('Кабинет родителя','Parent dashboard')+' →</button></p>')
+    +(isKid?'':'<p style="text-align:center;margin-top:26px"><button class="btn primary" data-nav="parentgate">'+TL('Кабинет родителя','Parent dashboard')+' '+dirFwdArrow()+'</button></p>')
     +(pinRequestBtn()?'<p style="text-align:center;margin-top:8px">'+pinRequestBtn()+'</p>':'')
     +'</div></div>';
 }
@@ -29961,12 +30519,12 @@ function pkSubmit(){
   if(pick.mode==='pin'){
     var k=visibleKids().filter(function(x){return x.id===pick.kidId})[0];
     if(k && k.pin===pick.pin){ pkReset(); selectKid(k.id); }
-    else{ pick.err='Неверный PIN. Попробуй ещё раз.'; pick.pin=''; render(); }
+    else{ pick.err=TL('Неверный PIN. Попробуй ещё раз.','Incorrect PIN. Try again.'); pick.pin=''; render(); }
     return;
   }
   if(pick.mode==='newpin'){ pick.mode='newpin2'; var p1=pick.pin; pick.pin=''; pick._p1=p1; render(); return; }
   if(pick.mode==='newpin2'){
-    if(pick.pin!==pick._p1){ pick.err='PIN не совпадает. Начни заново.'; pick.mode='newpin'; pick.pin=''; render(); return; }
+    if(pick.pin!==pick._p1){ pick.err=TL('PIN не совпадает. Начни заново.','The PINs don’t match. Start over.'); pick.mode='newpin'; pick.pin=''; render(); return; }
     var kid={id:uid(),name:pick.name.trim()||'Ученик',pin:pick._p1,grade:pick.grade||7};
     KIDS.push(kid); saveKidsLocal(); scheduleKidsSave();
     pkReset();
@@ -30178,14 +30736,14 @@ function materialsCardHTML(b,g){
     +'<h3>'+esc(bookName(b))+'</h3>'
     +'<p class="desc">'+esc(bookDesc(b))+'</p>'
     +'<a class="btn primary small" href="'+esc(b.href)+'" download title="'+TL('Скачать','Download')+': '+esc(bookName(b))+'">'
-      +'<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M10 3v9"/><path d="m6 8.5 4 4 4-4"/><path d="M3.5 14v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>'
+      +'<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path d="M10 3v9"/><path d="m6 8.5 4 4 4-4"/><path d="M3.5 14v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>'
       +TL('Скачать','Download')+'</a>'
     +'</div>';
 }
 function materialsButtonHTML(g){
   var list=BOOKS[g]; if(!list||!list.length) return '';
   return '<button class="btn ghost small" data-materials-open="'+g+'" title="'+TL('Материалы для скачивания','Downloadable materials')+' — '+esc(gradeLabel(g))+'">'
-    +'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:4px"><path d="M2 4.5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4.5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>'
+    +'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path d="M2 4.5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4.5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>'
     +TL('Материалы','Materials')+'</button>';
 }
 var MAT=null; // номер класса, для которого открыто модальное окно «Материалы», или null
@@ -30334,14 +30892,14 @@ function viewTopic(){
   var tabIdx=tabs.map(function(t){return t[0]}).indexOf(tab);
   var nextTab=tabs[tabIdx+1];
   return '<div class="layout with-rail">'+railHTML(id)+'<div>'
-    +'<div class="sheet"><div class="crumb"><button data-nav="home">'+TL('Карта','Map')+'</button><span>/</span><span>'+esc(gradeLabel(T.grade))+'</span><span style="margin-left:auto">'+(weakTopics()[id]?'<span class="mk boost" title="'+TL('По итогам диагностики или теста эту тему стоит подкрепить','Based on the diagnostic or a test, this topic is worth reinforcing')+'">'+TL('укрепить','reinforce')+'</span> ':'')+(isNewTopic(id)?'<span class="mk new" title="'+esc(NEW_IN.note)+'">'+TL('новинка','new')+'</span> ':'')+statPill(id)+(cheatsForTopic(id).length?' <button class="btn small ghost" data-nav="cheat/'+cheatsForTopic(id)[0].id+'" title="'+TL('Открыть шпаргалку по этой теме','Open the cheat sheet for this topic')+'">📄 '+TL('Шпаргалка','Cheat sheet')+'</button>':'')+' <button class="btn small ghost" data-ai-open="'+esc(topicName(id))+'" title="'+TL('Спросить ИИ-помощника по этой теме','Ask the AI helper about this topic')+'">🤖 '+TL('Спросить ИИ','Ask AI')+'</button>'+'</span></div>'
+    +'<div class="sheet"><div class="crumb"><button data-nav="home">'+TL('Карта','Map')+'</button><span>/</span><span>'+esc(gradeLabel(T.grade))+'</span><span style="margin-inline-start:auto">'+(weakTopics()[id]?'<span class="mk boost" title="'+TL('По итогам диагностики или теста эту тему стоит подкрепить','Based on the diagnostic or a test, this topic is worth reinforcing')+'">'+TL('укрепить','reinforce')+'</span> ':'')+(isNewTopic(id)?'<span class="mk new" title="'+esc(NEW_IN.note)+'">'+TL('новинка','new')+'</span> ':'')+statPill(id)+(cheatsForTopic(id).length?' <button class="btn small ghost" data-nav="cheat/'+cheatsForTopic(id)[0].id+'" title="'+TL('Открыть шпаргалку по этой теме','Open the cheat sheet for this topic')+'">📄 '+TL('Шпаргалка','Cheat sheet')+'</button>':'')+' <button class="btn small ghost" data-ai-open="'+esc(topicName(id))+'" title="'+TL('Спросить ИИ-помощника по этой теме','Ask the AI helper about this topic')+'">🤖 '+TL('Спросить ИИ','Ask AI')+'</button>'+'</span></div>'
     +'<h1>'+esc(topicName(id))+' '+charBadgeHTML(id)+'</h1><p class="goal">'+esc(C.goal)+readBtn(C.goal)+'</p>'
     +'<p class="legend" style="margin-top:-4px">'+TL('Уровень мастерства','Mastery level')+': <b>'+esc(masteryInfo(topicMastery(id,S)).label)+'</b> '+masteryDotsHTML(id,S)+'</p>'
     +'<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" aria-selected="'+(t[0]===tab)+'" data-nav="t/'+id+'/'+t[0]+'">'+t[1]+(t[0]==='practice'?'<span class="cnt">'+solved+'/'+C.tasks.length+'</span>':'')+'</button>'}).join('')+'</div>'
     +body
-    +'<div class="foot"><div>'+(prev?'<button class="btn ghost small" data-nav="t/'+prev+'/explain">← '+esc(topicName(prev))+'</button>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
-    +(nextTab?'<button class="btn small" data-nav="t/'+id+'/'+nextTab[0]+'">'+TL('Дальше','Next')+': '+nextTab[1]+' →</button>':'')
-    +(!nextTab&&next?'<button class="btn small" data-nav="t/'+next+'/explain">'+TL('Следующая тема','Next topic')+': '+esc(topicName(next))+' →</button>':'')
+    +'<div class="foot"><div>'+(prev?'<button class="btn ghost small" data-nav="t/'+prev+'/explain">'+dirBackArrow()+' '+esc(topicName(prev))+'</button>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
+    +(nextTab?'<button class="btn small" data-nav="t/'+id+'/'+nextTab[0]+'">'+TL('Дальше','Next')+': '+nextTab[1]+' '+dirFwdArrow()+'</button>':'')
+    +(!nextTab&&next?'<button class="btn small" data-nav="t/'+next+'/explain">'+TL('Следующая тема','Next topic')+': '+esc(topicName(next))+' '+dirFwdArrow()+'</button>':'')
     +'</div></div></div></div></div>';
 }
 /* в. 2.26.0 — «по шагам» (пилот на двух темах 5 класса, выбор пользователя от 17.10.2026):
@@ -30388,8 +30946,8 @@ function tabExplainSteps(id){
     +'<div class="prose">'+renderSvgMarkers(fmt(addReadButtons(st.body)))+'</div>'
     +exHTML
     +'<div class="stepper-nav">'
-    +(cur>0?'<button class="btn ghost" data-step="'+id+':prev">← '+TL('Назад','Back')+'</button>':'<span></span>')
-    +(isLast?'<button class="btn primary" data-step="'+id+':practice">'+TL('Готово — к практике','Done — on to practice')+' →</button>':'<button class="btn primary" data-step="'+id+':next">'+TL('Дальше','Next')+' →</button>')
+    +(cur>0?'<button class="btn ghost" data-step="'+id+':prev">'+dirBackArrow()+' '+TL('Назад','Back')+'</button>':'<span></span>')
+    +(isLast?'<button class="btn primary" data-step="'+id+':practice">'+TL('Готово — к практике','Done — on to practice')+' '+dirFwdArrow()+'</button>':'<button class="btn primary" data-step="'+id+':next">'+TL('Дальше','Next')+' '+dirFwdArrow()+'</button>')
     +'</div></div>';
 }
 function tabExplain(id){
@@ -30665,7 +31223,7 @@ function viewParentGate(){
       if(k==='⌫') return '<button data-pg-key="back">⌫</button>';
       return '<button data-pg-key="'+k+'">'+k+'</button>';
     }).join('')+'</div>'
-    +'<div class="cta" style="justify-content:center;margin-top:16px"><button class="btn ghost small" data-nav="pickkid">← '+TL('Назад','Back')+'</button><button class="btn primary small" data-pg-submit>'+TL('Войти','Sign in')+'</button></div>'
+    +'<div class="cta" style="justify-content:center;margin-top:16px"><button class="btn ghost small" data-nav="pickkid">'+dirBackArrow()+' '+TL('Назад','Back')+'</button><button class="btn primary small" data-pg-submit>'+TL('Войти','Sign in')+'</button></div>'
     +(PARENT_PASS?'<p class="goal" style="font-size:14px;margin:14px auto 0;max-width:38ch">'+TL('Забыли пароль?','Forgot the password?')+' '+(pinRequestBtn()?'</p><p>'+pinRequestBtn():TL('Родитель, вошедший через Gmail, может запросить его у поддержки.','A parent who signed in with Gmail can request it from support.'))+'</p>':'')
     +'</div></div>';
 }
@@ -30678,7 +31236,7 @@ function viewParent(){
   var d=kSt.diag, fullTopics=ALL.filter(avail);
   var switcher='<div class="cta" style="margin-bottom:4px">'+vk.map(function(k){
     return '<button class="btn small'+(k.id===kidId?' primary':' ghost')+'" data-parent-switch="'+k.id+'">'+kidAvatarIcon(k.id)+' '+esc(k.name)+'</button>';
-  }).join('')+'<button class="btn small ghost" style="margin-left:auto" data-parent-lock="1">'+TL('Выйти','Sign out')+'</button></div>';
+  }).join('')+'<button class="btn small ghost" style="margin-inline-start:auto" data-parent-lock="1">'+TL('Выйти','Sign out')+'</button></div>';
   var h='<div class="sheet">'+switcher+'<h1>'+TL('Кабинет родителя','Parent dashboard')+' — '+esc(kidName(kidId))+'</h1><p class="goal">'+TL('Здесь видно, что сделано, где ошибки и что повторять. Отчёты о тестах также можно получить письмом — кнопка внизу каждого теста.','Here you can see what\'s been done, where the mistakes are, and what to review. Test reports can also be sent by email — the button is below every test.')+'</p>'
     +'<div class="cta" style="margin-top:6px;flex-wrap:wrap"><span class="legend" style="margin:0">'+TL('Класс:','Grade:')+'</span>'+[2,3,4,5,6,7,8,9].map(function(g){return '<button class="btn small'+(kidGrade(kidId)===g?' primary':' ghost')+'" data-parent-grade="'+g+'">'+g+'</button>'}).join('')+'<span class="legend" style="margin:0">'+TL('с 4 класса диагностика подбирается за два предыдущих класса','from grade 4 on, the diagnostic draws on the two previous grades')+'</span></div></div>';
   h+=joinSection();
@@ -30711,8 +31269,8 @@ function viewParent(){
   if(!kSt.log.length) h+='<p class="empty">'+TL('Пока нет завершённых тестов.','No completed tests yet.')+'</p>';
   else h+=kSt.log.slice(0,15).map(function(e){
     var name=e.kind==='diag'?TL('Диагностика','Diagnostic'):(TOPICS[e.topic]?TL('Тест','Test')+': '+topicName(e.topic):TL('Тест','Test'));
-    return '<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>'+esc(name)+'</b> — '+e.score+'/'+e.total+' <span style="color:var(--muted)">· '+ruDate(e.ts)+'</span>'+(e.work?' <span class="pill" style="margin-left:6px">'+TL('есть решения','has work shown')+'</span>':'')+'</summary>'
-      +(e.wrong.length?'<ul style="margin:8px 0 0;padding-left:20px;font-size:14.5px">'+e.wrong.map(function(w){return '<li>'+esc(w.q)+' — '+TL('ответ ученика','student\'s answer')+': <b>'+(w.given?esc(w.given):'—')+'</b>, '+TL('правильно','correct answer')+': <b>'+esc(w.right)+'</b>'+(w.work?'<br><span style="color:var(--muted)">'+TL('Решение','Work')+': '+esc(w.work)+'</span>':'')+'</li>'}).join('')+'</ul>':'<p style="margin:8px 0 0;font-size:14.5px">'+TL('Без ошибок.','No mistakes.')+'</p>')+'</details>';
+    return '<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="cursor:pointer"><b>'+esc(name)+'</b> — '+e.score+'/'+e.total+' <span style="color:var(--muted)">· '+ruDate(e.ts)+'</span>'+(e.work?' <span class="pill" style="margin-inline-start:6px">'+TL('есть решения','has work shown')+'</span>':'')+'</summary>'
+      +(e.wrong.length?'<ul style="margin:8px 0 0;padding-inline-start:20px;font-size:14.5px">'+e.wrong.map(function(w){return '<li>'+esc(w.q)+' — '+TL('ответ ученика','student\'s answer')+': <b>'+(w.given?esc(w.given):'—')+'</b>, '+TL('правильно','correct answer')+': <b>'+esc(w.right)+'</b>'+(w.work?'<br><span style="color:var(--muted)">'+TL('Решение','Work')+': '+esc(w.work)+'</span>':'')+'</li>'}).join('')+'</ul>':'<p style="margin:8px 0 0;font-size:14.5px">'+TL('Без ошибок.','No mistakes.')+'</p>')+'</details>';
   }).join('');
   h+='</div>';
   h+=aiHistoryBlockHTML(kidId);
@@ -30740,7 +31298,7 @@ function aiHistoryBlockHTML(kidId){
   ensureAiHistory(kidId);
   var st=AI_HIST[kidId];
   var h='<div class="sheet"><h2 style="display:flex;align-items:center;gap:8px">'+TL('Переписка с ИИ-помощником','Chat with the AI helper')
-    +'<button class="btn small ghost" style="margin-left:auto" data-ai-hist-refresh="'+esc(kidId)+'">'+TL('Обновить','Refresh')+'</button></h2>';
+    +'<button class="btn small ghost" style="margin-inline-start:auto" data-ai-hist-refresh="'+esc(kidId)+'">'+TL('Обновить','Refresh')+'</button></h2>';
   if(!st||st.loading) h+='<p class="empty">'+TL('Загрузка…','Loading…')+'</p>';
   else if(st.err) h+='<p class="empty">'+esc(st.err)+'</p>';
   else if(!st.messages.length) h+='<p class="empty">'+TL('Переписки пока нет.','No messages yet.')+'</p>';
@@ -30848,8 +31406,8 @@ document.addEventListener('click',function(ev){
   }
   if(t.hasAttribute('data-pk-name-next')){
     var nameEl=$('#newKidName'); var nm=nameEl?nameEl.value.trim():'';
-    if(!nm){ pick.err='Введи имя.'; render(); return; }
-    if(KIDS.some(function(k){return k.name.toLowerCase()===nm.toLowerCase()})){ pick.err='Такое имя уже есть — выбери другое.'; render(); return; }
+    if(!nm){ pick.err=TL('Введи имя.','Enter a name.'); render(); return; }
+    if(KIDS.some(function(k){return k.name.toLowerCase()===nm.toLowerCase()})){ pick.err=TL('Такое имя уже есть — выбери другое.','That name is already taken — pick another one.'); render(); return; }
     pick.name=nm; pick.err=''; pick.mode='newgrade'; pick.pin=''; render(); return;
   }
   var pkGr=t.getAttribute('data-pk-grade');
@@ -31280,9 +31838,9 @@ function gameHTML(){
   var fbCls = GAME.flashOk?'ok':GAME.flashBad?'bad':'';
   var fbHTML = GAME.celebrateMsg ? (GAME.flashOk?okBadge():'')+'<span>'+esc(GAME.celebrateMsg)+'</span>' : '';
   return '<div class="gamebox sheet'+(GAME.flashOk?' g-ok':GAME.flashBad?' g-bad':'')+'" data-mode="'+GAME.mode+'">'
-    +'<div class="ghead"><span class="gtitle">'+modeLabel+'</span>'+scoreHTML+'<button class="btn ghost small" style="margin-left:auto" data-game-exit>'+TL('Выйти','Exit')+'</button></div>'
+    +'<div class="ghead"><span class="gtitle">'+modeLabel+'</span>'+scoreHTML+'<button class="btn ghost small" style="margin-inline-start:auto" data-game-exit>'+TL('Выйти','Exit')+'</button></div>'
     +'<div class="gbar"><i id="gbarfill" style="width:'+pct0+'%;background:'+barColor+'"></i></div>'
-    +'<div class="gtimer" id="gtimer" style="text-align:right;font-size:13px;color:var(--muted)">'+timerNow+' '+TL('с','s')+'</div>'
+    +'<div class="gtimer" id="gtimer" style="text-align:end;font-size:13px;color:var(--muted)">'+timerNow+' '+TL('с','s')+'</div>'
     +body
     +'<div class="fb'+(fbCls?' '+fbCls:'')+'" id="gamefb">'+fbHTML+'</div>'
     +(GAME.flashOk?'<div class="gfloat">+1</div>':'')
