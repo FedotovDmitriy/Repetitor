@@ -25887,12 +25887,34 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.84.0';
+var APP_VERSION = '2.85.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.84.0",
+ "current": "2.85.0",
  "versions": [
+  {
+   "v": "2.85.0",
+   "date": "2026-12-07",
+   "title": "Иврит: 2 класс переведён полностью (темы «Умножение и деление» и «Текстовые задачи»)",
+   "titleEn": "Hebrew: grade 2 fully translated (“Multiplication and division” and “Word problems”)",
+   "items": [
+    "Продолжение задачи из версии 2.84.0 («начинай переводить Контент самих тем») — переведены оставшиеся две темы 2 класса: `mul2` («Умножение и деление: первые шаги») и `word2` («Текстовые задачи и единицы измерения»). Класс 2 (все 3 темы — `n2`, `mul2`, `word2`) теперь переведён на иврит полностью.",
+    "Обе темы добавлены в уже существующий файл `content-he/g2.js` (инфраструктура `CONTENT_HE`/`ensureContentHe()` заведена версией 2.84.0, код не менялся) — тем же способом и с той же полнотой, что и пилотная тема `n2`: цель, объяснение, 7 примеров, 20 заданий, бонус, тест из 8 вопросов, 4 лабораторные и разбивка на ступени у каждой темы.",
+    "Структура и ответы (`ans`, включая варианты `opts` и ссылки `exIdx` на примеры, в том числе составные вроде `[1,6]`) программно сверены с русским оригиналом и совпадают один в один у обеих тем — прогресс ученика по заданиям по-прежнему не зависит от выбранного языка.",
+    "Иллюстрации (SVG) не перерисовывались, как и для темы `n2` и для английского — отдельная задача на будущее.",
+    "Следующий шаг — классы 3–9 (объём на порядок больше: content-en для старших классов доходит до 2545 строк на класс), по аналогии с тем, как поэтапно переводился английский (2.45.0–2.63.0).",
+    "Проверено: `node --check` на обновлённом `content-he/g2.js`; программное сравнение числа примеров/заданий/теста/лабораторных/ступеней, значений и типов `ans`, списков `opts` и `exIdx` для `mul2` и `word2` — всё совпадает с русским оригиналом."
+   ],
+   "itemsEn": [
+    "Continuation of the work started in 2.84.0 (“start translating the topics' own content”) — the remaining two grade-2 topics are now translated: `mul2` (“Multiplication and division: first steps”) and `word2` (“Word problems and units of measurement”). Grade 2 (all 3 topics — `n2`, `mul2`, `word2`) is now fully translated into Hebrew.",
+    "Both topics were added to the existing `content-he/g2.js` file (the `CONTENT_HE`/`ensureContentHe()` infrastructure was set up in 2.84.0, no code changes needed) — the same way and with the same completeness as the pilot topic `n2`: goal, explanation, 7 worked examples, 20 tasks, a bonus task, an 8-question test, 4 lab activities, and a step breakdown for each topic.",
+    "Structure and answers (`ans`, including `opts` choices and `exIdx` example references, including compound ones like `[1,6]`) were checked programmatically against the Russian original and match exactly for both topics — a student's saved task progress still doesn't depend on the chosen language.",
+    "Illustrations (SVG figures) were not redrawn, same as for topic `n2` and for English — a separate task for later.",
+    "Next step: grades 3–9 (an order of magnitude more content — content-en for the upper grades runs up to 2545 lines per grade), the same gradual approach used for English (2.45.0–2.63.0).",
+    "Verified: `node --check` on the updated `content-he/g2.js`; a scripted comparison of the number of examples/tasks/test questions/lab activities/steps, the values and types of `ans`, the `opts` lists, and `exIdx` for `mul2` and `word2` — everything matches the Russian original."
+   ]
+  },
   {
    "v": "2.84.0",
    "date": "2026-12-07",
