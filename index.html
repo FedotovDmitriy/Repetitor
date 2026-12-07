@@ -25887,12 +25887,38 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.86.0';
+var APP_VERSION = '2.87.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.86.0",
+ "current": "2.87.0",
  "versions": [
+  {
+   "v": "2.87.0",
+   "date": "2026-12-07",
+   "title": "Иврит: 4 класс переведён полностью (8 тем)",
+   "titleEn": "Hebrew: grade 4 fully translated (8 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», классы 2–3 завершены версиями 2.85.0/2.86.0) — переведены все 8 тем 4 класса: `n4` («Многозначные числа»), `mul4` («Умножение и деление столбиком»), `val4` («Величины и единицы измерения»), `word4` («Составные текстовые задачи»), `geo4` («Геометрические фигуры»), `frac4` («Доли и простые дроби»), `ineq4` («Неравенства»), `charts4` («Диаграммы»). Классы 2, 3 и 4 теперь полностью на иврите.",
+    "Новый файл `content-he/g4.js`, та же инфраструктура `ensureContentHe()`, код не менялся. Темы 4 класса заметно крупнее и разнообразнее по структуре, чем в 2–3 классах (где у всех тем было ровно 7/20/8/4 примеров/заданий/теста/лабораторных): от `ineq4`/`charts4` (7/16/8/3) до `geo4`/`frac4` (11/32/12/7).",
+    "Новая терминология этого класса: разряды до миллиарда; деление и умножение «в столбик» — `בשיטת החילוק הארוך`; новые единицы — дециметр (`דצ\"מ`), тонна (`טון`), центнер (`קווינטל`), секунда (`שנ'`, отдельно от часа `ש'`), сутки (`יממה`); цена–количество–стоимость и производительность труда в текстовых задачах; дроби и смешанные числа (`שבר`/`מונה`/`מכנה`/`מספר מעורב`, шаблон `{N|D}` сохранён как есть); неравенства и двойные неравенства; диаграммы и пиктограммы (`דיאגרמת עמודות`/`פיקטוגרמה`/`מקרא`); углы, виды треугольников, окружность и круг в геометрии.",
+    "Для этого класса впервые часть перевода делалась параллельными фоновыми агентами (каждому — своя тема, общий глоссарий и список инвариантов), а не только мной вручную; один агент (`charts4`) прервался по лимиту запросов на середине, тема была пересобрана и независимо проверена заново — в итоге проверены все 8 тем.",
+    "Структура и ответы (`ans` с типом, `opts` и их длина, `exIdx`, маркеры SVG-рисунков `__SVG_*__`) программно сверены с русским оригиналом по всем 8 темам и совпадают один в один.",
+    "Иллюстрации (SVG) не перерисовывались, как и для классов 2–3 и для английского.",
+    "Следующий шаг — классы 5–9.",
+    "Проверено: `node --check` на `content-he/g4.js`; программное сравнение по всем 8 темам (длины массивов examples/tasks/test/lab/steps, значения и типы `ans`, длины `opts`, значения `exIdx`, совпадение набора SVG-маркеров) с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (grades 2–3 completed in 2.85.0/2.86.0) — all 8 grade-4 topics are now translated: `n4` (“Multi-Digit Numbers”), `mul4` (“Long Multiplication and Division”), `val4` (“Quantities and Units of Measurement”), `word4` (“Multi-Step Word Problems”), `geo4` (“Geometric Shapes”), `frac4` (“Fractional Parts and Simple Fractions”), `ineq4` (“Inequalities”), `charts4` (“Charts”). Grades 2, 3 and 4 are now fully translated into Hebrew.",
+    "A new `content-he/g4.js` file, same `ensureContentHe()` infrastructure, no code changes. Grade-4 topics are noticeably larger and vary more in structure than grades 2–3 (which all had exactly 7/20/8/4 examples/tasks/test/lab items): from `ineq4`/`charts4` (7/16/8/3) up to `geo4`/`frac4` (11/32/12/7).",
+    "New terminology for this grade: place values up to a billion; long multiplication/division — `בשיטת החילוק הארוך`; new units — decimeter (`דצ\"מ`), tonne (`טון`), centner (`קווינטל`), second (`שנ'`, kept distinct from hour `ש'`), a 24-hour day (`יממה`); price–quantity–cost and work-rate word problems; fractions and mixed numbers (`שבר`/`מונה`/`מכנה`/`מספר מעורב`, the `{N|D}` notation template kept verbatim); inequalities and double inequalities; bar charts and pictograms (`דיאגרמת עמודות`/`פיקטוגרמה`/`מקרא`); angles, triangle types, circles in geometry.",
+    "For this grade, part of the translation was done for the first time by parallel background agents (one per topic, sharing a glossary and a list of invariants to preserve), not only by hand; one agent (`charts4`) was cut off mid-way by a rate limit, so that topic was redone and independently re-verified — all 8 topics are verified in the end.",
+    "Structure and answers (`ans` with its type, `opts` and their length, `exIdx`, the `__SVG_*__` figure markers) were checked programmatically against the Russian original across all 8 topics and match exactly.",
+    "Illustrations (SVG figures) were not redrawn, same as for grades 2–3 and for English.",
+    "Next step: grades 5–9.",
+    "Verified: `node --check` on `content-he/g4.js`; a scripted comparison across all 8 topics (examples/tasks/test/lab/steps array lengths, `ans` values and types, `opts` lengths, `exIdx` values, matching sets of SVG markers) against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.86.0",
    "date": "2026-12-07",
