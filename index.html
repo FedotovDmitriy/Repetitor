@@ -25887,12 +25887,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.85.0';
+var APP_VERSION = '2.86.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.85.0",
+ "current": "2.86.0",
  "versions": [
+  {
+   "v": "2.86.0",
+   "date": "2026-12-07",
+   "title": "Иврит: 3 класс переведён полностью (4 темы)",
+   "titleEn": "Hebrew: grade 3 fully translated (4 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», начата 2.84.0, 2 класс завершён 2.85.0) — переведены все 4 темы 3 класса: `n3` («Числа до 1000»), `mul3` («Таблица умножения и деление с остатком»), `word3` («Составные задачи»), `geo3` («Периметр и площадь»). Классы 2 и 3 теперь полностью на иврите.",
+    "Новый файл `content-he/g3.js` — тем же способом, что `content-he/g2.js`: ленивая подгрузка через уже существующую инфраструцию `ensureContentHe()` (код не менялся), у каждой темы — цель, объяснение, 7 примеров, 20 заданий, бонус, тест из 8 вопросов, 4 лабораторные, разбивка на ступени.",
+    "В `mul3` впервые появляется деление с остатком (`שארית`) — терминология согласована с уже переведённым 2 классом (`כפל`/`מכפלה`/`חילוק`/`מחולק`/`מחלק`/`מנה`), чтобы термины не расходились между классами.",
+    "Структура и ответы (`ans`, `opts` и их порядок, `exIdx` у каждой ступени, включая составные вроде массивов) программно сверены с русским оригиналом по всем 4 темам и совпадают один в один — прогресс ученика не зависит от языка.",
+    "Иллюстрации (SVG) не перерисовывались, как и для 2 класса и для английского.",
+    "Следующий шаг — классы 4–9, по аналогии с поэтапным переводом английского (2.45.0–2.63.0). Классы 4 и старше заметно крупнее (содержание 4 класса на английском — уже 6 тем вместо 3-4).",
+    "Проверено: `node --check` на `content-he/g3.js`; программное сравнение числа примеров/заданий/теста/лабораторных/ступеней, значений и типов `ans`, списков `opts` и `exIdx` для всех 4 тем — расхождений с русским оригиналом не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (started in 2.84.0, grade 2 completed in 2.85.0) — all 4 grade-3 topics are now translated: `n3` (“Numbers up to 1000”), `mul3` (“Multiplication Table and Division with a Remainder”), `word3` (“Multi-Step Word Problems”), `geo3` (“Perimeter and Area”). Grades 2 and 3 are now fully translated into Hebrew.",
+    "A new `content-he/g3.js` file — the same way as `content-he/g2.js`: lazily loaded through the existing `ensureContentHe()` infrastructure (no code changes), with each topic carrying a goal, explanation, 7 worked examples, 20 tasks, a bonus task, an 8-question test, 4 lab activities, and a step breakdown.",
+    "`mul3` introduces division with a remainder (`שארית`) for the first time — terminology kept consistent with the already-translated grade 2 (`כפל`/`מכפלה`/`חילוק`/`מחולק`/`מחלק`/`מנה`), so terms don't drift between grades.",
+    "Structure and answers (`ans`, `opts` and their order, each step's `exIdx`, including compound ones) were checked programmatically against the Russian original across all 4 topics and match exactly — a student's saved progress still doesn't depend on the chosen language.",
+    "Illustrations (SVG figures) were not redrawn, same as for grade 2 and for English.",
+    "Next step: grades 4–9, the same gradual approach used for English (2.45.0–2.63.0). Grade 4 and up are noticeably larger (the English grade-4 content already spans 6 topics instead of 3–4).",
+    "Verified: `node --check` on `content-he/g3.js`; a scripted comparison of the number of examples/tasks/test questions/lab activities/steps, the values and types of `ans`, the `opts` lists, and `exIdx` for all 4 topics — no discrepancies found against the Russian original."
+   ]
+  },
   {
    "v": "2.85.0",
    "date": "2026-12-07",
