@@ -25887,12 +25887,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.88.0';
+var APP_VERSION = '2.89.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.88.0",
+ "current": "2.89.0",
  "versions": [
+  {
+   "v": "2.89.0",
+   "date": "2026-12-08",
+   "title": "Иврит: 6 класс переведён полностью (7 тем)",
+   "titleEn": "Hebrew: grade 6 fully translated (7 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», классы 2–5 завершены версиями 2.85.0–2.88.0) — переведены все 7 тем 6 класса: `neg` («Отрицательные числа»), `ratio` («Отношения, пропорции и масштаб»), `coord` («Координатная плоскость»), `alg6` («Буквенные выражения и уравнения»), `geo` («Периметр, площадь, углы»), `circ6` («Окружность и круг»), `stat6` («Среднее арифметическое и диаграммы»). Классы 2–6 теперь полностью на иврите.",
+    "Новый файл `content-he/g6.js`, та же инфраструктура `ensureContentHe()`, код не менялся. Темы 6 класса по объёму близки к 5-му (32 задания на тему, 8 вопросов теста).",
+    "Все 7 тем отправлены параллельным фоновым агентам одним сообщением — впервые в процессе сессия исчерпала общий 5-часовой лимит запросов на все 7 агентов разом (внешнее ограничение, не связанное с самим переводом). После восстановления лимита агенты продолжены с того места, где остановились — часть (`neg`, `geo`, `circ6`, `stat6`) к этому моменту уже успела дописать и сохранить свой файл до обрыва, им оставалось только подтвердить это независимой проверкой; `ratio`, `coord`, `alg6` досчитаны заново. Итог сверен для всех 7 тем одинаково, разницы в надёжности между «уже готовыми» и «досчитанными» темами нет.",
+    "Новая терминология этого класса: отрицательные числа и модуль (`ציר המספרים`/`ערך מוחלט`, с осторожным различением типографского минуса «−» в тексте и обычного дефиса «-» в поле `ans`, где это важно для проверки ответа); отношения и пропорции (`יחס`/`פרופורציה`/`קנה מידה`, прямая/обратная пропорциональность); координатная плоскость (`ציר X`/`ציר Y`, `אבסציסה`/`אורדינטה`, четверти, точка с запятой в записи координат `(x; y)` как в русском оригинале); буквенные выражения и уравнения (подобные слагаемые, распределительное свойство, корень уравнения); окружность и круг (`מעגל`/`עיגול`/`רדיוס`/`קוטר`, π); среднее арифметическое, размах, мода, медиана, вероятность.",
+    "Структура и ответы (`ans` с типом, `opts`, `exIdx`, маркеры `__SVG_*__`, шаблон дроби `{N|D}`) программно сверены с русским оригиналом по всем 7 темам — совпадают один в один, включая сверку уже после сборки `content-he/g6.js`.",
+    "Иллюстрации (SVG) не перерисовывались. Следующий шаг — классы 7–9.",
+    "Проверено: `node --check` на `content-he/g6.js`; программное сравнение по всем 7 темам с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (grades 2–5 completed in 2.85.0–2.88.0) — all 7 grade-6 topics are now translated: `neg` (“Negative Numbers”), `ratio` (“Ratios, Proportions, and Scale”), `coord` (“The Coordinate Plane”), `alg6` (“Expressions with Letters and Equations”), `geo` (“Perimeter, Area, Angles”), `circ6` (“The Circle and the Disk”), `stat6` (“Averages and Charts”). Grades 2–6 are now fully translated into Hebrew.",
+    "A new `content-he/g6.js` file, same `ensureContentHe()` infrastructure, no code changes. Grade 6's topics are similar in size to grade 5's (32 tasks per topic, an 8-question test).",
+    "All 7 topics were sent to parallel background agents in a single message — for the first time, the session's shared 5-hour request quota ran out across all 7 agents at once (an external limit unrelated to the translation itself). Once the quota reset, the agents were resumed from where they'd stopped; some (`neg`, `geo`, `circ6`, `stat6`) had already finished writing their file before the cutoff and only needed independent re-verification, while `ratio`, `coord`, `alg6` were completed from there. All 7 topics were checked the same way in the end, with no difference in reliability between the ones that were already done and the ones that were finished after resuming.",
+    "New terminology for this grade: negative numbers and absolute value (`ציר המספרים`/`ערך מוחלט`, carefully distinguishing the typographic minus “−” used in prose from the plain hyphen “-” used in the `ans` field where the answer checker needs it exact); ratios and proportions (`יחס`/`פרופורציה`/`קנה מידה`, direct/inverse proportionality); the coordinate plane (`ציר X`/`ציר Y`, `אבסציסה`/`אורדינטה`, quadrants, the semicolon-separated coordinate notation `(x; y)` kept as in the Russian original); expressions with letters and equations (like terms, the distributive property, the root of an equation); the circle and the disk (`מעגל`/`עיגול`/`רדיוס`/`קוטר`, π); mean, range, mode, median, probability.",
+    "Structure and answers (`ans` with its type, `opts`, `exIdx`, the `__SVG_*__` markers, the `{N|D}` fraction template) were checked programmatically against the Russian original across all 7 topics and match exactly, including a final check after assembling `content-he/g6.js`.",
+    "Illustrations (SVG figures) were not redrawn. Next step: grades 7–9.",
+    "Verified: `node --check` on `content-he/g6.js`; a scripted comparison across all 7 topics against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.88.0",
    "date": "2026-12-08",
