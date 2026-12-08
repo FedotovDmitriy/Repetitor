@@ -25887,12 +25887,38 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.87.0';
+var APP_VERSION = '2.88.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.87.0",
+ "current": "2.88.0",
  "versions": [
+  {
+   "v": "2.88.0",
+   "date": "2026-12-08",
+   "title": "Иврит: 5 класс переведён полностью (12 тем)",
+   "titleEn": "Hebrew: grade 5 fully translated (12 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», классы 2–4 завершены версиями 2.85.0–2.87.0) — переведены все 12 тем 5 класса: `nat` («Натуральные числа и действия»), `expr` («Выражения и текстовые задачи»), `ord` («Порядок действий»), `units` («Величины, площадь и объём»), `div` («Делимость чисел»), `gcd` («НОД и НОК»), `deg` («Степень числа»), `mot` («Задачи на движение»), `logic` («Множества и логика»), `frac` («Обыкновенные дроби»), `dec` («Десятичные дроби»), `perc` («Проценты»). Классы 2–5 теперь полностью на иврите.",
+    "Новый файл `content-he/g5.js`, та же инфраструктура `ensureContentHe()`, код не менялся. 5 класс заметно крупнее 4-го: 32–37 заданий на тему вместо 16–32, плюс у трёх тем (`ord`, `frac`, `dec`) впервые встретилось поле `.videos` (подборка видео к теме) — переведено наравне с остальным контентом, иначе вкладка с видео молча осталась бы пустой на иврите.",
+    "Источник для перевода на этот раз собирался иначе: у части тем 5 класса (`ord`, `frac`, `dec`, `perc`) русский код устроен сложнее — основной объект `CONTENT.<id>` дополняется в другом месте файла через `EXTRA.<id>` (конкатенация примеров/заданий) и отдельно переопределяет `.explain`/`.steps`. Наивное извлечение по регулярке (как раньше) это бы не учло и обрезало текст. Вместо этого русский контент каждой темы извлечён уже полностью «собранным» — через запуск живого приложения в JSDOM и чтение итогового `CONTENT.<id>` после выполнения всех скриптов, что гарантированно даёт весь текст, независимо от того, как он собран в коде.",
+    "Новая терминология этого класса: разряды/классы многозначных чисел (`סדר גודל`/`מחלקה`); скобки и приоритет действий; площадь/объём, кубические и квадратные единицы по всем приставкам (`סמ\"ר`/`סמ\"ק`/`מ\"ר`/`מ\"ק` и т.д.); признаки делимости и простые числа; НОД/НОК с сокращениями `מחב\"ג`/`כמ\"ק` (согласовано между темами `gcd`, `div`, `frac`, `dec`); степени, квадрат и куб; движение навстречу/вдогонку; множества и логика (круги Эйлера, рыцари и лжецы); обыкновенные дроби (расширение словаря 4 класса), десятичные дроби (сохранена десятичная запятая, а не точка, как в русском оригинале) и проценты.",
+    "12 тем переведены параллельными фоновыми агентами одним сообщением (впервые без единой задержки или сбоя по лимиту запросов, в отличие от 4 класса) — каждому передан общий глоссарий, список инвариантов и напоминание держаться строго своей темы.",
+    "Структура и ответы (`ans` с типом, `opts`, `exIdx`, маркеры `__SVG_*__`, шаблон дроби `{N|D}`, поле `.videos`) программно сверены с русским оригиналом по всем 12 темам — совпадают один в один, включая сверку уже после сборки итогового `content-he/g5.js`.",
+    "Иллюстрации (SVG) не перерисовывались. Следующий шаг — классы 6–9.",
+    "Проверено: `node --check` на `content-he/g5.js`; программное сравнение по всем 12 темам (длины массивов, значения и типы `ans`, `opts`, `exIdx`, наборы SVG- и дробных маркеров, наличие и длина `.videos`) с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (grades 2–4 completed in 2.85.0–2.87.0) — all 12 grade-5 topics are now translated: `nat` (“Natural Numbers and Operations”), `expr` (“Expressions and Word Problems”), `ord` (“Order of Operations”), `units` (“Quantities, Area, and Volume”), `div` (“Divisibility of Numbers”), `gcd` (“GCD and LCM”), `deg` (“Powers of a Number”), `mot` (“Motion Problems”), `logic` (“Sets and Logic”), `frac` (“Fractions”), `dec` (“Decimals”), `perc` (“Percentages”). Grades 2–5 are now fully translated into Hebrew.",
+    "A new `content-he/g5.js` file, same `ensureContentHe()` infrastructure, no code changes. Grade 5 is noticeably larger than grade 4: 32–37 tasks per topic instead of 16–32, and three topics (`ord`, `frac`, `dec`) have a `.videos` field for the first time — translated along with everything else, since otherwise that tab would have silently stayed empty in Hebrew.",
+    "Source extraction worked differently this time: a few grade-5 topics (`ord`, `frac`, `dec`, `perc`) have their Russian content split across the file — a base `CONTENT.<id>` object extended elsewhere via an `EXTRA.<id>` block (concatenated into `.examples`/`.tasks`) plus separately-assigned `.explain`/`.steps`. The earlier regex-based extraction wouldn't have caught that and would have cut text short. Instead, each topic's Russian content was extracted already fully resolved — by running the live app in JSDOM and reading the final `CONTENT.<id>` after all scripts ran, which captures the whole thing regardless of how the code assembles it.",
+    "New terminology for this grade: place values/classes for multi-digit numbers; parentheses and operation priority; area/volume with the full family of square/cubic unit abbreviations; divisibility rules and primes; GCD/LCM with the short forms `מחב\"ג`/`כמ\"ק` (kept consistent across the `gcd`, `div`, `frac`, `dec` topics); powers, squares and cubes; motion toward each other/catching up; sets and logic (Euler diagrams, knights and liars); fractions (building on grade 4's vocabulary), decimals (kept the Russian decimal-comma convention rather than a period), and percentages.",
+    "All 12 topics were translated by parallel background agents sent in a single message — this time with no rate-limit interruption or delay, unlike grade 4. Each agent was given the shared glossary, the list of invariants to preserve, and a reminder to stay strictly inside its own assigned topic.",
+    "Structure and answers (`ans` with its type, `opts`, `exIdx`, the `__SVG_*__` markers, the `{N|D}` fraction template, the `.videos` field) were checked programmatically against the Russian original across all 12 topics and match exactly, including a final check after assembling `content-he/g5.js`.",
+    "Illustrations (SVG figures) were not redrawn. Next step: grades 6–9.",
+    "Verified: `node --check` on `content-he/g5.js`; a scripted comparison across all 12 topics (array lengths, `ans` values and types, `opts`, `exIdx`, the sets of SVG and fraction markers, presence and length of `.videos`) against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.87.0",
    "date": "2026-12-07",
