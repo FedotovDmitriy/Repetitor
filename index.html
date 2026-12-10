@@ -25887,12 +25887,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.89.0';
+var APP_VERSION = '2.90.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.89.0",
+ "current": "2.90.0",
  "versions": [
+  {
+   "v": "2.90.0",
+   "date": "2026-12-10",
+   "title": "Иврит: 7 класс переведён полностью (9 тем)",
+   "titleEn": "Hebrew: grade 7 fully translated (9 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», классы 2–6 завершены версиями 2.85.0–2.89.0) — переведены все 9 тем 7 класса: `lin` («Линейные уравнения»), `pow` («Степень с натуральным показателем»), `poly` («Одночлены и многочлены»), `fsu` («Формулы сокращённого умножения»), `func` («Линейная функция и график»), `sys` («Системы линейных уравнений»), `ang` («Смежные и вертикальные углы»), `tri` («Признаки равенства треугольников»), `par` («Параллельные прямые и углы при пересечении»). Классы 2–7 теперь полностью на иврите.",
+    "Новый файл `content-he/g7.js`, та же инфраструктура `ensureContentHe()`, код не менялся. Извлечение русского исходника — тем же методом JSDOM, что и в 5–6 классах.",
+    "9 тем отправлены параллельным фоновым агентам одним сообщением. 7 из 9 завершились сразу без замечаний; 2 (`sys` и ещё один агент) во второй раз в процессе сессии упёрлись в общий 5-часовой лимит запросов, при этом из обрывков их вывода было видно, что часть агентов во время восстановления после лимита на мгновение переключалась на соседние темы (`func`, `tri`, `par`) вместо своей собственной — ровно та ошибка, от которой явно предостерегали инструкции (по мотивам инцидента с `charts4` в 4 классе). Все 9 файлов на диске после этого индивидуально проверены построчно по своему `CONTENT_HE.<id>`: подтверждено, что содержимое каждого файла относится строго к своей теме, перекрёстного заражения не произошло, включая `sys`, чей статус оставался неясен дольше всего — файл оказался полным и корректным.",
+    "Новая терминология этого класса: линейные уравнения и их корни; степень с натуральным показателем и её свойства; одночлены, многочлены, стандартный вид, подобные члены; формулы сокращённого умножения (квадрат суммы/разности, разность квадратов — `(a+b)²`/`(a−b)²`/`a²−b²`); линейная функция `y = kx + b`, угловой коэффициент, график; системы линейных уравнений (способ подстановки и способ сложения, составление систем по текстовым задачам); смежные и вертикальные углы; признаки равенства треугольников (по двум сторонам и углу между ними, по стороне и двум прилежащим углам, по трём сторонам); параллельные прямые и секущая (накрест лежащие, соответственные, односторонние углы).",
+    "Структура и ответы (`ans` с типом, `opts`, `exIdx`, маркеры `__SVG_*__`, шаблон дроби `{N|D}`, поле `.videos` у `lin` и `ang`) программно сверены с русским оригиналом по всем 9 темам — совпадают один в один, включая сверку уже после сборки `content-he/g7.js`.",
+    "Иллюстрации (SVG) не перерисовывались. Следующий шаг — классы 8–9.",
+    "Проверено: `node --check` на `content-he/g7.js`; программное сравнение по всем 9 темам с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (grades 2–6 completed in 2.85.0–2.89.0) — all 9 grade-7 topics are now translated: `lin` (“Linear Equations”), `pow` (“Powers with a Natural Exponent”), `poly` (“Monomials and Polynomials”), `fsu` (“Short-Multiplication Formulas”), `func` (“The Linear Function and Its Graph”), `sys` (“Systems of Linear Equations”), `ang` (“Adjacent and Vertical Angles”), `tri` (“Triangle Congruence Criteria”), `par` (“Parallel Lines and the Angles They Form with a Transversal”). Grades 2–7 are now fully translated into Hebrew.",
+    "A new `content-he/g7.js` file, same `ensureContentHe()` infrastructure, no code changes. Russian source extraction used the same JSDOM-based method as grades 5–6.",
+    "All 9 topics were sent to parallel background agents in a single message. 7 of 9 finished cleanly on the first pass; 2 (`sys` and one other) hit the session's shared 5-hour request limit for a second time, and the recovered fragments of their output showed that during recovery some agents briefly drifted onto neighboring topics (`func`, `tri`, `par`) instead of their own — exactly the mistake the instructions explicitly warned against (citing the grade-4 `charts4` incident). All 9 files on disk were then individually checked line by line against their own `CONTENT_HE.<id>`, confirming each file's content belongs strictly to its assigned topic with no cross-contamination, including `sys`, whose status had stayed unclear the longest — the file turned out complete and correct.",
+    "New terminology for this grade: linear equations and their roots; powers with a natural exponent and their properties; monomials, polynomials, standard form, like terms; short-multiplication formulas (square of a sum/difference, difference of squares); the linear function `y = kx + b`, slope, graph; systems of linear equations (substitution and elimination, setting up systems from word problems); adjacent and vertical angles; triangle congruence criteria (two sides and the included angle, a side and two adjacent angles, three sides); parallel lines and a transversal (alternate interior, corresponding, co-interior angles).",
+    "Structure and answers (`ans` with its type, `opts`, `exIdx`, the `__SVG_*__` markers, the `{N|D}` fraction template, the `.videos` field on `lin` and `ang`) were checked programmatically against the Russian original across all 9 topics and match exactly, including a final check after assembling `content-he/g7.js`.",
+    "Illustrations (SVG figures) were not redrawn. Next step: grades 8–9.",
+    "Verified: `node --check` on `content-he/g7.js`; a scripted comparison across all 9 topics against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.89.0",
    "date": "2026-12-08",
