@@ -25887,12 +25887,38 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.90.0';
+var APP_VERSION = '2.91.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.90.0",
+ "current": "2.91.0",
  "versions": [
+  {
+   "v": "2.91.0",
+   "date": "2026-12-15",
+   "title": "Иврит: 8 класс переведён полностью (7 тем)",
+   "titleEn": "Hebrew: grade 8 fully translated (7 topics)",
+   "items": [
+    "Продолжение задачи («перевод Контента самих тем», классы 2–7 завершены версиями 2.85.0–2.90.0) — переведены все 7 тем 8 класса: `sqrt` («Квадратные корни»), `quad` («Квадратные уравнения»), `ratf` («Рациональные дроби»), `ineq` («Неравенства и системы неравенств»), `pyth` («Теорема Пифагора»), `circ8` («Окружность»), `quadr` («Четырёхугольники»). Классы 2–8 теперь полностью на иврите.",
+    "Новый файл `content-he/g8.js`, та же инфраструктура `ensureContentHe()`, код не менялся. Извлечение русского исходника — тем же методом JSDOM, что и в 5–7 классах.",
+    "7 тем отправлены параллельным фоновым агентам одним сообщением — впервые с 5 класса все 7 завершились сразу, без единого сбоя по лимиту запросов и без признаков перекрёстного заражения между темами. Каждый агент сверился со своим блоком самостоятельно; я независимо перепроверил все 7 файлов на принадлежность строго своей теме перед сборкой (как это было сделано для 7 класса после инцидента со смешением тем) — чисто.",
+    "Как и у 5 класса (там это было у `ord`/`frac`/`dec`/`perc`), у этого класса тоже обнаружилось расхождение в числе заданий: тема `sqrt` резолвится в 33 задания вместо стандартных 32 — без видимого второго оверлея в коде, переведено как есть, в точном соответствии с результатом JSDOM-дампа (признано источником истины, без ручной трассировки).",
+    "Новая терминология этого класса: арифметический квадратный корень и его свойства, вынесение множителя из-под корня; квадратные уравнения — дискриминант, теорема Виета, неполные уравнения; рациональные (алгебраические) дроби — сокращение, действия с дробями, переиспользует словарь обыкновенных дробей (`מונה`/`מכנה`) из 4–5 класса; неравенства и системы неравенств — числовые промежутки, двойные неравенства (переиспользует `אי-שוויון`/`קבוצת הפתרונות` из 4 класса), сравнения в прозе оформлены как `&lt;`/`&gt;`-сущности по аналогии с `sys` (7 класс); теорема Пифагора — катет (`ניצב`), гипотенуза (`יתר`); окружность — хорды, касательные, вписанные и центральные углы (переиспользует `מעגל`/`עיגול`/`רדיוס`/`קוטר` из 6 класса); четырёхугольники — параллелограмм, трапеция, прямоугольник, ромб (`מקבילית`/`טרפז`/`מלבן`/`מעוין`).",
+    "Структура и ответы (`ans` с типом, `opts`, `exIdx`, маркеры `__SVG_*__`, шаблон дроби `{N|D}`) программно сверены с русским оригиналом по всем 7 темам — совпадают один в один, включая сверку уже после сборки `content-he/g8.js`.",
+    "Иллюстрации (SVG) не перерисовывались. Следующий шаг — класс 9, последний.",
+    "Проверено: `node --check` на `content-he/g8.js`; программное сравнение по всем 7 темам с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation of the topic-content translation (grades 2–7 completed in 2.85.0–2.90.0) — all 7 grade-8 topics are now translated: `sqrt` (“Square Roots”), `quad` (“Quadratic Equations”), `ratf` (“Rational Fractions”), `ineq` (“Inequalities and Systems of Inequalities”), `pyth` (“The Pythagorean Theorem”), `circ8` (“The Circle”), `quadr` (“Quadrilaterals”). Grades 2–8 are now fully translated into Hebrew.",
+    "A new `content-he/g8.js` file, same `ensureContentHe()` infrastructure, no code changes. Russian source extraction used the same JSDOM-based method as grades 5–7.",
+    "All 7 topics were sent to parallel background agents in a single message — for the first time since grade 5, all 7 finished cleanly on the first pass, with no rate-limit interruption and no sign of cross-topic contamination. Each agent self-checked its own block; I independently re-checked all 7 files for strict topic isolation before assembly (the same check added after grade 7's topic-mixing incident) — clean.",
+    "As with grade 5 (there it was `ord`/`frac`/`dec`/`perc`), this grade also had a task-count discrepancy: the `sqrt` topic resolves to 33 tasks instead of the usual 32, with no visible second overlay in the code — translated as-is, exactly matching the JSDOM-dumped result (treated as the source of truth, no manual tracing).",
+    "New terminology for this grade: the arithmetic square root and its properties, factoring a term out from under the root; quadratic equations — the discriminant, Vieta's theorem, incomplete equations; rational (algebraic) fractions — reducing, operations with fractions, reusing the numerator/denominator vocabulary from grades 4–5; inequalities and systems of inequalities — number intervals, double inequalities (reusing grade 4's terms), inequality signs in prose rendered as HTML entities as in `sys` (grade 7); the Pythagorean theorem — leg, hypotenuse; the circle — chords, tangents, inscribed and central angles (reusing grade 6's circle/disk/radius/diameter vocabulary); quadrilaterals — parallelogram, trapezoid, rectangle, rhombus.",
+    "Structure and answers (`ans` with its type, `opts`, `exIdx`, the `__SVG_*__` markers, the `{N|D}` fraction template) were checked programmatically against the Russian original across all 7 topics and match exactly, including a final check after assembling `content-he/g8.js`.",
+    "Illustrations (SVG figures) were not redrawn. Next step: grade 9, the last one.",
+    "Verified: `node --check` on `content-he/g8.js`; a scripted comparison across all 7 topics against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.90.0",
    "date": "2026-12-10",
