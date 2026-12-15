@@ -25887,12 +25887,40 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.91.0';
+var APP_VERSION = '2.92.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.91.0",
+ "current": "2.92.0",
  "versions": [
+  {
+   "v": "2.92.0",
+   "date": "2026-12-15",
+   "title": "Иврит: 9 класс переведён полностью (7 тем) — ПОСЛЕДНИЙ класс, задача завершена целиком",
+   "titleEn": "Hebrew: grade 9 fully translated (7 topics) — LAST grade, the whole task is complete",
+   "items": [
+    "Продолжение и завершение задачи («перевод Контента самих тем», классы 2–8 завершены версиями 2.85.0–2.91.0) — переведены все 7 тем 9 класса: `qfunc` («Квадратичная функция»), `nsys` («Нелинейные системы уравнений»), `prog` («Прогрессии»), `stat` («Статистика и вероятность», отдельная от `stat6` тема), `simil` («Подобие треугольников»), `vect` («Векторы»), `trig` («Тригонометрия прямоугольного треугольника»). **ЭТО ПОСЛЕДНИЙ КЛАСС — контент теперь переведён на иврит целиком для всех 8 классов (2–9), 57 тем.**",
+    "Новый файл `content-he/g9.js`, та же инфраструктура `ensureContentHe()`, код не менялся. Извлечение русского исходника — тем же методом JSDOM, что и в 5–8 классах. Как и в английском переводе этого класса (2.52.0), у 9 класса нет оверлея задач — ни `EXTRA`, ни `EXTRA2`/`EXTRA3` — все 7 тем равномерно по 32 задачи.",
+    "7 тем отправлены параллельным фоновым агентам одним сообщением; все 7 упёрлись в общий 5-часовой лимит запросов на аккаунт одновременно (сброс в 16:10 по Тбилиси) — 4 из 7 (`qfunc`, `nsys`, `prog`, `trig`) успели дописать и сохранить свой файл ещё до обрыва, их результаты подтверждены независимой проверкой как есть; 3 (`stat`, `simil`, `vect`) были прерваны раньше, почти без сохранённого результата, и переведены заново свежими агентами после сброса лимита. Отдельно обработан известный риск: тема `vect` — именно там при переводе на английский (2.52.0) был случайно пропущен один из 4 пунктов лаборатории («Модуль вектора и теорема Пифагора») — агенту на иврите этот риск был явно указан заранее, пункт на месте, все 4/4 присутствуют.",
+    "Все 7 итоговых файлов проверены на принадлежность строго своей теме (`grep` по `CONTENT_HE.<id>`, перекрёстных ссылок на соседние темы) перед сборкой — перекрёстного заражения не найдено ни в одном.",
+    "Новая терминология этого, последнего класса: квадратичная функция, парабола, вершина параболы, построение графика; нелинейные системы уравнений (несмотря на название id `nsys`, тема по содержанию — именно системы с квадратным уравнением: парабола/прямая, окружность/прямая, дискриминант, теорема Виета); арифметическая и геометрическая прогрессии, разность и знаменатель прогрессии, n-й член, сумма первых n членов; статистика и вероятность 9 класса — классическая вероятность (переиспользует среднее/размах/моду/медиану из `stat6`, 6 класс); подобие треугольников — признаки подобия (AA/SAS/SSS в скобках, по аналогии с `tri`/`ang` 7 класса), отношение площадей; векторы — модуль, координаты, сложение/вычитание, умножение на скаляр, коллинеарность; тригонометрия прямоугольного треугольника — синус/косинус/тангенс острого угла (международные термины), переиспользует катет/гипотенузу из `pyth` (8 класс); маркер `__SVG_TRIG_RATIOS__` этой темы использован дважды (в `explain` и в `steps[0].body`) — сохранён в обоих местах буквально, сверено явно.",
+    "Структура и ответы (`ans` с типом, `opts`, `exIdx`, маркеры `__SVG_*__` включая повтор `__SVG_TRIG_RATIOS__`, шаблон дроби `{N|D}`) программно сверены с русским оригиналом по всем 7 темам — совпадают один в один, включая сверку уже после сборки `content-he/g9.js`.",
+    "Иллюстрации (SVG) не перерисовывались ни для одной темы ни одного класса — отдельная, значительно более крупная задача на будущее, как и было задокументировано с самого начала перевода контента (2.84.0).",
+    "**ВСЯ ЗАДАЧА «ПЕРЕВОД КОНТЕНТА ТЕМ НА ИВРИТ» ПОЛНОСТЬЮ ЗАВЕРШЕНА версией 2.92.0** — начата версией 2.84.0 (каркас интерфейса, названия/описания тем), контент всех 57 тем всех 8 классов переведён версиями 2.85.0–2.92.0 (07–15.12.2026).",
+    "Проверено: `node --check` на `content-he/g9.js`; программное сравнение по всем 7 темам с русским оригиналом — расхождений не найдено."
+   ],
+   "itemsEn": [
+    "Continuation and completion of the topic-content translation (grades 2–8 completed in 2.85.0–2.91.0) — all 7 grade-9 topics are now translated: `qfunc` (“Quadratic Function”), `nsys` (“Nonlinear Systems of Equations”), `prog` (“Progressions”), `stat` (“Statistics and Probability”, a topic distinct from `stat6`), `simil` (“Similarity of Triangles”), `vect` (“Vectors”), `trig` (“Right-Triangle Trigonometry”). **THIS IS THE LAST GRADE — the content is now fully translated into Hebrew for all 8 grades (2–9), 57 topics.**",
+    "A new `content-he/g9.js` file, same `ensureContentHe()` infrastructure, no code changes. Russian source extraction used the same JSDOM-based method as grades 5–8. As with the English translation of this grade (2.52.0), grade 9 has no task overlay at all — neither `EXTRA` nor `EXTRA2`/`EXTRA3` — all 7 topics resolve to an even 32 tasks each.",
+    "All 7 topics were sent to parallel background agents in a single message; all 7 hit the session's shared 5-hour request limit simultaneously (reset at 4:10pm Tbilisi time) — 4 of 7 (`qfunc`, `nsys`, `prog`, `trig`) had already finished writing their file before the cutoff, and their results were confirmed as-is by independent verification; 3 (`stat`, `simil`, `vect`) were cut off earlier with almost nothing saved, and were retranslated from scratch by fresh agents once the limit reset. A known risk was handled specifically: `vect` is the exact topic where the earlier English translation (2.52.0) accidentally dropped one of the lab's 4 items (“Magnitude of a vector and the Pythagorean theorem”) — the Hebrew-translation agent was explicitly warned about this risk in advance, and the item is present, all 4 of 4.",
+    "All 7 final files were checked for strict topic isolation (grepping `CONTENT_HE.<id>` for any cross-references to sibling topics) before assembly — no cross-contamination found in any of them.",
+    "New terminology for this final grade: the quadratic function, parabola, vertex, graphing it; nonlinear systems of equations (despite the `nsys` id's literal name, the content is specifically systems involving a quadratic equation: parabola/line, circle/line, the discriminant, Vieta's theorem); arithmetic and geometric progressions, the common difference/ratio, the nth term, the sum of the first n terms; grade-9 statistics and probability — classical probability (reusing mean/range/mode/median from grade 6's `stat6`); similarity of triangles — similarity criteria (AA/SAS/SSS in parentheses, following `tri`/`ang` from grade 7), the ratio of areas; vectors — magnitude, coordinates, addition/subtraction, scalar multiplication, collinearity; right-triangle trigonometry — sine/cosine/tangent of an acute angle (international terms), reusing leg/hypotenuse from grade 8's `pyth`; this topic's `__SVG_TRIG_RATIOS__` marker is used twice (in `explain` and in `steps[0].body`) — preserved verbatim in both places, explicitly checked.",
+    "Structure and answers (`ans` with its type, `opts`, `exIdx`, the `__SVG_*__` markers including the repeated `__SVG_TRIG_RATIOS__`, the `{N|D}` fraction template) were checked programmatically against the Russian original across all 7 topics and match exactly, including a final check after assembling `content-he/g9.js`.",
+    "Illustrations (SVG figures) were not redrawn for any topic in any grade — a separate, substantially larger task for the future, as documented since the start of the content translation (2.84.0).",
+    "**THE ENTIRE “HEBREW CONTENT TRANSLATION” TASK IS NOW FULLY COMPLETE as of version 2.92.0** — started in 2.84.0 (interface scaffolding, topic names/descriptions), with all 57 topics across all 8 grades translated in versions 2.85.0–2.92.0 (Dec 7–15, 2026).",
+    "Verified: `node --check` on `content-he/g9.js`; a scripted comparison across all 7 topics against the Russian original — no discrepancies found."
+   ]
+  },
   {
    "v": "2.91.0",
    "date": "2026-12-15",
