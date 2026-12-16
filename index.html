@@ -13041,9 +13041,10 @@ var MUL2_ARROWHEAD = '<defs><marker id="mul2arrow" markerWidth="10" markerHeight
 /* ---------- intro figure for the "частая ошибка" step: 5·3 = 5+5+5 (3 fives), not 5 fives ---------- */
 SVG_LIB.MUL2_MISTAKE_ADDENDS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b='';
   // correct: 3 groups of 5 dots
-  b+=mul2T(90,24,EN?'Correct: three fives':'Верно: 3 пятёрки',15,'var(--green)','middle',true);
+  b+=mul2T(90,24,EN?'Correct: three fives':HE?'נכון: 3 חמישיות':'Верно: 3 пятёрки',15,'var(--green)','middle',true);
   for(var g=0; g<3; g++){
     var gx=30+g*60;
     b+=mul2R(gx,38,50,34,'var(--green-soft)','var(--green)',8,2);
@@ -13053,7 +13054,7 @@ SVG_LIB.MUL2_MISTAKE_ADDENDS = function(){
   }
   b+=mul2T(90,92,'5 + 5 + 5 = 5 · 3',14,'var(--green)','middle',true);
   // wrong: 5 groups of 5 dots, crossed out
-  b+=mul2T(270,24,EN?'Wrong: five fives':'Неверно: 5 пятёрок',15,'var(--red)','middle',true);
+  b+=mul2T(270,24,EN?'Wrong: five fives':HE?'לא נכון: 5 חמישיות':'Неверно: 5 пятёрок',15,'var(--red)','middle',true);
   for(var g2=0; g2<5; g2++){
     var gx2=185+g2*34;
     b+=mul2R(gx2,38,28,34,'var(--red-soft)','var(--red)',6,1.5);
@@ -13063,12 +13064,13 @@ SVG_LIB.MUL2_MISTAKE_ADDENDS = function(){
   }
   b+=mul2L(180,30,360,100,'var(--red)',3);
   b+=mul2T(270,92,'5 + 5 + 5 + 5 + 5 ≠ 5 · 3',13,'var(--red)','middle',true);
-  return mul2Svg(380,112,420,EN?'On the left, correct: 5 times 3 is three fives, 5+5+5. On the right, wrong: five fives has extra addends':'Слева верно: 5 умножить на 3 — это три пятёрки, 5+5+5. Справа неверно: пять пятёрок — это лишние слагаемые',b);
+  return mul2Svg(380,112,420,EN?'On the left, correct: 5 times 3 is three fives, 5+5+5. On the right, wrong: five fives has extra addends':HE?'משמאל נכון: 5 כפול 3 זה שלוש חמישיות, 5+5+5. מימין לא נכון: חמש חמישיות זה מחוברים מיותרים':'Слева верно: 5 умножить на 3 — это три пятёрки, 5+5+5. Справа неверно: пять пятёрок — это лишние слагаемые',b);
 };
 
 /* ---------- example 0: 6 + 6 + 6 = 6 · 3 = 18 ---------- */
 SVG_LIB.MUL2_EX0_SUM_TO_PRODUCT = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b='';
   var rowY=[40,84,128];
   for(var r=0;r<3;r++){
@@ -13080,12 +13082,13 @@ SVG_LIB.MUL2_EX0_SUM_TO_PRODUCT = function(){
   }
   b+=mul2T(180,176,'6 + 6 + 6 = 18',17,'var(--ink)','middle',true);
   b+=mul2T(180,198,'6 · 3 = 18',18,'var(--blue)','middle',true);
-  return mul2Svg(380,214,400,EN?'Three rows of six circles: 6+6+6=18, that is, 6 times 3 equals 18':'Три ряда по шесть кружков: 6+6+6=18, то есть 6 умножить на 3 равно 18',b);
+  return mul2Svg(380,214,400,EN?'Three rows of six circles: 6+6+6=18, that is, 6 times 3 equals 18':HE?'שלוש שורות של שישה עיגולים: 6+6+6=18, כלומר 6 כפול 3 שווה 18':'Три ряда по шесть кружков: 6+6+6=18, то есть 6 умножить на 3 равно 18',b);
 };
 
 /* ---------- example 1: 3 · 5 = 15, using the ×3 table (3·4=12, +3 = 15) ---------- */
 SVG_LIB.MUL2_EX1_TABLE_STEP = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var vals=['3 · 2 = 6','3 · 3 = 9','3 · 4 = 12','3 · 5 = 15'];
   var b=MUL2_ARROWHEAD;
   var bw=86, gap=16, x0=14, y=60, bh=50;
@@ -13099,13 +13102,14 @@ SVG_LIB.MUL2_EX1_TABLE_STEP = function(){
       b+=mul2T(x+bw+gap/2,y-10,'+3',13,'var(--muted)','middle',true);
     }
   }
-  b+=mul2T((x0+vals.length*(bw+gap)-gap)/2,138,EN?'Each next product is 3 more':'Каждое следующее произведение больше на 3',13.5,'var(--muted)','middle',false);
-  return mul2Svg(420,156,440,EN?'The 3-times table: 3·2=6, 3·3=9, 3·4=12, 3·5=15 — each next number is 3 more than the one before':'Таблица умножения на 3: 3·2=6, 3·3=9, 3·4=12, 3·5=15 — каждое следующее число больше предыдущего на 3',b);
+  b+=mul2T((x0+vals.length*(bw+gap)-gap)/2,138,EN?'Each next product is 3 more':HE?'כל מכפלה הבאה גדולה ב-3':'Каждое следующее произведение больше на 3',13.5,'var(--muted)','middle',false);
+  return mul2Svg(420,156,440,EN?'The 3-times table: 3·2=6, 3·3=9, 3·4=12, 3·5=15 — each next number is 3 more than the one before':HE?'לוח הכפל ב-3: 3·2=6, 3·3=9, 3·4=12, 3·5=15 — כל מספר הבא גדול ב-3 מהקודם':'Таблица умножения на 3: 3·2=6, 3·3=9, 3·4=12, 3·5=15 — каждое следующее число больше предыдущего на 3',b);
 };
 
 /* ---------- example 2: orchard 4 rows × 3 trees = 3 cols × 4 trees = 12 ---------- */
 SVG_LIB.MUL2_EX2_ORCHARD = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var cols=3, rows=4, x0=50, y0=36, dx=60, dy=40, r=13;
   var b='';
   function tree(cx,cy){
@@ -13116,16 +13120,17 @@ SVG_LIB.MUL2_EX2_ORCHARD = function(){
       b+=tree(x0+j*dx,y0+i*dy);
     }
   }
-  b+=mul2T(x0+cols*dx-10,y0-18,EN?'3 trees per row':'3 дерева в ряду',13,'var(--muted)','start',false);
-  b+=mul2T(x0+cols*dx+40,y0+rows*dy/2-6,EN?'4 rows':'4 ряда',14,'var(--blue)','start',true);
+  b+=mul2T(x0+cols*dx-10,y0-18,EN?'3 trees per row':HE?'3 עצים בשורה':'3 дерева в ряду',13,'var(--muted)','start',false);
+  b+=mul2T(x0+cols*dx+40,y0+rows*dy/2-6,EN?'4 rows':HE?'4 שורות':'4 ряда',14,'var(--blue)','start',true);
   b+=mul2T(240,y0+rows*dy+28,'4 · 3 = 12',18,'var(--blue)','middle',true);
   b+=mul2T(240,y0+rows*dy+52,'3 · 4 = 12',18,'var(--gold)','middle',true);
-  return mul2Svg(340,y0+rows*dy+70,360,EN?'Apple trees are planted in 4 rows of 3. The same trees form 3 columns of 4. 4·3=12 and 3·4=12':'Яблони посажены 4 ряда по 3 дерева. Эти же деревья — 3 столбика по 4 дерева. 4·3=12 и 3·4=12',b);
+  return mul2Svg(340,y0+rows*dy+70,360,EN?'Apple trees are planted in 4 rows of 3. The same trees form 3 columns of 4. 4·3=12 and 3·4=12':HE?'עצי תפוחים שתולים ב-4 שורות של 3. אותם העצים יוצרים 3 טורים של 4. 4·3=12 ו-3·4=12':'Яблони посажены 4 ряда по 3 дерева. Эти же деревья — 3 столбика по 4 дерева. 4·3=12 и 3·4=12',b);
 };
 
 /* ---------- example 3: 20 pencils split equally into 4 boxes of 5 ---------- */
 SVG_LIB.MUL2_EX3_PENCIL_BOXES = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b='';
   var boxW=84, boxH=120, gap=14, x0=16, y0=28;
   for(var k=0;k<4;k++){
@@ -13138,13 +13143,14 @@ SVG_LIB.MUL2_EX3_PENCIL_BOXES = function(){
     }
     b+=mul2T(x+boxW/2,y0+boxH+20,'5',16,'var(--gold)','middle',true);
   }
-  b+=mul2T(2*(x0)+2*(boxW+gap),y0+boxH+48,EN?'20 : 4 = 5 pencils in a box':'20 : 4 = 5 карандашей в коробочке',16,'var(--ink)','middle',true);
-  return mul2Svg(x0*2+4*boxW+3*gap,y0+boxH+66,440,EN?'20 pencils were split evenly into 4 boxes — 5 pencils in each: 20 divided by 4 equals 5':'20 карандашей разложили поровну в 4 коробочки — по 5 карандашей в каждой: 20 разделить на 4 равно 5',b);
+  b+=mul2T(2*(x0)+2*(boxW+gap),y0+boxH+48,EN?'20 : 4 = 5 pencils in a box':HE?'<tspan unicode-bidi="isolate" direction="ltr">20 : 4 = 5</tspan> עפרונות בקופסה':'20 : 4 = 5 карандашей в коробочке',16,'var(--ink)','middle',true);
+  return mul2Svg(x0*2+4*boxW+3*gap,y0+boxH+66,440,EN?'20 pencils were split evenly into 4 boxes — 5 pencils in each: 20 divided by 4 equals 5':HE?'20 עפרונות חולקו שווה בשווה ל-4 קופסאות — 5 עפרונות בכל אחת: 20 חלקי 4 שווה 5':'20 карандашей разложили поровну в 4 коробочки — по 5 карандашей в каждой: 20 разделить на 4 равно 5',b);
 };
 
 /* ---------- example 4: 18 candies grouped by 3 → 6 friends ---------- */
 SVG_LIB.MUL2_EX4_CANDY_GROUPS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b='';
   var groupsPerRow=3, dxg=130, dyg=90, x0=70, y0=50;
   for(var g=0; g<6; g++){
@@ -13154,15 +13160,16 @@ SVG_LIB.MUL2_EX4_CANDY_GROUPS = function(){
     for(var i=0;i<3;i++){
       b+=mul2C(gx-18+i*18,gy,10,'var(--red)','var(--ink)',1.5);
     }
-    b+=mul2T(gx,gy+46,(EN?'friend ':'другу ')+(g+1),12,'var(--muted)','middle',false);
+    b+=mul2T(gx,gy+46,(EN?'friend ':HE?'לחבר ':'другу ')+(g+1),12,'var(--muted)','middle',false);
   }
-  b+=mul2T(x0+dxg,y0+2*dyg+30,EN?'18 : 3 = 6 friends':'18 : 3 = 6 друзей',18,'var(--red)','middle',true);
-  return mul2Svg(x0*2+(groupsPerRow-1)*dxg,y0+2*dyg+48,420,EN?'18 candies were split into groups of 3 — making 6 groups, enough for 6 friends: 18 divided by 3 equals 6':'18 конфет разложили по 3 штуки — получилось 6 групп, то есть хватит 6 друзьям: 18 разделить на 3 равно 6',b);
+  b+=mul2T(x0+dxg,y0+2*dyg+30,EN?'18 : 3 = 6 friends':HE?'<tspan unicode-bidi="isolate" direction="ltr">18 : 3 = 6</tspan> חברים':'18 : 3 = 6 друзей',18,'var(--red)','middle',true);
+  return mul2Svg(x0*2+(groupsPerRow-1)*dxg,y0+2*dyg+48,420,EN?'18 candies were split into groups of 3 — making 6 groups, enough for 6 friends: 18 divided by 3 equals 6':HE?'18 ממתקים חולקו לקבוצות של 3 — התקבלו 6 קבוצות, כלומר מספיק ל-6 חברים: 18 חלקי 3 שווה 6':'18 конфет разложили по 3 штуки — получилось 6 групп, то есть хватит 6 друзьям: 18 разделить на 3 равно 6',b);
 };
 
 /* ---------- example 5: 5 · 4 = 20 → 20 : 5 = 4 and 20 : 4 = 5 ---------- */
 SVG_LIB.MUL2_EX5_FACT_FAMILY = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b=MUL2_ARROWHEAD;
   b+=mul2R(120,16,140,46,'var(--blue-soft)','var(--blue)',10,2.5);
   b+=mul2T(190,46,'5 · 4 = 20',18,'var(--blue)','middle',true);
@@ -13172,12 +13179,13 @@ SVG_LIB.MUL2_EX5_FACT_FAMILY = function(){
   b+=mul2T(90,146,'20 : 5 = 4',17,'var(--green)','middle',true);
   b+=mul2R(220,116,140,46,'var(--gold-soft)','var(--gold)',10,2.5);
   b+=mul2T(290,146,'20 : 4 = 5',17,'var(--gold)','middle',true);
-  return mul2Svg(380,180,380,EN?'From 5 times 4 equals 20 come two divisions: 20 divided by 5 equals 4, and 20 divided by 4 equals 5':'Из равенства 5 умножить на 4 равно 20 получаются два деления: 20 разделить на 5 равно 4, и 20 разделить на 4 равно 5',b);
+  return mul2Svg(380,180,380,EN?'From 5 times 4 equals 20 come two divisions: 20 divided by 5 equals 4, and 20 divided by 4 equals 5':HE?'מהשוויון 5 כפול 4 שווה 20 מתקבלות שתי פעולות חילוק: 20 חלקי 5 שווה 4, ו-20 חלקי 4 שווה 5':'Из равенства 5 умножить на 4 равно 20 получаются два деления: 20 разделить на 5 равно 4, и 20 разделить на 4 равно 5',b);
 };
 
 /* ---------- example 6: compare 3·4=12 and 4·2=8 ---------- */
 SVG_LIB.MUL2_EX6_COMPARE_BARS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var b='';
   var baseY=170, scale=10;
   var h1=12*scale, h2=8*scale;
@@ -13186,8 +13194,8 @@ SVG_LIB.MUL2_EX6_COMPARE_BARS = function(){
   b+=mul2R(220,baseY-h2,70,h2,'var(--gold-soft)','var(--gold)',8,2.5);
   b+=mul2T(255,baseY-h2-12,'4 · 2 = 8',15,'var(--gold)','middle',true);
   b+=mul2L(30,baseY,320,baseY,'var(--ink)',2);
-  b+=mul2T(175,196,EN?'12 > 8, so 3 · 4 is greater':'12 > 8, значит 3 · 4 больше',15,'var(--ink)','middle',true);
-  return mul2Svg(350,214,360,EN?'Bars: 3 times 4 equals 12 is taller than 4 times 2 equals 8 — so 3·4 is greater':'Столбики: 3 умножить на 4 равно 12 выше, чем 4 умножить на 2 равно 8 — значит 3·4 больше',b);
+  b+=mul2T(175,196,EN?'12 > 8, so 3 · 4 is greater':HE?'12 > 8, לכן <tspan unicode-bidi="isolate" direction="ltr">3 · 4</tspan> גדול יותר':'12 > 8, значит 3 · 4 больше',15,'var(--ink)','middle',true);
+  return mul2Svg(350,214,360,EN?'Bars: 3 times 4 equals 12 is taller than 4 times 2 equals 8 — so 3·4 is greater':HE?'עמודות: 3 כפול 4 שווה 12 גבוה יותר מ-4 כפול 2 שווה 8 — לכן 3·4 גדול יותר':'Столбики: 3 умножить на 4 равно 12 выше, чем 4 умножить на 2 равно 8 — значит 3·4 больше',b);
 };
 
 
@@ -13208,40 +13216,43 @@ SVG_LIB.MUL2_EX6_COMPARE_BARS = function(){
 /* Пример 0 — У Кати 6 наклеек, у Светы на 3 больше: сравнение полосками (6 и 6+3=9) */
 SVG_LIB.WORD2_EX0_MORE = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var U=20, X0=40;
   var kLen=6*U, sBase=6*U, sExtra=3*U;
   var b='';
-  b+='<text x="'+X0+'" y="40" font-size="16" font-weight="700" fill="var(--blue)">'+(EN?'Katya: 6 stickers':'Катя: 6 наклеек')+'</text>';
+  b+='<text x="'+X0+'" y="40" font-size="16" font-weight="700" fill="var(--blue)">'+(EN?'Katya: 6 stickers':HE?'קטיה: 6 מדבקות':'Катя: 6 наклеек')+'</text>';
   b+='<rect x="'+X0+'" y="48" width="'+kLen+'" height="28" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
-  b+='<text x="'+X0+'" y="112" font-size="16" font-weight="700" fill="var(--ink)">'+(EN?'Sveta: 6 + 3 = 9':'Света: 6 + 3 = 9')+'</text>';
+  b+='<text x="'+X0+'" y="112" font-size="16" font-weight="700" fill="var(--ink)">'+(EN?'Sveta: 6 + 3 = 9':HE?'סווטה<tspan unicode-bidi="isolate" direction="ltr">: 6 + 3 = 9</tspan>':'Света: 6 + 3 = 9')+'</text>';
   b+='<rect x="'+X0+'" y="120" width="'+sBase+'" height="28" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
   b+='<rect x="'+(X0+sBase)+'" y="120" width="'+sExtra+'" height="28" rx="6" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>';
   b+='<text x="'+(X0+sBase+sExtra/2)+'" y="140" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">+3</text>';
   b+='<rect x="'+(X0+kLen+40)+'" y="160" width="150" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>';
-  b+='<text x="'+(X0+kLen+40+75)+'" y="179" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 9 stickers':'Ответ: 9 наклеек')+'</text>';
-  return '<svg viewBox="0 0 360 200" width="100%" style="max-width:360px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Katya&rsquo;s strip is 6 stickers long, and Sveta&rsquo;s strip is the same length plus 3 more stickers: 6 plus 3 equals 9 stickers for Sveta':'Полоска Кати длиной 6 наклеек и полоска Светы той же длины плюс ещё 3 наклейки: 6 плюс 3 равно 9 наклеек у Светы')+'">'+b+'</svg>';
+  b+='<text x="'+(X0+kLen+40+75)+'" y="179" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 9 stickers':HE?'תשובה: 9 מדבקות':'Ответ: 9 наклеек')+'</text>';
+  return '<svg viewBox="0 0 360 200" width="100%" style="max-width:360px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Katya&rsquo;s strip is 6 stickers long, and Sveta&rsquo;s strip is the same length plus 3 more stickers: 6 plus 3 equals 9 stickers for Sveta':HE?'הרצועה של קטיה באורך 6 מדבקות, והרצועה של סווטה באותו אורך ועוד 3 מדבקות: 6 ועוד 3 שווה 9 מדבקות לסווטה':'Полоска Кати длиной 6 наклеек и полоска Светы той же длины плюс ещё 3 наклейки: 6 плюс 3 равно 9 наклеек у Светы')+'">'+b+'</svg>';
 };
 
 /* Пример 1 — В вазе 10 яблок, груш на 4 меньше: сравнение полосками (10 и 10-4=6) */
 SVG_LIB.WORD2_EX1_LESS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var U=20, X0=40;
   var aLen=10*U, pLen=6*U, dLen=4*U;
   var b='';
-  b+='<text x="'+X0+'" y="40" font-size="16" font-weight="700" fill="var(--gold)">'+(EN?'Apples: 10':'Яблоки: 10')+'</text>';
+  b+='<text x="'+X0+'" y="40" font-size="16" font-weight="700" fill="var(--gold)">'+(EN?'Apples: 10':HE?'תפוחים: 10':'Яблоки: 10')+'</text>';
   b+='<rect x="'+X0+'" y="48" width="'+aLen+'" height="28" rx="6" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>';
-  b+='<text x="'+X0+'" y="112" font-size="16" font-weight="700" fill="var(--ink)">'+(EN?'Pears: 10 − 4 = 6':'Груши: 10 − 4 = 6')+'</text>';
+  b+='<text x="'+X0+'" y="112" font-size="16" font-weight="700" fill="var(--ink)">'+(EN?'Pears: 10 − 4 = 6':HE?'אגסים<tspan unicode-bidi="isolate" direction="ltr">: 10 − 4 = 6</tspan>':'Груши: 10 − 4 = 6')+'</text>';
   b+='<rect x="'+X0+'" y="120" width="'+pLen+'" height="28" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
   b+='<rect x="'+(X0+pLen)+'" y="120" width="'+dLen+'" height="28" rx="6" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>';
   b+='<text x="'+(X0+pLen+dLen/2)+'" y="140" font-size="15" font-weight="700" fill="var(--red)" text-anchor="middle">−4</text>';
   b+='<rect x="'+(X0+aLen-150)+'" y="160" width="150" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>';
-  b+='<text x="'+(X0+aLen-75)+'" y="179" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 6 pears':'Ответ: 6 груш')+'</text>';
-  return '<svg viewBox="0 0 320 200" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'The apple strip is 10 long, and the pear strip is shorter by 4: 10 minus 4 equals 6 pears':'Полоска яблок длиной 10 и полоска груш короче на 4: 10 минус 4 равно 6 груш')+'">'+b+'</svg>';
+  b+='<text x="'+(X0+aLen-75)+'" y="179" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 6 pears':HE?'תשובה: 6 אגסים':'Ответ: 6 груш')+'</text>';
+  return '<svg viewBox="0 0 320 200" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'The apple strip is 10 long, and the pear strip is shorter by 4: 10 minus 4 equals 6 pears':HE?'הרצועה של התפוחים באורך 10, והרצועה של האגסים קצרה ב-4: 10 פחות 4 שווה 6 אגסים':'Полоска яблок длиной 10 и полоска груш короче на 4: 10 минус 4 равно 6 груш')+'">'+b+'</svg>';
 };
 
 /* Пример 2 — У Миши 5 машинок, +3, −2 = 6: схема из трёх прямоугольников */
 SVG_LIB.WORD2_EX2_TWOSTEP = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=420,H=180, boxW=84,boxH=64, y=55;
   var x1=20, x2=170, x3=320;
   function box(x,n,label,fill,stroke){
@@ -13250,9 +13261,9 @@ SVG_LIB.WORD2_EX2_TWOSTEP = function(){
       +'<text x="'+(x+boxW/2)+'" y="'+(y+boxH+20)+'" font-size="13" fill="var(--muted)" text-anchor="middle">'+label+'</text>';
   }
   var b='';
-  b+=box(x1,'5',EN?'to start':'было','var(--blue-soft)','var(--blue)');
-  b+=box(x2,'8',EN?'after the gift':'после подарка','var(--gold-soft)','var(--gold)');
-  b+=box(x3,'6',EN?'left':'осталось','var(--green-soft)','var(--green)');
+  b+=box(x1,'5',EN?'to start':HE?'היה בהתחלה':'было','var(--blue-soft)','var(--blue)');
+  b+=box(x2,'8',EN?'after the gift':HE?'אחרי המתנה':'после подарка','var(--gold-soft)','var(--gold)');
+  b+=box(x3,'6',EN?'left':HE?'נשארו':'осталось','var(--green-soft)','var(--green)');
   b+='<line x1="'+(x1+boxW)+'" y1="'+(y+boxH/2)+'" x2="'+(x2-6)+'" y2="'+(y+boxH/2)+'" stroke="var(--green)" stroke-width="2" marker-end="url(#wa0)"/>';
   b+='<text x="'+(x1+boxW+ (x2-x1-boxW)/2)+'" y="'+(y+boxH/2-10)+'" font-size="16" font-weight="700" fill="var(--green)" text-anchor="middle">+3</text>';
   b+='<line x1="'+(x2+boxW)+'" y1="'+(y+boxH/2)+'" x2="'+(x3-6)+'" y2="'+(y+boxH/2)+'" stroke="var(--red)" stroke-width="2" marker-end="url(#wa1)"/>';
@@ -13261,37 +13272,39 @@ SVG_LIB.WORD2_EX2_TWOSTEP = function(){
     +'<marker id="wa0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--green)"/></marker>'
     +'<marker id="wa1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--red)"/></marker>'
     +'</defs>';
-  b+='<text x="'+(W/2)+'" y="162" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 6 cars':'Ответ: 6 машинок')+'</text>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Three boxes: 5 cars to start, plus 3 from the gift makes 8, then after giving away 2, 6 cars are left':'Схема из трёх прямоугольников: было 5 машинок, после подарка плюс 3 стало 8, после того как отдал 2 осталось 6 машинок')+'">'+defs+b+'</svg>';
+  b+='<text x="'+(W/2)+'" y="162" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 6 cars':HE?'תשובה: 6 מכוניות':'Ответ: 6 машинок')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Three boxes: 5 cars to start, plus 3 from the gift makes 8, then after giving away 2, 6 cars are left':HE?'שלושה תיבות: בהתחלה 5 מכוניות, בתוספת 3 מהמתנה מתקבל 8, ואז אחרי שנתן 2, נשארו 6 מכוניות':'Схема из трёх прямоугольников: было 5 машинок, после подарка плюс 3 стало 8, после того как отдал 2 осталось 6 машинок')+'">'+defs+b+'</svg>';
 };
 
 /* Пример 3 — стол 2 м 30 см = 230 см: лента-линейка */
 SVG_LIB.WORD2_EX3_RULER = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=400,H=170;
   var x0=30,y=60,h=32, mW=130;
   var b='';
-  b+='<text x="'+(W/2)+'" y="30" font-size="18" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 m 30 cm':'2 м 30 см')+'</text>';
+  b+='<text x="'+(W/2)+'" y="30" font-size="18" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 m 30 cm':HE?'2 מ׳ 30 ס"מ':'2 м 30 см')+'</text>';
   b+='<rect x="'+x0+'" y="'+y+'" width="'+mW+'" height="'+h+'" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
-  b+='<text x="'+(x0+mW/2)+'" y="'+(y+h/2+5)+'" font-size="14" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'1 m = 100 cm':'1 м = 100 см')+'</text>';
+  b+='<text x="'+(x0+mW/2)+'" y="'+(y+h/2+5)+'" font-size="14" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'1 m = 100 cm':HE?'1 מ׳ = 100 ס"מ':'1 м = 100 см')+'</text>';
   b+='<rect x="'+(x0+mW)+'" y="'+y+'" width="'+mW+'" height="'+h+'" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
-  b+='<text x="'+(x0+mW*1.5)+'" y="'+(y+h/2+5)+'" font-size="14" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'1 m = 100 cm':'1 м = 100 см')+'</text>';
+  b+='<text x="'+(x0+mW*1.5)+'" y="'+(y+h/2+5)+'" font-size="14" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'1 m = 100 cm':HE?'1 מ׳ = 100 ס"מ':'1 м = 100 см')+'</text>';
   var cmW=39; // 30/100*130
   b+='<rect x="'+(x0+2*mW)+'" y="'+y+'" width="'+cmW+'" height="'+h+'" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>';
-  b+='<text x="'+(x0+2*mW+cmW/2)+'" y="'+(y+h/2+5)+'" font-size="12" font-weight="700" fill="var(--gold)" text-anchor="middle">'+(EN?'30 cm':'30 см')+'</text>';
+  b+='<text x="'+(x0+2*mW+cmW/2)+'" y="'+(y+h/2+5)+'" font-size="12" font-weight="700" fill="var(--gold)" text-anchor="middle">'+(EN?'30 cm':HE?'30 ס"מ':'30 см')+'</text>';
   var totalEnd=x0+2*mW+cmW;
   b+='<line x1="'+x0+'" y1="'+(y+h+18)+'" x2="'+totalEnd+'" y2="'+(y+h+18)+'" stroke="var(--ink)" stroke-width="2"/>';
   b+='<line x1="'+x0+'" y1="'+(y+h+10)+'" x2="'+x0+'" y2="'+(y+h+26)+'" stroke="var(--ink)" stroke-width="2"/>';
   b+='<line x1="'+totalEnd+'" y1="'+(y+h+10)+'" x2="'+totalEnd+'" y2="'+(y+h+26)+'" stroke="var(--ink)" stroke-width="2"/>';
-  b+='<text x="'+((x0+totalEnd)/2)+'" y="'+(y+h+44)+'" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'200 + 30 = 230 cm':'200 + 30 = 230 см')+'</text>';
+  b+='<text x="'+((x0+totalEnd)/2)+'" y="'+(y+h+44)+'" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'200 + 30 = 230 cm':HE?'<tspan unicode-bidi="isolate" direction="ltr">200 + 30 = 230</tspan> ס"מ':'200 + 30 = 230 см')+'</text>';
   b+='<rect x="'+((x0+totalEnd)/2-70)+'" y="'+(y+h+56)+'" width="140" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>';
-  b+='<text x="'+((x0+totalEnd)/2)+'" y="'+(y+h+75)+'" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 230 cm':'Ответ: 230 см')+'</text>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:400px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A ribbon 2 meters 30 centimeters long, split into two 100-centimeter segments plus a 30-centimeter remainder: 200 plus 30 equals 230 centimeters':'Лента длиной 2 метра 30 сантиметров, разбитая на два отрезка по 100 сантиметров и остаток 30 сантиметров: 200 плюс 30 равно 230 сантиметров')+'">'+b+'</svg>';
+  b+='<text x="'+((x0+totalEnd)/2)+'" y="'+(y+h+75)+'" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 230 cm':HE?'תשובה: 230 ס"מ':'Ответ: 230 см')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:400px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A ribbon 2 meters 30 centimeters long, split into two 100-centimeter segments plus a 30-centimeter remainder: 200 plus 30 equals 230 centimeters':HE?'סרט באורך 2 מטרים ו-30 סנטימטרים, מחולק לשני קטעים של 100 סנטימטרים ועוד שארית של 30 סנטימטרים: 200 ועוד 30 שווה 230 סנטימטרים':'Лента длиной 2 метра 30 сантиметров, разбитая на два отрезка по 100 сантиметров и остаток 30 сантиметров: 200 плюс 30 равно 230 сантиметров')+'">'+b+'</svg>';
 };
 
 /* Пример 4 — мультфильм 1 ч 20 мин = 80 мин: часы + строки-вычисления */
 SVG_LIB.WORD2_EX4_CLOCK = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=380,H=180, cx=90,cy=90,r=55;
   function tick(ang,label,dx,dy){
     var rad=ang*Math.PI/180;
@@ -13309,40 +13322,42 @@ SVG_LIB.WORD2_EX4_CLOCK = function(){
   // минутная стрелка — на 20 мин = 120° от 12
   b+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+38*Math.sin(120*Math.PI/180)).toFixed(1)+'" y2="'+(cy-38*Math.cos(120*Math.PI/180)).toFixed(1)+'" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/>';
   b+='<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="var(--ink)"/>';
-  b+='<text x="'+cx+'" y="'+(cy+r+36)+'" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'1 h 20 min':'1 ч 20 мин')+'</text>';
+  b+='<text x="'+cx+'" y="'+(cy+r+36)+'" font-size="14" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'1 h 20 min':HE?'1 ש׳ 20 דק׳':'1 ч 20 мин')+'</text>';
   function row(y,text,color){
     return '<text x="200" y="'+y+'" font-size="16" font-weight="700" fill="'+color+'">'+text+'</text>';
   }
-  b+=row(62,EN?'1 h = 60 min':'1 ч = 60 мин','var(--blue)');
-  b+=row(92,EN?'+ 20 min':'+ 20 мин','var(--gold)');
+  b+=row(62,EN?'1 h = 60 min':HE?'1 ש׳ = 60 דק׳':'1 ч = 60 мин','var(--blue)');
+  b+=row(92,EN?'+ 20 min':HE?'+ 20 דק׳':'+ 20 мин','var(--gold)');
   b+='<line x1="200" y1="104" x2="340" y2="104" stroke="var(--ink)" stroke-width="1.5"/>';
-  b+=row(128,EN?'= 80 min':'= 80 мин','var(--green)');
+  b+=row(128,EN?'= 80 min':HE?'= 80 דק׳':'= 80 мин','var(--green)');
   b+='<rect x="190" y="142" width="140" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>';
-  b+='<text x="260" y="161" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 80 minutes':'Ответ: 80 минут')+'</text>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A clock face shows 1 hour 20 minutes; next to it, the calculation: 1 hour is 60 minutes, plus 20 minutes equals 80 minutes':'Циферблат часов показывает 1 час 20 минут; рядом вычисление: 1 час это 60 минут, плюс 20 минут равно 80 минут')+'">'+b+'</svg>';
+  b+='<text x="260" y="161" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 80 minutes':HE?'תשובה: 80 דקות':'Ответ: 80 минут')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A clock face shows 1 hour 20 minutes; next to it, the calculation: 1 hour is 60 minutes, plus 20 minutes equals 80 minutes':HE?'לוח השעון מראה 1 שעה ו-20 דקות; לצידו החישוב: שעה אחת זה 60 דקות, ועוד 20 דקות שווה 80 דקות':'Циферблат часов показывает 1 час 20 минут; рядом вычисление: 1 час это 60 минут, плюс 20 минут равно 80 минут')+'">'+b+'</svg>';
 };
 
 /* Пример 5 — треугольник 4, 5, 6 см: периметр 15 см (статичная версия) */
 SVG_LIB.WORD2_EX5_PERIM = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=380,H=220;
   var Ax=90,Ay=170, Bx=290,By=170, Cx=190,Cy=50;
   var b='';
   b+='<polygon points="'+Ax+','+Ay+' '+Bx+','+By+' '+Cx+','+Cy+'" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="2"/>';
-  b+='<text x="'+((Ax+Cx)/2-18)+'" y="'+((Ay+Cy)/2)+'" font-size="15" font-weight="700" fill="var(--red)" text-anchor="middle">'+(EN?'4 cm':'4 см')+'</text>';
-  b+='<text x="'+((Bx+Cx)/2+18)+'" y="'+((By+Cy)/2)+'" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'5 cm':'5 см')+'</text>';
-  b+='<text x="'+((Ax+Bx)/2)+'" y="'+(Ay+22)+'" font-size="15" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'6 cm':'6 см')+'</text>';
+  b+='<text x="'+((Ax+Cx)/2-18)+'" y="'+((Ay+Cy)/2)+'" font-size="15" font-weight="700" fill="var(--red)" text-anchor="middle">'+(EN?'4 cm':HE?'4 ס"מ':'4 см')+'</text>';
+  b+='<text x="'+((Bx+Cx)/2+18)+'" y="'+((By+Cy)/2)+'" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'5 cm':HE?'5 ס"מ':'5 см')+'</text>';
+  b+='<text x="'+((Ax+Bx)/2)+'" y="'+(Ay+22)+'" font-size="15" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'6 cm':HE?'6 ס"מ':'6 см')+'</text>';
   b+='<text x="'+(W/2)+'" y="202" font-size="17" font-weight="700" fill="var(--ink)" text-anchor="middle">4 + 5 + 6 = 15</text>';
   b+='<rect x="'+(W/2-70)+'" y="'+(H-14)+'" width="140" height="0" fill="none"/>'; // spacer no-op kept minimal
-  return '<svg viewBox="0 0 '+W+' '+(H+34)+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A triangle with sides 4, 5, and 6 centimeters: the sum of the sides 4 plus 5 plus 6 equals 15, so the perimeter is 15 centimeters':'Треугольник со сторонами 4, 5 и 6 сантиметров: сумма сторон 4 плюс 5 плюс 6 равно 15, периметр 15 сантиметров')+'">'
+  return '<svg viewBox="0 0 '+W+' '+(H+34)+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A triangle with sides 4, 5, and 6 centimeters: the sum of the sides 4 plus 5 plus 6 equals 15, so the perimeter is 15 centimeters':HE?'משולש שצלעותיו 4, 5 ו-6 סנטימטרים: סכום הצלעות 4 ועוד 5 ועוד 6 שווה 15, כלומר ההיקף הוא 15 סנטימטרים':'Треугольник со сторонами 4, 5 и 6 сантиметров: сумма сторон 4 плюс 5 плюс 6 равно 15, периметр 15 сантиметров')+'">'
     +b+'<rect x="'+(W/2-74)+'" y="208" width="148" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>'
-    +'<text x="'+(W/2)+'" y="227" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 15 cm':'Ответ: 15 см')+'</text>'
+    +'<text x="'+(W/2)+'" y="227" font-size="15" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 15 cm':HE?'תשובה: 15 ס"מ':'Ответ: 15 см')+'</text>'
     +'</svg>';
 };
 
 /* Пример 6 — два пакета картофеля: 2 кг и 2+3=5 кг, вместе 7 кг — весы */
 SVG_LIB.WORD2_EX6_SCALE = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=380,H=210;
   var cx=190, fy=70, beamW=220, tiltY=14;
   var leftX=cx-beamW/2, rightX=cx+beamW/2;
@@ -13352,16 +13367,16 @@ SVG_LIB.WORD2_EX6_SCALE = function(){
   b+='<line x1="'+leftX+'" y1="'+(fy+tiltY)+'" x2="'+leftX+'" y2="'+(fy+tiltY+40)+'" stroke="var(--ink)" stroke-width="2"/>';
   b+='<line x1="'+rightX+'" y1="'+(fy-tiltY)+'" x2="'+rightX+'" y2="'+(fy-tiltY+40)+'" stroke="var(--ink)" stroke-width="2"/>';
   b+='<rect x="'+(leftX-40)+'" y="'+(fy+tiltY+40)+'" width="80" height="34" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>';
-  b+='<text x="'+leftX+'" y="'+(fy+tiltY+62)+'" font-size="15" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'2 kg':'2 кг')+'</text>';
+  b+='<text x="'+leftX+'" y="'+(fy+tiltY+62)+'" font-size="15" font-weight="700" fill="var(--blue)" text-anchor="middle">'+(EN?'2 kg':HE?'2 ק"ג':'2 кг')+'</text>';
   b+='<rect x="'+(rightX-44)+'" y="'+(fy-tiltY+40)+'" width="88" height="34" rx="8" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>';
-  b+='<text x="'+rightX+'" y="'+(fy-tiltY+62)+'" font-size="15" font-weight="700" fill="var(--gold)" text-anchor="middle">'+(EN?'5 kg':'5 кг')+'</text>';
-  b+='<text x="'+leftX+'" y="30" font-size="13" fill="var(--muted)" text-anchor="middle">'+(EN?'Bag 1':'1-й пакет')+'</text>';
-  b+='<text x="'+rightX+'" y="30" font-size="13" fill="var(--muted)" text-anchor="middle">'+(EN?'Bag 2: 3 kg more':'2-й: на 3 кг больше')+'</text>';
-  b+='<text x="'+cx+'" y="150" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 + 3 = 5 kg':'2 + 3 = 5 кг')+'</text>';
-  b+='<text x="'+cx+'" y="174" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 + 5 = 7 kg':'2 + 5 = 7 кг')+'</text>';
+  b+='<text x="'+rightX+'" y="'+(fy-tiltY+62)+'" font-size="15" font-weight="700" fill="var(--gold)" text-anchor="middle">'+(EN?'5 kg':HE?'5 ק"ג':'5 кг')+'</text>';
+  b+='<text x="'+leftX+'" y="30" font-size="13" fill="var(--muted)" text-anchor="middle">'+(EN?'Bag 1':HE?'שקית 1':'1-й пакет')+'</text>';
+  b+='<text x="'+rightX+'" y="30" font-size="13" fill="var(--muted)" text-anchor="middle">'+(EN?'Bag 2: 3 kg more':HE?'שקית <tspan unicode-bidi="isolate" direction="ltr">2: 3</tspan> ק"ג יותר':'2-й: на 3 кг больше')+'</text>';
+  b+='<text x="'+cx+'" y="150" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 + 3 = 5 kg':HE?'<tspan unicode-bidi="isolate" direction="ltr">2 + 3 = 5</tspan> ק"ג':'2 + 3 = 5 кг')+'</text>';
+  b+='<text x="'+cx+'" y="174" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">'+(EN?'2 + 5 = 7 kg':HE?'<tspan unicode-bidi="isolate" direction="ltr">2 + 5 = 7</tspan> ק"ג':'2 + 5 = 7 кг')+'</text>';
   b+='<rect x="'+(cx-74)+'" y="182" width="148" height="26" rx="8" fill="var(--green-soft)" stroke="var(--green)"/>';
-  b+='<text x="'+cx+'" y="200" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 7 kg together':'Ответ: 7 кг вместе')+'</text>';
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A balance scale with two bags of potatoes: the first bag is 2 kilograms, the second is 3 kilograms more — 5 kilograms; together 2 plus 5 equals 7 kilograms':'Весы с двумя пакетами картофеля: первый пакет 2 килограмма, второй на 3 килограмма больше — 5 килограммов; вместе 2 плюс 5 равно 7 килограммов')+'">'+b+'</svg>';
+  b+='<text x="'+cx+'" y="200" font-size="14" font-weight="700" fill="var(--green)" text-anchor="middle">'+(EN?'Answer: 7 kg together':HE?'תשובה: ביחד 7 ק"ג':'Ответ: 7 кг вместе')+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A balance scale with two bags of potatoes: the first bag is 2 kilograms, the second is 3 kilograms more — 5 kilograms; together 2 plus 5 equals 7 kilograms':HE?'מאזניים עם שתי שקיות תפוחי אדמה: השקית הראשונה 2 קילוגרם, השנייה 3 קילוגרם יותר — 5 קילוגרם; ביחד 2 ועוד 5 שווה 7 קילוגרם':'Весы с двумя пакетами картофеля: первый пакет 2 килограмма, второй на 3 килограмма больше — 5 килограммов; вместе 2 плюс 5 равно 7 килограммов')+'">'+b+'</svg>';
 };
 
 /* ---------- Part B: attach a new illustration to each example ---------- */
@@ -25404,6 +25419,7 @@ SVG_LIB.N2_COLSUM_ANIM = function(){
 /* ---------- MUL2_INVERSE_ANIM — «Умножение и деление»: 4 · 5 = 20, значит 20 : 4 = 5 и 20 : 5 = 4 ---------- */
 SVG_LIB.MUL2_INVERSE_ANIM = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var X0=185, DX=38, Y0=60, DY=42, R=11;
   function cx(j){ return X0+j*DX; }
   function cy(i){ return Y0+i*DY; }
@@ -25432,17 +25448,18 @@ SVG_LIB.MUL2_INVERSE_ANIM = function(){
   b+=AN.g('data-in="0"',AN.t(455,34,'4 · 5 = 20',{size:18,weight:700,fill:'var(--ink)'}));
   b+=AN.g('data-in="1"',AN.t(455,76,'20 : 4 = 5',{size:18,weight:700,fill:'var(--blue)'}));
   b+=AN.g('data-in="2"',AN.t(455,118,'20 : 5 = 4',{size:18,weight:700,fill:'var(--gold)'}));
-  b+=AN.cap(0,EN?'4 rows of 5 circles — 20 in total.':'4 ряда по 5 кружков — всего 20.',{y:265});
-  b+=AN.cap(1,EN?'20 : 4 = 5 — splitting into 4 groups of 5.':'20 : 4 = 5 — делим на 4 группы по 5.',{y:265});
-  b+=AN.cap(2,EN?'20 : 5 = 4 — splitting into 5 groups of 4.':'20 : 5 = 4 — делим на 5 групп по 4.',{y:265});
-  b+=AN.cap(3,EN?'One multiplication — two divisions at once!':'Одно умножение — сразу два деления!',{y:265,size:17,weight:700,last:true});
+  b+=AN.cap(0,EN?'4 rows of 5 circles — 20 in total.':HE?'4 שורות של 5 עיגולים — סך הכול 20.':'4 ряда по 5 кружков — всего 20.',{y:265});
+  b+=AN.cap(1,EN?'20 : 4 = 5 — splitting into 4 groups of 5.':HE?'<tspan unicode-bidi="isolate" direction="ltr">20 : 4 = 5</tspan> — מחלקים ל-4 קבוצות של 5.':'20 : 4 = 5 — делим на 4 группы по 5.',{y:265});
+  b+=AN.cap(2,EN?'20 : 5 = 4 — splitting into 5 groups of 4.':HE?'<tspan unicode-bidi="isolate" direction="ltr">20 : 5 = 4</tspan> — מחלקים ל-5 קבוצות של 4.':'20 : 5 = 4 — делим на 5 групп по 4.',{y:265});
+  b+=AN.cap(3,EN?'One multiplication — two divisions at once!':HE?'כפל אחד — מיד שני פעולות חילוק!':'Одно умножение — сразу два деления!',{y:265,size:17,weight:700,last:true});
   return animFigure(b,{w:520,h:295,steps:4,dur:'4000,4000,3500',
-    label:EN?'Animation: a grid of four rows of five circles — twenty in total; the same grid is split into 4 equal groups of 5, and into 5 equal groups of 4 — one multiplication gives two divisions at once':'Анимация: сетка из четырёх рядов по пять кружков — всего двадцать; её же делят на 4 равные группы по 5, и на 5 равных групп по 4 — одно умножение сразу даёт два деления'});
+    label:EN?'Animation: a grid of four rows of five circles — twenty in total; the same grid is split into 4 equal groups of 5, and into 5 equal groups of 4 — one multiplication gives two divisions at once':HE?'אנימציה: רשת של ארבע שורות עם חמישה עיגולים כל אחת — עשרים בסך הכול; אותה רשת מחולקת ל-4 קבוצות שוות של 5, ול-5 קבוצות שוות של 4 — כפל אחד נותן מיד שני פעולות חילוק':'Анимация: сетка из четырёх рядов по пять кружков — всего двадцать; её же делят на 4 равные группы по 5, и на 5 равных групп по 4 — одно умножение сразу даёт два деления'});
 };
 
 /* ---------- WORD2_PERIM_ANIM — «Задачи и единицы измерения»: периметр треугольника 4+5+6=15 см ---------- */
 SVG_LIB.WORD2_PERIM_ANIM = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var Ax=150, Ay=210, Bx=390, By=210, Cx=270, Cy=55; // треугольник: A — слева, B — справа, C — вверху
   function side(x1,y1,x2,y2,k,col){
     return '<line data-hl="'+k+'" data-hl-stroke="'+col+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>';
@@ -25456,21 +25473,21 @@ SVG_LIB.WORD2_PERIM_ANIM = function(){
   b+='<circle cx="'+Bx+'" cy="'+By+'" r="4" fill="var(--ink)"/>';
   b+='<circle cx="'+Cx+'" cy="'+Cy+'" r="4" fill="var(--ink)"/>';
   // подписи длин сторон — каждая появляется вместе со своей стороной
-  b+=AN.g('data-in="0"',AN.t(175,140,EN?'4 cm':'4 см',{size:18,weight:700,fill:'var(--red)'}));
-  b+=AN.g('data-in="1"',AN.t(365,140,EN?'5 cm':'5 см',{size:18,weight:700,fill:'var(--green)'}));
-  b+=AN.g('data-in="2"',AN.t(270,236,EN?'6 cm':'6 см',{size:18,weight:700,fill:'var(--blue)'}));
+  b+=AN.g('data-in="0"',AN.t(175,140,EN?'4 cm':HE?'4 ס"מ':'4 см',{size:18,weight:700,fill:'var(--red)'}));
+  b+=AN.g('data-in="1"',AN.t(365,140,EN?'5 cm':HE?'5 ס"מ':'5 см',{size:18,weight:700,fill:'var(--green)'}));
+  b+=AN.g('data-in="2"',AN.t(270,236,EN?'6 cm':HE?'6 ס"מ':'6 см',{size:18,weight:700,fill:'var(--blue)'}));
   // сложение чисел под треугольником — появляется по шагам
   b+=AN.g('data-in="0"',AN.t(175,280,'4',{size:22,weight:700,fill:'var(--red)'}));
   b+=AN.g('data-in="1"',AN.t(225,280,'+ 5',{size:22,weight:700,fill:'var(--green)'}));
   b+=AN.g('data-in="2"',AN.t(280,280,'+ 6',{size:22,weight:700,fill:'var(--blue)'}));
-  b+=AN.g('data-in="3" data-pop',AN.t(355,280,EN?'= 15 cm':'= 15 см',{size:22,weight:700,fill:'var(--ink)'}));
-  b+=AN.cap(0,EN?'The first side is 4 cm.':'Первая сторона — 4 см.',{y:308});
-  b+=AN.cap(1,EN?'The second side is 5 cm.':'Вторая сторона — 5 см.',{y:308});
-  b+=AN.cap(2,EN?'The third side is 6 cm.':'Третья сторона — 6 см.',{y:308});
-  b+=AN.cap(3,EN?'Add up all the sides: 4 + 5 + 6 = 15.':'Складываем все стороны: 4 + 5 + 6 = 15.',{y:308});
-  b+=AN.cap(4,EN?'The triangle&rsquo;s perimeter is 15 cm.':'Периметр треугольника — 15 см.',{weight:700,last:true,y:308});
+  b+=AN.g('data-in="3" data-pop',AN.t(355,280,EN?'= 15 cm':HE?'= 15 ס"מ':'= 15 см',{size:22,weight:700,fill:'var(--ink)'}));
+  b+=AN.cap(0,EN?'The first side is 4 cm.':HE?'הצלע הראשונה — 4 ס"מ.':'Первая сторона — 4 см.',{y:308});
+  b+=AN.cap(1,EN?'The second side is 5 cm.':HE?'הצלע השנייה — 5 ס"מ.':'Вторая сторона — 5 см.',{y:308});
+  b+=AN.cap(2,EN?'The third side is 6 cm.':HE?'הצלע השלישית — 6 ס"מ.':'Третья сторона — 6 см.',{y:308});
+  b+=AN.cap(3,EN?'Add up all the sides: 4 + 5 + 6 = 15.':HE?'מחברים את כל הצלעות<tspan unicode-bidi="isolate" direction="ltr">: 4 + 5 + 6 = 15.</tspan>':'Складываем все стороны: 4 + 5 + 6 = 15.',{y:308});
+  b+=AN.cap(4,EN?'The triangle&rsquo;s perimeter is 15 cm.':HE?'ההיקף של המשולש — 15 ס"מ.':'Периметр треугольника — 15 см.',{weight:700,last:true,y:308});
   return animFigure(b,{w:520,h:325,steps:5,dur:'3500,3500,3500,3200',
-    label:EN?'Animation: a triangle with sides 4, 5, and 6 cm has each side highlighted and labeled in turn, then the numbers are added: 4+5+6=15, so the triangle&rsquo;s perimeter is 15 centimeters':'Анимация: у треугольника со сторонами 4, 5 и 6 см по очереди подсвечивается и подписывается каждая сторона, затем числа складываются: 4+5+6=15, периметр треугольника равен 15 сантиметрам'});
+    label:EN?'Animation: a triangle with sides 4, 5, and 6 cm has each side highlighted and labeled in turn, then the numbers are added: 4+5+6=15, so the triangle&rsquo;s perimeter is 15 centimeters':HE?'אנימציה: במשולש שצלעותיו 4, 5 ו-6 ס"מ כל צלע מודגשת ומסומנת בתורה, ואז המספרים מחוברים: 4+5+6=15, כך שההיקף של המשולש הוא 15 סנטימטרים':'Анимация: у треугольника со сторонами 4, 5 и 6 см по очереди подсвечивается и подписывается каждая сторона, затем числа складываются: 4+5+6=15, периметр треугольника равен 15 сантиметрам'});
 };
 
 /* ---------- N3_ROUND_ANIM — «Числа до 1000»: округление до сотен, 427 ≈ 400 и 468 ≈ 500 ---------- */
@@ -25887,12 +25904,38 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.92.0';
+var APP_VERSION = '2.93.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.92.0",
+ "current": "2.93.0",
  "versions": [
+  {
+   "v": "2.93.0",
+   "date": "2026-12-16",
+   "title": "Иврит: найден и исправлен серьёзный баг обратного порядка чисел (bidi) во ВСЁМ ивритском контенте + 2 класс иллюстраций переведён",
+   "titleEn": "Hebrew: found and fixed a serious number-reversal (bidi) bug across ALL Hebrew content + grade-2 illustrations translated",
+   "items": [
+    "**Найден серьёзный баг, не замеченный раньше**: в иврите (направление текста RTL) любое математическое выражение из 2+ чисел, между которыми нет ни одной буквы (только цифры, пробелы и знаки вроде + − · × : = ( ) и т.п.), браузер показывает в ОБРАТНОМ порядке — «6 + 3 = 9» отображалось как «9 = 3 + 6». Для необратимых действий (вычитание, деление) это не опечатка, а математически неверная запись: «20 : 4 = 5» превращалось в «5 = 4 : 20». Баг жил во всём уже выпущенном ивритском контенте (все 8 классов, версии 2.84.0–2.92.0) — около 7000 таких выражений. Подтверждено программно: точным измерением позиции каждого символа на экране (`Range.getBoundingClientRect()`), а не на глаз — скриншоты для такой проверки ненадёжны.",
+    "Исправлено оборачиванием каждого такого выражения в `<bdi dir=\"ltr\">...</bdi>` (стандартный HTML5-элемент изоляции направления текста) — во всех 8 файлах `content-he/g2.js`…`g9.js`. Скрипт прошёл по всем текстовым полям (`goal`, `explain`, `examples`, `tasks` кроме `ans`, `bonus` кроме `ans`, `test` кроме `ans`, `lab`, `steps`, `videos` кроме `url`) и обернул 4076 из 9169 найденных строк. Поле `ans` намеренно не трогалось — оно сравнивается напрямую при проверке ответа.",
+    "При первой попытке реализации (ещё до коммита) нашлась и собственная ошибка: символы `<`/`>` сперва были в списке «нейтральных» символов выражения — это неверно, поскольку в этих файлах `<`/`>` всегда часть HTML-тега (а не математический знак «меньше/больше» — он в этом приложении всегда записан как `&lt;`/`&gt;`). Из-за этого первая версия скрипта местами портила разметку, например `<p>` превращалось в `<p<bdi dir=\"ltr\">>`. Ошибка была замечена не на глаз, а при повторной, более строгой проверке (рендер всех 57 тем в реальной вёрстке приложения и разбор DOM) — исправлено до коммита: `<`/`>` убраны из списка символов, а HTML-сущности `&lt; &gt; &le; &ge; &ne; &amp;` теперь распознаются как единый символ (чтобы буквы внутри них не разрывали выражение).",
+    "Итоговая проверка (уже исправленной версии) — по всем 8 файлам: синтаксис (`node --check`) чист; разметка не повреждена (разобрано через DOM — число `<bdi>`-тегов в исходнике и в DOM совпадает для всех 4326 проверенных HTML-полей); теги `<bdi>`/`</bdi>` парные; структурное сравнение с версией до правки (с удалением `<bdi>`-тегов) — 0 расхождений по всем 57 темам, включая побайтовое совпадение всех значений `ans`; и главное — рендер всех 57 тем в реальной вёрстке приложения (контейнер `.sheet`, ширина 800px, как в самом приложении) с посимвольной проверкой визуального порядка через `Range.getBoundingClientRect()`: 0 несовпадений на 8264 текстовых узлах внутри `<bdi>`.",
+    "**Тем же способом (2 класс)**: 17 функций `SVG_LIB`, отвечающих за иллюстрации тем `mul2` и `word2` (2 класс) — переведены на иврит по образцу английского перевода (2.54.0–2.61.0): добавлена `var HE=getLang()==='he';` и каждая тройная конструкция `EN?'Eng':'Rus'` расширена до `EN?'Eng':HE?'Иврит':'Rus'`. 2 из 17 — анимированные (`MUL2_INVERSE_ANIM`, `WORD2_PERIM_ANIM`), используют общий `anim-kit`. Интерфейс анимации (надпись «Анимация идёт», кнопка «Показать ещё раз») уже работает на иврите без единой правки кода — он давно переведён через `TL()`/`HE_DICT` (с версии 2.83.0).",
+    "В этих 17 иллюстрациях та же проблема с обратным порядком чисел исправлена аналогично — для SVG-текста используется `<tspan unicode-bidi=\"isolate\" direction=\"ltr\">...</tspan>` вместо `<bdi>` (в SVG `<bdi>` не поддерживается браузерами). Обёрнуто 12 выражений в 12 строках (`mul2T(...)` и прямая разметка `<text>…</text>`, а также подписи анимации через `AN.cap()`), подтверждено тем же посимвольным тестом (0 несовпадений на 12 текстовых узлах в реальном рендере).",
+    "При этом найдена и исправлена отдельная ошибка именно для SVG: 8 ивритских строк из этих же 17 функций используются не как видимый текст, а как `aria-label` (подпись для программ чтения с экрана) — через `mul2Svg(...)`-аргумент `label`, через прямую сборку `aria-label=\"...\"`, и через поле `label:` в `animFigure()` (которое ещё и проходит через `esc()`, экранирующую `<`/`>` в `&lt;`/`&gt;`). Туда обёртка `<tspan>` не подходит — это не HTML-разметка, а обычный текст атрибута, и тег показался бы (или прочитался вслух) как есть. Обёртка там была отменена (10 вхождений на этих 8 строках), остальные 7 слов `aria-label`/`label` вернулись к исходному, нетронутому ивритскому тексту.",
+    "Иллюстрации для остальных тем (3–9 класс) и для оставшихся тем 2 класса (`n2`) пока не перерисованы — следующий шаг, классы по одному, как решено для иврита (без пилота на 1 классе, в отличие от английского)."
+   ],
+   "itemsEn": [
+    "**Found a serious, previously unnoticed bug**: in Hebrew (RTL text direction), any math expression made of 2+ numbers with no letter of any kind between them (only digits, spaces, and symbols like + − · × : = ( ) etc.) gets displayed by the browser in REVERSED order — \"6 + 3 = 9\" rendered as \"9 = 3 + 6\". For non-commutative operations (subtraction, division) this isn't cosmetic but mathematically wrong: \"20 : 4 = 5\" became \"5 = 4 : 20\". The bug lived in all already-shipped Hebrew content (all 8 grades, versions 2.84.0–2.92.0) — roughly 7000 such expressions. Confirmed programmatically, by measuring each character's actual on-screen position (`Range.getBoundingClientRect()`) rather than by eye — screenshots are unreliable for this kind of check.",
+    "Fixed by wrapping every such expression in `<bdi dir=\"ltr\">...</bdi>` (the standard HTML5 bidi-isolation element) — across all 8 `content-he/g2.js`…`g9.js` files. A script walked every text field (`goal`, `explain`, `examples`, `tasks` except `ans`, `bonus` except `ans`, `test` except `ans`, `lab`, `steps`, `videos` except `url`) and wrapped 4076 of 9169 scanned strings. The `ans` field was deliberately left untouched since it's compared directly when grading an answer.",
+    "The first implementation attempt (before any commit) turned up its own bug: `<`/`>` characters were initially included in the \"neutral\" character set — wrong, since in these files `<`/`>` is always part of an HTML tag (the math \"less-than/greater-than\" sign is always written as `&lt;`/`&gt;` in this app instead). As a result the first version of the script occasionally corrupted markup, e.g. `<p>` became `<p<bdi dir=\"ltr\">>`. This was caught not by eye but by a second, more rigorous check (rendering all 57 topics in the app's real layout and inspecting the DOM) — fixed before any commit: `<`/`>` were removed from the character set, and the HTML entities `&lt; &gt; &le; &ge; &ne; &amp;` are now matched as a single unit so their internal letters don't break an expression.",
+    "Final verification (of the corrected version) across all 8 files: syntax (`node --check`) is clean; markup is intact (parsed via the DOM — the number of `<bdi>` tags in the source matches the DOM for all 4326 checked HTML fields); `<bdi>`/`</bdi>` tags are balanced; a structural comparison against the pre-fix version (stripping `<bdi>` tags back out) shows 0 discrepancies across all 57 topics, including a byte-for-byte match on every `ans` value; and, most importantly, rendering all 57 topics in the app's real layout (a `.sheet` container, 800px wide, matching the app itself) with a per-character visual-order check via `Range.getBoundingClientRect()`: 0 mismatches across 8264 text nodes inside `<bdi>`.",
+    "**The same pass, grade 2**: 17 `SVG_LIB` functions behind the `mul2` and `word2` (grade 2) illustrations were translated into Hebrew the same way the English translation was done (2.54.0–2.61.0): added `var HE=getLang()==='he';` and extended every `EN?'Eng':'Rus'` ternary to `EN?'Eng':HE?'Hebrew':'Rus'`. 2 of the 17 are animated (`MUL2_INVERSE_ANIM`, `WORD2_PERIM_ANIM`), sharing the common `anim-kit`. The animation player chrome (\"Animation playing\", \"Play again\") already works in Hebrew with zero code changes — it's been translated via `TL()`/`HE_DICT` since 2.83.0.",
+    "The same number-reversal problem was fixed the same way in these 17 illustrations — SVG text uses `<tspan unicode-bidi=\"isolate\" direction=\"ltr\">...</tspan>` instead of `<bdi>` (browsers don't support `<bdi>` inside SVG). 12 expressions across 12 lines were wrapped (`mul2T(...)` calls and direct `<text>…</text>` markup, plus animation captions via `AN.cap()`), confirmed with the same per-character test (0 mismatches across 12 text nodes in a real render).",
+    "A separate, SVG-specific bug was found and fixed along the way: 8 of the Hebrew strings in these same 17 functions are used not as visible text but as `aria-label` (screen-reader text) — via `mul2Svg(...)`'s `label` argument, via a directly-built `aria-label=\"...\"`, and via the `label:` field inside `animFigure()` (which additionally passes through `esc()`, which escapes `<`/`>` into `&lt;`/`&gt;`). A `<tspan>` wrap doesn't belong there — it's plain attribute text, not markup, and the tag would show up (or be read aloud) literally. The wrap was reverted there (10 occurrences across those 8 strings), restoring the original, untouched Hebrew text for all 7 `aria-label`/`label` entries.",
+    "Illustrations for the remaining topics (grades 3–9) and for grade 2's remaining topic (`n2`) are still not redrawn — next up, one grade at a time, as decided for Hebrew (no single-grade pilot pause this time, unlike English)."
+   ]
+  },
   {
    "v": "2.92.0",
    "date": "2026-12-15",
