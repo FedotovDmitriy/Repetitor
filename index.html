@@ -9890,14 +9890,14 @@ SVG_LIB.PIE = function(){
 };
 
 SVG_LIB.BALANCE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=340,H=200,cx=170,baseY=170,postTop=40,beamY=60,armX=110,panY=110;
   function pan(x){
     return '<line x1="'+x+'" y1="'+(beamY+2)+'" x2="'+(x-22)+'" y2="'+panY+'" stroke="var(--ink)" stroke-width="1.5"/>'
       +'<line x1="'+x+'" y1="'+(beamY+2)+'" x2="'+(x+22)+'" y2="'+panY+'" stroke="var(--ink)" stroke-width="1.5"/>'
       +'<path d="M'+(x-26)+','+panY+' Q'+x+','+(panY+20)+' '+(x+26)+','+panY+'" fill="none" stroke="var(--ink)" stroke-width="2.5"/>';
   }
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A balance scale in equilibrium — the equals sign of an equation':'Весы в равновесии — символ равенства в уравнении')+'">'
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A balance scale in equilibrium — the equals sign of an equation':HE?'מאזניים בשיווי משקל — סימן השוויון במשוואה':'Весы в равновесии — символ равенства в уравнении')+'">'
     +'<line x1="'+cx+'" y1="'+postTop+'" x2="'+cx+'" y2="'+baseY+'" stroke="var(--ink)" stroke-width="4"/>'
     +'<line x1="'+(cx-50)+'" y1="'+baseY+'" x2="'+(cx+50)+'" y2="'+baseY+'" stroke="var(--ink)" stroke-width="4"/>'
     +'<circle cx="'+cx+'" cy="'+postTop+'" r="6" fill="var(--ink)"/>'
@@ -9935,7 +9935,7 @@ SVG_LIB.TRIANGLE = function(){
 };
 
 SVG_LIB.COORD = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=260,H=260,cx=130,cy=130,s=20;
   var grid='';
   for(var i=-6;i<=6;i++){
@@ -9944,7 +9944,7 @@ SVG_LIB.COORD = function(){
   }
   function pt(x,y){ return {sx:cx+x*s, sy:cy-y*s}; }
   var p1=pt(-2,-1), p2=pt(2,3);
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Coordinate plane with a line through two points':'Координатная плоскость с прямой через две точки')+'">'
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Coordinate plane with a line through two points':HE?'מישור קואורדינטות עם ישר דרך שתי נקודות':'Координатная плоскость с прямой через две точки')+'">'
     +grid
     +'<line x1="10" y1="'+cy+'" x2="250" y2="'+cy+'" stroke="var(--ink)" stroke-width="2" marker-end="url(#cx-arrow)"/>'
     +'<line x1="'+cx+'" y1="250" x2="'+cx+'" y2="10" stroke="var(--ink)" stroke-width="2" marker-end="url(#cx-arrow)"/>'
@@ -9968,11 +9968,12 @@ SVG_LIB.CIRCLE = function(){
 };
 
 SVG_LIB.ANGLES = function(){
+  var HE=getLang()==='he';
   var W=280,H=220,cx=140,cy=110,len=95;
   var a1=200, a2=20; // degrees for line 1 endpoints
   function pt(deg){ var r=deg*Math.PI/180; return {x:cx+len*Math.cos(r), y:cy+len*Math.sin(r)}; }
   var p1=pt(200), p1b=pt(20), p2=pt(130), p2b=pt(-50);
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="Две пересекающиеся прямые образуют четыре угла">'
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="'+(HE?'שני ישרים נחתכים יוצרים ארבע זוויות':'Две пересекающиеся прямые образуют четыре угла')+'">'
     +'<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p1b.x+'" y2="'+p1b.y+'" stroke="var(--ink)" stroke-width="2.5"/>'
     +'<line x1="'+p2.x+'" y1="'+p2.y+'" x2="'+p2b.x+'" y2="'+p2b.y+'" stroke="var(--ink)" stroke-width="2.5"/>'
     +'<circle cx="'+cx+'" cy="'+cy+'" r="3.5" fill="var(--ink)"/>'
@@ -16427,7 +16428,7 @@ function l7hF(cx,y,num,den,fill){
 
 /* ---------- LIN7_EX0_BALANCE3X7 — пример 1: 3x + 7 = 22 на весах ---------- */
 SVG_LIB.LIN7_EX0_BALANCE3X7 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=235,b='';
   b+=l7hT(160,18,'3x + 7 = 22',16,'var(--ink)','middle',true);
   b+=l7hL(70,55,250,55,'var(--ink)',2);
@@ -16439,17 +16440,17 @@ SVG_LIB.LIN7_EX0_BALANCE3X7 = function(){
   b+=l7hR(180,80,80,40,'var(--sheet2)','var(--line)',8,2);
   b+=l7hT(220,105,'22',16,'var(--ink)','middle',true);
   b+=l7hA(160,128,160,148,'var(--gold)',2);
-  b+=l7hT(188,142,EN?'−7 from both sides':'−7 c обеих сторон',11,'var(--gold)','start',false);
+  b+=l7hT(188,142,EN?'−7 from both sides':HE?'−7 משני הצדדים':'−7 c обеих сторон',11,'var(--gold)','start',false);
   b+=l7hT(160,170,'3x = 15',16,'var(--ink)','middle',true);
   b+=l7hA(160,180,160,198,'var(--gold)',2);
   b+=l7hT(188,194,': 3',11,'var(--gold)','start',false);
   b+=l7hT(160,222,'x = 5',19,'var(--green)','middle',true);
-  return l7hS(W,H,320,EN?'A balance scale: 3x plus 7 equals 22. We remove 7 from both pans — giving 3x = 15. We divide both pans by 3 — giving x = 5':'Весы: 3x плюс 7 равно 22. Убираем 7 с обеих чаш — получаем 3x = 15. Делим обе чаши на 3 — получаем x = 5',b);
+  return l7hS(W,H,320,EN?'A balance scale: 3x plus 7 equals 22. We remove 7 from both pans — giving 3x = 15. We divide both pans by 3 — giving x = 5':HE?'מאזניים: 3x ועוד 7 שווה 22. מורידים 7 משתי הכפות — מתקבל 3x = 15. מחלקים את שתי הכפות ב-3 — מתקבל x = 5':'Весы: 3x плюс 7 равно 22. Убираем 7 с обеих чаш — получаем 3x = 15. Делим обе чаши на 3 — получаем x = 5',b);
 };
 
 /* ---------- LIN7_EX1_BRACKETS — пример 2: 5(x − 2) = 3x + 4, раскрытие скобок ---------- */
 SVG_LIB.LIN7_EX1_BRACKETS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=250,b='';
   b+=l7hT(160,16,'5(x − 2) = 3x + 4',15.5,'var(--ink)','middle',true);
   b+=l7hT(75,55,'5',22,'var(--blue)','middle',true);
@@ -16466,74 +16467,74 @@ SVG_LIB.LIN7_EX1_BRACKETS = function(){
   b+=l7hT(160,182,'5x − 3x = 4 + 10',15.5,'var(--ink)','middle',true);
   b+=l7hT(160,208,'2x = 14',16,'var(--ink)','middle',true);
   b+=l7hT(160,236,'x = 7',19,'var(--green)','middle',true);
-  return l7hS(W,H,320,EN?'Expanding the brackets: 5 times x and times −2 gives 5x − 10 = 3x + 4. Moving 3x to the left and −10 to the right: 5x − 3x = 4 + 10, that is 2x = 14, so x = 7':'Раскрываем скобки: 5 умножить на x и на −2 даёт 5x − 10 = 3x + 4. Переносим 3x влево, а −10 вправо: 5x − 3x = 4 + 10, то есть 2x = 14, значит x = 7',b);
+  return l7hS(W,H,320,EN?'Expanding the brackets: 5 times x and times −2 gives 5x − 10 = 3x + 4. Moving 3x to the left and −10 to the right: 5x − 3x = 4 + 10, that is 2x = 14, so x = 7':HE?'פותחים סוגריים: 5 כפול x וכפול −2 נותן 5x − 10 = 3x + 4. מעבירים 3x שמאלה ו-−10 ימינה: 5x − 3x = 4 + 10, כלומר 2x = 14, אז x = 7':'Раскрываем скобки: 5 умножить на x и на −2 даёт 5x − 10 = 3x + 4. Переносим 3x влево, а −10 вправо: 5x − 3x = 4 + 10, то есть 2x = 14, значит x = 7',b);
 };
 
 /* ---------- LIN7_EX2_FRAC6A — пример 3: x/3 + 2 = x/2 − 1, общий знаменатель 6 ---------- */
 SVG_LIB.LIN7_EX2_FRAC6A = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=240,b='';
   b+=l7hF(45,28,'x','3','var(--blue)');
   b+=l7hT(72,33,'+ 2',14.5,'var(--ink)','start',true);
   b+=l7hT(155,33,'=',15,'var(--ink)','middle',true);
   b+=l7hF(200,28,'x','2','var(--gold)');
   b+=l7hT(225,33,'− 1',14.5,'var(--ink)','start',true);
-  b+=l7hT(165,62,EN?'Common denominator: 6':'Общий знаменатель: 6',12.5,'var(--muted)','middle',false);
+  b+=l7hT(165,62,EN?'Common denominator: 6':HE?'מכנה משותף: 6':'Общий знаменатель: 6',12.5,'var(--muted)','middle',false);
   var i,cw=42,x0=50;
   for(i=0;i<6;i++) b+=l7hR(x0+i*cw,75,cw-2,26,i<2?'var(--blue-soft)':'var(--sheet2)','var(--blue)',4,1.3);
   b+=l7hT(x0+6*cw/2,93,'x/3 = 2x/6',11.5,'var(--blue)','middle',true);
   for(i=0;i<6;i++) b+=l7hR(x0+i*cw,112,cw-2,26,i<3?'var(--gold-soft)':'var(--sheet2)','var(--gold)',4,1.3);
   b+=l7hT(x0+6*cw/2,130,'x/2 = 3x/6',11.5,'var(--gold)','middle',true);
-  b+=l7hT(165,158,EN?'Multiplying both sides by 6:':'Умножаем обе части на 6:',12.5,'var(--muted)','middle',false);
+  b+=l7hT(165,158,EN?'Multiplying both sides by 6:':HE?'מכפילים את שני הצדדים ב-6:':'Умножаем обе части на 6:',12.5,'var(--muted)','middle',false);
   b+=l7hT(165,182,'2x + 12 = 3x − 6',16,'var(--ink)','middle',true);
   b+=l7hT(165,212,'x = 18',19,'var(--green)','middle',true);
-  return l7hS(W,H,330,EN?'The equation x over 3 plus 2 equals x over 2 minus 1. Common denominator 6: x/3 is 2 parts out of 6, x/2 is 3 parts out of 6. Multiplying both sides of the equation by 6: 2x + 12 = 3x − 6, so x = 18':'Уравнение x делить на 3 плюс 2 равно x делить на 2 минус 1. Общий знаменатель 6: x/3 — это 2 части из 6, x/2 — это 3 части из 6. Умножаем обе части уравнения на 6: 2x + 12 = 3x − 6, отсюда x = 18',b);
+  return l7hS(W,H,330,EN?'The equation x over 3 plus 2 equals x over 2 minus 1. Common denominator 6: x/3 is 2 parts out of 6, x/2 is 3 parts out of 6. Multiplying both sides of the equation by 6: 2x + 12 = 3x − 6, so x = 18':HE?'המשוואה x חלקי 3 ועוד 2 שווה x חלקי 2 פחות 1. מכנה משותף 6: x/3 הם 2 חלקים מתוך 6, x/2 הם 3 חלקים מתוך 6. מכפילים את שני הצדדים של המשוואה ב-6: 2x + 12 = 3x − 6, ומכאן x = 18':'Уравнение x делить на 3 плюс 2 равно x делить на 2 минус 1. Общий знаменатель 6: x/3 — это 2 части из 6, x/2 — это 3 части из 6. Умножаем обе части уравнения на 6: 2x + 12 = 3x − 6, отсюда x = 18',b);
 };
 
 /* ---------- LIN7_EX3_FRAC6B — пример 4: x/2 − x/3 = 1, общий знаменатель 6 ---------- */
 SVG_LIB.LIN7_EX3_FRAC6B = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=225,b='';
   b+=l7hF(65,26,'x','2','var(--gold)');
   b+=l7hT(95,31,'−',15,'var(--ink)','middle',true);
   b+=l7hF(130,26,'x','3','var(--blue)');
   b+=l7hT(165,31,'=',15,'var(--ink)','middle',true);
   b+=l7hT(190,33,'1',16,'var(--ink)','middle',true);
-  b+=l7hT(165,60,EN?'Common denominator: 6':'Общий знаменатель: 6',12.5,'var(--muted)','middle',false);
+  b+=l7hT(165,60,EN?'Common denominator: 6':HE?'מכנה משותף: 6':'Общий знаменатель: 6',12.5,'var(--muted)','middle',false);
   var i,cw=42,x0=50;
   for(i=0;i<6;i++) b+=l7hR(x0+i*cw,73,cw-2,26,i<3?'var(--gold-soft)':'var(--sheet2)','var(--gold)',4,1.3);
   b+=l7hT(x0+6*cw/2,91,'x/2 = 3x/6',11.5,'var(--gold)','middle',true);
   for(i=0;i<6;i++) b+=l7hR(x0+i*cw,110,cw-2,26,i<2?'var(--blue-soft)':'var(--sheet2)','var(--blue)',4,1.3);
   b+=l7hT(x0+6*cw/2,128,'x/3 = 2x/6',11.5,'var(--blue)','middle',true);
-  b+=l7hT(165,156,EN?'Multiplying each term by 6:':'Умножаем каждое слагаемое на 6:',12,'var(--muted)','middle',false);
+  b+=l7hT(165,156,EN?'Multiplying each term by 6:':HE?'מכפילים כל איבר ב-6:':'Умножаем каждое слагаемое на 6:',12,'var(--muted)','middle',false);
   b+=l7hT(165,180,'3x − 2x = 6',16,'var(--ink)','middle',true);
   b+=l7hT(165,208,'x = 6',19,'var(--green)','middle',true);
-  return l7hS(W,H,330,EN?'The equation x over 2 minus x over 3 equals 1. Common denominator 6: x/2 is 3 parts out of 6, x/3 is 2 parts out of 6. Multiplying each term by 6: 3x − 2x = 6, so x = 6':'Уравнение x делить на 2 минус x делить на 3 равно 1. Общий знаменатель 6: x/2 — это 3 части из 6, x/3 — это 2 части из 6. Умножаем каждое слагаемое на 6: 3x − 2x = 6, значит x = 6',b);
+  return l7hS(W,H,330,EN?'The equation x over 2 minus x over 3 equals 1. Common denominator 6: x/2 is 3 parts out of 6, x/3 is 2 parts out of 6. Multiplying each term by 6: 3x − 2x = 6, so x = 6':HE?'המשוואה x חלקי 2 פחות x חלקי 3 שווה 1. מכנה משותף 6: x/2 הם 3 חלקים מתוך 6, x/3 הם 2 חלקים מתוך 6. מכפילים כל איבר ב-6: 3x − 2x = 6, כלומר x = 6':'Уравнение x делить на 2 минус x делить на 3 равно 1. Общий знаменатель 6: x/2 — это 3 части из 6, x/3 — это 2 части из 6. Умножаем каждое слагаемое на 6: 3x − 2x = 6, значит x = 6',b);
 };
 
 /* ---------- LIN7_EX4_PENCILS — пример 5: карандаши в коробке и пенале ---------- */
 SVG_LIB.LIN7_EX4_PENCILS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=255,b='';
-  b+=l7hT(165,16,EN?'Before':'Было',11.5,'var(--muted)','middle',false);
+  b+=l7hT(165,16,EN?'Before':HE?'היה':'Было',11.5,'var(--muted)','middle',false);
   b+=l7hR(35,25,110,58,'var(--blue-soft)','var(--blue)',8,2);
   b+=l7hT(90,59,'3x',22,'var(--blue)','middle',true);
-  b+=l7hT(90,96,EN?'box':'коробка',11,'var(--muted)','middle',false);
+  b+=l7hT(90,96,EN?'box':HE?'קופסה':'коробка',11,'var(--muted)','middle',false);
   b+=l7hR(210,45,80,42,'var(--gold-soft)','var(--gold)',8,2);
   b+=l7hT(250,70,'x',20,'var(--gold)','middle',true);
-  b+=l7hT(250,100,EN?'case':'пенал',11,'var(--muted)','middle',false);
+  b+=l7hT(250,100,EN?'case':HE?'קלמר':'пенал',11,'var(--muted)','middle',false);
   b+=l7hA(150,70,205,72,'var(--green)',2);
   b+=l7hT(177,58,'6',13,'var(--green)','middle',true);
-  b+=l7hT(165,122,EN?'moved 6 pencils over':'переложили 6 карандашей',11.5,'var(--muted)','middle',false);
-  b+=l7hT(165,148,EN?'After':'Стало',11.5,'var(--muted)','middle',false);
+  b+=l7hT(165,122,EN?'moved 6 pencils over':HE?'העבירו 6 עפרונות':'переложили 6 карандашей',11.5,'var(--muted)','middle',false);
+  b+=l7hT(165,148,EN?'After':HE?'נהיה':'Стало',11.5,'var(--muted)','middle',false);
   b+=l7hR(25,157,115,48,'var(--blue-soft)','var(--blue)',8,2);
   b+=l7hT(82,187,'3x − 6',16,'var(--blue)','middle',true);
   b+=l7hT(205,187,'=',16,'var(--ink)','middle',true);
   b+=l7hR(222,157,90,48,'var(--gold-soft)','var(--gold)',8,2);
   b+=l7hT(267,187,'x + 6',16,'var(--gold)','middle',true);
   b+=l7hT(165,222,'x + 6 = 3x − 6 → x = 6',14.5,'var(--ink)','middle',true);
-  b+=l7hT(165,246,EN?'The case has 6, the box has 18':'В пенале 6, в коробке 18',14.5,'var(--green)','middle',true);
-  return l7hS(W,H,330,EN?'Before: the box has 3x pencils, the case has x. We move 6 pencils from the box to the case. Now they are equal: x + 6 = 3x − 6, so x = 6 — the case had 6 pencils, the box had 18':'Было: в коробке 3x карандашей, в пенале x. Переложили 6 карандашей из коробки в пенал. Стало поровну: x + 6 = 3x − 6, отсюда x = 6 — в пенале было 6 карандашей, в коробке 18',b);
+  b+=l7hT(165,246,EN?'The case has 6, the box has 18':HE?'בקלמר 6, בקופסה 18':'В пенале 6, в коробке 18',14.5,'var(--green)','middle',true);
+  return l7hS(W,H,330,EN?'Before: the box has 3x pencils, the case has x. We move 6 pencils from the box to the case. Now they are equal: x + 6 = 3x − 6, so x = 6 — the case had 6 pencils, the box had 18':HE?'היה: בקופסה 3x עפרונות, בקלמר x. העבירו 6 עפרונות מהקופסה לקלמר. נהיה שווה: x + 6 = 3x − 6, ומכאן x = 6 — בקלמר היו 6 עפרונות, בקופסה 18':'Было: в коробке 3x карандашей, в пенале x. Переложили 6 карандашей из коробки в пенал. Стало поровну: x + 6 = 3x − 6, отсюда x = 6 — в пенале было 6 карандашей, в коробке 18',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -16560,9 +16561,9 @@ function p7hC(x,y,r,fill,stroke,sw){
 
 /* ---------- POW7_EX0_POWER34 — пример 1: 3^4 = 3·3·3·3 = 81 ---------- */
 SVG_LIB.POW7_EX0_POWER34 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=165,b='';
-  b+=p7hT(160,22,EN?'3^4 — four identical factors of 3':'3^4 — четыре одинаковых множителя 3',12,'var(--muted)','middle',false);
+  b+=p7hT(160,22,EN?'3^4 — four identical factors of 3':HE?'3^4 — ארבעה גורמים זהים של 3':'3^4 — четыре одинаковых множителя 3',12,'var(--muted)','middle',false);
   var i,x0=35,step=65;
   for(i=0;i<4;i++){
     b+=p7hR(x0+i*step-24,36,48,44,'var(--blue-soft)','var(--blue)',8,2);
@@ -16572,12 +16573,12 @@ SVG_LIB.POW7_EX0_POWER34 = function(){
   b+=p7hT(160,108,'3 · 3 · 3 · 3 = 81',17,'var(--ink)','middle',true);
   b+=p7hR(120,120,80,32,'var(--green-soft)','var(--green)',8,2);
   b+=p7hT(160,142,'3^4 = 81',16,'var(--green)','middle',true);
-  return p7hS(W,H,320,EN?'Three to the fourth power: four identical factors of 3, multiplied together, give 81':'Степень три в четвёртой: четыре одинаковых множителя 3, перемноженные между собой, дают 81',b);
+  return p7hS(W,H,320,EN?'Three to the fourth power: four identical factors of 3, multiplied together, give 81':HE?'שלוש בחזקת ארבע: ארבעה גורמים זהים של 3, מוכפלים זה בזה, נותנים 81':'Степень три в четвёртой: четыре одинаковых множителя 3, перемноженные между собой, дают 81',b);
 };
 
 /* ---------- POW7_EX1_NEGSIGN — пример 2: (−2)^3 = −8 и (−2)^4 = 16 ---------- */
 SVG_LIB.POW7_EX1_NEGSIGN = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=195,b='';
   function row(y,base,exp,factors,result,color,parityLabel){
     var r='';
@@ -16589,71 +16590,71 @@ SVG_LIB.POW7_EX1_NEGSIGN = function(){
     r+=p7hT(288,y+23,result,16,color,'middle',true);
     return r;
   }
-  b+=p7hT(165,16,EN?'The sign of a power of a negative number':'Знак степени отрицательного числа',12,'var(--muted)','middle',false);
+  b+=p7hT(165,16,EN?'The sign of a power of a negative number':HE?'הסימן של חזקת מספר שלילי':'Знак степени отрицательного числа',12,'var(--muted)','middle',false);
   b+=row(32,'(−2)','3','(−2)·(−2)·(−2)','−8','var(--red)','');
-  b+=p7hT(165,86,EN?'exponent 3 is odd, the minus is left without a pair':'показатель 3 — нечётный, минус остался без пары',11,'var(--muted)','middle',false);
+  b+=p7hT(165,86,EN?'exponent 3 is odd, the minus is left without a pair':HE?'המעריך 3 אי-זוגי, המינוס נשאר בלי זוג':'показатель 3 — нечётный, минус остался без пары',11,'var(--muted)','middle',false);
   b+=row(104,'(−2)','4','(−2)·(−2)·(−2)·(−2)','16','var(--green)','');
-  b+=p7hT(165,158,EN?'exponent 4 is even, the minuses cancel in pairs':'показатель 4 — чётный, минусы сократились попарно',11,'var(--muted)','middle',false);
-  b+=p7hT(165,180,EN?'odd → minus; even → plus':'нечётный → минус; чётный → плюс',13,'var(--ink)','middle',true);
-  return p7hS(W,H,330,EN?'Negative two to the third power equals negative eight, because the exponent is odd; negative two to the fourth power equals sixteen, because the exponent is even':'Минус два в третьей степени равно минус восемь, потому что показатель нечётный; минус два в четвёртой степени равно шестнадцать, потому что показатель чётный',b);
+  b+=p7hT(165,158,EN?'exponent 4 is even, the minuses cancel in pairs':HE?'המעריך 4 זוגי, המינוסים הצטמצמו בזוגות':'показатель 4 — чётный, минусы сократились попарно',11,'var(--muted)','middle',false);
+  b+=p7hT(165,180,EN?'odd → minus; even → plus':HE?'אי-זוגי ← מינוס; זוגי ← פלוס':'нечётный → минус; чётный → плюс',13,'var(--ink)','middle',true);
+  return p7hS(W,H,330,EN?'Negative two to the third power equals negative eight, because the exponent is odd; negative two to the fourth power equals sixteen, because the exponent is even':HE?'מינוס שתיים בחזקת שלוש שווה מינוס שמונה, כי המעריך אי-זוגי; מינוס שתיים בחזקת ארבע שווה שש עשרה, כי המעריך זוגי':'Минус два в третьей степени равно минус восемь, потому что показатель нечётный; минус два в четвёртой степени равно шестнадцать, потому что показатель чётный',b);
 };
 
 /* ---------- POW7_EX2_MULTSAME — пример 3: 2^3 · 2^5 = 2^8 = 256 ---------- */
 SVG_LIB.POW7_EX2_MULTSAME = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=180,b='';
-  b+=p7hT(160,20,EN?'Multiplying powers with the same base':'Умножение степеней с одинаковым основанием',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,20,EN?'Multiplying powers with the same base':HE?'כפל חזקות עם אותו בסיס':'Умножение степеней с одинаковым основанием',11.5,'var(--muted)','middle',false);
   b+=p7hR(45,36,85,40,'var(--blue-soft)','var(--blue)',8,2);
   b+=p7hT(87,61,'2^3',20,'var(--blue)','middle',true);
   b+=p7hT(135,61,'·',18,'var(--ink)','middle',true);
   b+=p7hR(150,36,85,40,'var(--gold-soft)','var(--gold)',8,2);
   b+=p7hT(192,61,'2^5',20,'var(--gold)','middle',true);
-  b+=p7hT(160,100,EN?'bases are the same → add the exponents':'основания одинаковые → показатели складываем',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,100,EN?'bases are the same → add the exponents':HE?'הבסיסים זהים ← מחברים את המעריכים':'основания одинаковые → показатели складываем',11.5,'var(--muted)','middle',false);
   b+=p7hT(160,124,'3 + 5 = 8',16,'var(--ink)','middle',true);
   b+=p7hR(118,136,85,34,'var(--green-soft)','var(--green)',8,2);
   b+=p7hT(160,158,'2^8 = 256',16,'var(--green)','middle',true);
-  return p7hS(W,H,320,EN?'Two to the third power times two to the fifth power: the bases are the same, the exponents add, 3 plus 5 equals 8, giving 2 to the eighth power equals 256':'Два в третьей степени умножить на два в пятой степени: основания одинаковые, показатели складываются, 3 плюс 5 равно 8, получаем 2 в восьмой степени равно 256',b);
+  return p7hS(W,H,320,EN?'Two to the third power times two to the fifth power: the bases are the same, the exponents add, 3 plus 5 equals 8, giving 2 to the eighth power equals 256':HE?'שתיים בחזקת שלוש כפול שתיים בחזקת חמש: הבסיסים זהים, המעריכים מתחברים, 3 ועוד 5 שווה 8, מתקבל שתיים בחזקת שמונה שווה 256':'Два в третьей степени умножить на два в пятой степени: основания одинаковые, показатели складываются, 3 плюс 5 равно 8, получаем 2 в восьмой степени равно 256',b);
 };
 
 /* ---------- POW7_EX3_DIVSAME — пример 4: 7^9 : 7^6 = 7^3 = 343 ---------- */
 SVG_LIB.POW7_EX3_DIVSAME = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=180,b='';
-  b+=p7hT(160,20,EN?'Dividing powers with the same base':'Деление степеней с одинаковым основанием',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,20,EN?'Dividing powers with the same base':HE?'חילוק חזקות עם אותו בסיס':'Деление степеней с одинаковым основанием',11.5,'var(--muted)','middle',false);
   b+=p7hR(45,36,85,40,'var(--blue-soft)','var(--blue)',8,2);
   b+=p7hT(87,61,'7^9',20,'var(--blue)','middle',true);
   b+=p7hT(135,61,':',18,'var(--ink)','middle',true);
   b+=p7hR(150,36,85,40,'var(--gold-soft)','var(--gold)',8,2);
   b+=p7hT(192,61,'7^6',20,'var(--gold)','middle',true);
-  b+=p7hT(160,100,EN?'bases are the same → subtract the exponents':'основания одинаковые → показатели вычитаем',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,100,EN?'bases are the same → subtract the exponents':HE?'הבסיסים זהים ← מחסרים את המעריכים':'основания одинаковые → показатели вычитаем',11.5,'var(--muted)','middle',false);
   b+=p7hT(160,124,'9 − 6 = 3',16,'var(--ink)','middle',true);
   b+=p7hR(118,136,85,34,'var(--green-soft)','var(--green)',8,2);
   b+=p7hT(160,158,'7^3 = 343',16,'var(--green)','middle',true);
-  return p7hS(W,H,320,EN?'Seven to the ninth power divided by seven to the sixth power: the bases are the same, the exponents subtract, 9 minus 6 equals 3, giving 7 to the third power equals 343':'Семь в девятой степени разделить на семь в шестой степени: основания одинаковые, показатели вычитаются, 9 минус 6 равно 3, получаем 7 в третьей степени равно 343',b);
+  return p7hS(W,H,320,EN?'Seven to the ninth power divided by seven to the sixth power: the bases are the same, the exponents subtract, 9 minus 6 equals 3, giving 7 to the third power equals 343':HE?'שבע בחזקת תשע חלקי שבע בחזקת שש: הבסיסים זהים, המעריכים מתחסרים, 9 פחות 6 שווה 3, מתקבל שבע בחזקת שלוש שווה 343':'Семь в девятой степени разделить на семь в шестой степени: основания одинаковые, показатели вычитаются, 9 минус 6 равно 3, получаем 7 в третьей степени равно 343',b);
 };
 
 /* ---------- POW7_EX4_POWOFPOW — пример 5: (3^2)^3 = 3^6 = 729 ---------- */
 SVG_LIB.POW7_EX4_POWOFPOW = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=185,b='';
-  b+=p7hT(160,20,EN?'A power of a power':'Степень в степени',12.5,'var(--muted)','middle',false);
+  b+=p7hT(160,20,EN?'A power of a power':HE?'חזקה בחזקה':'Степень в степени',12.5,'var(--muted)','middle',false);
   b+=p7hR(100,34,120,44,'var(--blue-soft)','var(--blue)',10,2);
   b+=p7hT(160,63,'(3^2)^3',22,'var(--blue)','middle',true);
-  b+=p7hT(160,100,EN?'multiply the exponents':'показатели перемножаем',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,100,EN?'multiply the exponents':HE?'מכפילים את המעריכים':'показатели перемножаем',11.5,'var(--muted)','middle',false);
   b+=p7hT(160,124,'2 · 3 = 6',16,'var(--ink)','middle',true);
   b+=p7hR(118,136,85,34,'var(--green-soft)','var(--green)',8,2);
   b+=p7hT(160,158,'3^6 = 729',16,'var(--green)','middle',true);
-  return p7hS(W,H,320,EN?'Three squared, all cubed: the exponents multiply, 2 times 3 equals 6, giving 3 to the sixth power equals 729':'Три в квадрате, и это всё в кубе: показатели перемножаются, 2 умножить на 3 равно 6, получаем 3 в шестой степени равно 729',b);
+  return p7hS(W,H,320,EN?'Three squared, all cubed: the exponents multiply, 2 times 3 equals 6, giving 3 to the sixth power equals 729':HE?'שלוש בריבוע, והכול בקובייה: המעריכים מוכפלים, 2 כפול 3 שווה 6, מתקבל שלוש בחזקת שש שווה 729':'Три в квадрате, и это всё в кубе: показатели перемножаются, 2 умножить на 3 равно 6, получаем 3 в шестой степени равно 729',b);
 };
 
 /* ---------- POW7_EX5_POWOFPRODUCT — пример 6: (2 · 5)^2 = 2^2 · 5^2 = 100 ---------- */
 SVG_LIB.POW7_EX5_POWOFPRODUCT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=195,b='';
-  b+=p7hT(160,20,EN?'A power of a product':'Степень произведения',12.5,'var(--muted)','middle',false);
+  b+=p7hT(160,20,EN?'A power of a product':HE?'חזקת מכפלה':'Степень произведения',12.5,'var(--muted)','middle',false);
   b+=p7hR(100,34,120,40,'var(--blue-soft)','var(--blue)',10,2);
   b+=p7hT(160,61,'(2 · 5)^2',20,'var(--blue)','middle',true);
-  b+=p7hT(160,98,EN?'raise each factor separately':'возводим каждый множитель отдельно',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,98,EN?'raise each factor separately':HE?'מעלים כל גורם בנפרד':'возводим каждый множитель отдельно',11.5,'var(--muted)','middle',false);
   b+=p7hR(45,110,85,36,'var(--gold-soft)','var(--gold)',8,2);
   b+=p7hT(87,133,'2^2 = 4',15,'var(--gold)','middle',true);
   b+=p7hT(135,133,'·',16,'var(--ink)','middle',true);
@@ -16661,22 +16662,22 @@ SVG_LIB.POW7_EX5_POWOFPRODUCT = function(){
   b+=p7hT(192,133,'5^2 = 25',15,'var(--gold)','middle',true);
   b+=p7hR(118,156,85,30,'var(--green-soft)','var(--green)',8,2);
   b+=p7hT(160,176,'4 · 25 = 100',15,'var(--green)','middle',true);
-  return p7hS(W,H,320,EN?'The product two times five, all squared: raise each factor separately — two squared equals four, five squared equals twenty-five, together four times twenty-five equals one hundred; check: ten squared is also one hundred':'Произведение два умножить на пять, всё в квадрате: возводим каждый множитель отдельно — два в квадрате равно четыре, пять в квадрате равно двадцать пять, вместе четыре умножить на двадцать пять равно сто; проверка: десять в квадрате тоже сто',b);
+  return p7hS(W,H,320,EN?'The product two times five, all squared: raise each factor separately — two squared equals four, five squared equals twenty-five, together four times twenty-five equals one hundred; check: ten squared is also one hundred':HE?'המכפלה שתיים כפול חמש, והכול בריבוע: מעלים כל גורם בנפרד — שתיים בריבוע שווה ארבע, חמש בריבוע שווה עשרים וחמש, יחד ארבע כפול עשרים וחמש שווה מאה; בדיקה: עשר בריבוע גם כן מאה':'Произведение два умножить на пять, всё в квадрате: возводим каждый множитель отдельно — два в квадрате равно четыре, пять в квадрате равно двадцать пять, вместе четыре умножить на двадцать пять равно сто; проверка: десять в квадрате тоже сто',b);
 };
 
 /* ---------- POW7_ZERO_ONE — общая иллюстрация: a^0 = 1 и a^1 = a ---------- */
 SVG_LIB.POW7_ZERO_ONE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=150,b='';
   b+=p7hR(30,24,120,40,'var(--blue-soft)','var(--blue)',8,2);
   b+=p7hT(90,49,'7^0 = 1',18,'var(--blue)','middle',true);
   b+=p7hR(170,24,120,40,'var(--gold-soft)','var(--gold)',8,2);
   b+=p7hT(230,49,'9^1 = 9',18,'var(--gold)','middle',true);
-  b+=p7hT(160,88,EN?'any number (except 0) to the zero power is 1':'любое число (кроме 0) в нулевой степени — 1',11.5,'var(--muted)','middle',false);
-  b+=p7hT(160,108,EN?'any number to the first power is the number itself':'любое число в первой степени — само число',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,88,EN?'any number (except 0) to the zero power is 1':HE?'כל מספר (חוץ מאפס) בחזקת אפס שווה ל-1':'любое число (кроме 0) в нулевой степени — 1',11.5,'var(--muted)','middle',false);
+  b+=p7hT(160,108,EN?'any number to the first power is the number itself':HE?'כל מספר בחזקה ראשונה שווה לעצמו':'любое число в первой степени — само число',11.5,'var(--muted)','middle',false);
   b+=p7hR(90,116,140,26,'var(--sheet2)','var(--line)',6,1.5);
-  b+=p7hT(160,134,EN?'0^5 = 0, but 0^0 is left undefined':'0^5 = 0, но 0^0 не определяют',12,'var(--ink)','middle',true);
-  return p7hS(W,H,320,EN?'Seven to the zero power equals 1, nine to the first power equals 9; zero to the fifth power equals 0, while zero to the zero power is left undefined in school math':'Семь в нулевой степени равно 1, девять в первой степени равно 9; ноль в пятой степени равно 0, а ноль в нулевой степени в школьной программе не определяют',b);
+  b+=p7hT(160,134,EN?'0^5 = 0, but 0^0 is left undefined':HE?'0^5 = 0, אבל 0^0 לא מוגדר':'0^5 = 0, но 0^0 не определяют',12,'var(--ink)','middle',true);
+  return p7hS(W,H,320,EN?'Seven to the zero power equals 1, nine to the first power equals 9; zero to the fifth power equals 0, while zero to the zero power is left undefined in school math':HE?'שבע בחזקת אפס שווה 1, תשע בחזקה ראשונה שווה 9; אפס בחזקת חמש שווה 0, ואילו אפס בחזקת אפס לא מוגדר בתוכנית הלימודים':'Семь в нулевой степени равно 1, девять в первой степени равно 9; ноль в пятой степени равно 0, а ноль в нулевой степени в школьной программе не определяют',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -16703,24 +16704,24 @@ function py7hC(x,y,r,fill,stroke,sw){
 
 /* ---------- POLY7_EX0_MONOSTD — пример 1: 4x^2·(−3x) к стандартному виду ---------- */
 SVG_LIB.POLY7_EX0_MONOSTD = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=205,b='';
   b+=py7hT(160,20,'4x^2 · (−3x)',18,'var(--ink)','middle',true);
   b+=py7hR(30,36,110,46,'var(--blue-soft)','var(--blue)',8,2);
   b+=py7hT(85,65,'4x^2',18,'var(--blue)','middle',true);
   b+=py7hR(180,36,110,46,'var(--gold-soft)','var(--gold)',8,2);
   b+=py7hT(235,65,'−3x',18,'var(--gold)','middle',true);
-  b+=py7hT(160,100,EN?'coefficients: 4·(−3) = −12':'коэффициенты: 4·(−3) = −12',12.5,'var(--muted)','middle',false);
-  b+=py7hT(160,122,EN?'powers of x: x^2·x = x^(2+1) = x^3':'степени x: x^2·x = x^(2+1) = x^3',12.5,'var(--muted)','middle',false);
+  b+=py7hT(160,100,EN?'coefficients: 4·(−3) = −12':HE?'מקדמים: 4·(−3) = −12':'коэффициенты: 4·(−3) = −12',12.5,'var(--muted)','middle',false);
+  b+=py7hT(160,122,EN?'powers of x: x^2·x = x^(2+1) = x^3':HE?'חזקות x: x^2·x = x^(2+1) = x^3':'степени x: x^2·x = x^(2+1) = x^3',12.5,'var(--muted)','middle',false);
   b+=py7hL(30,140,290,140,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=py7hR(100,152,120,40,'var(--green-soft)','var(--green)',10,2.3);
   b+=py7hT(160,178,'−12x^3',22,'var(--green)','middle',true);
-  return py7hS(W,H,320,EN?'Reducing the monomial 4x squared times negative 3x to standard form: the coefficients 4 and negative 3 give negative 12, the powers of x add, 2 plus 1 equals 3, giving negative 12x cubed':'Приведение одночлена 4x в квадрате умножить на минус 3x к стандартному виду: коэффициенты 4 и минус 3 дают минус 12, степени x складываются 2 плюс 1 равно 3, получается минус 12x в кубе',b);
+  return py7hS(W,H,320,EN?'Reducing the monomial 4x squared times negative 3x to standard form: the coefficients 4 and negative 3 give negative 12, the powers of x add, 2 plus 1 equals 3, giving negative 12x cubed':HE?'הבאת החד-איבר 4x בריבוע כפול מינוס 3x לצורה סטנדרטית: המקדמים 4 ומינוס 3 נותנים מינוס 12, חזקות x מתחברות, 2 ועוד 1 שווה 3, מתקבל מינוס 12x בחזקת שלוש':'Приведение одночлена 4x в квадрате умножить на минус 3x к стандартному виду: коэффициенты 4 и минус 3 дают минус 12, степени x складываются 2 плюс 1 равно 3, получается минус 12x в кубе',b);
 };
 
 /* ---------- POLY7_EX1_LIKETERMS — пример 2: 5x^2 − 3x^2 + x^2 ---------- */
 SVG_LIB.POLY7_EX1_LIKETERMS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=300,H=198,b='';
   b+=py7hT(150,18,'5x^2 − 3x^2 + x^2',16,'var(--ink)','middle',true);
   b+=py7hR(20,34,70,46,'var(--blue-soft)','var(--blue)',8,2);
@@ -16729,19 +16730,19 @@ SVG_LIB.POLY7_EX1_LIKETERMS = function(){
   b+=py7hT(150,63,'−3x^2',14.5,'var(--blue)','middle',true);
   b+=py7hR(210,34,70,46,'var(--blue-soft)','var(--blue)',8,2);
   b+=py7hT(245,63,'x^2',16,'var(--blue)','middle',true);
-  b+=py7hT(150,100,EN?'same letter part x^2 — the terms are like terms':'одинаковая буквенная часть x^2 — слагаемые подобны',11,'var(--muted)','middle',false);
+  b+=py7hT(150,100,EN?'same letter part x^2 — the terms are like terms':HE?'חלק אותיות זהה x^2 — האיברים דומים':'одинаковая буквенная часть x^2 — слагаемые подобны',11,'var(--muted)','middle',false);
   b+=py7hL(20,116,280,116,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=py7hT(150,140,'5 − 3 + 1 = 3',17,'var(--ink)','middle',true);
   b+=py7hR(110,152,80,36,'var(--green-soft)','var(--green)',10,2.3);
   b+=py7hT(150,176,'3x^2',20,'var(--green)','middle',true);
-  return py7hS(W,H,300,EN?'Combining like terms 5x squared minus 3x squared plus x squared: the letter part is the same, so we add the coefficients 5 minus 3 plus 1 equals 3, giving 3x squared':'Приведение подобных слагаемых 5x в квадрате минус 3x в квадрате плюс x в квадрате: буквенная часть одна и та же, складываем коэффициенты 5 минус 3 плюс 1 равно 3, получаем 3x в квадрате',b);
+  return py7hS(W,H,300,EN?'Combining like terms 5x squared minus 3x squared plus x squared: the letter part is the same, so we add the coefficients 5 minus 3 plus 1 equals 3, giving 3x squared':HE?'איחוד איברים דומים 5x בריבוע פחות 3x בריבוע ועוד x בריבוע: חלק האותיות זהה, לכן מחברים את המקדמים 5 פחות 3 ועוד 1 שווה 3, מתקבל 3x בריבוע':'Приведение подобных слагаемых 5x в квадрате минус 3x в квадрате плюс x в квадрате: буквенная часть одна и та же, складываем коэффициенты 5 минус 3 плюс 1 равно 3, получаем 3x в квадрате',b);
 };
 
 /* ---------- POLY7_EX2_POLYSUM — пример 3: сумма (3x^2+2x−1)+(x^2−5x+4) ---------- */
 SVG_LIB.POLY7_EX2_POLYSUM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=185,b='';
-  var cols=EN?['x^2','x','number']:['x^2','x','число'];
+  var cols=EN?['x^2','x','number']:HE?['x^2','x','מספר']:['x^2','x','число'];
   var vals1=['3','2','−1'];
   var vals2=['1','−5','4'];
   var sum=['4','−3','3'];
@@ -16754,14 +16755,14 @@ SVG_LIB.POLY7_EX2_POLYSUM = function(){
   b+=py7hL(x0-50,106,x0+2*step+40,106,'var(--ink)',2);
   for(i=0;i<3;i++) b+=py7hT(x0+i*step,132,sum[i],22,'var(--green)','middle',true);
   b+=py7hT(160,164,'4x^2 − 3x + 3',16,'var(--ink)','middle',true);
-  return py7hS(W,H,320,EN?'Adding polynomials: adding column by column, the x-squared coefficients 3 plus 1 equal 4, the x coefficients 2 and negative 5 give negative 3, the numbers negative 1 and 4 give 3; the result is 4x squared minus 3x plus 3':'Сложение многочленов: складываем по столбикам коэффициенты при x в квадрате 3 плюс 1 равно 4, при x 2 и минус 5 дают минус 3, числа минус 1 и 4 дают 3; итог 4x в квадрате минус 3x плюс 3',b);
+  return py7hS(W,H,320,EN?'Adding polynomials: adding column by column, the x-squared coefficients 3 plus 1 equal 4, the x coefficients 2 and negative 5 give negative 3, the numbers negative 1 and 4 give 3; the result is 4x squared minus 3x plus 3':HE?'חיבור רב-איברים: מחברים טור טור, מקדמי x בריבוע 3 ועוד 1 שווה 4, מקדמי x 2 ומינוס 5 נותנים מינוס 3, המספרים מינוס 1 ו-4 נותנים 3; התוצאה 4x בריבוע פחות 3x ועוד 3':'Сложение многочленов: складываем по столбикам коэффициенты при x в квадрате 3 плюс 1 равно 4, при x 2 и минус 5 дают минус 3, числа минус 1 и 4 дают 3; итог 4x в квадрате минус 3x плюс 3',b);
 };
 
 /* ---------- POLY7_EX3_POLYDIFF — пример 4: разность (5x^2−3x+7)−(2x^2+4x−1) ---------- */
 SVG_LIB.POLY7_EX3_POLYDIFF = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=215,b='';
-  var cols=EN?['x^2','x','number']:['x^2','x','число'];
+  var cols=EN?['x^2','x','number']:HE?['x^2','x','מספר']:['x^2','x','число'];
   var vals1=['5','−3','7'];
   var vals2=['2','4','−1'];
   var vals2f=['−2','−4','1'];
@@ -16772,17 +16773,17 @@ SVG_LIB.POLY7_EX3_POLYDIFF = function(){
   for(i=0;i<3;i++) b+=py7hT(x0+i*step,62,vals1[i],19,'var(--blue)','middle',true);
   b+=py7hT(x0-55,88,'−',18,'var(--ink)','middle',true);
   for(i=0;i<3;i++) b+=py7hT(x0+i*step,88,vals2[i],19,'var(--gold)','middle',true);
-  b+=py7hT(160,108,EN?'the minus before the bracket flips the signs inside':'минус перед скобкой меняет знаки внутри',11,'var(--muted)','middle',false);
+  b+=py7hT(160,108,EN?'the minus before the bracket flips the signs inside':HE?'המינוס לפני הסוגריים הופך את הסימנים בפנים':'минус перед скобкой меняет знаки внутри',11,'var(--muted)','middle',false);
   for(i=0;i<3;i++) b+=py7hT(x0+i*step,132,vals2f[i],19,'var(--red)','middle',true);
   b+=py7hL(x0-50,146,x0+2*step+40,146,'var(--ink)',2);
   for(i=0;i<3;i++) b+=py7hT(x0+i*step,172,sum[i],21,'var(--green)','middle',true);
   b+=py7hT(160,200,'3x^2 − 7x + 8',16,'var(--ink)','middle',true);
-  return py7hS(W,H,320,EN?'Subtracting polynomials: the minus before the bracket flips the signs of the second polynomial to negative 2x squared, negative 4x, plus 1; adding column by column gives 3x squared minus 7x plus 8':'Вычитание многочленов: минус перед скобкой меняет знаки второго многочлена на минус 2x в квадрате, минус 4x, плюс 1; складываем по столбикам и получаем 3x в квадрате минус 7x плюс 8',b);
+  return py7hS(W,H,320,EN?'Subtracting polynomials: the minus before the bracket flips the signs of the second polynomial to negative 2x squared, negative 4x, plus 1; adding column by column gives 3x squared minus 7x plus 8':HE?'חיסור רב-איברים: המינוס לפני הסוגריים הופך את הסימנים ברב-איבר השני למינוס 2x בריבוע, מינוס 4x, ועוד 1; מחברים טור טור ומתקבל 3x בריבוע פחות 7x ועוד 8':'Вычитание многочленов: минус перед скобкой меняет знаки второго многочлена на минус 2x в квадрате, минус 4x, плюс 1; складываем по столбикам и получаем 3x в квадрате минус 7x плюс 8',b);
 };
 
 /* ---------- POLY7_EX4_MONOxPOLY — пример 5: 3x(2x^2−4x+5) ---------- */
 SVG_LIB.POLY7_EX4_MONOxPOLY = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=205,b='';
   b+=py7hT(165,18,'3x · (2x^2 − 4x + 5)',17,'var(--ink)','middle',true);
   b+=py7hR(135,34,60,34,'var(--blue-soft)','var(--blue)',8,2);
@@ -16804,12 +16805,12 @@ SVG_LIB.POLY7_EX4_MONOxPOLY = function(){
   b+=py7hT(275,142,'15x',16,'var(--green)','middle',true);
   b+=py7hL(20,160,310,160,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=py7hT(165,188,'6x^3 − 12x^2 + 15x',17,'var(--ink)','middle',true);
-  return py7hS(W,H,330,EN?'Multiplying the monomial 3x by the polynomial 2x squared minus 4x plus 5: we multiply 3x by each term, giving 6x cubed, negative 12x squared, 15x; the result is 6x cubed minus 12x squared plus 15x':'Умножение одночлена 3x на многочлен 2x в квадрате минус 4x плюс 5: умножаем 3x на каждый член и получаем 6x в кубе, минус 12x в квадрате, 15x; результат 6x в кубе минус 12x в квадрате плюс 15x',b);
+  return py7hS(W,H,330,EN?'Multiplying the monomial 3x by the polynomial 2x squared minus 4x plus 5: we multiply 3x by each term, giving 6x cubed, negative 12x squared, 15x; the result is 6x cubed minus 12x squared plus 15x':HE?'כפל החד-איבר 3x ברב-איבר 2x בריבוע פחות 4x ועוד 5: מכפילים את 3x בכל איבר ומקבלים 6x בחזקת שלוש, מינוס 12x בריבוע, 15x; התוצאה 6x בחזקת שלוש פחות 12x בריבוע ועוד 15x':'Умножение одночлена 3x на многочлен 2x в квадрате минус 4x плюс 5: умножаем 3x на каждый член и получаем 6x в кубе, минус 12x в квадрате, 15x; результат 6x в кубе минус 12x в квадрате плюс 15x',b);
 };
 
 /* ---------- POLY7_EX5_TILES — пример 6: (x+2)(x+5), площадь прямоугольника ---------- */
 SVG_LIB.POLY7_EX5_TILES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=300,H=300,b='';
   var X0=90,Y0=70,XW=90,C2=45,XH=90,C5=65;
   var X1=X0+XW, Y1=Y0+XH, X2=X1+C2, Y2=Y1+C5;
@@ -16831,7 +16832,7 @@ SVG_LIB.POLY7_EX5_TILES = function(){
   b+=py7hT((X1+X2)/2,(Y1+Y2)/2+7,'10',15,'var(--red)','middle',true);
   b+=py7hT(150,Y2+30,'x^2 + 2x + 5x + 10',15,'var(--ink)','middle',false);
   b+=py7hT(150,Y2+54,'= x^2 + 7x + 10',18,'var(--ink)','middle',true);
-  return py7hS(W,H,300,EN?'Multiplying polynomials (x plus 2)(x plus 5) as the area of a rectangle with sides x plus 2 and x plus 5: the four parts give x squared, 2x, 5x and 10; after combining like terms we get x squared plus 7x plus 10':'Умножение многочленов (x плюс 2)(x плюс 5) как площадь прямоугольника со сторонами x плюс 2 и x плюс 5: четыре части дают x в квадрате, 2x, 5x и 10; после приведения подобных получаем x в квадрате плюс 7x плюс 10',b);
+  return py7hS(W,H,300,EN?'Multiplying polynomials (x plus 2)(x plus 5) as the area of a rectangle with sides x plus 2 and x plus 5: the four parts give x squared, 2x, 5x and 10; after combining like terms we get x squared plus 7x plus 10':HE?'כפל רב-איברים (x ועוד 2)(x ועוד 5) כשטח מלבן עם צלעות x ועוד 2 ו-x ועוד 5: ארבעת החלקים נותנים x בריבוע, 2x, 5x ו-10; אחרי איחוד איברים דומים מתקבל x בריבוע ועוד 7x ועוד 10':'Умножение многочленов (x плюс 2)(x плюс 5) как площадь прямоугольника со сторонами x плюс 2 и x плюс 5: четыре части дают x в квадрате, 2x, 5x и 10; после приведения подобных получаем x в квадрате плюс 7x плюс 10',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -16858,7 +16859,7 @@ function f7hC(x,y,r,fill,stroke,sw){
 
 /* ---------- FSU7_EX0_SQSUM — пример 1: (x + 4)^2 = x^2 + 8x + 16 (площадь квадрата со стороной x+4) ---------- */
 SVG_LIB.FSU7_EX0_SQSUM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=235,b='';
   var x0=58,y0=40,xl=90,fl=55;
   b+=f7hT(x0+xl/2,24,'x',13.5,'var(--blue)','middle',true);
@@ -16875,12 +16876,12 @@ SVG_LIB.FSU7_EX0_SQSUM = function(){
   b+=f7hT(x0+xl+fl/2,y0+xl+fl/2+5,'16',15,'var(--green)','middle',true);
   b+=f7hT(W/2,y0+xl+fl+30,'(x + 4)² = x² + 4x + 4x + 16',14.5,'var(--ink)','middle',true);
   b+=f7hT(W/2,y0+xl+fl+54,'= x² + 8x + 16',16,'var(--green)','middle',true);
-  return f7hS(W,H,320,EN?'A square with side x plus 4 is split into a corner square x squared, two rectangles of 4x, and a corner square of 16; the sum gives x squared plus 8x plus 16':'Квадрат со стороной x плюс 4 разбит на угловой квадрат x в квадрате, два прямоугольника 4x и угловой квадрат 16; сумма даёт x в квадрате плюс 8x плюс 16',b);
+  return f7hS(W,H,320,EN?'A square with side x plus 4 is split into a corner square x squared, two rectangles of 4x, and a corner square of 16; the sum gives x squared plus 8x plus 16':HE?'ריבוע עם צלע x ועוד 4 מתחלק לריבוע פינתי x בריבוע, שני מלבנים של 4x, וריבוע פינתי של 16; הסכום נותן x בריבוע ועוד 8x ועוד 16':'Квадрат со стороной x плюс 4 разбит на угловой квадрат x в квадрате, два прямоугольника 4x и угловой квадрат 16; сумма даёт x в квадрате плюс 8x плюс 16',b);
 };
 
 /* ---------- FSU7_EX1_SQDIFF — пример 2: (2x − 3)^2 = 4x^2 − 12x + 9 (клетки квадрата со стороной 2x) ---------- */
 SVG_LIB.FSU7_EX1_SQDIFF = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=340,H=270,b='';
   var x0=55,y0=38,pl=95,bl=55;
   b+=f7hT(x0+pl/2,22,'2x − 3',13,'var(--blue)','middle',true);
@@ -16889,21 +16890,21 @@ SVG_LIB.FSU7_EX1_SQDIFF = function(){
   b+=f7hT(x0-17,y0+pl+bl/2+5,'3',13.5,'var(--gold)','middle',true);
   b+=f7hR(x0,y0,pl,pl,'var(--blue-soft)','var(--blue)',6,2.2);
   b+=f7hT(x0+pl/2,y0+pl/2-3,'(2x − 3)²',14,'var(--blue)','middle',true);
-  b+=f7hT(x0+pl/2,y0+pl/2+16,EN?'— this is what we want':'— это и ищем',10.5,'var(--muted)','middle',false);
+  b+=f7hT(x0+pl/2,y0+pl/2+16,EN?'— this is what we want':HE?'— זה מה שמחפשים':'— это и ищем',10.5,'var(--muted)','middle',false);
   b+=f7hR(x0+pl,y0,bl,pl,'var(--gold-soft)','var(--gold)',6,2);
   b+=f7hT(x0+pl+bl/2,y0+pl/2+5,'3(2x−3)',11.5,'var(--gold)','middle',true);
   b+=f7hR(x0,y0+pl,pl,bl,'var(--gold-soft)','var(--gold)',6,2);
   b+=f7hT(x0+pl/2,y0+pl+bl/2+5,'(2x−3)·3',11.5,'var(--gold)','middle',true);
   b+=f7hR(x0+pl,y0+pl,bl,bl,'var(--green-soft)','var(--green)',6,2);
   b+=f7hT(x0+pl+bl/2,y0+pl+bl/2+5,'9',14,'var(--green)','middle',true);
-  b+=f7hT(W/2,y0+pl+bl+28,EN?'the whole square: (2x)² = 4x²':'весь квадрат: (2x)² = 4x²',13,'var(--muted)','middle',false);
+  b+=f7hT(W/2,y0+pl+bl+28,EN?'the whole square: (2x)² = 4x²':HE?'הריבוע כולו: (2x)² = 4x²':'весь квадрат: (2x)² = 4x²',13,'var(--muted)','middle',false);
   b+=f7hT(W/2,y0+pl+bl+52,'(2x−3)² = 4x² − 2·2x·3 + 9 = 4x² − 12x + 9',13.5,'var(--ink)','middle',true);
-  return f7hS(W,H,340,EN?'A square with side 2x is split into a corner square (2x minus 3) squared — the value we want — two rectangles of 3 times (2x minus 3), and a corner square of 9; from this (2x minus 3) squared equals 4x squared minus 12x plus 9':'Квадрат со стороной 2x разбит на угловой квадрат (2x минус 3) в квадрате — искомую величину, два прямоугольника 3 умножить на (2x минус 3) и угловой квадрат 9; отсюда (2x минус 3) в квадрате равно 4x в квадрате минус 12x плюс 9',b);
+  return f7hS(W,H,340,EN?'A square with side 2x is split into a corner square (2x minus 3) squared — the value we want — two rectangles of 3 times (2x minus 3), and a corner square of 9; from this (2x minus 3) squared equals 4x squared minus 12x plus 9':HE?'ריבוע עם צלע 2x מתחלק לריבוע פינתי (2x פחות 3) בריבוע — הערך המבוקש, שני מלבנים של 3 כפול (2x פחות 3), וריבוע פינתי של 9; מכאן (2x פחות 3) בריבוע שווה 4x בריבוע פחות 12x ועוד 9':'Квадрат со стороной 2x разбит на угловой квадрат (2x минус 3) в квадрате — искомую величину, два прямоугольника 3 умножить на (2x минус 3) и угловой квадрат 9; отсюда (2x минус 3) в квадрате равно 4x в квадрате минус 12x плюс 9',b);
 };
 
 /* ---------- FSU7_EX2_DIFSQ — пример 3: x^2 − 25 = (x − 5)(x + 5) ---------- */
 SVG_LIB.FSU7_EX2_DIFSQ = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=360,H=250,b='';
   var x0=40,y0=35,a=120,bb=40,d=a-bb;
   b+=f7hT(x0+a/2,22,'x',13.5,'var(--ink)','middle',true);
@@ -16914,7 +16915,7 @@ SVG_LIB.FSU7_EX2_DIFSQ = function(){
   b+=f7hT(x0+a/2,y0+bb+d/2+5,'x(x−5)',12,'var(--blue)','middle',true);
   b+=f7hR(x0,y0,d,bb,'var(--green-soft)','var(--green)',4,2);
   b+=f7hT(x0+d/2,y0+bb/2+5,'5(x−5)',10.5,'var(--green)','middle',true);
-  b+=f7hT(x0+a/2,y0+a+22,EN?'x² − 5² (corner cut out)':'x² − 5² (вырезали угол)',12,'var(--muted)','middle',false);
+  b+=f7hT(x0+a/2,y0+a+22,EN?'x² − 5² (corner cut out)':HE?'x² − 5² (חתכו פינה)':'x² − 5² (вырезали угол)',12,'var(--muted)','middle',false);
   b+=f7hT(x0+a+54,y0+a/2-8,'→',22,'var(--muted)','middle',false);
   var rx=230,ry=y0+10;
   b+=f7hT(rx+(a+bb)/2,ry-14,'x + 5',12.5,'var(--ink)','middle',true);
@@ -16925,12 +16926,12 @@ SVG_LIB.FSU7_EX2_DIFSQ = function(){
   b+=f7hT(rx-14,ry+d/2+5,'x−5',11,'var(--ink)','middle',false);
   b+=f7hT(rx+(a+bb)/2,ry+d+26,'(x − 5)(x + 5)',14,'var(--ink)','middle',true);
   b+=f7hT(W/2,H-14,'x² − 25 = (x − 5)(x + 5)',15,'var(--green)','middle',true);
-  return f7hS(W,H,360,EN?'A corner square with side 5 is cut from a square with side x; the remaining area, x squared minus 25, is reshaped into a rectangle with sides x minus 5 and x plus 5':'Из квадрата со стороной x вырезан угловой квадрат со стороной 5, остаток площадью x в квадрате минус 25 перекроен в прямоугольник со сторонами x минус 5 и x плюс 5',b);
+  return f7hS(W,H,360,EN?'A corner square with side 5 is cut from a square with side x; the remaining area, x squared minus 25, is reshaped into a rectangle with sides x minus 5 and x plus 5':HE?'מריבוע עם צלע x נחתך ריבוע פינתי עם צלע 5; השטח הנותר, x בריבוע פחות 25, מעוצב מחדש למלבן עם צלעות x פחות 5 ו-x ועוד 5':'Из квадрата со стороной x вырезан угловой квадрат со стороной 5, остаток площадью x в квадрате минус 25 перекроен в прямоугольник со сторонами x минус 5 и x плюс 5',b);
 };
 
 /* ---------- FSU7_EX3_SQ21 — пример 4: 21^2 = (20+1)^2 = 441 устно ---------- */
 SVG_LIB.FSU7_EX3_SQ21 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=300,H=230,b='';
   var x0=55,y0=38,al=85,bl=48;
   b+=f7hT(x0+al/2,22,'20',13,'var(--blue)','middle',true);
@@ -16947,12 +16948,12 @@ SVG_LIB.FSU7_EX3_SQ21 = function(){
   b+=f7hT(x0+al+bl/2,y0+al+bl/2+5,'1',13,'var(--green)','middle',true);
   b+=f7hT(W/2,y0+al+bl+28,'21² = (20 + 1)²',14,'var(--ink)','middle',true);
   b+=f7hT(W/2,y0+al+bl+52,'= 400 + 20 + 20 + 1 = 441',14.5,'var(--green)','middle',true);
-  return f7hS(W,H,300,EN?'The square of 21 via (20 plus 1) squared: 400 plus 20 plus 20 plus 1 equals 441':'Квадрат числа 21 через (20 плюс 1) в квадрате: 400 плюс 20 плюс 20 плюс 1 равно 441',b);
+  return f7hS(W,H,300,EN?'The square of 21 via (20 plus 1) squared: 400 plus 20 plus 20 plus 1 equals 441':HE?'הריבוע של 21 דרך (20 ועוד 1) בריבוע: 400 ועוד 20 ועוד 20 ועוד 1 שווה 441':'Квадрат числа 21 через (20 плюс 1) в квадрате: 400 плюс 20 плюс 20 плюс 1 равно 441',b);
 };
 
 /* ---------- FSU7_EX4_4951 — пример 5: 49·51 = (50−1)(50+1) = 2500 − 1 = 2499 устно ---------- */
 SVG_LIB.FSU7_EX4_4951 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=360,H=250,b='';
   var x0=40,y0=35,a=110,bb=22,d=a-bb;
   b+=f7hT(x0+a/2,22,'50',13,'var(--ink)','middle',true);
@@ -16974,7 +16975,7 @@ SVG_LIB.FSU7_EX4_4951 = function(){
   b+=f7hT(rx-15,ry+d/2+5,'49',11.5,'var(--ink)','middle',false);
   b+=f7hT(rx+(a+bb)/2,ry+d+26,'49 · 51',14,'var(--ink)','middle',true);
   b+=f7hT(W/2,H-14,'49 · 51 = (50−1)(50+1) = 2500 − 1 = 2499',13.5,'var(--green)','middle',true);
-  return f7hS(W,H,360,EN?'The product 49 times 51 shown as (50 minus 1) times (50 plus 1): 2500 minus 1 equals 2499':'Произведение 49 на 51 представлено как (50 минус 1) умножить на (50 плюс 1): 2500 минус 1 равно 2499',b);
+  return f7hS(W,H,360,EN?'The product 49 times 51 shown as (50 minus 1) times (50 plus 1): 2500 minus 1 equals 2499':HE?'המכפלה 49 כפול 51 מוצגת כ-(50 פחות 1) כפול (50 ועוד 1): 2500 פחות 1 שווה 2499':'Произведение 49 на 51 представлено как (50 минус 1) умножить на (50 плюс 1): 2500 минус 1 равно 2499',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17020,7 +17021,7 @@ function fn7hAxes(xmin,xmax,ymin,ymax,ox,oy,sx,sy,arrowId,labelStepX,labelStepY)
 
 /* ---------- FUNC7_EX0_LINE2X1 — пример 1: y=2x+1 по двум точкам (0;1) и (3;7) ---------- */
 SVG_LIB.FUNC7_EX0_LINE2X1 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=300,H=290,ox=40,oy=260,sx=60,sy=30,b='';
   var ax=fn7hAxes(0,4,0,8,ox,oy,sx,sy,'fn7h-ah-ex0',1,2);
   b+=ax.body;
@@ -17031,12 +17032,12 @@ SVG_LIB.FUNC7_EX0_LINE2X1 = function(){
   b+=fn7hC(X(3),Y(7),5,'var(--sheet)','var(--red)',2.3);
   b+=fn7hT(X(3)-8,Y(7)-10,'(3; 7)',12,'var(--red)','end',true);
   b+=fn7hT(X(2),Y(8)-6,'y = 2x + 1',14,'var(--blue)','middle',true);
-  return fn7hS(W,H,300,EN?'The graph of y = 2x + 1 is built from two points: (0; 1) and (3; 7), with a line drawn through them':'График функции y = 2x + 1 построен по двум точкам: (0; 1) и (3; 7), через них проведена прямая',b);
+  return fn7hS(W,H,300,EN?'The graph of y = 2x + 1 is built from two points: (0; 1) and (3; 7), with a line drawn through them':HE?'הגרף של y = 2x + 1 נבנה לפי שתי נקודות: (0; 1) ו-(3; 7), ודרכן הועבר קו ישר':'График функции y = 2x + 1 построен по двум точкам: (0; 1) и (3; 7), через них проведена прямая',b);
 };
 
 /* ---------- FUNC7_EX1_SLOPENEG3 — пример 2: y=−3x+4, k и b ---------- */
 SVG_LIB.FUNC7_EX1_SLOPENEG3 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=300,H=302,ox=120,oy=216,sx=80,sy=28,b='';
   var ax=fn7hAxes(-1,2,-2,7,ox,oy,sx,sy,'fn7h-ah-ex1',1,1);
   b+=ax.body;
@@ -17049,13 +17050,13 @@ SVG_LIB.FUNC7_EX1_SLOPENEG3 = function(){
   b+=fn7hT((X(0)+X(1))/2,Y(4)-6,'+1',10.5,'var(--green)','middle',true);
   b+=fn7hT(X(1)+8,(Y(4)+Y(1))/2,'−3',10.5,'var(--green)','start',true);
   b+=fn7hT(X(-0.5),Y(7)-6,'y = −3x + 4',13.5,'var(--blue)','middle',true);
-  b+=fn7hT(W/2,H-10,EN?'k = −3 (decreasing), b = 4':'k = −3 (убывает), b = 4',12.5,'var(--ink)','middle',true);
-  return fn7hS(W,H,300,EN?'The graph of y = negative 3x plus 4: it crosses the Oy axis at b = 4; as x increases by 1, y decreases by 3, so k = −3':'График функции y = минус 3x плюс 4: пересекает ось Oy в точке b = 4, при увеличении x на 1 значение y уменьшается на 3, поэтому k = −3',b);
+  b+=fn7hT(W/2,H-10,EN?'k = −3 (decreasing), b = 4':HE?'k = −3 (יורדת), b = 4':'k = −3 (убывает), b = 4',12.5,'var(--ink)','middle',true);
+  return fn7hS(W,H,300,EN?'The graph of y = negative 3x plus 4: it crosses the Oy axis at b = 4; as x increases by 1, y decreases by 3, so k = −3':HE?'הגרף של y = מינוס 3x ועוד 4: חותך את ציר Oy בנקודה b = 4; כאשר x גדל ב-1, y קטן ב-3, ולכן k = −3':'График функции y = минус 3x плюс 4: пересекает ось Oy в точке b = 4, при увеличении x на 1 значение y уменьшается на 3, поэтому k = −3',b);
 };
 
 /* ---------- FUNC7_EX2_XINTERCEPT — пример 3: y=2x−6, пересечение с Ox ---------- */
 SVG_LIB.FUNC7_EX2_XINTERCEPT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=322,ox=40,oy=88,sx=65,sy=34,b='';
   var ax=fn7hAxes(0,4,-6,2,ox,oy,sx,sy,'fn7h-ah-ex2',1,2);
   b+=ax.body;
@@ -17067,12 +17068,12 @@ SVG_LIB.FUNC7_EX2_XINTERCEPT = function(){
   b+=fn7hT(X(3)-10,Y(0)-10,'(3; 0)',13,'var(--red)','end',true);
   b+=fn7hT(X(1),Y(2)-6,'y = 2x − 6',13.5,'var(--blue)','middle',true);
   b+=fn7hT(W/2,H-10,'2x − 6 = 0  →  x = 3',12.5,'var(--ink)','middle',true);
-  return fn7hS(W,H,320,EN?'The graph of y = 2x minus 6 crosses the Ox axis at (3; 0); this is the solution of the equation 2x minus 6 equals zero':'График функции y = 2x минус 6 пересекает ось Ox в точке (3; 0), это решение уравнения 2x минус 6 равно нулю',b);
+  return fn7hS(W,H,320,EN?'The graph of y = 2x minus 6 crosses the Ox axis at (3; 0); this is the solution of the equation 2x minus 6 equals zero':HE?'הגרף של y = 2x פחות 6 חותך את ציר Ox בנקודה (3; 0); זהו הפתרון של המשוואה 2x פחות 6 שווה אפס':'График функции y = 2x минус 6 пересекает ось Ox в точке (3; 0), это решение уравнения 2x минус 6 равно нулю',b);
 };
 
 /* ---------- FUNC7_EX3_SLOPE5POINT — пример 4: k=5, точка (0;−2) → y=5x−2 ---------- */
 SVG_LIB.FUNC7_EX3_SLOPE5POINT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=330,ox=170,oy=104,sx=130,sy=28,b='';
   var ax=fn7hAxes(-1,1,-7,3,ox,oy,sx,sy,'fn7h-ah-ex3',1,2);
   b+=ax.body;
@@ -17086,7 +17087,7 @@ SVG_LIB.FUNC7_EX3_SLOPE5POINT = function(){
   b+=fn7hT(X(1)+8,(Y(-2)+Y(3))/2,'+5',10.5,'var(--green)','start',true);
   b+=fn7hT(X(-0.6),Y(3)-6,'y = 5x − 2',13.5,'var(--blue)','middle',true);
   b+=fn7hT(W/2,H-10,'k = 5, b = −2  →  y = 5x − 2',12.5,'var(--ink)','middle',true);
-  return fn7hS(W,H,320,EN?'A line with slope k = 5, passing through the point (0; −2): the function y = 5x minus 2':'Прямая с угловым коэффициентом k = 5, проходящая через точку (0; −2): функция y = 5x минус 2',b);
+  return fn7hS(W,H,320,EN?'A line with slope k = 5, passing through the point (0; −2): the function y = 5x minus 2':HE?'ישר עם מקדם שיפוע k = 5, העובר דרך הנקודה (0; −2): הפונקציה y = 5x פחות 2':'Прямая с угловым коэффициентом k = 5, проходящая через точку (0; −2): функция y = 5x минус 2',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17113,30 +17114,30 @@ function sy7hC(x,y,r,fill,stroke,sw){
 
 /* ---------- SYS7_EX0_SUBST_FLOW — пример 1: подстановка y=x+3 в 2x+y=18 ---------- */
 SVG_LIB.SYS7_EX0_SUBST_FLOW = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=300,b='';
-  b+=sy7hT(160,18,EN?'The substitution method':'Способ подстановки',13,'var(--muted)','middle',false);
+  b+=sy7hT(160,18,EN?'The substitution method':HE?'שיטת ההצבה':'Способ подстановки',13,'var(--muted)','middle',false);
   b+=sy7hR(40,28,240,34,'var(--blue-soft)','var(--blue)',8,2);
   b+=sy7hT(160,50,'y = x + 3',16,'var(--blue)','middle',true);
-  b+=sy7hT(160,78,EN?'↓ substitute into the 2nd equation':'↓ подставляем во 2-е уравнение',11.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,78,EN?'↓ substitute into the 2nd equation':HE?'↓ מציבים במשוואה השנייה':'↓ подставляем во 2-е уравнение',11.5,'var(--muted)','middle',false);
   b+=sy7hR(30,88,260,34,'var(--gold-soft)','var(--gold)',8,2);
   b+=sy7hT(160,110,'2x + (x + 3) = 18',15.5,'var(--gold)','middle',true);
   b+=sy7hT(160,138,'↓',16,'var(--muted)','middle',false);
   b+=sy7hT(160,160,'3x + 3 = 18  →  3x = 15  →  x = 5',14.5,'var(--ink)','middle',true);
-  b+=sy7hT(160,184,EN?'↓ substitute x = 5 into y = x + 3':'↓ подставляем x = 5 в y = x + 3',11.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,184,EN?'↓ substitute x = 5 into y = x + 3':HE?'↓ מציבים x = 5 ב-y = x + 3':'↓ подставляем x = 5 в y = x + 3',11.5,'var(--muted)','middle',false);
   b+=sy7hR(70,194,180,34,'var(--green-soft)','var(--green)',8,2);
   b+=sy7hT(160,216,'y = 5 + 3 = 8',16,'var(--green)','middle',true);
   b+=sy7hL(30,244,290,244,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sy7hT(160,266,EN?'Check: 2·5+8=18 ✓,  8=5+3 ✓':'Проверка: 2·5+8=18 ✓,  8=5+3 ✓',12.5,'var(--muted)','middle',false);
-  b+=sy7hT(160,290,EN?'Answer: x = 5, y = 8':'Ответ: x = 5, y = 8',15,'var(--ink)','middle',true);
-  return sy7hS(W,H,320,EN?'Solving the system by substitution: from y=x+3, substitute into 2x+y=18, giving 3x+3=18, so x=5, then y=5+3=8':'Решение системы способом подстановки: из y=x+3 подставляем в 2x+y=18, получаем 3x+3=18, отсюда x=5, затем y=5+3=8',b);
+  b+=sy7hT(160,266,EN?'Check: 2·5+8=18 ✓,  8=5+3 ✓':HE?'בדיקה: 2·5+8=18 ✓,  8=5+3 ✓':'Проверка: 2·5+8=18 ✓,  8=5+3 ✓',12.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,290,EN?'Answer: x = 5, y = 8':HE?'תשובה: x = 5, y = 8':'Ответ: x = 5, y = 8',15,'var(--ink)','middle',true);
+  return sy7hS(W,H,320,EN?'Solving the system by substitution: from y=x+3, substitute into 2x+y=18, giving 3x+3=18, so x=5, then y=5+3=8':HE?'פתרון המערכת בשיטת ההצבה: מתוך y=x+3 מציבים ב-2x+y=18, מתקבל 3x+3=18, ולכן x=5, ואז y=5+3=8':'Решение системы способом подстановки: из y=x+3 подставляем в 2x+y=18, получаем 3x+3=18, отсюда x=5, затем y=5+3=8',b);
 };
 
 /* ---------- SYS7_EX1_ADD_ELIM — пример 2: сложение {x+y=12; x−y=4} ---------- */
 SVG_LIB.SYS7_EX1_ADD_ELIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=260,b='';
-  b+=sy7hT(160,18,EN?'The addition (elimination) method':'Способ сложения',13,'var(--muted)','middle',false);
+  b+=sy7hT(160,18,EN?'The addition (elimination) method':HE?'שיטת החיבור':'Способ сложения',13,'var(--muted)','middle',false);
   b+=sy7hT(60,54,'x',16,'var(--ink)','middle',true);
   b+=sy7hT(80,54,'+',16,'var(--ink)','middle',true);
   b+=sy7hT(100,54,'y',16,'var(--blue)','middle',true);
@@ -17149,23 +17150,23 @@ SVG_LIB.SYS7_EX1_ADD_ELIM = function(){
   b+=sy7hT(130,88,'=',16,'var(--ink)','middle',true);
   b+=sy7hT(155,88,'4',16,'var(--ink)','middle',true);
   b+=sy7hL(20,104,175,104,'var(--ink)',2.2);
-  b+=sy7hT(100,71,EN?'y and −y cancel out':'y и −y исчезают',11,'var(--gold)','middle',true);
+  b+=sy7hT(100,71,EN?'y and −y cancel out':HE?'y ו−y מתבטלים':'y и −y исчезают',11,'var(--gold)','middle',true);
   b+=sy7hT(60,134,'2x',20,'var(--green)','middle',true);
   b+=sy7hT(90,134,'=',18,'var(--ink)','middle',true);
   b+=sy7hT(118,134,'16',20,'var(--green)','middle',true);
   b+=sy7hT(160,168,'x = 16 : 2 = 8',15.5,'var(--ink)','middle',true);
   b+=sy7hT(160,196,'8 + y = 12  →  y = 4',14.5,'var(--ink)','middle',true);
   b+=sy7hL(20,216,300,216,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sy7hT(160,238,EN?'Check: 8+4=12 ✓, 8−4=4 ✓':'Проверка: 8+4=12 ✓, 8−4=4 ✓',12.5,'var(--muted)','middle',false);
-  b+=sy7hT(160,260,EN?'Answer: x = 8, y = 4':'Ответ: x = 8, y = 4',15,'var(--ink)','middle',true);
-  return sy7hS(W,H,320,EN?'Solving the system by addition: adding x+y=12 and x−y=4 term by term, y and −y cancel out, giving 2x=16, x=8, then y=4':'Решение системы способом сложения: складываем x+y=12 и x−y=4 почленно, y и −y взаимно уничтожаются, получаем 2x=16, x=8, затем y=4',b);
+  b+=sy7hT(160,238,EN?'Check: 8+4=12 ✓, 8−4=4 ✓':HE?'בדיקה: 8+4=12 ✓, 8−4=4 ✓':'Проверка: 8+4=12 ✓, 8−4=4 ✓',12.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,260,EN?'Answer: x = 8, y = 4':HE?'תשובה: x = 8, y = 4':'Ответ: x = 8, y = 4',15,'var(--ink)','middle',true);
+  return sy7hS(W,H,320,EN?'Solving the system by addition: adding x+y=12 and x−y=4 term by term, y and −y cancel out, giving 2x=16, x=8, then y=4':HE?'פתרון המערכת בשיטת החיבור: מחברים את x+y=12 ו-x−y=4 אגף-אגף, y ו−y מתבטלים, מתקבל 2x=16, x=8, ואז y=4':'Решение системы способом сложения: складываем x+y=12 и x−y=4 почленно, y и −y взаимно уничтожаются, получаем 2x=16, x=8, затем y=4',b);
 };
 
 /* ---------- SYS7_EX2_ADD_ELIM2 — пример 3: сложение {2x+3y=16; x−3y=−1} ---------- */
 SVG_LIB.SYS7_EX2_ADD_ELIM2 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=260,b='';
-  b+=sy7hT(160,18,EN?'The addition (elimination) method':'Способ сложения',13,'var(--muted)','middle',false);
+  b+=sy7hT(160,18,EN?'The addition (elimination) method':HE?'שיטת החיבור':'Способ сложения',13,'var(--muted)','middle',false);
   b+=sy7hT(55,54,'2x',17,'var(--ink)','middle',true);
   b+=sy7hT(80,54,'+',16,'var(--ink)','middle',true);
   b+=sy7hT(105,54,'3y',16,'var(--blue)','middle',true);
@@ -17178,23 +17179,23 @@ SVG_LIB.SYS7_EX2_ADD_ELIM2 = function(){
   b+=sy7hT(135,88,'=',16,'var(--ink)','middle',true);
   b+=sy7hT(160,88,'−1',16,'var(--ink)','middle',true);
   b+=sy7hL(15,104,190,104,'var(--ink)',2.2);
-  b+=sy7hT(105,71,EN?'the coefficients 3 and −3 are already opposite':'коэффициенты 3 и −3 — уже противоположны',10.5,'var(--gold)','middle',true);
+  b+=sy7hT(105,71,EN?'the coefficients 3 and −3 are already opposite':HE?'המקדמים 3 ו−3 כבר הפוכים':'коэффициенты 3 и −3 — уже противоположны',10.5,'var(--gold)','middle',true);
   b+=sy7hT(55,134,'3x',20,'var(--green)','middle',true);
   b+=sy7hT(88,134,'=',18,'var(--ink)','middle',true);
   b+=sy7hT(118,134,'15',20,'var(--green)','middle',true);
   b+=sy7hT(160,168,'x = 15 : 3 = 5',15.5,'var(--ink)','middle',true);
   b+=sy7hT(160,196,'2·5 + 3y = 16  →  3y = 6  →  y = 2',13.5,'var(--ink)','middle',true);
   b+=sy7hL(20,216,300,216,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sy7hT(160,238,EN?'Check: 2·5+3·2=16 ✓, 5−3·2=−1 ✓':'Проверка: 2·5+3·2=16 ✓, 5−3·2=−1 ✓',12,'var(--muted)','middle',false);
-  b+=sy7hT(160,260,EN?'Answer: x = 5, y = 2':'Ответ: x = 5, y = 2',15,'var(--ink)','middle',true);
-  return sy7hS(W,H,320,EN?'Solving the system by addition: in the equations 2x+3y=16 and x−3y=−1 the coefficients of y are already opposite (3 and −3); adding term by term gives 3x=15, x=5, then y=2':'Решение системы способом сложения: в уравнениях 2x+3y=16 и x−3y=−1 коэффициенты при y уже противоположны (3 и −3), складываем почленно и получаем 3x=15, x=5, затем y=2',b);
+  b+=sy7hT(160,238,EN?'Check: 2·5+3·2=16 ✓, 5−3·2=−1 ✓':HE?'בדיקה: 2·5+3·2=16 ✓, 5−3·2=−1 ✓':'Проверка: 2·5+3·2=16 ✓, 5−3·2=−1 ✓',12,'var(--muted)','middle',false);
+  b+=sy7hT(160,260,EN?'Answer: x = 5, y = 2':HE?'תשובה: x = 5, y = 2':'Ответ: x = 5, y = 2',15,'var(--ink)','middle',true);
+  return sy7hS(W,H,320,EN?'Solving the system by addition: in the equations 2x+3y=16 and x−3y=−1 the coefficients of y are already opposite (3 and −3); adding term by term gives 3x=15, x=5, then y=2':HE?'פתרון המערכת בשיטת החיבור: במשוואות 2x+3y=16 ו-x−3y=−1 המקדמים של y כבר הפוכים (3 ו−3); חיבור אגף-אגף נותן 3x=15, x=5, ואז y=2':'Решение системы способом сложения: в уравнениях 2x+3y=16 и x−3y=−1 коэффициенты при y уже противоположны (3 и −3), складываем почленно и получаем 3x=15, x=5, затем y=2',b);
 };
 
 /* ---------- SYS7_EX3_BARMODEL — пример 4: сумма 20 и разность 6 двух чисел ---------- */
 SVG_LIB.SYS7_EX3_BARMODEL = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=270,b='';
-  b+=sy7hT(160,16,EN?'Sum of two numbers is 20, difference is 6':'Сумма двух чисел 20, разность 6',12.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,16,EN?'Sum of two numbers is 20, difference is 6':HE?'סכום שני מספרים הוא 20, וההפרש ביניהם 6':'Сумма двух чисел 20, разность 6',12.5,'var(--muted)','middle',false);
   b+=sy7hT(30,46,'y',13,'var(--blue)','start',true);
   b+=sy7hR(55,32,140,30,'var(--blue-soft)','var(--blue)',6,2);
   b+=sy7hT(125,52,'y',14,'var(--blue)','middle',true);
@@ -17205,13 +17206,13 @@ SVG_LIB.SYS7_EX3_BARMODEL = function(){
   b+=sy7hT(215,92,'6',14,'var(--gold)','middle',true);
   b+=sy7hT(125,116,'x = y + 6',12,'var(--muted)','middle',true);
   b+=sy7hL(20,140,290,140,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sy7hT(160,162,EN?'x + y = 20, so (y + 6) + y = 20':'x + y = 20, значит (y + 6) + y = 20',13.5,'var(--ink)','middle',true);
+  b+=sy7hT(160,162,EN?'x + y = 20, so (y + 6) + y = 20':HE?'x + y = 20, לכן (y + 6) + y = 20':'x + y = 20, значит (y + 6) + y = 20',13.5,'var(--ink)','middle',true);
   b+=sy7hT(160,188,'2y + 6 = 20  →  2y = 14  →  y = 7',14,'var(--ink)','middle',true);
   b+=sy7hT(160,214,'x = y + 6 = 7 + 6 = 13',14.5,'var(--green)','middle',true);
   b+=sy7hL(20,232,290,232,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sy7hT(160,254,EN?'Check: 13+7=20 ✓, 13−7=6 ✓':'Проверка: 13+7=20 ✓, 13−7=6 ✓',12.5,'var(--muted)','middle',false);
-  b+=sy7hT(160,270,EN?'The numbers: 13 and 7':'Числа: 13 и 7',14,'var(--ink)','middle',true);
-  return sy7hS(W,H,320,EN?'Diagram for the problem: the sum of two numbers is 20, the difference is 6 — the x bar is longer than the y bar by 6; removing the extra 6 gives 2y=14, y=7, so x=13':'Схема к задаче: сумма двух чисел 20, разность 6 — полоска x длиннее полоски y на 6; убрав лишние 6, получаем 2y=14, y=7, тогда x=13',b);
+  b+=sy7hT(160,254,EN?'Check: 13+7=20 ✓, 13−7=6 ✓':HE?'בדיקה: 13+7=20 ✓, 13−7=6 ✓':'Проверка: 13+7=20 ✓, 13−7=6 ✓',12.5,'var(--muted)','middle',false);
+  b+=sy7hT(160,270,EN?'The numbers: 13 and 7':HE?'המספרים: 13 ו-7':'Числа: 13 и 7',14,'var(--ink)','middle',true);
+  return sy7hS(W,H,320,EN?'Diagram for the problem: the sum of two numbers is 20, the difference is 6 — the x bar is longer than the y bar by 6; removing the extra 6 gives 2y=14, y=7, so x=13':HE?'תרשים לבעיה: סכום שני מספרים הוא 20, וההפרש ביניהם 6 — הפס של x ארוך מהפס של y ב-6; הסרת ה-6 העודפים נותנת 2y=14, y=7, ולכן x=13':'Схема к задаче: сумма двух чисел 20, разность 6 — полоска x длиннее полоски y на 6; убрав лишние 6, получаем 2y=14, y=7, тогда x=13',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17249,7 +17250,7 @@ function an7hSec(ox,oy,r,a0,a1,fill){
 
 /* ---------- ANG7_EX0_ADJ73 — пример 1: смежный угол 73° и 107° ---------- */
 SVG_LIB.ANG7_EX0_ADJ73 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=245,Ox=165,Oy=150,b='';
   var t=73;
   var A=[20,Oy], Bp=[310,Oy], C=an7hPt(Ox,Oy,135,t);
@@ -17267,14 +17268,14 @@ SVG_LIB.ANG7_EX0_ADJ73 = function(){
   b+=an7hT(A[0],A[1]+22,'A',14,'var(--ink)','middle',true);
   b+=an7hT(Bp[0],Bp[1]+22,'B',14,'var(--ink)','middle',true);
   b+=an7hT(C[0],C[1]-10,'C',14,'var(--ink)','middle',true);
-  b+=an7hT(W/2,200,EN?'∠1 and ∠2 are adjacent: ∠1 + ∠2 = 180°':'∠1 и ∠2 — смежные: ∠1 + ∠2 = 180°',13.5,'var(--muted)','middle',false);
+  b+=an7hT(W/2,200,EN?'∠1 and ∠2 are adjacent: ∠1 + ∠2 = 180°':HE?'∠1 ו-∠2 סמוכות: ∠1 + ∠2 = 180°':'∠1 и ∠2 — смежные: ∠1 + ∠2 = 180°',13.5,'var(--muted)','middle',false);
   b+=an7hT(W/2,224,'180° − 73° = <tspan fill="var(--gold)">107°</tspan>',17,'var(--ink)','middle',true);
-  return an7hS(W,H,330,EN?'Adjacent angles on line AB: angle 1 equals 73 degrees, angle 2 equals 107 degrees, their sum is 180 degrees':'Смежные углы на прямой AB: угол 1 равен 73 градусам, угол 2 равен 107 градусам, их сумма 180 градусов',b);
+  return an7hS(W,H,330,EN?'Adjacent angles on line AB: angle 1 equals 73 degrees, angle 2 equals 107 degrees, their sum is 180 degrees':HE?'זוויות סמוכות על הישר AB: זווית 1 שווה ל-73 מעלות, זווית 2 שווה ל-107 מעלות, סכומן 180 מעלות':'Смежные углы на прямой AB: угол 1 равен 73 градусам, угол 2 равен 107 градусам, их сумма 180 градусов',b);
 };
 
 /* ---------- ANG7_EX1_CROSS48 — пример 2: пересечение двух прямых, 48°/132°/48°/132° ---------- */
 SVG_LIB.ANG7_EX1_CROSS48 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=340,H=330,Ox=170,Oy=150,b='';
   var r=150, rs=95, ra=40;
   var P0=an7hPt(Ox,Oy,r,0), P180=an7hPt(Ox,Oy,r,180);
@@ -17296,13 +17297,13 @@ SVG_LIB.ANG7_EX1_CROSS48 = function(){
   });
   b+=an7hC(Ox,Oy,5,'var(--ink)');
   b+=an7hT(W/2,Oy+rs+40,'∠1 = ∠3 = 48°,  ∠2 = ∠4 = 132°',14.5,'var(--ink)','middle',true);
-  b+=an7hT(W/2,Oy+rs+66,EN?'adjacent angles: 48° + 132° = 180°':'соседние углы: 48° + 132° = 180°',13,'var(--muted)','middle',false);
-  return an7hS(W,H,340,EN?'Two intersecting lines form 4 angles: angle 1 equals 48 degrees, angle 2 equals 132 degrees, angle 3 equals 48 degrees (vertical to the first), angle 4 equals 132 degrees (vertical to the second)':'Две пересекающиеся прямые образуют 4 угла: угол 1 равен 48 градусам, угол 2 равен 132 градусам, угол 3 равен 48 градусам (вертикальный к первому), угол 4 равен 132 градусам (вертикальный ко второму)',b);
+  b+=an7hT(W/2,Oy+rs+66,EN?'adjacent angles: 48° + 132° = 180°':HE?'זוויות סמוכות: 48° + 132° = 180°':'соседние углы: 48° + 132° = 180°',13,'var(--muted)','middle',false);
+  return an7hS(W,H,340,EN?'Two intersecting lines form 4 angles: angle 1 equals 48 degrees, angle 2 equals 132 degrees, angle 3 equals 48 degrees (vertical to the first), angle 4 equals 132 degrees (vertical to the second)':HE?'שני ישרים נחתכים יוצרים 4 זוויות: זווית 1 שווה ל-48 מעלות, זווית 2 שווה ל-132 מעלות, זווית 3 שווה ל-48 מעלות (קודקודית לראשונה), זווית 4 שווה ל-132 מעלות (קודקודית לשנייה)':'Две пересекающиеся прямые образуют 4 угла: угол 1 равен 48 градусам, угол 2 равен 132 градусам, угол 3 равен 48 градусам (вертикальный к первому), угол 4 равен 132 градусам (вертикальный ко второму)',b);
 };
 
 /* ---------- ANG7_EX2_BISECT84 — пример 3: угол AOB=84°, биссектриса OC делит на 42°+42° ---------- */
 SVG_LIB.ANG7_EX2_BISECT84 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=280,Ox=160,Oy=200,b='';
   var half=42;
   var A=an7hPt(Ox,Oy,150,90+half), Bp=an7hPt(Ox,Oy,150,90-half), C=an7hPt(Ox,Oy,165,90);
@@ -17328,14 +17329,14 @@ SVG_LIB.ANG7_EX2_BISECT84 = function(){
   b+=an7hT(Bp[0]+12,Bp[1]+4,'B',14,'var(--ink)','middle',true);
   b+=an7hT(C[0],C[1]-10,'C',14,'var(--ink)','middle',true);
   b+=an7hT(W/2,18,'84° : 2 = <tspan fill="var(--green)">42°</tspan>',17,'var(--ink)','middle',true);
-  b+=an7hT(W/2,40,EN?'OC is the bisector of angle AOB':'OC — биссектриса угла AOB',13.5,'var(--muted)','middle',false);
+  b+=an7hT(W/2,40,EN?'OC is the bisector of angle AOB':HE?'OC הוא חוצה הזווית AOB':'OC — биссектриса угла AOB',13.5,'var(--muted)','middle',false);
   b+=an7hT(Ox,Oy+54,'∠AOB = 84°',16,'var(--ink)','middle',true);
-  return an7hS(W,H,320,EN?'Angle AOB equals 84 degrees; ray OC is the bisector, splitting the angle into two equal angles of 42 degrees each':'Угол AOB равен 84 градусам, луч OC — биссектриса, делит угол на два равных угла по 42 градуса',b);
+  return an7hS(W,H,320,EN?'Angle AOB equals 84 degrees; ray OC is the bisector, splitting the angle into two equal angles of 42 degrees each':HE?'הזווית AOB שווה ל-84 מעלות; הקרן OC היא חוצה הזווית, ומחלקת אותה לשתי זוויות שוות של 42 מעלות כל אחת':'Угол AOB равен 84 градусам, луч OC — биссектриса, делит угол на два равных угла по 42 градуса',b);
 };
 
 /* ---------- ANG7_EX3_RATIO23 — пример 4: смежные углы в отношении 2:3 → 72°/108° ---------- */
 SVG_LIB.ANG7_EX3_RATIO23 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=340,H=290,Ox=170,Oy=150,b='';
   var t=72;
   var A=[20,Oy], Bp=[320,Oy], C=an7hPt(Ox,Oy,130,t);
@@ -17360,9 +17361,9 @@ SVG_LIB.ANG7_EX3_RATIO23 = function(){
     b += '<rect x="'+an7hN(bx+i*seg)+'" y="'+barY+'" width="'+an7hN(seg-2)+'" height="26" fill="'+col+'" stroke="'+strokeCol+'" stroke-width="1.5"/>';
     b += an7hT(bx+i*seg+seg/2,barY+18,'36°',11.5,strokeCol,'middle',true);
   }
-  b+=an7hT(W/2,barY-10,EN?'180° : (2 + 3) = 36° — one part':'180° : (2 + 3) = 36° — одна часть',12.5,'var(--muted)','middle',false);
+  b+=an7hT(W/2,barY-10,EN?'180° : (2 + 3) = 36° — one part':HE?'180° : (2 + 3) = 36° — חלק אחד':'180° : (2 + 3) = 36° — одна часть',12.5,'var(--muted)','middle',false);
   b+=an7hT(W/2,barY+50,'2 · 36° = <tspan fill="var(--blue)">72°</tspan>,   3 · 36° = <tspan fill="var(--gold)">108°</tspan>',14.5,'var(--ink)','middle',true);
-  return an7hS(W,H,340,EN?'Two adjacent angles are in the ratio 2 to 3: one part equals 36 degrees, so the angles equal 72 and 108 degrees':'Два смежных угла относятся как 2 к 3: одна часть равна 36 градусам, поэтому углы равны 72 и 108 градусам',b);
+  return an7hS(W,H,340,EN?'Two adjacent angles are in the ratio 2 to 3: one part equals 36 degrees, so the angles equal 72 and 108 degrees':HE?'שתי זוויות סמוכות ביחס 2 ל-3: חלק אחד שווה ל-36 מעלות, ולכן הזוויות שוות ל-72 ו-108 מעלות':'Два смежных угла относятся как 2 к 3: одна часть равна 36 градусам, поэтому углы равны 72 и 108 градусам',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17414,7 +17415,7 @@ function t7hLab(cx,cy,r,a0,a1){ return t7hPt(cx,cy,r,(a0+a1)/2); }
 
 /* ---------- TRI7_EX0_SUM180 — пример 1: угол C = 180° − 50° − 65° = 65° ---------- */
 SVG_LIB.TRI7_EX0_SUM180 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=250,b='';
   var cx=158, baseY=172, h=122, baseAng=65; // равнобедренный с основанием при B и C (оба 65°)
   var half=h/Math.tan(baseAng*Math.PI/180);
@@ -17429,14 +17430,14 @@ SVG_LIB.TRI7_EX0_SUM180 = function(){
   b+=t7hT(Av[0],Av[1]+42,'50°',14,'var(--blue)','middle',true);
   b+=t7hT(Bv[0]+30,Bv[1]-14,'65°',14,'var(--blue)','middle',true);
   b+=t7hT(Cv[0]-30,Cv[1]-14,'65°',14,'var(--gold)','middle',true);
-  b+=t7hT(cx,baseY+32,EN?'∠A = 50°, ∠B = 65° — known':'∠A = 50°, ∠B = 65° — известны',13.5,'var(--muted)','middle',false);
+  b+=t7hT(cx,baseY+32,EN?'∠A = 50°, ∠B = 65° — known':HE?'∠A = 50°, ∠B = 65° — ידועות':'∠A = 50°, ∠B = 65° — известны',13.5,'var(--muted)','middle',false);
   b+=t7hT(cx,baseY+56,'∠C = 180° − 50° − 65° = 65°',15,'var(--gold)','middle',true);
-  return t7hS(W,H,320,EN?'Triangle ABC: angle A equals 50 degrees, angle B equals 65 degrees, and angle C is found as 180 minus 50 minus 65, that is, 65 degrees':'Треугольник ABC: угол A равен 50 градусам, угол B равен 65 градусам, а угол C находим как 180 минус 50 минус 65, то есть 65 градусов',b);
+  return t7hS(W,H,320,EN?'Triangle ABC: angle A equals 50 degrees, angle B equals 65 degrees, and angle C is found as 180 minus 50 minus 65, that is, 65 degrees':HE?'משולש ABC: הזווית A שווה ל-50 מעלות, הזווית B שווה ל-65 מעלות, והזווית C נמצאת כ-180 פחות 50 פחות 65, כלומר 65 מעלות':'Треугольник ABC: угол A равен 50 градусам, угол B равен 65 градусам, а угол C находим как 180 минус 50 минус 65, то есть 65 градусов',b);
 };
 
 /* ---------- TRI7_EX1_ISOAPEX — пример 2: угол при вершине равнобедренного = 36° ---------- */
 SVG_LIB.TRI7_EX1_ISOAPEX = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=250,b='';
   var cx=158, baseY=172, h=122, baseAng=72; // основание AC, боковые AB и CB, вершина B
   var half=h/Math.tan(baseAng*Math.PI/180);
@@ -17453,14 +17454,14 @@ SVG_LIB.TRI7_EX1_ISOAPEX = function(){
   b+=t7hT(Av[0]+32,Av[1]-14,'72°',14,'var(--blue)','middle',true);
   b+=t7hT(Cv[0]-32,Cv[1]-14,'72°',14,'var(--blue)','middle',true);
   b+=t7hT(Bv[0],Bv[1]+46,'36°',14,'var(--gold)','middle',true);
-  b+=t7hT(cx,baseY+32,EN?'AB = CB — the legs':'AB = CB — боковые стороны',13.5,'var(--red)','middle',false);
+  b+=t7hT(cx,baseY+32,EN?'AB = CB — the legs':HE?'AB = CB — השוקיים':'AB = CB — боковые стороны',13.5,'var(--red)','middle',false);
   b+=t7hT(cx,baseY+56,'∠B = 180° − 72° − 72° = 36°',15,'var(--gold)','middle',true);
-  return t7hS(W,H,320,EN?'Isosceles triangle ABC with legs AB and CB: the base angles are 72 degrees each, and the apex angle B equals 180 minus 72 minus 72, that is, 36 degrees':'Равнобедренный треугольник ABC с боковыми сторонами AB и CB: углы при основании по 72 градуса, угол при вершине B равен 180 минус 72 минус 72, то есть 36 градусов',b);
+  return t7hS(W,H,320,EN?'Isosceles triangle ABC with legs AB and CB: the base angles are 72 degrees each, and the apex angle B equals 180 minus 72 minus 72, that is, 36 degrees':HE?'משולש שווה-שוקיים ABC עם השוקיים AB ו-CB: הזוויות שליד הבסיס הן 72 מעלות כל אחת, והזווית בקודקוד B שווה ל-180 פחות 72 פחות 72, כלומר 36 מעלות':'Равнобедренный треугольник ABC с боковыми сторонами AB и CB: углы при основании по 72 градуса, угол при вершине B равен 180 минус 72 минус 72, то есть 36 градусов',b);
 };
 
 /* ---------- TRI7_EX2_EQUILATERAL60 — пример 3: все углы равностороннего по 60° ---------- */
 SVG_LIB.TRI7_EX2_EQUILATERAL60 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=320,H=250,b='';
   var cx=158, baseY=172, h=122, baseAng=60; // при таком основании треугольник равносторонний
   var half=h/Math.tan(baseAng*Math.PI/180);
@@ -17478,14 +17479,14 @@ SVG_LIB.TRI7_EX2_EQUILATERAL60 = function(){
   b+=t7hT(Av[0]+32,Av[1]-14,'60°',14,'var(--green)','middle',true);
   b+=t7hT(Cv[0]-32,Cv[1]-14,'60°',14,'var(--green)','middle',true);
   b+=t7hT(Bv[0],Bv[1]+46,'60°',14,'var(--green)','middle',true);
-  b+=t7hT(cx,baseY+32,EN?'AB = BC = AC — all sides equal':'AB = BC = AC — все стороны равны',13.5,'var(--green)','middle',false);
-  b+=t7hT(cx,baseY+56,EN?'180° : 3 = 60° — each angle':'180° : 3 = 60° — каждый угол',15,'var(--ink)','middle',true);
-  return t7hS(W,H,320,EN?'Equilateral triangle ABC: all sides are equal, so all angles are equal, and each equals 180 degrees divided by 3, that is, 60 degrees':'Равносторонний треугольник ABC: все стороны равны, поэтому все углы равны, и каждый равен 180 градусов разделить на 3, то есть 60 градусам',b);
+  b+=t7hT(cx,baseY+32,EN?'AB = BC = AC — all sides equal':HE?'AB = BC = AC — כל הצלעות שוות':'AB = BC = AC — все стороны равны',13.5,'var(--green)','middle',false);
+  b+=t7hT(cx,baseY+56,EN?'180° : 3 = 60° — each angle':HE?'180° : 3 = 60° — כל זווית':'180° : 3 = 60° — каждый угол',15,'var(--ink)','middle',true);
+  return t7hS(W,H,320,EN?'Equilateral triangle ABC: all sides are equal, so all angles are equal, and each equals 180 degrees divided by 3, that is, 60 degrees':HE?'משולש שווה-צלעות ABC: כל הצלעות שוות, ולכן כל הזוויות שוות, וכל אחת שווה ל-180 מעלות חלקי 3, כלומר 60 מעלות':'Равносторонний треугольник ABC: все стороны равны, поэтому все углы равны, и каждый равен 180 градусов разделить на 3, то есть 60 градусам',b);
 };
 
 /* ---------- TRI7_EX3_SAS — пример 4: AB=A1B1, BC=B1C1, угол B = угол B1 → I признак ---------- */
 SVG_LIB.TRI7_EX3_SAS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=350,H=250,b='';
   var B1=[70,195], A1=[70,110], C1=[170,180];
   var B2=[290,195], A2=[290,110], C2=[190,180];
@@ -17505,8 +17506,8 @@ SVG_LIB.TRI7_EX3_SAS = function(){
   b+=t7hT(C2[0]-6,C2[1]+16,'C₁',15,'var(--ink)','middle',true);
   b+=t7hT(180,150,'≅',22,'var(--muted)','middle',true);
   b+=t7hT(175,224,'AB = A₁B₁, BC = B₁C₁, ∠B = ∠B₁',14.5,'var(--ink)','middle',true);
-  b+=t7hT(175,243,EN?'Criterion I (two sides and the angle between them)':'I признак (по двум сторонам и углу между ними)',12.5,'var(--green)','middle',false);
-  return t7hS(W,H,350,EN?'Triangles ABC and A1B1C1: side AB equals side A1B1, side BC equals side B1C1, angle B equals angle B1 — the first criterion for triangle congruence by two sides and the angle between them is satisfied':'Треугольники ABC и A1B1C1: сторона AB равна стороне A1B1, сторона BC равна стороне B1C1, угол B равен углу B1 — выполнен первый признак равенства треугольников по двум сторонам и углу между ними',b);
+  b+=t7hT(175,243,EN?'Criterion I (two sides and the angle between them)':HE?'הסימן הראשון (לפי שתי צלעות והזווית ביניהן)':'I признак (по двум сторонам и углу между ними)',12.5,'var(--green)','middle',false);
+  return t7hS(W,H,350,EN?'Triangles ABC and A1B1C1: side AB equals side A1B1, side BC equals side B1C1, angle B equals angle B1 — the first criterion for triangle congruence by two sides and the angle between them is satisfied':HE?'המשולשים ABC ו-A1B1C1: הצלע AB שווה לצלע A1B1, הצלע BC שווה לצלע B1C1, הזווית B שווה לזווית B1 — מתקיים הסימן הראשון לחפיפת משולשים לפי שתי צלעות והזווית ביניהן':'Треугольники ABC и A1B1C1: сторона AB равна стороне A1B1, сторона BC равна стороне B1C1, угол B равен углу B1 — выполнен первый признак равенства треугольников по двум сторонам и углу между ними',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17575,63 +17576,63 @@ function pa7hDots(Px,Py,Qx,Qy){
 
 /* ---------- PAR7_EX0_ALT63 — пример 1: накрест лежащие углы 63° и 63° ---------- */
 SVG_LIB.PAR7_EX0_ALT63 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=300,b='';
-  b+=pa7hT(165,20,EN?'a ‖ b, a transversal gives alternate interior angles':'a ‖ b, секущая даёт накрест лежащие углы',12,'var(--muted)','middle',false);
+  b+=pa7hT(165,20,EN?'a ‖ b, a transversal gives alternate interior angles':HE?'a ‖ b, החותך יוצר זוויות מתחלפות':'a ‖ b, секущая даёт накрест лежащие углы',12,'var(--muted)','middle',false);
   var base=pa7hBase(true);
   b+=base.svg;
   var ang=base.ang;
   b+=pa7hAngle(base.Px,base.Py,180,180+ang,'var(--blue)','var(--blue-soft)','63°');
   b+=pa7hAngle(base.Qx,base.Qy,0,ang,'var(--blue)','var(--blue-soft)','63°');
   b+=pa7hDots(base.Px,base.Py,base.Qx,base.Qy);
-  b+=pa7hT(165,285,EN?'Alternate interior angles are equal: the second angle is also 63°':'Накрест лежащие равны: второй угол тоже 63°',14,'var(--ink)','middle',true);
-  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; two alternate interior angles are marked with arcs and both equal 63 degrees':'Параллельные прямые a и b пересечены секущей; два накрест лежащих угла отмечены дугами и оба равны 63 градусам',b);
+  b+=pa7hT(165,285,EN?'Alternate interior angles are equal: the second angle is also 63°':HE?'זוויות מתחלפות שוות: הזווית השנייה גם היא 63°':'Накрест лежащие равны: второй угол тоже 63°',14,'var(--ink)','middle',true);
+  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; two alternate interior angles are marked with arcs and both equal 63 degrees':HE?'הישרים המקבילים a ו-b נחתכים על ידי חותך; שתי זוויות מתחלפות מסומנות בקשתות ושתיהן שוות ל-63 מעלות':'Параллельные прямые a и b пересечены секущей; два накрест лежащих угла отмечены дугами и оба равны 63 градусам',b);
 };
 
 /* ---------- PAR7_EX1_COINT72_108 — пример 2: односторонние углы 72° и 108° ---------- */
 SVG_LIB.PAR7_EX1_COINT72_108 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=300,b='';
-  b+=pa7hT(165,20,EN?'a ‖ b, co-interior angles of the transversal':'a ‖ b, односторонние углы секущей',12,'var(--muted)','middle',false);
+  b+=pa7hT(165,20,EN?'a ‖ b, co-interior angles of the transversal':HE?'a ‖ b, זוויות חד-צדדיות של החותך':'a ‖ b, односторонние углы секущей',12,'var(--muted)','middle',false);
   var base=pa7hBase(true);
   b+=base.svg;
   var ang=base.ang;
   b+=pa7hAngle(base.Px,base.Py,180,180+ang,'var(--gold)','var(--gold-soft)','72°');
   b+=pa7hAngle(base.Qx,base.Qy,ang,180,'var(--green)','var(--green-soft)','108°');
   b+=pa7hDots(base.Px,base.Py,base.Qx,base.Qy);
-  b+=pa7hT(165,285,EN?'72° + 108° = 180° — the sum of co-interior angles':'72° + 108° = 180° — сумма односторонних углов',14,'var(--ink)','middle',true);
-  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; two co-interior angles on the same side of the transversal are marked with arcs: 72 degrees and 108 degrees, summing to 180 degrees':'Параллельные прямые a и b пересечены секущей; два односторонних угла с одной стороны секущей отмечены дугами: 72 градуса и 108 градусов, в сумме 180 градусов',b);
+  b+=pa7hT(165,285,EN?'72° + 108° = 180° — the sum of co-interior angles':HE?'72° + 108° = 180° — סכום הזוויות החד-צדדיות':'72° + 108° = 180° — сумма односторонних углов',14,'var(--ink)','middle',true);
+  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; two co-interior angles on the same side of the transversal are marked with arcs: 72 degrees and 108 degrees, summing to 180 degrees':HE?'הישרים המקבילים a ו-b נחתכים על ידי חותך; שתי זוויות חד-צדדיות מאותו צד של החותך מסומנות בקשתות: 72 מעלות ו-108 מעלות, שסכומן 180 מעלות':'Параллельные прямые a и b пересечены секущей; два односторонних угла с одной стороны секущей отмечены дугами: 72 градуса и 108 градусов, в сумме 180 градусов',b);
 };
 
 /* ---------- PAR7_EX2_CORR105_ADJ75 — пример 3: соответственный угол 105° и смежный с ним 75° в той же точке ---------- */
 SVG_LIB.PAR7_EX2_CORR105_ADJ75 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=300,b='';
-  b+=pa7hT(165,20,EN?'a ‖ b, a corresponding angle and its adjacent angle':'a ‖ b, соответственный и смежный с ним угол',12,'var(--muted)','middle',false);
+  b+=pa7hT(165,20,EN?'a ‖ b, a corresponding angle and its adjacent angle':HE?'a ‖ b, זווית מתאימה והזווית הסמוכה לה':'a ‖ b, соответственный и смежный с ним угол',12,'var(--muted)','middle',false);
   var base=pa7hBase(true);
   b+=base.svg;
   var ang=base.ang;
   b+=pa7hAngle(base.Px,base.Py,0,ang,'var(--blue)','var(--blue-soft)','105°');
   b+=pa7hAngle(base.Px,base.Py,ang,180,'var(--gold)','var(--gold-soft)','75°');
   b+=pa7hDots(base.Px,base.Py,base.Qx,base.Qy);
-  b+=pa7hT(165,285,EN?'105° and 75° are adjacent at one point: 180° − 105° = 75°':'105° и 75° — смежные в одной точке: 180° − 105° = 75°',13,'var(--ink)','middle',true);
-  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; at one intersection point two adjacent angles are marked: a corresponding angle of 105 degrees and its adjacent angle of 75 degrees':'Параллельные прямые a и b пересечены секущей; в одной точке пересечения отмечены два смежных угла: соответственный угол 105 градусов и смежный с ним угол 75 градусов',b);
+  b+=pa7hT(165,285,EN?'105° and 75° are adjacent at one point: 180° − 105° = 75°':HE?'105° ו-75° סמוכות באותה נקודה: 180° − 105° = 75°':'105° и 75° — смежные в одной точке: 180° − 105° = 75°',13,'var(--ink)','middle',true);
+  return pa7hS(W,H,330,EN?'Parallel lines a and b are crossed by a transversal; at one intersection point two adjacent angles are marked: a corresponding angle of 105 degrees and its adjacent angle of 75 degrees':HE?'הישרים המקבילים a ו-b נחתכים על ידי חותך; בנקודת חיתוך אחת מסומנות שתי זוויות סמוכות: זווית מתאימה בת 105 מעלות והזווית הסמוכה לה בת 75 מעלות':'Параллельные прямые a и b пересечены секущей; в одной точке пересечения отмечены два смежных угла: соответственный угол 105 градусов и смежный с ним угол 75 градусов',b);
 };
 
 /* ---------- PAR7_EX3_CONVERSE48 — пример 4: признак — накрест лежащие углы равны по 48°, значит прямые параллельны ---------- */
 SVG_LIB.PAR7_EX3_CONVERSE48 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=330,H=300,b='';
-  b+=pa7hT(165,20,EN?'Alternate interior angles are equal — are the lines parallel?':'Накрест лежащие углы равны — прямые ли параллельны?',11.5,'var(--muted)','middle',false);
+  b+=pa7hT(165,20,EN?'Alternate interior angles are equal — are the lines parallel?':HE?'זוויות מתחלפות שוות — האם הישרים מקבילים?':'Накрест лежащие углы равны — прямые ли параллельны?',11.5,'var(--muted)','middle',false);
   var base=pa7hBase(false); // без штрихов "‖": параллельность пока не дана, её нужно доказать
   b+=base.svg;
   var ang=base.ang;
   b+=pa7hAngle(base.Px,base.Py,180,180+ang,'var(--green)','var(--green-soft)','48°');
   b+=pa7hAngle(base.Qx,base.Qy,0,ang,'var(--green)','var(--green-soft)','48°');
   b+=pa7hDots(base.Px,base.Py,base.Qx,base.Qy);
-  b+=pa7hT(165,265,EN?'48° = 48° (alternate interior angles)':'48° = 48° (накрест лежащие)',13.5,'var(--ink)','middle',true);
-  b+=pa7hT(165,286,EN?'⇒ by the converse criterion: yes, a ‖ b':'⇒ по признаку: да, a ‖ b',15,'var(--green)','middle',true);
-  return pa7hS(W,H,330,EN?'Two lines are crossed by a transversal; alternate interior angles are marked with arcs and both equal 48 degrees; by the converse parallel-lines criterion, this means the lines are parallel':'Две прямые пересечены секущей; накрест лежащие углы отмечены дугами и оба равны 48 градусам; по признаку параллельности это значит, что прямые параллельны',b);
+  b+=pa7hT(165,265,EN?'48° = 48° (alternate interior angles)':HE?'48° = 48° (זוויות מתחלפות)':'48° = 48° (накрест лежащие)',13.5,'var(--ink)','middle',true);
+  b+=pa7hT(165,286,EN?'⇒ by the converse criterion: yes, a ‖ b':HE?'⇒ לפי הסימן ההפוך: כן, a ‖ b':'⇒ по признаку: да, a ‖ b',15,'var(--green)','middle',true);
+  return pa7hS(W,H,330,EN?'Two lines are crossed by a transversal; alternate interior angles are marked with arcs and both equal 48 degrees; by the converse parallel-lines criterion, this means the lines are parallel':HE?'שני ישרים נחתכים על ידי חותך; זוויות מתחלפות מסומנות בקשתות ושתיהן שוות ל-48 מעלות; לפי הסימן ההפוך למקביליות, משמעות הדבר שהישרים מקבילים':'Две прямые пересечены секущей; накрест лежащие углы отмечены дугами и оба равны 48 градусам; по признаку параллельности это значит, что прямые параллельны',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -21129,7 +21130,7 @@ SVG_LIB.FSU_SQUARE = function(){
 
 /* ============ FSU_DIFF ============ */
 SVG_LIB.FSU_DIFF = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=420,u=22,a=5*u,bb=3*u,d=a-bb,s=a+bb,b='';
   var x0=90,y0=52;
   var defs=ARROWDEF('fsu_diff_ah','var(--muted)');
@@ -21150,14 +21151,14 @@ SVG_LIB.FSU_DIFF = function(){
   b += TL(x0+a+24,y0+bb+d/2+5,'a − b',{size:15,w:700,a:'start'});
   // пояснение справа
   var tx=x0+a+84;
-  b += TL(tx,y0+30,EN?'cut out':'вырезали',{size:15,w:600,fill:'var(--muted)',a:'start'});
-  b += TL(tx,y0+50,EN?'corner b × b':'угол b × b',{size:15,w:600,fill:'var(--muted)',a:'start'});
-  b += TL(tx,y0+84,EN?'left over':'осталось',{size:15,w:600,a:'start'});
+  b += TL(tx,y0+30,EN?'cut out':HE?'חתכו':'вырезали',{size:15,w:600,fill:'var(--muted)',a:'start'});
+  b += TL(tx,y0+50,EN?'corner b × b':HE?'פינה b × b':'угол b × b',{size:15,w:600,fill:'var(--muted)',a:'start'});
+  b += TL(tx,y0+84,EN?'left over':HE?'נשאר':'осталось',{size:15,w:600,a:'start'});
   b += TL(tx,y0+106,M(['a','2'],' − ',['b','2']),{size:17,w:700,a:'start'});
   // стрелка
   var ay0=y0+a+14, ay1=y0+a+50;
   b += L(x0+a/2,ay0,x0+a/2,ay1,'var(--muted)',2.5,' marker-end="url(#fsu_diff_ah)"');
-  b += TL(x0+a/2+14,(ay0+ay1)/2+5,EN?'part 2 moved over':'часть 2 переложили',{size:14,fill:'var(--muted)',a:'start'});
+  b += TL(x0+a/2+14,(ay0+ay1)/2+5,EN?'part 2 moved over':HE?'חלק 2 הועבר הצידה':'часть 2 переложили',{size:14,fill:'var(--muted)',a:'start'});
   // прямоугольник (a+b) x (a-b)
   var rx=(W-s)/2, ry=ay1+42;
   b += P('M'+rx+','+(ry-10)+' v-5 H'+(rx+s)+' v5','none','var(--muted)',1.5);
@@ -21171,9 +21172,9 @@ SVG_LIB.FSU_DIFF = function(){
   b += TL(rx+s/2,ry+d+30,'(a − b)(a + b)',{size:18,w:700});
   var yy=ry+d+82;
   b += TL(W/2,yy,M(['a','2'],' − ',['b','2'],' = (a − b)(a + b)'),{size:21,w:700,fill:'var(--green)'});
-  b += TL(W/2,yy+28,EN?'for a = 5, b = 3:':'при a = 5, b = 3:',{size:14,fill:'var(--muted)'});
+  b += TL(W/2,yy+28,EN?'for a = 5, b = 3:':HE?'עבור a = 5, b = 3:':'при a = 5, b = 3:',{size:14,fill:'var(--muted)'});
   b += TL(W/2,yy+54,M(['5','2'],' − ',['3','2'],' = 25 − 9 = 16 = 2 · 8 ✓'),{size:17,w:700});
-  return SVG(W,yy+70,420,EN?'Difference of squares: from an a-by-a square a b-by-b square is cut out; the remaining L-shaped figure is reshaped into a rectangle a minus b by a plus b; for a = 5 and b = 3 we get 25 minus 9 equals 16 equals 2 times 8':'Разность квадратов: из квадрата a на a вырезан квадрат b на b, оставшаяся Г-образная фигура перекроена в прямоугольник a минус b на a плюс b; при a = 5 и b = 3 получаем 25 минус 9 равно 16 равно 2 умножить на 8',defs,b);
+  return SVG(W,yy+70,420,EN?'Difference of squares: from an a-by-a square a b-by-b square is cut out; the remaining L-shaped figure is reshaped into a rectangle a minus b by a plus b; for a = 5 and b = 3 we get 25 minus 9 equals 16 equals 2 times 8':HE?'הפרש ריבועים: מריבוע a על a נחתך ריבוע b על b; הצורה בצורת ה-L הנותרת מעוצבת מחדש למלבן a פחות b על a ועוד b; עבור a = 5 ו-b = 3 מתקבל 25 פחות 9 שווה 16 שווה 2 כפול 8':'Разность квадратов: из квадрата a на a вырезан квадрат b на b, оставшаяся Г-образная фигура перекроена в прямоугольник a минус b на a плюс b; при a = 5 и b = 3 получаем 25 минус 9 равно 16 равно 2 умножить на 8',defs,b);
 };
 
 /* ============ FUNC_LINE ============ */
@@ -21205,7 +21206,7 @@ SVG_LIB.FUNC_LINE = function(){
 
 /* ============ FUNC_SLOPES ============ */
 SVG_LIB.FUNC_SLOPES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=360,s=30,ox=180,oy=150;
   var X=function(v){return ox+v*s;}, Y=function(v){return oy-v*s;};
   var defs=ARROWDEF('func_slopes_ah','var(--ink)');
@@ -21218,14 +21219,14 @@ SVG_LIB.FUNC_SLOPES = function(){
   b += TL(X(4.5),Y(-2.25),'y = −x + 3',{size:15,w:700,fill:'var(--red)',halo:'var(--sheet)',a:'end'});
   b += TL(X(-4.4),Y(2.4),'y = 2',{size:15,w:700,fill:'var(--green)',halo:'var(--sheet)',a:'start'});
   var y=oy+4.6*s+36;
-  var rows=EN?[['var(--blue)','y = 2x','k = 2 > 0 — increasing'],['var(--red)','y = −x + 3','k = −1 < 0 — decreasing'],['var(--green)','y = 2','k = 0 — horizontal']]:[['var(--blue)','y = 2x','k = 2 > 0 — растёт'],['var(--red)','y = −x + 3','k = −1 < 0 — убывает'],['var(--green)','y = 2','k = 0 — горизонталь']];
+  var rows=EN?[['var(--blue)','y = 2x','k = 2 > 0 — increasing'],['var(--red)','y = −x + 3','k = −1 < 0 — decreasing'],['var(--green)','y = 2','k = 0 — horizontal']]:HE?[['var(--blue)','y = 2x','k = 2 > 0 — עולה'],['var(--red)','y = −x + 3','k = −1 < 0 — יורדת'],['var(--green)','y = 2','k = 0 — אופקי']]:[['var(--blue)','y = 2x','k = 2 > 0 — растёт'],['var(--red)','y = −x + 3','k = −1 < 0 — убывает'],['var(--green)','y = 2','k = 0 — горизонталь']];
   for(var i=0;i<3;i++){
     var yy=y+i*30;
     b += L(30,yy-5,62,yy-5,rows[i][0],4);
     b += TL(74,yy,rows[i][1],{size:15,w:700,fill:rows[i][0],a:'start'});
     b += TL(170,yy,rows[i][2],{size:15,w:600,fill:'var(--ink)',a:'start'});
   }
-  return SVG(W,y+82,360,EN?'Three lines: y = 2x is increasing, y = −x + 3 is decreasing, y = 2 is horizontal':'Три прямые: y = 2x растёт, y = −x + 3 убывает, y = 2 горизонтальна',defs,b);
+  return SVG(W,y+82,360,EN?'Three lines: y = 2x is increasing, y = −x + 3 is decreasing, y = 2 is horizontal':HE?'שלושה ישרים: y = 2x עולה, y = −x + 3 יורדת, y = 2 אופקי':'Три прямые: y = 2x растёт, y = −x + 3 убывает, y = 2 горизонтальна',defs,b);
 };
 
 /* ============ SYS_GRAPH ============ */
@@ -21255,7 +21256,7 @@ SVG_LIB.SYS_GRAPH = function(){
 
 /* ============ ANG_ADJ ============ */
 SVG_LIB.ANG_ADJ = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=440,Ox=220,Oy=185,len=160,b='';
   var t=65;
   var tip=PT(Ox,Oy,len,t);
@@ -21271,7 +21272,7 @@ SVG_LIB.ANG_ADJ = function(){
   b += TL(l2[0],l2[1]+5,'∠2 = 115°',{size:15,w:700,fill:'var(--red)'});
   // развёрнутый угол
   b += P('M'+(Ox-52)+','+Oy+' A52,52 0 0 0 '+(Ox+52)+','+Oy,'none','var(--gold)',2.5,' stroke-dasharray="6 5"');
-  b += TL(Ox,Oy+70,EN?'180° — a straight angle':'180° — развёрнутый угол',{size:14,fill:'var(--gold)',w:600});
+  b += TL(Ox,Oy+70,EN?'180° — a straight angle':HE?'180° — זווית שטוחה':'180° — развёрнутый угол',{size:14,fill:'var(--gold)',w:600});
   b += C(Ox,Oy,5,'var(--ink)');
   b += TL(Ox+13,Oy+20,'O',{size:15,w:700});
   b += TL(28,Oy+22,'A',{size:15,w:700});
@@ -21279,11 +21280,12 @@ SVG_LIB.ANG_ADJ = function(){
   b += TL(tip[0]+12,tip[1]+4,'C',{size:15,w:700,a:'start'});
   b += TL(W/2,Oy+112,'<tspan fill="var(--blue)">∠1</tspan> + <tspan fill="var(--red)">∠2</tspan> = 180°',{size:21,w:700});
   b += TL(W/2,Oy+140,'<tspan fill="var(--blue)">65°</tspan> + <tspan fill="var(--red)">115°</tspan> = 180°',{size:16,w:600,fill:'var(--muted)'});
-  return SVG(W,Oy+158,440,EN?'Adjacent angles: ray OC splits a straight angle into angle 1, equal to 65 degrees, and angle 2, equal to 115 degrees; their sum is 180 degrees':'Смежные углы: луч OC делит развёрнутый угол на угол 1, равный 65 градусам, и угол 2, равный 115 градусам; их сумма 180 градусов','',b);
+  return SVG(W,Oy+158,440,EN?'Adjacent angles: ray OC splits a straight angle into angle 1, equal to 65 degrees, and angle 2, equal to 115 degrees; their sum is 180 degrees':HE?'זוויות סמוכות: הקרן OC מחלקת זווית שטוחה לזווית 1, השווה ל-65 מעלות, ולזווית 2, השווה ל-115 מעלות; סכומן 180 מעלות':'Смежные углы: луч OC делит развёрнутый угол на угол 1, равный 65 градусам, и угол 2, равный 115 градусам; их сумма 180 градусов','',b);
 };
 
 /* ============ ANG_CROSS ============ */
 SVG_LIB.ANG_CROSS = function(){
+  var HE=getLang()==='he';
   var W=440,Ox=220,Oy=140,th=24,b='';
   var rr=118;
   var secs=[[-th,th,'var(--blue)','var(--blue-soft)','∠1 = 48°',97],[th,180-th,'var(--red)','var(--red-soft)','∠2 = 132°',72],
@@ -21299,14 +21301,14 @@ SVG_LIB.ANG_CROSS = function(){
     b += TL(p[0],p[1]+5,secs[i][4],{size:15,w:700,fill:secs[i][2]});
   }
   b += C(Ox,Oy,5,'var(--ink)');
-  b += TL(W/2,Oy+rr+38,'вертикальные углы равны: <tspan fill="var(--blue)">∠1 = ∠3</tspan>, <tspan fill="var(--red)">∠2 = ∠4</tspan>',{size:16,w:700});
-  b += TL(W/2,Oy+rr+68,'соседние: <tspan fill="var(--blue)">48°</tspan> + <tspan fill="var(--red)">132°</tspan> = 180°',{size:16,w:600,fill:'var(--muted)'});
-  return SVG(W,Oy+rr+86,440,'Две пересекающиеся прямые: вертикальные углы по 48 градусов равны между собой, вертикальные углы по 132 градуса тоже, соседние углы дают в сумме 180 градусов','',b);
+  b += TL(W/2,Oy+rr+38,(HE?'זוויות קודקודיות שוות: ':'вертикальные углы равны: ')+'<tspan fill="var(--blue)">∠1 = ∠3</tspan>, <tspan fill="var(--red)">∠2 = ∠4</tspan>',{size:16,w:700});
+  b += TL(W/2,Oy+rr+68,(HE?'סמוכות: ':'соседние: ')+'<tspan fill="var(--blue)">48°</tspan> + <tspan fill="var(--red)">132°</tspan> = 180°',{size:16,w:600,fill:'var(--muted)'});
+  return SVG(W,Oy+rr+86,440,HE?'שני ישרים נחתכים: הזוויות הקודקודיות בנות 48 מעלות שוות זו לזו, גם הזוויות הקודקודיות בנות 132 מעלות שוות זו לזו, והזוויות הסמוכות נותנות בסכומן 180 מעלות':'Две пересекающиеся прямые: вертикальные углы по 48 градусов равны между собой, вертикальные углы по 132 градуса тоже, соседние углы дают в сумме 180 градусов','',b);
 };
 
 /* ============ ANG_BISECT ============ */
 SVG_LIB.ANG_BISECT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=440,Ox=220,Oy=235,b='';
   var aA=90+42, aB=90-42;
   var A=PT(Ox,Oy,180,aA), B=PT(Ox,Oy,180,aB), Cc=PT(Ox,Oy,195,90);
@@ -21335,13 +21337,14 @@ SVG_LIB.ANG_BISECT = function(){
   b += TL(B[0]+13,B[1]-4,'B',{size:15,w:700});
   b += TL(Cc[0],Cc[1]-10,'C',{size:15,w:700});
   b += TL(Ox,Oy+44,'∠AOB = 84°',{size:16,w:700});
-  b += TL(W/2,Oy+78,EN?'the bisector splits the angle in half:':'биссектриса делит угол пополам:',{size:15,w:600,fill:'var(--muted)'});
+  b += TL(W/2,Oy+78,EN?'the bisector splits the angle in half:':HE?'חוצה הזווית מחלק את הזווית לשניים:':'биссектриса делит угол пополам:',{size:15,w:600,fill:'var(--muted)'});
   b += TL(W/2,Oy+106,'84° : 2 = <tspan fill="var(--green)">42°</tspan>',{size:20,w:700});
-  return SVG(W,Oy+124,440,EN?'Angle AOB equals 84 degrees; the bisector OC splits it into two equal angles of 42 degrees each':'Угол AOB равен 84 градусам, биссектриса OC делит его на два равных угла по 42 градуса','',b);
+  return SVG(W,Oy+124,440,EN?'Angle AOB equals 84 degrees; the bisector OC splits it into two equal angles of 42 degrees each':HE?'הזווית AOB שווה ל-84 מעלות; חוצה הזווית OC מחלק אותה לשתי זוויות שוות של 42 מעלות כל אחת':'Угол AOB равен 84 градусам, биссектриса OC делит его на два равных угла по 42 градуса','',b);
 };
 
 /* ============ PAR_TRANS ============ */
 SVG_LIB.PAR_TRANS = function(){
+  var HE=getLang()==='he';
   var W=460,ya=78,yb=208,b='';
   var th=60;
   var Pp=[250,ya], Qp=[250-(yb-ya)/Math.tan(th*RAD),yb];
@@ -21388,7 +21391,11 @@ SVG_LIB.PAR_TRANS = function(){
   b += TL(c1[0]+13,c1[1]-2,'c',{size:16,w:700,a:'start',extra:' font-style="italic"'});
   b += TL(36,ya-10,'a ∥ b',{size:15,w:700,fill:'var(--muted)',a:'start'});
   // легенда
-  var y=yb+94, chips=[
+  var y=yb+94, chips=HE?[
+    ['var(--blue-soft)','var(--blue)','<tspan fill="var(--blue)">∠4 = ∠6</tspan> — זוויות מתחלפות, שוות'],
+    ['var(--green-soft)','var(--green)','<tspan fill="var(--green)">∠1 = ∠5</tspan> — זוויות מתאימות, שוות'],
+    ['var(--red-soft)','var(--red)','<tspan fill="var(--red)">∠3 + ∠6 = 180°</tspan> — זוויות חד-צדדיות']
+  ]:[
     ['var(--blue-soft)','var(--blue)','<tspan fill="var(--blue)">∠4 = ∠6</tspan> — накрест лежащие, равны'],
     ['var(--green-soft)','var(--green)','<tspan fill="var(--green)">∠1 = ∠5</tspan> — соответственные, равны'],
     ['var(--red-soft)','var(--red)','<tspan fill="var(--red)">∠3 + ∠6 = 180°</tspan> — односторонние']
@@ -21397,12 +21404,12 @@ SVG_LIB.PAR_TRANS = function(){
     b += R(38,y-14+i*30,20,20,chips[i][0],chips[i][1],{rx:6,sw:2.2});
     b += TL(70,y+1+i*30,chips[i][2],{size:15,w:700,a:'start'});
   }
-  return SVG(W,y+82,460,'Две параллельные прямые a и b и секущая c: накрест лежащие углы 4 и 6 равны, соответственные углы 1 и 5 равны, односторонние углы 3 и 6 в сумме дают 180 градусов','',b);
+  return SVG(W,y+82,460,HE?'שני ישרים מקבילים a ו-b וחותך c: הזוויות המתחלפות 4 ו-6 שוות, הזוויות המתאימות 1 ו-5 שוות, הזוויות החד-צדדיות 3 ו-6 נותנות בסכומן 180 מעלות':'Две параллельные прямые a и b и секущая c: накрест лежащие углы 4 и 6 равны, соответственные углы 1 и 5 равны, односторонние углы 3 и 6 в сумме дают 180 градусов','',b);
 };
 
 /* ============ TRI_LINES ============ */
 SVG_LIB.TRI_LINES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=480,b='';
   function base(dx){ return {A:[dx+14,150],C:[dx+134,150],B:[dx+52,45]}; }
   function frame(t,dx){
@@ -21421,9 +21428,9 @@ SVG_LIB.TRI_LINES = function(){
   b += tick(t.A,M0,1,'var(--blue)')+tick(M0,t.C,1,'var(--blue)');
   b += C(M0[0],M0[1],4.5,'var(--blue)');
   b += letters(t)+TL(M0[0],M0[1]+19,'M',{size:14,w:700,fill:'var(--blue)'});
-  b += TL(dx+74,196,EN?'Median':'Медиана',{size:17,w:700,fill:'var(--blue)'});
+  b += TL(dx+74,196,EN?'Median':HE?'תיכון':'Медиана',{size:17,w:700,fill:'var(--blue)'});
   b += TL(dx+74,218,'AM = MC',{size:14,fill:'var(--muted)'});
-  b += TL(dx+74,238,EN?'to the midpoint of AC':'до середины AC',{size:13,fill:'var(--muted)'});
+  b += TL(dx+74,238,EN?'to the midpoint of AC':HE?'עד אמצע AC':'до середины AC',{size:13,fill:'var(--muted)'});
   // 2. биссектриса
   dx=166; t=base(dx);
   var ab=Math.hypot(t.A[0]-t.B[0],t.A[1]-t.B[1]), bc=Math.hypot(t.C[0]-t.B[0],t.C[1]-t.B[1]);
@@ -21440,9 +21447,9 @@ SVG_LIB.TRI_LINES = function(){
   });
   b += C(D[0],D[1],4.5,'var(--green)');
   b += letters(t)+TL(D[0],D[1]+19,'D',{size:14,w:700,fill:'var(--green)'});
-  b += TL(dx+74,196,EN?'Bisector':'Биссектриса',{size:17,w:700,fill:'var(--green)'});
+  b += TL(dx+74,196,EN?'Bisector':HE?'חוצה זווית':'Биссектриса',{size:17,w:700,fill:'var(--green)'});
   b += TL(dx+74,218,'∠ABD = ∠DBC',{size:14,fill:'var(--muted)'});
-  b += TL(dx+74,238,EN?'splits the angle in half':'делит угол пополам',{size:13,fill:'var(--muted)'});
+  b += TL(dx+74,238,EN?'splits the angle in half':HE?'מחלק את הזווית לשניים':'делит угол пополам',{size:13,fill:'var(--muted)'});
   // 3. высота
   dx=326; t=base(dx);
   var H=[t.B[0],t.A[1]];
@@ -21452,10 +21459,10 @@ SVG_LIB.TRI_LINES = function(){
   b += L(t.B[0],t.B[1],H[0],H[1],'var(--red)',3.5);
   b += rightMark(H,t.B,t.C,13,'var(--red)');
   b += letters(t)+TL(H[0]+2,H[1]+19,'H',{size:14,w:700,fill:'var(--red)'});
-  b += TL(dx+74,196,EN?'Altitude':'Высота',{size:17,w:700,fill:'var(--red)'});
+  b += TL(dx+74,196,EN?'Altitude':HE?'גובה':'Высота',{size:17,w:700,fill:'var(--red)'});
   b += TL(dx+74,218,'BH ⊥ AC',{size:14,fill:'var(--muted)'});
-  b += TL(dx+74,238,EN?'perpendicular to AC':'перпендикуляр к AC',{size:13,fill:'var(--muted)'});
-  return SVG(W,256,480,EN?'Three lines of a triangle: the median splits the side in half, the bisector splits the angle in half, the altitude is perpendicular to the side':'Три линии треугольника: медиана делит сторону пополам, биссектриса делит угол пополам, высота перпендикулярна стороне','',b);
+  b += TL(dx+74,238,EN?'perpendicular to AC':HE?'מאונך ל-AC':'перпендикуляр к AC',{size:13,fill:'var(--muted)'});
+  return SVG(W,256,480,EN?'Three lines of a triangle: the median splits the side in half, the bisector splits the angle in half, the altitude is perpendicular to the side':HE?'שלושה קטעים במשולש: התיכון מחלק את הצלע לשניים, חוצה הזווית מחלק את הזווית לשניים, הגובה מאונך לצלע':'Три линии треугольника: медиана делит сторону пополам, биссектриса делит угол пополам, высота перпендикулярна стороне','',b);
 };
 
 /* ============ TRI_SIGNS ============ */
@@ -21514,7 +21521,7 @@ SVG_LIB.TRI_SIGNS = function(){
 
 /* ============ TRI_ISO ============ */
 SVG_LIB.TRI_ISO = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var W=440,b='';
   var by=250, hgt=200, base=hgt/Math.tan(65*RAD)*2;
   var Bv=[220,by-hgt], A=[220-base/2,by], Cc=[220+base/2,by], Hh=[220,by];
@@ -21537,11 +21544,11 @@ SVG_LIB.TRI_ISO = function(){
   b += TL(A[0]-13,A[1]+19,'A',{size:16,w:700});
   b += TL(Cc[0]+13,Cc[1]+19,'C',{size:16,w:700});
   b += TL(Hh[0],Hh[1]+22,'H',{size:16,w:700,fill:'var(--green)'});
-  b += TL(W/2,by+58,EN?'<tspan fill="var(--red)">AB = BC</tspan> — the legs are equal':'<tspan fill="var(--red)">AB = BC</tspan> — боковые стороны равны',{size:15,w:600});
-  b += TL(W/2,by+84,EN?'<tspan fill="var(--red)">∠A = ∠C = 65°</tspan> — base angles':'<tspan fill="var(--red)">∠A = ∠C = 65°</tspan> — углы при основании',{size:15,w:600});
+  b += TL(W/2,by+58,EN?'<tspan fill="var(--red)">AB = BC</tspan> — the legs are equal':HE?'<tspan fill="var(--red)">AB = BC</tspan> — השוקיים שוות':'<tspan fill="var(--red)">AB = BC</tspan> — боковые стороны равны',{size:15,w:600});
+  b += TL(W/2,by+84,EN?'<tspan fill="var(--red)">∠A = ∠C = 65°</tspan> — base angles':HE?'<tspan fill="var(--red)">∠A = ∠C = 65°</tspan> — זוויות הבסיס':'<tspan fill="var(--red)">∠A = ∠C = 65°</tspan> — углы при основании',{size:15,w:600});
   b += TL(W/2,by+110,'<tspan fill="var(--blue)">∠B</tspan> = 180° − 65° − 65° = <tspan fill="var(--blue)">50°</tspan>',{size:15,w:600});
-  b += TL(W/2,by+140,EN?'BH is the altitude, median, and bisector':'BH — высота, медиана и биссектриса',{size:17,w:700,fill:'var(--green)'});
-  return SVG(W,by+158,440,EN?'Isosceles triangle ABC with equal legs AB and BC: the base angles are 65 degrees each, the apex angle is 50 degrees, and segment BH is the altitude, median, and bisector':'Равнобедренный треугольник ABC с равными боковыми сторонами AB и BC: углы при основании по 65 градусов, угол при вершине 50 градусов, отрезок BH является высотой, медианой и биссектрисой','',b);
+  b += TL(W/2,by+140,EN?'BH is the altitude, median, and bisector':HE?'BH הוא גובה, תיכון וחוצה זווית':'BH — высота, медиана и биссектриса',{size:17,w:700,fill:'var(--green)'});
+  return SVG(W,by+158,440,EN?'Isosceles triangle ABC with equal legs AB and BC: the base angles are 65 degrees each, the apex angle is 50 degrees, and segment BH is the altitude, median, and bisector':HE?'משולש שווה-שוקיים ABC עם שוקיים שוות AB ו-BC: זוויות הבסיס הן 65 מעלות כל אחת, הזווית בקודקוד 50 מעלות, והקטע BH הוא גם גובה, גם תיכון וגם חוצה זווית':'Равнобедренный треугольник ABC с равными боковыми сторонами AB и BC: углы при основании по 65 градусов, угол при вершине 50 градусов, отрезок BH является высотой, медианой и биссектрисой','',b);
 };
 })();
 
@@ -24011,7 +24018,7 @@ SVG_LIB.PERC_OF_ANIM = function(){
 
 /* ---------- LIN_BALANCE_ANIM — «Линейные уравнения»: весы 2x + 3 = 11 → x = 4 ---------- */
 SVG_LIB.LIN_BALANCE_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var CX=260, BEAM_Y=70, BEAM_X1=120, BEAM_X2=400, PIVOT_Y=108, TRI_H=35, TRI_BASE_Y=158;
   var TRAY_TOP=112, TRAY_BOT=136, TRAY_HT=46, TRAY_HB=38, CHIP_W=44, CHIP_H=30, CHIP_CY=122, OFF=24;
   var PL=120, PR=400;
@@ -24040,19 +24047,19 @@ SVG_LIB.LIN_BALANCE_ANIM = function(){
   b+=chip(PR-OFF,CHIP_W,'4','var(--green-soft)','var(--green)','data-in="4" data-pop');
   b+=chip(PR+OFF,CHIP_W,'4','var(--green-soft)','var(--green)','data-in="4" data-pop');
   b+=AN.g('data-in="5" data-pop', AN.t(CX,200,'x = 4',{size:26,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'A balance scale: 2x + 3 = 11 — both pans are equal.':'Весы: 2x + 3 = 11 — обе чаши равны.',{y:260});
-  b+=AN.cap(1,EN?'11 is 8 + 3.':'11 — это 8 + 3.',{y:260});
-  b+=AN.cap(2,EN?'We remove the weight 3 from both pans at once.':'Убираем гирьку 3 сразу с обеих чаш.',{y:260});
-  b+=AN.cap(3,EN?'We get 2x = 8 — the scale is still balanced.':'Получили 2x = 8 — весы всё ещё равны.',{y:260});
-  b+=AN.cap(4,EN?'We split both pans into 2 equal parts.':'Делим обе чаши на 2 равные части.',{y:260});
-  b+=AN.cap(5,EN?'2x = 8, so x = 4':'2x = 8, значит x = 4',{y:260,size:17,weight:700,last:true});
+  b+=AN.cap(0,EN?'A balance scale: 2x + 3 = 11 — both pans are equal.':HE?'מאזניים: 2x + 3 = 11 — שתי הכפות שוות.':'Весы: 2x + 3 = 11 — обе чаши равны.',{y:260});
+  b+=AN.cap(1,EN?'11 is 8 + 3.':HE?'11 זה 8 + 3.':'11 — это 8 + 3.',{y:260});
+  b+=AN.cap(2,EN?'We remove the weight 3 from both pans at once.':HE?'מורידים את המשקולת 3 משתי הכפות בבת אחת.':'Убираем гирьку 3 сразу с обеих чаш.',{y:260});
+  b+=AN.cap(3,EN?'We get 2x = 8 — the scale is still balanced.':HE?'מתקבל 2x = 8 — המאזניים עדיין מאוזנים.':'Получили 2x = 8 — весы всё ещё равны.',{y:260});
+  b+=AN.cap(4,EN?'We split both pans into 2 equal parts.':HE?'מחלקים את שתי הכפות ל-2 חלקים שווים.':'Делим обе чаши на 2 равные части.',{y:260});
+  b+=AN.cap(5,EN?'2x = 8, so x = 4':HE?'2x = 8, אז x = 4':'2x = 8, значит x = 4',{y:260,size:17,weight:700,last:true});
   return animFigure(b,{w:520,h:290,steps:6,dur:'4000,3800,3500,3800,4200',
-    label:EN?'Animation: the balance scale shows the equation 2x plus 3 equals 11; first 11 splits into 8 and 3, then the weight 3 is removed from both pans at once, giving 2x = 8; then both pans are split into 2 equal parts, giving x = 4':'Анимация: весы показывают уравнение 2x плюс 3 равно 11; сначала 11 делится на 8 и 3, затем гирьку 3 убирают сразу с обеих чаш, получая 2x = 8; затем обе чаши делят на 2 равные части и получают x = 4'});
+    label:EN?'Animation: the balance scale shows the equation 2x plus 3 equals 11; first 11 splits into 8 and 3, then the weight 3 is removed from both pans at once, giving 2x = 8; then both pans are split into 2 equal parts, giving x = 4':HE?'אנימציה: המאזניים מציגים את המשוואה 2x ועוד 3 שווה 11; תחילה 11 מתחלק ל-8 ו-3, אחר כך מורידים את המשקולת 3 משתי הכפות בבת אחת, ומתקבל 2x = 8; לאחר מכן מחלקים את שתי הכפות ל-2 חלקים שווים ומתקבל x = 4':'Анимация: весы показывают уравнение 2x плюс 3 равно 11; сначала 11 делится на 8 и 3, затем гирьку 3 убирают сразу с обеих чаш, получая 2x = 8; затем обе чаши делят на 2 равные части и получают x = 4'});
 };
 
 /* ---------- POW_MULT_ANIM — «Степень с натуральным показателем»: 2^3 · 2^4 = 2^7 = 128 ---------- */
 SVG_LIB.POW_MULT_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var N=7, W=42, GAP=6, CY=111, TOP=90, SEP=40;
   var TOTAL=N*W+(N-1)*GAP, START=260-TOTAL/2;
   var FIN=[]; for(var i=0;i<N;i++) FIN.push(START+W/2+i*(W+GAP));
@@ -24072,18 +24079,18 @@ SVG_LIB.POW_MULT_ANIM = function(){
   b+=AN.g('data-in="3" data-pop', AN.t(260,68,'2^7',{size:20,weight:700,fill:'var(--gold)'}));
   // итог
   b+=AN.g('data-in="4" data-pop', AN.t(260,206,'2^3 · 2^4 = 2^7 = 128',{size:20,weight:700}));
-  b+=AN.cap(0,EN?'2^3 is three twos, 2^4 is four twos.':'2^3 — это три двойки, 2^4 — четыре двойки.',{y:250});
-  b+=AN.cap(1,EN?'We line up all the twos in one row.':'Составляем все двойки в один ряд.',{y:250});
-  b+=AN.cap(2,EN?'Now there are 3 + 4 = 7 twos.':'Двоек стало 3 + 4 = 7.',{y:250});
-  b+=AN.cap(3,EN?'Seven identical twos is 2^7.':'Семь одинаковых двоек — это 2^7.',{y:250});
-  b+=AN.cap(4,EN?'When multiplying, the exponents add.':'Показатели степеней при умножении складываются.',{y:250,size:15,weight:700,last:true});
+  b+=AN.cap(0,EN?'2^3 is three twos, 2^4 is four twos.':HE?'2^3 הן שלוש שתיים, 2^4 הן ארבע שתיים.':'2^3 — это три двойки, 2^4 — четыре двойки.',{y:250});
+  b+=AN.cap(1,EN?'We line up all the twos in one row.':HE?'מסדרים את כל השתיים בשורה אחת.':'Составляем все двойки в один ряд.',{y:250});
+  b+=AN.cap(2,EN?'Now there are 3 + 4 = 7 twos.':HE?'עכשיו יש 3 + 4 = 7 שתיים.':'Двоек стало 3 + 4 = 7.',{y:250});
+  b+=AN.cap(3,EN?'Seven identical twos is 2^7.':HE?'שבע שתיים זהות הן 2^7.':'Семь одинаковых двоек — это 2^7.',{y:250});
+  b+=AN.cap(4,EN?'When multiplying, the exponents add.':HE?'בכפל, המעריכים מתחברים.':'Показатели степеней при умножении складываются.',{y:250,size:15,weight:700,last:true});
   return animFigure(b,{w:520,h:280,steps:5,dur:'4000,3800,3800,4200',
-    label:EN?'Animation: three twos (2 cubed) and four twos (2 to the fourth) slide into one row of seven twos; 3 plus 4 equals 7, so 2 cubed times 2 to the fourth equals 2 to the seventh power, that is, 128':'Анимация: три двойки (2 в кубе) и четыре двойки (2 в четвёртой степени) сдвигаются в один ряд из семи двоек, 3 плюс 4 равно 7, поэтому 2 в кубе умножить на 2 в четвёртой равно 2 в седьмой степени, то есть 128'});
+    label:EN?'Animation: three twos (2 cubed) and four twos (2 to the fourth) slide into one row of seven twos; 3 plus 4 equals 7, so 2 cubed times 2 to the fourth equals 2 to the seventh power, that is, 128':HE?'אנימציה: שלוש שתיים (2 בחזקת שלוש) וארבע שתיים (2 בחזקת ארבע) מחליקות לשורה אחת של שבע שתיים; 3 ועוד 4 שווה 7, ולכן 2 בחזקת שלוש כפול 2 בחזקת ארבע שווה 2 בחזקת שבע, כלומר 128':'Анимация: три двойки (2 в кубе) и четыре двойки (2 в четвёртой степени) сдвигаются в один ряд из семи двоек, 3 плюс 4 равно 7, поэтому 2 в кубе умножить на 2 в четвёртой равно 2 в седьмой степени, то есть 128'});
 };
 
 /* ---------- POLY_TILES_ANIM — «Одночлены и многочлены»: (x+2)(x+5) = x^2 + 7x + 10 ---------- */
 SVG_LIB.POLY_TILES_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var X0=188, Y0=70, XW=100, C2=45, XH=100, C5=70;   // ширина: x-часть + 2-часть; высота: x-часть + 5-часть
   var X1=X0+XW, Y1=Y0+XH, X2=X0+XW+C2, Y2=Y0+XH+C5;
   function rect(x,y,w,h,attrs){ return '<rect '+(attrs||'')+' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="none"/>'; }
@@ -24112,18 +24119,18 @@ SVG_LIB.POLY_TILES_ANIM = function(){
     +AN.t((X1+X2)/2,(Y1+Y2)/2+7,'10',{size:17,weight:700}));
   // итог
   b+=AN.g('data-in="4" data-pop', AN.t(260,272,'x^2 + 2x + 5x + 10 = x^2 + 7x + 10',{size:16,weight:700}));
-  b+=AN.cap(0,EN?'A rectangle with sides (x+2) and (x+5).':'Прямоугольник со сторонами (x+2) и (x+5).',{y:300});
-  b+=AN.cap(1,EN?'We split the sides: x and 2 on top, x and 5 on the side.':'Делим стороны: x и 2 сверху, x и 5 сбоку.',{y:300});
-  b+=AN.cap(2,EN?'Top: x·x = x^2 and x·2 = 2x.':'Верх: x·x = x^2 и x·2 = 2x.',{y:300});
-  b+=AN.cap(3,EN?'Bottom: x·5 = 5x and 2·5 = 10.':'Низ: x·5 = 5x и 2·5 = 10.',{y:300});
-  b+=AN.cap(4,EN?'Total: x^2 + 7x + 10':'Итого: x^2 + 7x + 10',{y:300,size:17,weight:700,last:true});
+  b+=AN.cap(0,EN?'A rectangle with sides (x+2) and (x+5).':HE?'מלבן עם צלעות (x+2) ו-(x+5).':'Прямоугольник со сторонами (x+2) и (x+5).',{y:300});
+  b+=AN.cap(1,EN?'We split the sides: x and 2 on top, x and 5 on the side.':HE?'מחלקים את הצלעות: x ו-2 למעלה, x ו-5 בצד.':'Делим стороны: x и 2 сверху, x и 5 сбоку.',{y:300});
+  b+=AN.cap(2,EN?'Top: x·x = x^2 and x·2 = 2x.':HE?'למעלה: x·x = x^2 ו-x·2 = 2x.':'Верх: x·x = x^2 и x·2 = 2x.',{y:300});
+  b+=AN.cap(3,EN?'Bottom: x·5 = 5x and 2·5 = 10.':HE?'למטה: x·5 = 5x ו-2·5 = 10.':'Низ: x·5 = 5x и 2·5 = 10.',{y:300});
+  b+=AN.cap(4,EN?'Total: x^2 + 7x + 10':HE?'סך הכול: x^2 + 7x + 10':'Итого: x^2 + 7x + 10',{y:300,size:17,weight:700,last:true});
   return animFigure(b,{w:520,h:320,steps:5,dur:'4000,3800,3800,4200',
-    label:EN?'Animation: a rectangle with sides x plus 2 and x plus 5 is split into four parts with areas x squared, 2x, 5x and 10; together they give x squared plus 7x plus 10':'Анимация: прямоугольник со сторонами x плюс 2 и x плюс 5 делится на четыре части с площадями x в квадрате, 2x, 5x и 10; в сумме получается x в квадрате плюс 7x плюс 10'});
+    label:EN?'Animation: a rectangle with sides x plus 2 and x plus 5 is split into four parts with areas x squared, 2x, 5x and 10; together they give x squared plus 7x plus 10':HE?'אנימציה: מלבן עם צלעות x ועוד 2 ו-x ועוד 5 מתחלק לארבעה חלקים עם שטחים x בריבוע, 2x, 5x ו-10; יחד מתקבל x בריבוע ועוד 7x ועוד 10':'Анимация: прямоугольник со сторонами x плюс 2 и x плюс 5 делится на четыре части с площадями x в квадрате, 2x, 5x и 10; в сумме получается x в квадрате плюс 7x плюс 10'});
 };
 
 /* ---------- FSU_SQUARE_ANIM — «ФСУ: квадрат суммы» (a+b)^2, a=3, b=2 ---------- */
 SVG_LIB.FSU_SQUARE_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var X0=185, Y0=55, A=90, B=60, b='';               // a=90px (=3), b=60px (=2)
   function rect(x,y,w,h,fill,st,attrs){ return '<rect '+(attrs||'')+' x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+fill+'" stroke="'+st+'" stroke-width="2"/>'; }
   // внешний контур большого квадрата (a+b)
@@ -24152,18 +24159,18 @@ SVG_LIB.FSU_SQUARE_ANIM = function(){
   // итоговое равенство (появляется с шага 4)
   b += AN.g('data-in="4" data-pop','<text x="260" y="228" font-size="17" font-weight="700" text-anchor="middle" fill="var(--ink)">'
     + '(3 + 2)<tspan baseline-shift="super" font-size="12">2</tspan> = <tspan fill="var(--blue)">9</tspan> + <tspan fill="var(--gold)">12</tspan> + <tspan fill="var(--green)">4</tspan> = 25</text>');
-  b += AN.cap(0,EN?'We build a square with side (a + b): a = 3, b = 2.':'Строим квадрат со стороной (a + b): a = 3, b = 2.');
-  b += AN.cap(1,EN?'In the corner — a square a×a = 3×3 = 9.':'В углу — квадрат a×a = 3×3 = 9.');
-  b += AN.cap(2,EN?'In the opposite corner — a square b×b = 2×2 = 4.':'В противоположном углу — квадрат b×b = 2×2 = 4.');
-  b += AN.cap(3,EN?'Two rectangles a·b = 3·2 = 6, together 2·6 = 12.':'Два прямоугольника a·b = 3·2 = 6, вместе 2·6 = 12.');
-  b += AN.cap(4,EN?'Total: (a + b)² = a² + 2ab + b²':'Итог: (a + b)² = a² + 2ab + b²',{size:16,weight:700,last:true});
+  b += AN.cap(0,EN?'We build a square with side (a + b): a = 3, b = 2.':HE?'בונים ריבוע עם צלע (a + b): a = 3, b = 2.':'Строим квадрат со стороной (a + b): a = 3, b = 2.');
+  b += AN.cap(1,EN?'In the corner — a square a×a = 3×3 = 9.':HE?'בפינה — ריבוע a×a = 3×3 = 9.':'В углу — квадрат a×a = 3×3 = 9.');
+  b += AN.cap(2,EN?'In the opposite corner — a square b×b = 2×2 = 4.':HE?'בפינה הנגדית — ריבוע b×b = 2×2 = 4.':'В противоположном углу — квадрат b×b = 2×2 = 4.');
+  b += AN.cap(3,EN?'Two rectangles a·b = 3·2 = 6, together 2·6 = 12.':HE?'שני מלבנים a·b = 3·2 = 6, יחד 2·6 = 12.':'Два прямоугольника a·b = 3·2 = 6, вместе 2·6 = 12.');
+  b += AN.cap(4,EN?'Total: (a + b)² = a² + 2ab + b²':HE?'סך הכול: (a + b)² = a² + 2ab + b²':'Итог: (a + b)² = a² + 2ab + b²',{size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:300,steps:5,dur:'3800,3600,3800,4000',
-    label:EN?'Animation: a square with side (a+b) for a=3, b=2 is split into a corner square a² = 9, an opposite corner square b² = 4, and two rectangles a·b = 6, together 12; the sum 9+12+4 = 25 = (3+2)²':'Анимация: квадрат со стороной (a+b) при a=3, b=2 разбивается на угловой квадрат a² = 9, противоположный угловой квадрат b² = 4 и два прямоугольника a·b = 6, вместе 12; сумма 9+12+4 = 25 = (3+2)²'});
+    label:EN?'Animation: a square with side (a+b) for a=3, b=2 is split into a corner square a² = 9, an opposite corner square b² = 4, and two rectangles a·b = 6, together 12; the sum 9+12+4 = 25 = (3+2)²':HE?'אנימציה: ריבוע עם צלע (a+b) עבור a=3, b=2 מתחלק לריבוע פינתי a² = 9, ריבוע פינתי נגדי b² = 4, ושני מלבנים a·b = 6, יחד 12; הסכום 9+12+4 = 25 = (3+2)²':'Анимация: квадрат со стороной (a+b) при a=3, b=2 разбивается на угловой квадрат a² = 9, противоположный угловой квадрат b² = 4 и два прямоугольника a·b = 6, вместе 12; сумма 9+12+4 = 25 = (3+2)²'});
 };
 
 /* ---------- FUNC_SLOPE_ANIM — «Линейная функция»: y = 2x + 1, b = 1, k = 2 ---------- */
 SVG_LIB.FUNC_SLOPE_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var ox=243, oy=200, s=34, b='';
   function X(v){ return ox+v*s; } function Y(v){ return oy-v*s; }
   var defs='<defs><marker id="func_ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--ink)"/></marker></defs>';
@@ -24191,18 +24198,18 @@ SVG_LIB.FUNC_SLOPE_ANIM = function(){
   // прямая через обе точки
   b += AN.g('data-in="4"','<line x1="'+X(-1)+'" y1="'+Y(-1)+'" x2="'+X(2)+'" y2="'+Y(5)+'" stroke="var(--blue)" stroke-width="3.5"/>'
     + AN.t(316,46,'y = 2x + 1',{size:15,weight:700,fill:'var(--blue)',anchor:'start'}));
-  b += AN.cap(0,EN?'The coordinate plane: the Ox and Oy axes.':'Координатная плоскость: оси Ox и Oy.');
-  b += AN.cap(1,EN?'The line crosses Oy at (0; 1) — this is b = 1.':'Прямая пересекает Oy в точке (0; 1) — это b = 1.');
-  b += AN.cap(2,EN?'A step along the line: right by 1, up by 2 — this is k = 2.':'Шаг по прямой: вправо на 1, вверх на 2 — это k = 2.');
-  b += AN.cap(3,EN?'The second point: x = 0+1 = 1, y = 1+2 = 3, that is, (1; 3).':'Вторая точка: x = 0+1 = 1, y = 1+2 = 3, то есть (1; 3).');
-  b += AN.cap(4,EN?'y = 2x + 1: the line through (0; 1) and (1; 3).':'y = 2x + 1: прямая через (0; 1) и (1; 3).',{size:16,weight:700,last:true});
+  b += AN.cap(0,EN?'The coordinate plane: the Ox and Oy axes.':HE?'מישור הקואורדינטות: צירים Ox ו-Oy.':'Координатная плоскость: оси Ox и Oy.');
+  b += AN.cap(1,EN?'The line crosses Oy at (0; 1) — this is b = 1.':HE?'הישר חותך את ציר Oy בנקודה (0; 1) — זהו b = 1.':'Прямая пересекает Oy в точке (0; 1) — это b = 1.');
+  b += AN.cap(2,EN?'A step along the line: right by 1, up by 2 — this is k = 2.':HE?'צעד על הישר: ימינה ב-1, למעלה ב-2 — זהו k = 2.':'Шаг по прямой: вправо на 1, вверх на 2 — это k = 2.');
+  b += AN.cap(3,EN?'The second point: x = 0+1 = 1, y = 1+2 = 3, that is, (1; 3).':HE?'הנקודה השנייה: x = 0+1 = 1, y = 1+2 = 3, כלומר (1; 3).':'Вторая точка: x = 0+1 = 1, y = 1+2 = 3, то есть (1; 3).');
+  b += AN.cap(4,EN?'y = 2x + 1: the line through (0; 1) and (1; 3).':HE?'y = 2x + 1: הישר העובר דרך (0; 1) ו-(1; 3).':'y = 2x + 1: прямая через (0; 1) и (1; 3).',{size:16,weight:700,last:true});
   return animFigure(defs+b,{w:520,h:305,steps:5,dur:'3600,3800,3800,3600',
-    label:EN?'Animation: the graph of y = 2x + 1; the line crosses the Oy axis at (0;1), where b=1; a step right by 1 and up by 2 gives k=2 and the second point (1;3); a line is drawn through both points':'Анимация: график y = 2x + 1; прямая пересекает ось Oy в точке (0;1), где b=1; шаг вправо на 1 и вверх на 2 даёт k=2 и вторую точку (1;3); через обе точки проведена прямая'});
+    label:EN?'Animation: the graph of y = 2x + 1; the line crosses the Oy axis at (0;1), where b=1; a step right by 1 and up by 2 gives k=2 and the second point (1;3); a line is drawn through both points':HE?'אנימציה: הגרף של y = 2x + 1; הישר חותך את ציר Oy בנקודה (0;1), כאשר b=1; צעד ימינה ב-1 ולמעלה ב-2 נותן k=2 ואת הנקודה השנייה (1;3); נמתח ישר דרך שתי הנקודות':'Анимация: график y = 2x + 1; прямая пересекает ось Oy в точке (0;1), где b=1; шаг вправо на 1 и вверх на 2 даёт k=2 и вторую точку (1;3); через обе точки проведена прямая'});
 };
 
 /* ---------- SYS_GRAPH_ANIM — «Система уравнений»: x+y=8, x−y=2 → (5; 3) ---------- */
 SVG_LIB.SYS_GRAPH_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var ox=80, oy=250, s=30, b='';
   function X(v){ return ox+v*s; } function Y(v){ return oy-v*s; }
   var defs='<defs><marker id="sys_ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--ink)"/></marker></defs>';
@@ -24228,18 +24235,18 @@ SVG_LIB.SYS_GRAPH_ANIM = function(){
   b += AN.g('data-in="3"', '<line x1="'+(X(5)+8)+'" y1="'+Y(3)+'" x2="255" y2="'+Y(3)+'" stroke="var(--green)" stroke-width="1.8"/>'
     + '<rect x="255" y="'+(Y(3)-14)+'" width="132" height="28" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.8"/>'
     + AN.t(321,Y(3)+5,'x = 5, y = 3',{size:14,weight:700,fill:'var(--green)'}));
-  b += AN.cap(0,EN?'Let\'s mark the x and y axes on the plane.':'Отметим на плоскости оси x и y.');
-  b += AN.cap(1,EN?'The first equation x + y = 8 is a line.':'Первое уравнение x + y = 8 — это прямая.');
-  b += AN.cap(2,EN?'The second equation x − y = 2 is also a line.':'Второе уравнение x − y = 2 — тоже прямая.');
-  b += AN.cap(3,EN?'The lines cross at one point — the solution of the system.':'Прямые пересекаются в одной точке — решение системы.');
-  b += AN.cap(4,EN?'Check: 5 + 3 = 8 ✓ and 5 − 3 = 2 ✓ — the solution is correct.':'Проверка: 5 + 3 = 8 ✓ и 5 − 3 = 2 ✓ — решение верное.',{size:15,weight:700,last:true});
+  b += AN.cap(0,EN?'Let\'s mark the x and y axes on the plane.':HE?'נסמן על המישור את הצירים x ו-y.':'Отметим на плоскости оси x и y.');
+  b += AN.cap(1,EN?'The first equation x + y = 8 is a line.':HE?'המשוואה הראשונה x + y = 8 היא ישר.':'Первое уравнение x + y = 8 — это прямая.');
+  b += AN.cap(2,EN?'The second equation x − y = 2 is also a line.':HE?'המשוואה השנייה x − y = 2 היא גם כן ישר.':'Второе уравнение x − y = 2 — тоже прямая.');
+  b += AN.cap(3,EN?'The lines cross at one point — the solution of the system.':HE?'הישרים נחתכים בנקודה אחת — זהו פתרון המערכת.':'Прямые пересекаются в одной точке — решение системы.');
+  b += AN.cap(4,EN?'Check: 5 + 3 = 8 ✓ and 5 − 3 = 2 ✓ — the solution is correct.':HE?'בדיקה: 5 + 3 = 8 ✓ ו-5 − 3 = 2 ✓ — הפתרון נכון.':'Проверка: 5 + 3 = 8 ✓ и 5 − 3 = 2 ✓ — решение верное.',{size:15,weight:700,last:true});
   return animFigure(defs+b,{w:520,h:305,steps:5,dur:'3400,3800,3800,4200',
-    label:EN?'Animation: on the coordinate plane, the line x+y=8 and the line x−y=2 cross at the point (5;3); this is the solution of the system: x=5, y=3; the check 5+3=8 and 5−3=2 both hold':'Анимация: на координатной плоскости прямая x+y=8 и прямая x−y=2 пересекаются в точке (5;3); это решение системы: x=5, y=3, проверка 5+3=8 и 5−3=2 верны'});
+    label:EN?'Animation: on the coordinate plane, the line x+y=8 and the line x−y=2 cross at the point (5;3); this is the solution of the system: x=5, y=3; the check 5+3=8 and 5−3=2 both hold':HE?'אנימציה: במישור הקואורדינטות, הישר x+y=8 והישר x−y=2 נחתכים בנקודה (5;3); זהו פתרון המערכת: x=5, y=3; הבדיקה 5+3=8 ו-5−3=2 מתקיימת':'Анимация: на координатной плоскости прямая x+y=8 и прямая x−y=2 пересекаются в точке (5;3); это решение системы: x=5, y=3, проверка 5+3=8 и 5−3=2 верны'});
 };
 
 /* ---------- ANG_CROSS_ANIM — «Смежные и вертикальные углы»: вертикальные углы равны ---------- */
 SVG_LIB.ANG_CROSS_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var Ox=260, Oy=150, b='';
   function pt(r,deg){ var rad=deg*Math.PI/180; return [Ox+r*Math.cos(rad), Oy-r*Math.sin(rad)]; }
   function arcD(r,a0,a1){ var p0=pt(r,a0), p1=pt(r,a1), big=(a1-a0)>180?1:0;
@@ -24263,18 +24270,18 @@ SVG_LIB.ANG_CROSS_ANIM = function(){
   b+=hi(2,180,228,'var(--blue)','var(--blue-soft)','∠3 = 48°');
   b+=hi(3,48,180,'var(--gold)','var(--gold-soft)','∠2 = 132°');
   b+=hi(3,228,360,'var(--gold)','var(--gold-soft)','∠4 = 132°');
-  b+=AN.cap(0,EN?'The first line passes through point O.':'Через точку O проходит первая прямая.');
-  b+=AN.cap(1,EN?'A second line crosses the first — now there are 4 angles.':'Вторая прямая пересекает первую — получилось 4 угла.');
-  b+=AN.cap(2,EN?'∠1 and ∠3 face each other: both are 48°.':'∠1 и ∠3 стоят друг напротив друга: оба по 48°.');
-  b+=AN.cap(3,EN?'∠2 and ∠4 also face each other: both are 132°.':'∠2 и ∠4 тоже напротив друг друга: оба по 132°.');
-  b+=AN.cap(4,EN?'Vertical angles are always equal!':'Вертикальные углы всегда равны!',{size:18,weight:700,last:true});
+  b+=AN.cap(0,EN?'The first line passes through point O.':HE?'דרך הנקודה O עובר הישר הראשון.':'Через точку O проходит первая прямая.');
+  b+=AN.cap(1,EN?'A second line crosses the first — now there are 4 angles.':HE?'ישר שני חותך את הראשון — נוצרו 4 זוויות.':'Вторая прямая пересекает первую — получилось 4 угла.');
+  b+=AN.cap(2,EN?'∠1 and ∠3 face each other: both are 48°.':HE?'∠1 ו-∠3 עומדות זו מול זו: שתיהן 48°.':'∠1 и ∠3 стоят друг напротив друга: оба по 48°.');
+  b+=AN.cap(3,EN?'∠2 and ∠4 also face each other: both are 132°.':HE?'גם ∠2 ו-∠4 עומדות זו מול זו: שתיהן 132°.':'∠2 и ∠4 тоже напротив друг друга: оба по 132°.');
+  b+=AN.cap(4,EN?'Vertical angles are always equal!':HE?'זוויות קודקודיות תמיד שוות!':'Вертикальные углы всегда равны!',{size:18,weight:700,last:true});
   return animFigure(b,{w:520,h:305,steps:5,dur:'3600,4000,4000,3400',
-    label:EN?'Animation: when two lines cross, 4 angles are formed; vertical angles are equal to each other — 48 degrees equals 48 degrees, and 132 degrees equals 132 degrees':'Анимация: при пересечении двух прямых образуются 4 угла; вертикальные углы равны между собой — 48 градусов равны 48 градусам, а 132 градуса равны 132 градусам'});
+    label:EN?'Animation: when two lines cross, 4 angles are formed; vertical angles are equal to each other — 48 degrees equals 48 degrees, and 132 degrees equals 132 degrees':HE?'אנימציה: כאשר שני ישרים נחתכים, נוצרות 4 זוויות; הזוויות הקודקודיות שוות זו לזו — 48 מעלות שוות ל-48 מעלות, ו-132 מעלות שוות ל-132 מעלות':'Анимация: при пересечении двух прямых образуются 4 угла; вертикальные углы равны между собой — 48 градусов равны 48 градусам, а 132 градуса равны 132 градусам'});
 };
 
 /* ---------- TRI_SAS_ANIM — «Треугольники»: первый признак равенства (по двум сторонам и углу) ---------- */
 SVG_LIB.TRI_SAS_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var b='';
   function tick(p1,p2,color){
     var mx=(p1[0]+p2[0])/2, my=(p1[1]+p2[1])/2, dx=p2[0]-p1[0], dy=p2[1]-p1[1], len=Math.sqrt(dx*dx+dy*dy);
@@ -24306,18 +24313,18 @@ SVG_LIB.TRI_SAS_ANIM = function(){
   b+=AN.g('data-mv="3" style="--tx:'+dx+'px;--ty:'+dy+'px"',
       AN.g('data-in="1"', tri(A2,B2,C2,'none','var(--gold)'))
     + AN.g('data-in="2"', tick(A2,B2,'var(--gold)')+tick(A2,C2,'var(--gold)')+angArc(A2,B2,C2,'var(--gold)')));
-  b+=AN.cap(0,EN?'Triangle ABC.':'Треугольник ABC.');
-  b+=AN.cap(1,EN?'Next to it, the same triangle A′B′C′.':'Рядом такой же треугольник A′B′C′.');
-  b+=AN.cap(2,EN?'Both have two equal sides and the angle between them.':'У обоих равны две стороны и угол между ними.');
-  b+=AN.cap(3,EN?'We move the second triangle onto the first...':'Переносим второй треугольник на первый...');
-  b+=AN.cap(4,EN?'Everything matches — the triangles are congruent!':'Всё совпало — треугольники равны!',{size:18,weight:700,last:true});
+  b+=AN.cap(0,EN?'Triangle ABC.':HE?'משולש ABC.':'Треугольник ABC.');
+  b+=AN.cap(1,EN?'Next to it, the same triangle A′B′C′.':HE?'לידו משולש זהה A′B′C′.':'Рядом такой же треугольник A′B′C′.');
+  b+=AN.cap(2,EN?'Both have two equal sides and the angle between them.':HE?'בשניהם שתי צלעות שוות והזווית ביניהן שווה.':'У обоих равны две стороны и угол между ними.');
+  b+=AN.cap(3,EN?'We move the second triangle onto the first...':HE?'מעבירים את המשולש השני על הראשון...':'Переносим второй треугольник на первый...');
+  b+=AN.cap(4,EN?'Everything matches — the triangles are congruent!':HE?'הכול חופף — המשולשים חופפים!':'Всё совпало — треугольники равны!',{size:18,weight:700,last:true});
   return animFigure(b,{w:520,h:300,steps:5,dur:'3400,3600,4000,3600',
-    label:EN?'Animation: triangle ABC and the identical triangle A prime B prime C prime have two equal sides and the angle between them; placing the second triangle on top of the first, they match completely — so the triangles are congruent':'Анимация: у треугольника ABC и такого же треугольника A прим B прим C прим равны две стороны и угол между ними; если наложить второй треугольник на первый, они совпадают полностью — значит, треугольники равны'});
+    label:EN?'Animation: triangle ABC and the identical triangle A prime B prime C prime have two equal sides and the angle between them; placing the second triangle on top of the first, they match completely — so the triangles are congruent':HE?'אנימציה: למשולש ABC ולמשולש הזהה A פריים B פריים C פריים יש שתי צלעות שוות והזווית ביניהן שווה; כאשר מניחים את המשולש השני על הראשון, הם חופפים לחלוטין — ולכן המשולשים חופפים':'Анимация: у треугольника ABC и такого же треугольника A прим B прим C прим равны две стороны и угол между ними; если наложить второй треугольник на первый, они совпадают полностью — значит, треугольники равны'});
 };
 
 /* ---------- PAR_TRANS_ANIM — «Параллельные прямые»: накрест лежащие и соответственные углы ---------- */
 SVG_LIB.PAR_TRANS_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en',HE=getLang()==='he';
   var b='';
   var ya=90, yb=230, xL=40, xR=480;
   var Px=330, Py=ya, Qx=230, Qy=yb;
@@ -24353,13 +24360,13 @@ SVG_LIB.PAR_TRANS_ANIM = function(){
   b+=hi(Qx,Qy,2,0,ang,'var(--blue)','var(--blue-soft)','∠6');
   b+=hi(Px,Py,3,ang,180,'var(--green)','var(--green-soft)','∠1');
   b+=hi(Qx,Qy,3,ang,180,'var(--green)','var(--green-soft)','∠5');
-  b+=AN.cap(0,EN?'Two parallel lines a and b.':'Две параллельные прямые a и b.',{y:CY});
-  b+=AN.cap(1,EN?'A transversal c crosses both — now there are 8 angles.':'Секущая c пересекает обе — получилось 8 углов.',{y:CY});
-  b+=AN.cap(2,EN?'∠4 and ∠6 are alternate interior angles, they are equal.':'∠4 и ∠6 — накрест лежащие, они равны.',{y:CY});
-  b+=AN.cap(3,EN?'∠1 and ∠5 are corresponding angles, also equal.':'∠1 и ∠5 — соответственные, тоже равны.',{y:CY});
-  b+=AN.cap(4,EN?'With parallel lines, these angles are always equal!':'При параллельных прямых эти углы всегда равны!',{y:CY,size:17,weight:700,last:true});
+  b+=AN.cap(0,EN?'Two parallel lines a and b.':HE?'שני ישרים מקבילים a ו-b.':'Две параллельные прямые a и b.',{y:CY});
+  b+=AN.cap(1,EN?'A transversal c crosses both — now there are 8 angles.':HE?'חותך c חוצה את שניהם — נוצרו 8 זוויות.':'Секущая c пересекает обе — получилось 8 углов.',{y:CY});
+  b+=AN.cap(2,EN?'∠4 and ∠6 are alternate interior angles, they are equal.':HE?'∠4 ו-∠6 הן זוויות מתחלפות, הן שוות.':'∠4 и ∠6 — накрест лежащие, они равны.',{y:CY});
+  b+=AN.cap(3,EN?'∠1 and ∠5 are corresponding angles, also equal.':HE?'∠1 ו-∠5 הן זוויות מתאימות, גם הן שוות.':'∠1 и ∠5 — соответственные, тоже равны.',{y:CY});
+  b+=AN.cap(4,EN?'With parallel lines, these angles are always equal!':HE?'בישרים מקבילים הזוויות האלה תמיד שוות!':'При параллельных прямых эти углы всегда равны!',{y:CY,size:17,weight:700,last:true});
   return animFigure(b,{w:520,h:335,steps:5,dur:'3400,4000,4000,3600',
-    label:EN?'Animation: a transversal crosses two parallel lines and forms 8 angles; alternate interior angles are equal, and corresponding angles are also equal to each other':'Анимация: секущая пересекает две параллельные прямые и образует 8 углов; накрест лежащие углы равны, и соответственные углы тоже равны между собой'});
+    label:EN?'Animation: a transversal crosses two parallel lines and forms 8 angles; alternate interior angles are equal, and corresponding angles are also equal to each other':HE?'אנימציה: חותך חוצה שני ישרים מקבילים ויוצר 8 זוויות; הזוויות המתחלפות שוות, וגם הזוויות המתאימות שוות זו לזו':'Анимация: секущая пересекает две параллельные прямые и образует 8 углов; накрест лежащие углы равны, и соответственные углы тоже равны между собой'});
 };
 
 /* ---------- SQRT_SQUARE_ANIM — «Квадратные корни»: √25 = 5 как сторона квадрата площадью 25 ---------- */
@@ -26115,12 +26122,44 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.99.0';
+var APP_VERSION = '2.100.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.99.0",
+ "current": "2.100.0",
  "versions": [
+  {
+   "v": "2.100.0",
+   "date": "2026-12-21",
+   "title": "Иврит: иллюстрации 7 класса переведены полностью (все 9 тем)",
+   "titleEn": "Hebrew: grade-7 illustrations fully translated (all 9 topics)",
+   "items": [
+    "Тема «Линейные уравнения» (lin): 5 функций-примеров + 1 общая анимация (LIN_BALANCE_ANIM, весы) — терминология: משוואה, פתרון/שורש, מעבירים איבר, כפל/חלק באותו מספר; в примере с карандашами использованы точные слова из текста темы (קופסה/קלמר/עפרונות).",
+    "Тема «Степени» (pow): 7 функций-примеров (включая POW_ZERO_ONE) + 1 общая анимация (POW_MULT_ANIM) — терминология: חזקה, בסיס, מעריך, ריבוע/קובייה, точная фраза «0^0 לא מוגדר בתוכנית הלימודים»; 2 общие функции (POW_SQUARE_CUBE, POW_DOUBLING) оказались частью темы «Степени» 5 класса и уже переведены в v2.98.0 — пропущены повторно; POW_RULES подтверждён как мёртвый код (0 обращений).",
+    "Тема «Одночлены и многочлены» (poly): 6 функций-примеров — при сверке с переведённым текстом темы обнаружена и исправлена ранее пропущенная функция (POLY7_EX4_MONOxPOLY, строчная «x» в имени не попала в первоначальный поиск) + 1 общая анимация (POLY_TILES_ANIM); POLY_TILES подтверждён как мёртвый код.",
+    "Тема «Формулы сокращённого умножения» (fsu): 5 функций-примеров + 1 общая статичная фигура (FSU_DIFF) + 1 общая анимация (FSU_SQUARE_ANIM); FSU_SQUARE подтверждён как мёртвый код.",
+    "Тема «Линейная функция» (func): общая иллюстрация COORD (только aria-label) + 4 функции-примеров + общая FUNC_SLOPES (три прямые: растёт/убывает/горизонталь) + общая анимация FUNC_SLOPE_ANIM; FUNC_LINE подтверждён как мёртвый код. Терминология: מישור הקואורדינטות, ראשית הצירים, פונקציה ליניארית, מקדם השיפוע, עולה/יורדת/אופקי.",
+    "Тема «Системы уравнений» (sys): общая иллюстрация BALANCE (весы) + 4 функции-примеров (способ подстановки и способ сложения, 2 варианта, плюс текстовая задача) + общая анимация SYS_GRAPH_ANIM; SYS_GRAPH подтверждён как мёртвый код. Терминология: מערכת משוואות, שיטת ההצבה, שיטת החיבור.",
+    "Тема «Углы» (ang): 4 функции-примеров + 3 общие статичные фигуры (ANG_ADJ, ANG_CROSS, ANG_BISECT) + общая анимация ANG_CROSS_ANIM + общая иллюстрация ANGLES; терминология: זוויות סמוכות, זוויות קודקודיות, חוצה זווית. Попутно найден и исправлен баг, не связанный с иллюстрациями: при более раннем переводе текста темы на иврит (и в английском оригинале — баг там тоже присутствует и не исправлялся в этом проходе) из текста темы выпала ссылка на иллюстрацию __SVG_ANGLES__ — восстановлена в content-he/g7.js по образцу русского оригинала.",
+    "Тема «Параллельные прямые» (par): 4 функции-примеров + общая статичная фигура PAR_TRANS + общая анимация PAR_TRANS_ANIM; терминология: ישרים מקבילים, חותך, זוויות מתאימות/מתחלפות/חד-צדדיות.",
+    "Тема «Треугольники» (tri): 4 функции-примеров + 2 общие статичные фигуры (TRI_LINES — медиана/биссектриса/высота, TRI_ISO — равнобедренный) + общая анимация TRI_SAS_ANIM; TRI_SIGNS подтверждён как мёртвый код; TRIANGLE уже был переведён в рамках 6 класса. Отдельно зафиксировано: TRIGEX_EX0–EX5 и TRIG_RATIOS по именам похожи на тему «Треугольники», но относятся к теме «Тригонометрия» 9 класса — не тронуты.",
+    "Этим иллюстрации 7 класса (все 9 тем) переведены на иврит полностью. Классы 2–7 иллюстраций теперь на иврите целиком.",
+    "Полная проверка bidi-движка по всем 572 функциям SVG_LIB: 0 новых регрессий — те же 4 давно известных ложных срабатывания теста на показателях степени (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM); на этот раз 3 из 4 этих функций впервые содержат настоящий ивритский текст (переведены в этом же выпуске), и природа ложных срабатываний как артефакта самого теста (сдвиг верхнего индекса степени, не связанный с bidi) подтвердилась ещё раз."
+   ],
+   "itemsEn": [
+    "\"Linear equations\" topic (lin): 5 example functions + 1 shared animation (LIN_BALANCE_ANIM, a balance scale) — terminology: משוואה (equation), פתרון/שורש (solution/root), מעבירים איבר (move a term), כפל/חלק באותו מספר (multiply/divide both sides); the pencil word problem used the topic's own exact nouns (קופסה/קלמר/עפרונות).",
+    "\"Powers\" topic (pow): 7 example functions (including POW_ZERO_ONE) + 1 shared animation (POW_MULT_ANIM) — terminology: חזקה (power), בסיס (base), מעריך (exponent), ריבוע/קובייה (square/cube), the exact phrase \"0^0 is undefined in the curriculum\"; 2 shared functions (POW_SQUARE_CUBE, POW_DOUBLING) turned out to belong to grade 5's \"Powers\" topic and were already translated in v2.98.0 — skipped again; POW_RULES confirmed dead code (0 references).",
+    "\"Monomials and polynomials\" topic (poly): 6 example functions — cross-checking against the topic's translated text caught a previously missed function (POLY7_EX4_MONOxPOLY, a lowercase \"x\" in the name had slipped past the initial search) + 1 shared animation (POLY_TILES_ANIM); POLY_TILES confirmed dead code.",
+    "\"Abbreviated multiplication formulas\" topic (fsu): 5 example functions + 1 shared static figure (FSU_DIFF) + 1 shared animation (FSU_SQUARE_ANIM); FSU_SQUARE confirmed dead code.",
+    "\"Linear function\" topic (func): the shared COORD illustration (aria-label only) + 4 example functions + the shared FUNC_SLOPES (three lines: increasing/decreasing/horizontal) + the shared FUNC_SLOPE_ANIM animation; FUNC_LINE confirmed dead code. Terminology: מישור הקואורדינטות (coordinate plane), ראשית הצירים (origin), פונקציה ליניארית (linear function), מקדם השיפוע (slope coefficient), עולה/יורדת/אופקי (increasing/decreasing/horizontal).",
+    "\"Systems of equations\" topic (sys): the shared BALANCE illustration + 4 example functions (substitution method, addition method in 2 variants, plus a word problem) + the shared SYS_GRAPH_ANIM animation; SYS_GRAPH confirmed dead code. Terminology: מערכת משוואות (system of equations), שיטת ההצבה (substitution method), שיטת החיבור (addition method).",
+    "\"Angles\" topic (ang): 4 example functions + 3 shared static figures (ANG_ADJ, ANG_CROSS, ANG_BISECT) + the shared ANG_CROSS_ANIM animation + the shared ANGLES illustration; terminology: זוויות סמוכות (adjacent angles), זוויות קודקודיות (vertical angles), חוצה זווית (angle bisector). Along the way, found and fixed a bug unrelated to illustrations: an earlier pass translating this topic's lesson text into Hebrew (and the English original too — that copy has the same gap and was left unfixed in this pass) had dropped the __SVG_ANGLES__ figure reference from the topic's own text — restored in content-he/g7.js to match the Russian original's structure.",
+    "\"Parallel lines\" topic (par): 4 example functions + the shared PAR_TRANS static figure + the shared PAR_TRANS_ANIM animation; terminology: ישרים מקבילים (parallel lines), חותך (transversal), זוויות מתאימות/מתחלפות/חד-צדדיות (corresponding/alternate/co-interior angles).",
+    "\"Triangles\" topic (tri): 4 example functions + 2 shared static figures (TRI_LINES — median/bisector/altitude, TRI_ISO — isosceles) + the shared TRI_SAS_ANIM animation; TRI_SIGNS confirmed dead code; TRIANGLE was already translated as part of grade 6. Separately noted: TRIGEX_EX0–EX5 and TRIG_RATIOS look like \"Triangles\" functions by name but actually belong to grade 9's \"Trigonometry\" topic — left untouched.",
+    "This completes Hebrew translation of all of grade 7's illustrations (all 9 topics). Grades 2–7 of illustrations are now fully in Hebrew.",
+    "Full bidi-engine sweep across all 572 SVG_LIB functions: 0 new regressions — the same 4 long-known false positives on exponent superscripts (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM); this time 3 of those 4 functions carry real Hebrew text for the first time (translated in this same release), reconfirming that the false positives are an artifact of the test itself (a superscript baseline shift, unrelated to bidi) rather than a real bug."
+   ]
+  },
   {
    "v": "2.99.0",
    "date": "2026-12-21",
