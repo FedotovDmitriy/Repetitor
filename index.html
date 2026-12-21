@@ -13406,62 +13406,62 @@ function n3C(x,y,r,fill,stroke,sw){
 
 /* ---------- N3_INTRO_PLACEVALUE — вступление: 527 = 500 + 20 + 7 ---------- */
 SVG_LIB.N3_INTRO_PLACEVALUE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=360,H=190,b='';
   b+=n3T(180,26,'527',30,'var(--ink)','middle',true);
   b+=n3R(20,46,100,78,'var(--blue-soft)','var(--blue)',10,2);
   b+=n3T(70,88,'5',34,'var(--blue)','middle',true);
-  b+=n3T(70,116,EN?'hundreds = 500':'сот. = 500',12.5,'var(--blue)','middle',false);
+  b+=n3T(70,116,EN?'hundreds = 500':HE?'מא׳ = 500':'сот. = 500',12.5,'var(--blue)','middle',false);
   b+=n3R(130,46,100,78,'var(--gold-soft)','var(--gold)',10,2);
   b+=n3T(180,88,'2',34,'var(--gold)','middle',true);
-  b+=n3T(180,116,EN?'tens = 20':'дес. = 20',12.5,'var(--gold)','middle',false);
+  b+=n3T(180,116,EN?'tens = 20':HE?'עש׳ = 20':'дес. = 20',12.5,'var(--gold)','middle',false);
   b+=n3R(240,46,100,78,'var(--green-soft)','var(--green)',10,2);
   b+=n3T(290,88,'7',34,'var(--green)','middle',true);
-  b+=n3T(290,116,EN?'ones = 7':'ед. = 7',12.5,'var(--green)','middle',false);
+  b+=n3T(290,116,EN?'ones = 7':HE?'יח׳ = 7':'ед. = 7',12.5,'var(--green)','middle',false);
   b+=n3T(180,160,'527 = 500 + 20 + 7',17,'var(--ink)','middle',true);
-  return n3S(W,H,360,EN?'The number 527: 5 hundreds is 500, 2 tens is 20, and 7 ones; 527 = 500 + 20 + 7':'Число 527: 5 сотен — это 500, 2 десятка — это 20, и 7 единиц; 527 = 500 + 20 + 7',b);
+  return n3S(W,H,360,EN?'The number 527: 5 hundreds is 500, 2 tens is 20, and 7 ones; 527 = 500 + 20 + 7':HE?'המספר 527: 5 מאות זה 500, 2 עשרות זה 20, ו-7 יחידות; 527 = 500 + 20 + 7':'Число 527: 5 сотен — это 500, 2 десятка — это 20, и 7 единиц; 527 = 500 + 20 + 7',b);
 };
 
 /* ---------- N3_EX0_SUM846 — пример 1: 846 = 800 + 40 + 6 ---------- */
 SVG_LIB.N3_EX0_SUM846 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=360,H=190,b='';
   b+=n3T(180,26,'846',30,'var(--ink)','middle',true);
   b+=n3R(20,46,100,78,'var(--blue-soft)','var(--blue)',10,2);
   b+=n3T(70,88,'8',34,'var(--blue)','middle',true);
-  b+=n3T(70,116,EN?'hundreds = 800':'сот. = 800',12.5,'var(--blue)','middle',false);
+  b+=n3T(70,116,EN?'hundreds = 800':HE?'מא׳ = 800':'сот. = 800',12.5,'var(--blue)','middle',false);
   b+=n3R(130,46,100,78,'var(--gold-soft)','var(--gold)',10,2);
   b+=n3T(180,88,'4',34,'var(--gold)','middle',true);
-  b+=n3T(180,116,EN?'tens = 40':'дес. = 40',12.5,'var(--gold)','middle',false);
+  b+=n3T(180,116,EN?'tens = 40':HE?'עש׳ = 40':'дес. = 40',12.5,'var(--gold)','middle',false);
   b+=n3R(240,46,100,78,'var(--green-soft)','var(--green)',10,2);
   b+=n3T(290,88,'6',34,'var(--green)','middle',true);
-  b+=n3T(290,116,EN?'ones = 6':'ед. = 6',12.5,'var(--green)','middle',false);
+  b+=n3T(290,116,EN?'ones = 6':HE?'יח׳ = 6':'ед. = 6',12.5,'var(--green)','middle',false);
   b+=n3T(180,160,'846 = 800 + 40 + 6',17,'var(--ink)','middle',true);
-  return n3S(W,H,360,EN?'The number 846: 8 hundreds is 800, 4 tens is 40, and 6 ones; 846 = 800 + 40 + 6':'Число 846: 8 сотен — это 800, 4 десятка — это 40, и 6 единиц; 846 = 800 + 40 + 6',b);
+  return n3S(W,H,360,EN?'The number 846: 8 hundreds is 800, 4 tens is 40, and 6 ones; 846 = 800 + 40 + 6':HE?'המספר 846: 8 מאות זה 800, 4 עשרות זה 40, ו-6 יחידות; 846 = 800 + 40 + 6':'Число 846: 8 сотен — это 800, 4 десятка — это 40, и 6 единиц; 846 = 800 + 40 + 6',b);
 };
 
 /* ---------- N3_EX1_WRITE605 — пример 2: «шестьсот пять» → 605 ---------- */
 SVG_LIB.N3_EX1_WRITE605 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=195,b='';
-  b+=n3T(170,22,EN?'&ldquo;six hundred five&rdquo;':'«шестьсот пять»',13,'var(--muted)','middle',false);
+  b+=n3T(170,22,EN?'&ldquo;six hundred five&rdquo;':HE?'“שש מאות וחמש”':'«шестьсот пять»',13,'var(--muted)','middle',false);
   b+=n3R(20,40,100,72,'var(--gold-soft)','var(--gold)',10,2);
   b+=n3T(70,80,'6',30,'var(--gold)','middle',true);
-  b+=n3T(70,102,EN?'hundreds = 600':'сот. = 600',12,'var(--gold)','middle',false);
+  b+=n3T(70,102,EN?'hundreds = 600':HE?'מא׳ = 600':'сот. = 600',12,'var(--gold)','middle',false);
   b+=n3R(130,40,100,72,'var(--sheet2)','var(--line)',10,1.5,' stroke-dasharray="5 4"');
   b+=n3T(180,80,'0',30,'var(--red)','middle',true);
-  b+=n3T(180,102,EN?'no tens':'десятков нет',11.5,'var(--red)','middle',false);
+  b+=n3T(180,102,EN?'no tens':HE?'אין עשרות':'десятков нет',11.5,'var(--red)','middle',false);
   b+=n3R(240,40,100,72,'var(--green-soft)','var(--green)',10,2);
   b+=n3T(290,80,'5',30,'var(--green)','middle',true);
-  b+=n3T(290,102,EN?'ones = 5':'ед. = 5',12,'var(--green)','middle',false);
+  b+=n3T(290,102,EN?'ones = 5':HE?'יח׳ = 5':'ед. = 5',12,'var(--green)','middle',false);
   b+=n3T(170,138,'↓',18,'var(--muted)','middle',false);
   b+=n3T(170,172,'605',28,'var(--ink)','middle',true);
-  return n3S(W,H,340,EN?'Six hundred five: 6 hundreds, no tens — we write 0 in that place, 5 ones; we get the number 605':'Шестьсот пять: 6 сотен, десятков нет — на их месте пишем 0, 5 единиц; получаем число 605',b);
+  return n3S(W,H,340,EN?'Six hundred five: 6 hundreds, no tens — we write 0 in that place, 5 ones; we get the number 605':HE?'שש מאות וחמש: 6 מאות, אין עשרות — במקומן כותבים 0, 5 יחידות; מקבלים את המספר 605':'Шестьсот пять: 6 сотен, десятков нет — на их месте пишем 0, 5 единиц; получаем число 605',b);
 };
 
 /* ---------- N3_EX2_COMPARE — пример 3: сравнение 708 и 780 ---------- */
 SVG_LIB.N3_EX2_COMPARE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=220,b='';
   function row(y,h,t,u,hiTens){
     var r='';
@@ -13477,14 +13477,14 @@ SVG_LIB.N3_EX2_COMPARE = function(){
   b+=row(30,'7','0','8',true);
   b+=n3T(50,114+36,'780',16,'var(--red)','end',true);
   b+=row(114,'7','8','0',true);
-  b+=n3T(150,188,EN?'hundreds are equal: 7 = 7':'сотни равны: 7 = 7',13,'var(--muted)','middle',false);
-  b+=n3T(150,208,EN?'tens: 0 < 8 → 708 < 780':'десятки: 0 < 8 → 708 < 780',14,'var(--ink)','middle',true);
-  return n3S(W,H,300,EN?'Comparing 708 and 780: the hundreds are the same — 7 each, the tens are 0 and 8; since 0 is less than 8, the number 708 is less than 780':'Сравнение чисел 708 и 780: сотни одинаковые — по 7, десятки 0 и 8; так как 0 меньше 8, число 708 меньше числа 780',b);
+  b+=n3T(150,188,EN?'hundreds are equal: 7 = 7':HE?'המאות שוות: 7 = 7':'сотни равны: 7 = 7',13,'var(--muted)','middle',false);
+  b+=n3T(150,208,EN?'tens: 0 < 8 → 708 < 780':HE?'עשרות: 0 < 8 → 708 < 780':'десятки: 0 < 8 → 708 < 780',14,'var(--ink)','middle',true);
+  return n3S(W,H,300,EN?'Comparing 708 and 780: the hundreds are the same — 7 each, the tens are 0 and 8; since 0 is less than 8, the number 708 is less than 780':HE?'השוואת המספרים 708 ו-780: המאות זהות — 7 בכל אחד, העשרות 0 ו-8; מכיוון ש-0 קטן מ-8, המספר 708 קטן מהמספר 780':'Сравнение чисел 708 и 780: сотни одинаковые — по 7, десятки 0 и 8; так как 0 меньше 8, число 708 меньше числа 780',b);
 };
 
 /* ---------- N3_EX3_NEIGHBORS — пример 4: соседи числа 300 ---------- */
 SVG_LIB.N3_EX3_NEIGHBORS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=360,H=150,b='';
   var vals=['298','299','300','301','302'];
   b+=n3L(20,80,340,80,'var(--line)',2);
@@ -13498,40 +13498,40 @@ SVG_LIB.N3_EX3_NEIGHBORS = function(){
   }
   b+=n3T(165,55,'−1',14,'var(--green)','middle',true);
   b+=n3T(235,55,'+1',14,'var(--green)','middle',true);
-  b+=n3T(180,125,EN?'the neighbors of 300 are 299 and 301':'соседи числа 300 — это 299 и 301',13,'var(--muted)','middle',false);
-  return n3S(W,H,360,EN?'Number line: the neighbors of 300 are 299 (1 less) and 301 (1 more)':'Числовая прямая: соседи числа 300 — это 299 (на 1 меньше) и 301 (на 1 больше)',b);
+  b+=n3T(180,125,EN?'the neighbors of 300 are 299 and 301':HE?'השכנים של המספר 300 הם 299 ו-301':'соседи числа 300 — это 299 и 301',13,'var(--muted)','middle',false);
+  return n3S(W,H,360,EN?'Number line: the neighbors of 300 are 299 (1 less) and 301 (1 more)':HE?'ציר מספרים: השכנים של המספר 300 הם 299 (פחות ב-1) ו-301 (יותר ב-1)':'Числовая прямая: соседи числа 300 — это 299 (на 1 меньше) и 301 (на 1 больше)',b);
 };
 
 /* ---------- N3_EX4_ROUND572 — пример 5: округление 572 до десятков и сотен ---------- */
 SVG_LIB.N3_EX4_ROUND572 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=225,b='';
-  b+=n3T(160,20,EN?'Rounding the number 572':'Округление числа 572',14,'var(--muted)','middle',false);
+  b+=n3T(160,20,EN?'Rounding the number 572':HE?'עיגול המספר 572':'Округление числа 572',14,'var(--muted)','middle',false);
   b+=n3C(70,70,18,'var(--sheet2)','var(--line)',2);
   b+=n3T(70,76,'572',14,'var(--ink)','middle',true);
   b+='<path d="M92,70 Q160,42 228,70" fill="none" stroke="var(--gold)" stroke-width="2.3"/>';
-  b+=n3T(160,42,EN?'ones 2 < 5 → down':'ед. 2 &lt; 5 → вниз',12,'var(--gold)','middle',true);
+  b+=n3T(160,42,EN?'ones 2 < 5 → down':HE?'יח׳ 2 < 5 → למטה':'ед. 2 &lt; 5 → вниз',12,'var(--gold)','middle',true);
   b+=n3C(250,70,18,'var(--green-soft)','var(--green)',2.3);
   b+=n3T(250,76,'570',14,'var(--green)','middle',true);
-  b+=n3T(160,98,EN?'rounding to the nearest ten':'округление до десятков',12,'var(--muted)','middle',false);
+  b+=n3T(160,98,EN?'rounding to the nearest ten':HE?'עיגול לעשרות':'округление до десятков',12,'var(--muted)','middle',false);
   b+=n3C(70,160,18,'var(--sheet2)','var(--line)',2);
   b+=n3T(70,166,'572',14,'var(--ink)','middle',true);
   b+='<path d="M92,160 Q160,132 228,160" fill="none" stroke="var(--gold)" stroke-width="2.3"/>';
-  b+=n3T(160,132,EN?'tens 7 ≥ 5 → up':'дес. 7 ≥ 5 → вверх',12,'var(--gold)','middle',true);
+  b+=n3T(160,132,EN?'tens 7 ≥ 5 → up':HE?'עש׳ 7 ≥ 5 → למעלה':'дес. 7 ≥ 5 → вверх',12,'var(--gold)','middle',true);
   b+=n3C(250,160,18,'var(--green-soft)','var(--green)',2.3);
   b+=n3T(250,166,'600',14,'var(--green)','middle',true);
-  b+=n3T(160,188,EN?'rounding to the nearest hundred':'округление до сотен',12,'var(--muted)','middle',false);
-  b+=n3T(160,212,EN?'572 ≈ 570 and 572 ≈ 600':'572 ≈ 570 и 572 ≈ 600',14,'var(--ink)','middle',true);
-  return n3S(W,H,320,EN?'Rounding 572: to the nearest ten the ones digit 2 is less than 5, so we round down to 570; to the nearest hundred the tens digit 7 is not less than 5, so we round up to 600':'Округление числа 572: до десятков цифра единиц 2 меньше 5, округляем вниз до 570; до сотен цифра десятков 7 не меньше 5, округляем вверх до 600',b);
+  b+=n3T(160,188,EN?'rounding to the nearest hundred':HE?'עיגול למאות':'округление до сотен',12,'var(--muted)','middle',false);
+  b+=n3T(160,212,EN?'572 ≈ 570 and 572 ≈ 600':HE?'572 ≈ 570 ו-572 ≈ 600':'572 ≈ 570 и 572 ≈ 600',14,'var(--ink)','middle',true);
+  return n3S(W,H,320,EN?'Rounding 572: to the nearest ten the ones digit 2 is less than 5, so we round down to 570; to the nearest hundred the tens digit 7 is not less than 5, so we round up to 600':HE?'עיגול המספר 572: לעשרות — ספרת היחידות 2 קטנה מ-5, מעגלים למטה ל-570; למאות — ספרת העשרות 7 אינה קטנה מ-5, מעגלים למעלה ל-600':'Округление числа 572: до десятков цифра единиц 2 меньше 5, округляем вниз до 570; до сотен цифра десятков 7 не меньше 5, округляем вверх до 600',b);
 };
 
 /* ---------- N3_EX5_COLSUM — пример 6: столбиком 468 + 357 = 825 ---------- */
 SVG_LIB.N3_EX5_COLSUM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=225,b='';
-  b+=n3T(70,20,EN?'h.':'сот.',11.5,'var(--muted)','middle',false);
-  b+=n3T(150,20,EN?'t.':'дес.',11.5,'var(--muted)','middle',false);
-  b+=n3T(230,20,EN?'o.':'ед.',11.5,'var(--muted)','middle',false);
+  b+=n3T(70,20,EN?'h.':HE?'מא׳':'сот.',11.5,'var(--muted)','middle',false);
+  b+=n3T(150,20,EN?'t.':HE?'עש׳':'дес.',11.5,'var(--muted)','middle',false);
+  b+=n3T(230,20,EN?'o.':HE?'יח׳':'ед.',11.5,'var(--muted)','middle',false);
   b+=n3T(95,38,'1',13,'var(--red)','middle',true);
   b+=n3T(175,38,'1',13,'var(--red)','middle',true);
   b+=n3T(70,66,'4',25,'var(--ink)','middle',true);
@@ -13545,19 +13545,19 @@ SVG_LIB.N3_EX5_COLSUM = function(){
   b+=n3T(70,144,'8',27,'var(--green)','middle',true);
   b+=n3T(150,144,'2',27,'var(--green)','middle',true);
   b+=n3T(230,144,'5',27,'var(--green)','middle',true);
-  b+=n3T(150,170,EN?'8 + 7 = 15 → write 5, carry 1':'8 + 7 = 15 → пишем 5, 1 переносим',11.5,'var(--muted)','middle',false);
-  b+=n3T(150,188,EN?'6 + 5 + 1 = 12 → write 2, carry 1':'6 + 5 + 1 = 12 → пишем 2, 1 переносим',11.5,'var(--muted)','middle',false);
-  b+=n3T(150,208,EN?'4 + 3 + 1 = 8 → 468 + 357 = 825':'4 + 3 + 1 = 8 → 468 + 357 = 825',12.5,'var(--ink)','middle',true);
-  return n3S(W,H,300,EN?'Adding in column form, 468 plus 357: ones 8 plus 7 equals 15, write 5 and carry 1; tens 6 plus 5 plus 1 equals 12, write 2 and carry 1; hundreds 4 plus 3 plus 1 equals 8; we get 825':'Сложение столбиком 468 плюс 357: единицы 8 плюс 7 равно 15, пишем 5 и переносим 1; десятки 6 плюс 5 плюс 1 равно 12, пишем 2 и переносим 1; сотни 4 плюс 3 плюс 1 равно 8; получаем 825',b);
+  b+=n3T(150,170,EN?'8 + 7 = 15 → write 5, carry 1':HE?'8 + 7 = 15 → כותבים 5, נושאים 1':'8 + 7 = 15 → пишем 5, 1 переносим',11.5,'var(--muted)','middle',false);
+  b+=n3T(150,188,EN?'6 + 5 + 1 = 12 → write 2, carry 1':HE?'6 + 5 + 1 = 12 → כותבים 2, נושאים 1':'6 + 5 + 1 = 12 → пишем 2, 1 переносим',11.5,'var(--muted)','middle',false);
+  b+=n3T(150,208,EN?'4 + 3 + 1 = 8 → 468 + 357 = 825':HE?'4 + 3 + 1 = 8 → 468 + 357 = 825':'4 + 3 + 1 = 8 → 468 + 357 = 825',12.5,'var(--ink)','middle',true);
+  return n3S(W,H,300,EN?'Adding in column form, 468 plus 357: ones 8 plus 7 equals 15, write 5 and carry 1; tens 6 plus 5 plus 1 equals 12, write 2 and carry 1; hundreds 4 plus 3 plus 1 equals 8; we get 825':HE?'חיבור בטור 468 ועוד 357: יחידות 8 ועוד 7 שווה 15, כותבים 5 ונושאים 1; עשרות 6 ועוד 5 ועוד 1 שווה 12, כותבים 2 ונושאים 1; מאות 4 ועוד 3 ועוד 1 שווה 8; מקבלים 825':'Сложение столбиком 468 плюс 357: единицы 8 плюс 7 равно 15, пишем 5 и переносим 1; десятки 6 плюс 5 плюс 1 равно 12, пишем 2 и переносим 1; сотни 4 плюс 3 плюс 1 равно 8; получаем 825',b);
 };
 
 /* ---------- N3_EX6_COLSUB — пример 7: столбиком 700 − 345 = 355, проверка сложением ---------- */
 SVG_LIB.N3_EX6_COLSUB = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=230,b='';
-  b+=n3T(70,18,EN?'h.':'сот.',11.5,'var(--muted)','middle',false);
-  b+=n3T(150,18,EN?'t.':'дес.',11.5,'var(--muted)','middle',false);
-  b+=n3T(230,18,EN?'o.':'ед.',11.5,'var(--muted)','middle',false);
+  b+=n3T(70,18,EN?'h.':HE?'מא׳':'сот.',11.5,'var(--muted)','middle',false);
+  b+=n3T(150,18,EN?'t.':HE?'עש׳':'дес.',11.5,'var(--muted)','middle',false);
+  b+=n3T(230,18,EN?'o.':HE?'יח׳':'ед.',11.5,'var(--muted)','middle',false);
   b+=n3T(95,36,'→6',12,'var(--red)','middle',true);
   b+=n3T(175,36,'→9',12,'var(--red)','middle',true);
   b+=n3T(255,36,'→10',12,'var(--red)','middle',true);
@@ -13572,28 +13572,28 @@ SVG_LIB.N3_EX6_COLSUB = function(){
   b+=n3T(70,140,'3',26,'var(--green)','middle',true);
   b+=n3T(150,140,'5',26,'var(--green)','middle',true);
   b+=n3T(230,140,'5',26,'var(--green)','middle',true);
-  b+=n3T(150,166,EN?'borrow: 7h,0t,0o → 6h,9t,10o':'занимаем: 7сот,0дес,0ед → 6сот,9дес,10ед',11,'var(--muted)','middle',false);
+  b+=n3T(150,166,EN?'borrow: 7h,0t,0o → 6h,9t,10o':HE?'שואלים: 7מא׳,0עש׳,0יח׳ → 6מא׳,9עש׳,10יח׳':'занимаем: 7сот,0дес,0ед → 6сот,9дес,10ед',11,'var(--muted)','middle',false);
   b+=n3T(150,186,'10−5=5, 9−4=5, 6−3=3 → 700−345=355',11.5,'var(--ink)','middle',true);
-  b+=n3T(150,210,EN?'Check: 355 + 345 = 700':'Проверка: 355 + 345 = 700',12.5,'var(--green)','middle',true);
-  return n3S(W,H,300,EN?'Subtracting in column form, 700 minus 345: we borrow through a zero place — 7 hundreds, 0 tens, 0 ones become 6 hundreds, 9 tens, 10 ones; we get 355; checking by adding: 355 plus 345 equals 700':'Вычитание столбиком 700 минус 345: занимаем через разряд — 7 сотен, 0 десятков, 0 единиц становятся 6 сотен, 9 десятков, 10 единиц; получаем 355; проверка сложением: 355 плюс 345 равно 700',b);
+  b+=n3T(150,210,EN?'Check: 355 + 345 = 700':HE?'בדיקה: 355 + 345 = 700':'Проверка: 355 + 345 = 700',12.5,'var(--green)','middle',true);
+  return n3S(W,H,300,EN?'Subtracting in column form, 700 minus 345: we borrow through a zero place — 7 hundreds, 0 tens, 0 ones become 6 hundreds, 9 tens, 10 ones; we get 355; checking by adding: 355 plus 345 equals 700':HE?'חיסור בטור 700 פחות 345: שואלים דרך מקום עם אפס — 7 מאות, 0 עשרות, 0 יחידות הופכות ל-6 מאות, 9 עשרות, 10 יחידות; מקבלים 355; בדיקה בעזרת חיבור: 355 ועוד 345 שווה 700':'Вычитание столбиком 700 минус 345: занимаем через разряд — 7 сотен, 0 десятков, 0 единиц становятся 6 сотен, 9 десятков, 10 единиц; получаем 355; проверка сложением: 355 плюс 345 равно 700',b);
 };
 
 /* ---------- N3_ESTIMATE — интро-схема: прикидка 356 + 275 ≈ 360 + 280 = 640 ---------- */
 SVG_LIB.N3_ESTIMATE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=195,b='';
-  b+=n3T(160,18,EN?'Estimating before calculating':'Прикидка перед вычислением',12.5,'var(--muted)','middle',false);
+  b+=n3T(160,18,EN?'Estimating before calculating':HE?'הערכה לפני החישוב':'Прикидка перед вычислением',12.5,'var(--muted)','middle',false);
   b+=n3R(15,34,135,92,'var(--sheet2)','var(--line)',10,1.5);
-  b+=n3T(82,52,EN?'exact':'точно',12.5,'var(--ink)','middle',true);
+  b+=n3T(82,52,EN?'exact':HE?'במדויק':'точно',12.5,'var(--ink)','middle',true);
   b+=n3T(82,72,'356 + 275',14,'var(--ink)','middle',false);
   b+=n3T(82,96,'= 631',18,'var(--blue)','middle',true);
   b+=n3R(170,34,135,92,'var(--gold-soft)','var(--gold)',10,2);
-  b+=n3T(237,52,EN?'estimate':'прикидка',12.5,'var(--gold)','middle',true);
+  b+=n3T(237,52,EN?'estimate':HE?'הערכה':'прикидка',12.5,'var(--gold)','middle',true);
   b+=n3T(237,72,'360 + 280',14,'var(--gold)','middle',false);
   b+=n3T(237,96,'= 640',18,'var(--gold)','middle',true);
   b+='<path d="M150,72 Q160,72 168,72" fill="none" stroke="var(--muted)" stroke-width="2"/>';
-  b+=n3T(160,146,EN?'631 ≈ 640 — close, the answer looks right':'631 ≈ 640 — близко, ответ правдоподобен',13,'var(--green)','middle',true);
-  return n3S(W,H,320,EN?'Estimating: the exact answer 356 plus 275 equals 631, the estimate with rounded numbers 360 plus 280 equals 640 — close to the exact answer, so it looks right':'Прикидка: точный ответ 356 плюс 275 равно 631, прикидка округлёнными числами 360 плюс 280 равно 640 — близко к точному ответу, значит он правдоподобен',b);
+  b+=n3T(160,146,EN?'631 ≈ 640 — close, the answer looks right':HE?'631 ≈ 640 — קרוב, התשובה סבירה':'631 ≈ 640 — близко, ответ правдоподобен',13,'var(--green)','middle',true);
+  return n3S(W,H,320,EN?'Estimating: the exact answer 356 plus 275 equals 631, the estimate with rounded numbers 360 plus 280 equals 640 — close to the exact answer, so it looks right':HE?'הערכה: התשובה המדויקת 356 ועוד 275 שווה 631, ההערכה במספרים מעוגלים 360 ועוד 280 שווה 640 — קרוב לתשובה המדויקת, כלומר היא סבירה':'Прикидка: точный ответ 356 плюс 275 равно 631, прикидка округлёнными числами 360 плюс 280 равно 640 — близко к точному ответу, значит он правдоподобен',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -13621,9 +13621,9 @@ function m3C(x,y,r,fill,stroke,sw){
 
 /* ---------- MUL3_INTRO_MULT — интро-схема: умножение как быстрое сложение, 4 · 6 ---------- */
 SVG_LIB.MUL3_INTRO_MULT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=210,b='';
-  b+=m3T(160,22,EN?'4 · 6 is 4 times 6':'4 · 6 — это 4 раза по 6',14,'var(--muted)','middle',false);
+  b+=m3T(160,22,EN?'4 · 6 is 4 times 6':HE?'4 · 6 — זה 4 פעמים 6':'4 · 6 — это 4 раза по 6',14,'var(--muted)','middle',false);
   for(var r=0;r<4;r++){
     var y=48+r*32;
     for(var cI=0;cI<6;cI++){
@@ -13632,12 +13632,12 @@ SVG_LIB.MUL3_INTRO_MULT = function(){
     }
   }
   b+=m3T(160,192,'4 · 6 = 6 + 6 + 6 + 6 = 24',16,'var(--ink)','middle',true);
-  return m3S(W,H,320,EN?'Multiplication as quick addition: 4 rows of 6 circles is 6 plus 6 plus 6 plus 6, that is, 4 times 6 equals 24':'Умножение как быстрое сложение: 4 ряда по 6 кружков — это 6 плюс 6 плюс 6 плюс 6, то есть 4 умножить на 6 равно 24',b);
+  return m3S(W,H,320,EN?'Multiplication as quick addition: 4 rows of 6 circles is 6 plus 6 plus 6 plus 6, that is, 4 times 6 equals 24':HE?'כפל כחיבור מהיר: 4 שורות של 6 עיגולים הן 6 ועוד 6 ועוד 6 ועוד 6, כלומר 4 כפול 6 שווה 24':'Умножение как быстрое сложение: 4 ряда по 6 кружков — это 6 плюс 6 плюс 6 плюс 6, то есть 4 умножить на 6 равно 24',b);
 };
 
 /* ---------- MUL3_EX0_FACTPAIR — пример 1: 7 · 8 = 56 и два деления ---------- */
 SVG_LIB.MUL3_EX0_FACTPAIR = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=230,b='';
   b+=m3L(150,50,70,160,'var(--line)',2);
   b+=m3L(150,50,230,160,'var(--line)',2);
@@ -13650,15 +13650,15 @@ SVG_LIB.MUL3_EX0_FACTPAIR = function(){
   b+=m3T(230,167,'8',20,'var(--gold)','middle',true);
   b+=m3T(150,198,'7 · 8 = 56',14,'var(--ink)','middle',true);
   b+=m3T(150,218,'56 : 7 = 8    56 : 8 = 7',13,'var(--muted)','middle',true);
-  return m3S(W,H,300,EN?'Fact triangle: 56 on top, 7 and 8 below; 7 times 8 equals 56, so 56 divided by 7 equals 8, and 56 divided by 8 equals 7':'Треугольник фактов: 56 сверху, 7 и 8 снизу; 7 умножить на 8 равно 56, а значит 56 разделить на 7 равно 8, и 56 разделить на 8 равно 7',b);
+  return m3S(W,H,300,EN?'Fact triangle: 56 on top, 7 and 8 below; 7 times 8 equals 56, so 56 divided by 7 equals 8, and 56 divided by 8 equals 7':HE?'משולש עובדות: 56 למעלה, 7 ו-8 למטה; 7 כפול 8 שווה 56, ולכן 56 חלקי 7 שווה 8, ו-56 חלקי 8 שווה 7':'Треугольник фактов: 56 сверху, 7 и 8 снизу; 7 умножить на 8 равно 56, а значит 56 разделить на 7 равно 8, и 56 разделить на 8 равно 7',b);
 };
 
 /* ---------- MUL3_EX1_MULT23x4 — пример 2: 23 · 4 = 92 столбиком ---------- */
 SVG_LIB.MUL3_EX1_MULT23x4 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=210,b='';
-  b+=m3T(110,22,EN?'tens':'дес.',12,'var(--muted)','middle',false);
-  b+=m3T(180,22,EN?'ones':'ед.',12,'var(--muted)','middle',false);
+  b+=m3T(110,22,EN?'tens':HE?'עש׳':'дес.',12,'var(--muted)','middle',false);
+  b+=m3T(180,22,EN?'ones':HE?'יח׳':'ед.',12,'var(--muted)','middle',false);
   b+=m3T(128,40,'1',14,'var(--red)','middle',true);
   b+=m3T(110,68,'2',26,'var(--ink)','middle',true);
   b+=m3T(180,68,'3',26,'var(--ink)','middle',true);
@@ -13667,18 +13667,18 @@ SVG_LIB.MUL3_EX1_MULT23x4 = function(){
   b+=m3L(60,114,230,114,'var(--ink)',2.2);
   b+=m3T(110,146,'9',28,'var(--green)','middle',true);
   b+=m3T(180,146,'2',28,'var(--green)','middle',true);
-  b+=m3T(145,174,EN?'3 · 4 = 12 → write 2, remember 1':'3 · 4 = 12 → пишем 2, запоминаем 1',12,'var(--muted)','middle',false);
-  b+=m3T(145,192,EN?'2 · 4 = 8 + 1 = 9 → 23 · 4 = 92':'2 · 4 = 8 + 1 = 9 → 23 · 4 = 92',12.5,'var(--ink)','middle',true);
-  return m3S(W,H,300,EN?'Multiplying in column form, 23 by 4: ones 3 times 4 equals 12, write 2 and carry 1 ten; tens 2 times 4 equals 8, plus the carried 1 equals 9; we get 92':'Умножение столбиком 23 на 4: единицы 3 умножить на 4 равно 12, пишем 2 и переносим 1 десяток; десятки 2 умножить на 4 равно 8, плюс перенесённая 1 равно 9; получаем 92',b);
+  b+=m3T(145,174,EN?'3 · 4 = 12 → write 2, remember 1':HE?'3 · 4 = 12 → כותבים 2, זוכרים 1':'3 · 4 = 12 → пишем 2, запоминаем 1',12,'var(--muted)','middle',false);
+  b+=m3T(145,192,EN?'2 · 4 = 8 + 1 = 9 → 23 · 4 = 92':HE?'2 · 4 = 8 + 1 = 9 → 23 · 4 = 92':'2 · 4 = 8 + 1 = 9 → 23 · 4 = 92',12.5,'var(--ink)','middle',true);
+  return m3S(W,H,300,EN?'Multiplying in column form, 23 by 4: ones 3 times 4 equals 12, write 2 and carry 1 ten; tens 2 times 4 equals 8, plus the carried 1 equals 9; we get 92':HE?'כפל בטור, 23 כפול 4: אחדות — 3 כפול 4 שווה 12, כותבים 2 ונושאים 1 עשרה; עשרות — 2 כפול 4 שווה 8, ועוד ה-1 שנשאר שווה 9; מקבלים 92':'Умножение столбиком 23 на 4: единицы 3 умножить на 4 равно 12, пишем 2 и переносим 1 десяток; десятки 2 умножить на 4 равно 8, плюс перенесённая 1 равно 9; получаем 92',b);
 };
 
 /* ---------- MUL3_EX2_MULT124x3 — пример 3: 124 · 3 = 372 столбиком ---------- */
 SVG_LIB.MUL3_EX2_MULT124x3 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=222,b='';
-  b+=m3T(90,20,EN?'h.':'сот.',12,'var(--muted)','middle',false);
-  b+=m3T(160,20,EN?'t.':'дес.',12,'var(--muted)','middle',false);
-  b+=m3T(230,20,EN?'o.':'ед.',12,'var(--muted)','middle',false);
+  b+=m3T(90,20,EN?'h.':HE?'מא׳':'сот.',12,'var(--muted)','middle',false);
+  b+=m3T(160,20,EN?'t.':HE?'עש׳':'дес.',12,'var(--muted)','middle',false);
+  b+=m3T(230,20,EN?'o.':HE?'יח׳':'ед.',12,'var(--muted)','middle',false);
   b+=m3T(178,38,'1',14,'var(--red)','middle',true);
   b+=m3T(90,64,'1',26,'var(--ink)','middle',true);
   b+=m3T(160,64,'2',26,'var(--ink)','middle',true);
@@ -13689,15 +13689,15 @@ SVG_LIB.MUL3_EX2_MULT124x3 = function(){
   b+=m3T(90,142,'3',28,'var(--green)','middle',true);
   b+=m3T(160,142,'7',28,'var(--green)','middle',true);
   b+=m3T(230,142,'2',28,'var(--green)','middle',true);
-  b+=m3T(150,168,EN?'4 · 3 = 12 → write 2, remember 1':'4 · 3 = 12 → пишем 2, запоминаем 1',11.5,'var(--muted)','middle',false);
+  b+=m3T(150,168,EN?'4 · 3 = 12 → write 2, remember 1':HE?'4 · 3 = 12 → כותבים 2, זוכרים 1':'4 · 3 = 12 → пишем 2, запоминаем 1',11.5,'var(--muted)','middle',false);
   b+=m3T(150,186,'2 · 3 = 6 + 1 = 7;  1 · 3 = 3',11.5,'var(--muted)','middle',false);
   b+=m3T(150,206,'124 · 3 = 372',14,'var(--ink)','middle',true);
-  return m3S(W,H,300,EN?'Multiplying in column form, 124 by 3: ones 4 times 3 equals 12, write 2 and carry 1; tens 2 times 3 equals 6, plus 1 equals 7; hundreds 1 times 3 equals 3; we get 372':'Умножение столбиком 124 на 3: единицы 4 умножить на 3 равно 12, пишем 2 и переносим 1; десятки 2 умножить на 3 равно 6, плюс 1 равно 7; сотни 1 умножить на 3 равно 3; получаем 372',b);
+  return m3S(W,H,300,EN?'Multiplying in column form, 124 by 3: ones 4 times 3 equals 12, write 2 and carry 1; tens 2 times 3 equals 6, plus 1 equals 7; hundreds 1 times 3 equals 3; we get 372':HE?'כפל בטור, 124 כפול 3: אחדות — 4 כפול 3 שווה 12, כותבים 2 ונושאים 1; עשרות — 2 כפול 3 שווה 6, ועוד 1 שווה 7; מאות — 1 כפול 3 שווה 3; מקבלים 372':'Умножение столбиком 124 на 3: единицы 4 умножить на 3 равно 12, пишем 2 и переносим 1; десятки 2 умножить на 3 равно 6, плюс 1 равно 7; сотни 1 умножить на 3 равно 3; получаем 372',b);
 };
 
 /* ---------- MUL3_EX3_DIV84 — пример 4: 84 : 4 = 21 по частям ---------- */
 SVG_LIB.MUL3_EX3_DIV84 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=180,b='';
   b+=m3T(150,22,'84 : 4',20,'var(--ink)','middle',true);
   b+=m3R(40,40,110,70,'var(--blue-soft)','var(--blue)',10,2);
@@ -13707,13 +13707,13 @@ SVG_LIB.MUL3_EX3_DIV84 = function(){
   b+=m3T(210,75,'4',26,'var(--gold)','middle',true);
   b+=m3T(210,100,': 4 = 1',13,'var(--gold)','middle',false);
   b+=m3T(150,135,'20 + 1 = 21',18,'var(--green)','middle',true);
-  b+=m3T(150,160,EN?'Check: 21 · 4 = 84':'Проверка: 21 · 4 = 84',12,'var(--muted)','middle',false);
-  return m3S(W,H,300,EN?'Dividing 84 by 4 in parts: 80 divided by 4 equals 20, and 4 divided by 4 equals 1, together 20 plus 1 equals 21; check: 21 times 4 equals 84':'Деление 84 на 4 по частям: 80 разделить на 4 равно 20, и 4 разделить на 4 равно 1, вместе 20 плюс 1 равно 21; проверка 21 умножить на 4 равно 84',b);
+  b+=m3T(150,160,EN?'Check: 21 · 4 = 84':HE?'בדיקה: 21 · 4 = 84':'Проверка: 21 · 4 = 84',12,'var(--muted)','middle',false);
+  return m3S(W,H,300,EN?'Dividing 84 by 4 in parts: 80 divided by 4 equals 20, and 4 divided by 4 equals 1, together 20 plus 1 equals 21; check: 21 times 4 equals 84':HE?'חילוק 84 ל-4 בחלקים: 80 חלקי 4 שווה 20, ו-4 חלקי 4 שווה 1, ביחד 20 ועוד 1 שווה 21; בדיקה: 21 כפול 4 שווה 84':'Деление 84 на 4 по частям: 80 разделить на 4 равно 20, и 4 разделить на 4 равно 1, вместе 20 плюс 1 равно 21; проверка 21 умножить на 4 равно 84',b);
 };
 
 /* ---------- MUL3_EX4_DIV639 — пример 5: 639 : 3 = 213 по частям ---------- */
 SVG_LIB.MUL3_EX4_DIV639 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=172,b='';
   b+=m3T(160,20,'639 : 3',20,'var(--ink)','middle',true);
   b+=m3R(20,40,92,68,'var(--blue-soft)','var(--blue)',10,2);
@@ -13726,13 +13726,13 @@ SVG_LIB.MUL3_EX4_DIV639 = function(){
   b+=m3T(254,70,'9',22,'var(--red)','middle',true);
   b+=m3T(254,96,': 3 = 3',11.5,'var(--red)','middle',false);
   b+=m3T(160,130,'200 + 10 + 3 = 213',17,'var(--green)','middle',true);
-  b+=m3T(160,155,EN?'Check: 213 · 3 = 639':'Проверка: 213 · 3 = 639',12,'var(--muted)','middle',false);
-  return m3S(W,H,320,EN?'Dividing 639 by 3 in parts: 600 divided by 3 equals 200, 30 divided by 3 equals 10, 9 divided by 3 equals 3; together 200 plus 10 plus 3 equals 213; check: 213 times 3 equals 639':'Деление 639 на 3 по частям: 600 разделить на 3 равно 200, 30 разделить на 3 равно 10, 9 разделить на 3 равно 3; вместе 200 плюс 10 плюс 3 равно 213; проверка 213 умножить на 3 равно 639',b);
+  b+=m3T(160,155,EN?'Check: 213 · 3 = 639':HE?'בדיקה: 213 · 3 = 639':'Проверка: 213 · 3 = 639',12,'var(--muted)','middle',false);
+  return m3S(W,H,320,EN?'Dividing 639 by 3 in parts: 600 divided by 3 equals 200, 30 divided by 3 equals 10, 9 divided by 3 equals 3; together 200 plus 10 plus 3 equals 213; check: 213 times 3 equals 639':HE?'חילוק 639 ל-3 בחלקים: 600 חלקי 3 שווה 200, 30 חלקי 3 שווה 10, 9 חלקי 3 שווה 3; ביחד 200 ועוד 10 ועוד 3 שווה 213; בדיקה: 213 כפול 3 שווה 639':'Деление 639 на 3 по частям: 600 разделить на 3 равно 200, 30 разделить на 3 равно 10, 9 разделить на 3 равно 3; вместе 200 плюс 10 плюс 3 равно 213; проверка 213 умножить на 3 равно 639',b);
 };
 
 /* ---------- MUL3_EX5_REMAINDER29 — пример 6: 29 : 4 = 7 (ост. 1) ---------- */
 SVG_LIB.MUL3_EX5_REMAINDER29 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=360,H=172,b='';
   b+=m3T(180,20,'29 : 4',20,'var(--ink)','middle',true);
   for(var g=0;g<7;g++){
@@ -13743,15 +13743,15 @@ SVG_LIB.MUL3_EX5_REMAINDER29 = function(){
   var rx=20+7*42+6;
   b+=m3R(rx,40,30,40,'var(--red-soft)','var(--red)',6,2);
   b+=m3T(rx+15,65,'1',16,'var(--red)','middle',true);
-  b+=m3T(180,100,EN?'7 groups of 4 = 28, and 1 left over':'7 групп по 4 = 28, и 1 лишняя',13,'var(--muted)','middle',false);
-  b+=m3T(180,130,EN?'29 : 4 = 7 (rem. 1)':'29 : 4 = 7 (ост. 1)',18,'var(--ink)','middle',true);
-  b+=m3T(180,155,EN?'Check: 4 · 7 + 1 = 29':'Проверка: 4 · 7 + 1 = 29',12,'var(--muted)','middle',false);
-  return m3S(W,H,360,EN?'Dividing 29 by 4 with a remainder: seven groups of 4 is 28, with 1 left over; quotient 7, remainder 1; check: 4 times 7 plus 1 equals 29':'Деление с остатком 29 на 4: семь групп по 4 — это 28, и 1 лишняя; частное 7, остаток 1; проверка 4 умножить на 7 плюс 1 равно 29',b);
+  b+=m3T(180,100,EN?'7 groups of 4 = 28, and 1 left over':HE?'7 קבוצות של 4 = 28, ונשארה 1':'7 групп по 4 = 28, и 1 лишняя',13,'var(--muted)','middle',false);
+  b+=m3T(180,130,EN?'29 : 4 = 7 (rem. 1)':HE?'29 : 4 = 7 (שארית 1)':'29 : 4 = 7 (ост. 1)',18,'var(--ink)','middle',true);
+  b+=m3T(180,155,EN?'Check: 4 · 7 + 1 = 29':HE?'בדיקה: 4 · 7 + 1 = 29':'Проверка: 4 · 7 + 1 = 29',12,'var(--muted)','middle',false);
+  return m3S(W,H,360,EN?'Dividing 29 by 4 with a remainder: seven groups of 4 is 28, with 1 left over; quotient 7, remainder 1; check: 4 times 7 plus 1 equals 29':HE?'חילוק עם שארית: 29 חלקי 4 — שבע קבוצות של 4 הן 28, ונותרה 1; המנה 7, השארית 1; בדיקה: 4 כפול 7 ועוד 1 שווה 29':'Деление с остатком 29 на 4: семь групп по 4 — это 28, и 1 лишняя; частное 7, остаток 1; проверка 4 умножить на 7 плюс 1 равно 29',b);
 };
 
 /* ---------- MUL3_EX6_COMMUTE — пример 7: 6 · 9 = 9 · 6 = 54 ---------- */
 SVG_LIB.MUL3_EX6_COMMUTE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=200,b='';
   function arr(x0,y0,rows,cols,fill,stroke){
     var s='';
@@ -13767,7 +13767,7 @@ SVG_LIB.MUL3_EX6_COMMUTE = function(){
   b+=m3T(245,20,'9 · 6',14,'var(--gold)','middle',true);
   b+=arr(210,40,9,6,'var(--gold-soft)','var(--gold)');
   b+=m3T(160,180,'6 · 9 = 9 · 6 = 54',16,'var(--ink)','middle',true);
-  return m3S(W,H,320,EN?'Commutative property: an array of 6 by 9 circles and an array of 9 by 6 circles have the same number of dots — 54; 6 times 9 equals 9 times 6':'Переместительное свойство: массив 6 на 9 кружков и массив 9 на 6 кружков содержат одинаковое число точек — 54; 6 умножить на 9 равно 9 умножить на 6',b);
+  return m3S(W,H,320,EN?'Commutative property: an array of 6 by 9 circles and an array of 9 by 6 circles have the same number of dots — 54; 6 times 9 equals 9 times 6':HE?'התכונה החילופית: מערך של 6 על 9 עיגולים ומערך של 9 על 6 עיגולים מכילים את אותו מספר נקודות — 54; 6 כפול 9 שווה 9 כפול 6':'Переместительное свойство: массив 6 на 9 кружков и массив 9 на 6 кружков содержат одинаковое число точек — 54; 6 умножить на 9 равно 9 умножить на 6',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -13795,34 +13795,34 @@ function w3C(x,y,r,fill,stroke,sw){
 
 /* ---------- WORD3_INTRO_STEPS — интро: простая задача vs составная задача ---------- */
 SVG_LIB.WORD3_INTRO_STEPS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=195,b='';
-  b+=w3T(170,16,EN?'Simple problem — 1 step':'Простая задача — 1 действие',12.5,'var(--blue)','middle',true);
+  b+=w3T(170,16,EN?'Simple problem — 1 step':HE?'בעיה פשוטה — פעולה אחת':'Простая задача — 1 действие',12.5,'var(--blue)','middle',true);
   b+=w3R(30,26,90,36,'var(--sheet2)','var(--line)',8,1.5);
-  b+=w3T(75,48,EN?'given':'дано',13,'var(--ink)','middle',false);
+  b+=w3T(75,48,EN?'given':HE?'נתון':'дано',13,'var(--ink)','middle',false);
   b+=w3T(140,48,'→',18,'var(--blue)','middle',true);
   b+=w3R(160,26,90,36,'var(--blue-soft)','var(--blue)',8,2);
-  b+=w3T(205,48,EN?'answer':'ответ',13,'var(--blue)','middle',true);
+  b+=w3T(205,48,EN?'answer':HE?'תשובה':'ответ',13,'var(--blue)','middle',true);
 
-  b+=w3T(170,96,EN?'Multi-step problem — several steps':'Составная задача — несколько действий',12.5,'var(--gold)','middle',true);
+  b+=w3T(170,96,EN?'Multi-step problem — several steps':HE?'בעיה מורכבת — כמה פעולות':'Составная задача — несколько действий',12.5,'var(--gold)','middle',true);
   b+=w3R(15,108,70,38,'var(--sheet2)','var(--line)',8,1.5);
-  b+=w3T(50,131,EN?'given':'дано',12.5,'var(--ink)','middle',false);
+  b+=w3T(50,131,EN?'given':HE?'נתון':'дано',12.5,'var(--ink)','middle',false);
   b+=w3T(98,131,'→',16,'var(--gold)','middle',true);
   b+=w3R(112,108,120,38,'var(--gold-soft)','var(--gold)',8,2);
-  b+=w3T(172,124,EN?'in-between':'промежуточный',10.5,'var(--gold)','middle',false);
-  b+=w3T(172,138,EN?'result':'результат',10.5,'var(--gold)','middle',false);
+  b+=w3T(172,124,EN?'in-between':HE?'תוצאת':'промежуточный',10.5,'var(--gold)','middle',false);
+  b+=w3T(172,138,EN?'result':HE?'ביניים':'результат',10.5,'var(--gold)','middle',false);
   b+=w3T(246,131,'→',16,'var(--gold)','middle',true);
   b+=w3R(258,108,68,38,'var(--green-soft)','var(--green)',8,2);
-  b+=w3T(292,131,EN?'answer':'ответ',12.5,'var(--green)','middle',true);
-  b+=w3T(170,176,EN?'1 step — straight to the answer; 2 steps — through an in-between result':'1 шаг — сразу ответ; 2 шага — через промежуточный результат',12,'var(--muted)','middle',false);
-  return w3S(W,H,340,EN?'A simple problem is solved in one step; a multi-step problem needs an in-between result first, and then the answer':'Простая задача решается одним действием; составная задача требует сначала найти промежуточный результат, а затем — ответ',b);
+  b+=w3T(292,131,EN?'answer':HE?'תשובה':'ответ',12.5,'var(--green)','middle',true);
+  b+=w3T(170,176,EN?'1 step — straight to the answer; 2 steps — through an in-between result':HE?'פעולה אחת — ישר לתשובה; שתי פעולות — דרך תוצאת ביניים':'1 шаг — сразу ответ; 2 шага — через промежуточный результат',12,'var(--muted)','middle',false);
+  return w3S(W,H,340,EN?'A simple problem is solved in one step; a multi-step problem needs an in-between result first, and then the answer':HE?'בעיה פשוטה נפתרת בפעולה אחת; בעיה מורכבת דורשת קודם למצוא תוצאת ביניים, ולאחר מכן את התשובה':'Простая задача решается одним действием; составная задача требует сначала найти промежуточный результат, а затем — ответ',b);
 };
 
 /* ---------- WORD3_EX0_REMAIN — пример 1: 54 − 18 − 23 = 13 ---------- */
 SVG_LIB.WORD3_EX0_REMAIN = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=160,b='';
-  b+=w3T(170,18,EN?'Started with 54 loaves':'Было 54 батона',14,'var(--ink)','middle',true);
+  b+=w3T(170,18,EN?'Started with 54 loaves':HE?'היו 54 כיכרות לחם':'Было 54 батона',14,'var(--ink)','middle',true);
   b+=w3L(20,30,20,36,'var(--muted)',1.5);
   b+=w3L(300,30,300,36,'var(--muted)',1.5);
   b+=w3L(20,30,300,30,'var(--muted)',1.5);
@@ -13832,132 +13832,132 @@ SVG_LIB.WORD3_EX0_REMAIN = function(){
   b+=w3T(172.5,71,'23',16,'var(--red)','middle',true);
   b+=w3R(232,46,68,40,'var(--green-soft)','var(--green)',6,2);
   b+=w3T(266,71,'13',16,'var(--green)','middle',true);
-  b+=w3T(66.5,100,EN?'sold in the morning':'продали утром',10,'var(--blue)','middle',false);
-  b+=w3T(172.5,100,EN?'sold in the evening':'продали днём',10,'var(--red)','middle',false);
-  b+=w3T(266,100,EN?'left':'осталось',10,'var(--green)','middle',false);
-  b+=w3T(170,126,EN?'18 + 23 = 41 — sold in total':'18 + 23 = 41 — продали всего',13,'var(--muted)','middle',false);
-  b+=w3T(170,150,EN?'54 − 41 = 13 — left':'54 − 41 = 13 — осталось',15,'var(--ink)','middle',true);
-  return w3S(W,H,320,EN?'Bar diagram: started with 54 loaves, sold 18 in the morning, 23 more in the evening, sold 41 in total, 13 left':'Схема-отрезок: было 54 батона, утром продали 18, днём ещё 23, вместе продали 41, осталось 13',b);
+  b+=w3T(66.5,100,EN?'sold in the morning':HE?'מכרו בבוקר':'продали утром',10,'var(--blue)','middle',false);
+  b+=w3T(172.5,100,EN?'sold in the evening':HE?'מכרו ביום':'продали днём',10,'var(--red)','middle',false);
+  b+=w3T(266,100,EN?'left':HE?'נותר':'осталось',10,'var(--green)','middle',false);
+  b+=w3T(170,126,EN?'18 + 23 = 41 — sold in total':HE?'18 + 23 = 41 — מכרו בסך הכול':'18 + 23 = 41 — продали всего',13,'var(--muted)','middle',false);
+  b+=w3T(170,150,EN?'54 − 41 = 13 — left':HE?'54 − 41 = 13 — נותרו':'54 − 41 = 13 — осталось',15,'var(--ink)','middle',true);
+  return w3S(W,H,320,EN?'Bar diagram: started with 54 loaves, sold 18 in the morning, 23 more in the evening, sold 41 in total, 13 left':HE?'תרשים עמודות: היו 54 כיכרות לחם, מכרו 18 בבוקר, עוד 23 במהלך היום, מכרו בסך הכול 41, נותרו 13':'Схема-отрезок: было 54 батона, утром продали 18, днём ещё 23, вместе продали 41, осталось 13',b);
 };
 
 /* ---------- WORD3_EX1_SHELVES — пример 2: 36, 36−9=27, 36+27=63 ---------- */
 SVG_LIB.WORD3_EX1_SHELVES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=230,b='';
-  b+=w3T(40,24,EN?'Shelf 1: 36 books':'Полка 1: 36 книг',12,'var(--blue)','start',true);
+  b+=w3T(40,24,EN?'Shelf 1: 36 books':HE?'מדף 1: 36 ספרים':'Полка 1: 36 книг',12,'var(--blue)','start',true);
   b+=w3R(40,30,110,30,'var(--blue-soft)','var(--blue)',6,2);
   b+=w3T(95,50,'36',16,'var(--blue)','middle',true);
 
-  b+=w3T(40,82,EN?'Shelf 2: 9 fewer':'Полка 2: на 9 меньше',12,'var(--gold)','start',true);
+  b+=w3T(40,82,EN?'Shelf 2: 9 fewer':HE?'מדף 2: 9 פחות':'Полка 2: на 9 меньше',12,'var(--gold)','start',true);
   b+=w3R(40,88,110,30,'var(--paper)','var(--line)',6,1.5,' stroke-dasharray="3 3"');
   b+=w3R(40,88,83,30,'var(--gold-soft)','var(--gold)',6,2);
   b+=w3T(81.5,108,'27',16,'var(--gold)','middle',true);
   b+=w3T(133,108,'−9',11,'var(--red)','middle',true);
-  b+=w3T(170,146,EN?'36 − 9 = 27 — books on the second shelf':'36 − 9 = 27 — книг на второй полке',12,'var(--muted)','middle',false);
+  b+=w3T(170,146,EN?'36 − 9 = 27 — books on the second shelf':HE?'36 − 9 = 27 — ספרים במדף השני':'36 − 9 = 27 — книг на второй полке',12,'var(--muted)','middle',false);
 
-  b+=w3T(40,168,EN?'Total:':'Всего:',12,'var(--green)','start',true);
+  b+=w3T(40,168,EN?'Total:':HE?'סך הכול:':'Всего:',12,'var(--green)','start',true);
   b+=w3R(40,174,193,34,'var(--green-soft)','var(--green)',8,2);
   b+=w3T(136.5,196,'63',18,'var(--green)','middle',true);
-  b+=w3T(170,220,EN?'36 + 27 = 63 books':'36 + 27 = 63 книги',13,'var(--ink)','middle',true);
-  return w3S(W,H,320,EN?'36 books on the first shelf, 9 fewer on the second — 27, and 63 books in total on both shelves':'На первой полке 36 книг, на второй на 9 меньше — 27, а всего на двух полках 63 книги',b);
+  b+=w3T(170,220,EN?'36 + 27 = 63 books':HE?'36 + 27 = 63 ספרים':'36 + 27 = 63 книги',13,'var(--ink)','middle',true);
+  return w3S(W,H,320,EN?'36 books on the first shelf, 9 fewer on the second — 27, and 63 books in total on both shelves':HE?'36 ספרים במדף הראשון, 9 פחות בשני — 27, ובסך הכול 63 ספרים בשני המדפים':'На первой полке 36 книг, на второй на 9 меньше — 27, а всего на двух полках 63 книги',b);
 };
 
 /* ---------- WORD3_EX2_FARM — пример 3: 8 коров, овец 8·5=40, всего 48 ---------- */
 SVG_LIB.WORD3_EX2_FARM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=228,b='';
-  b+=w3T(30,22,EN?'Cows: 8':'Коровы: 8',12.5,'var(--blue)','start',true);
+  b+=w3T(30,22,EN?'Cows: 8':HE?'פרות: 8':'Коровы: 8',12.5,'var(--blue)','start',true);
   b+=w3R(30,28,46,34,'var(--blue-soft)','var(--blue)',6,2);
   b+=w3T(53,50,'8',18,'var(--blue)','middle',true);
 
-  b+=w3T(30,82,EN?'Sheep: 5 times as many':'Овцы: в 5 раз больше',12.5,'var(--gold)','start',true);
+  b+=w3T(30,82,EN?'Sheep: 5 times as many':HE?'כבשים: פי 5 יותר':'Овцы: в 5 раз больше',12.5,'var(--gold)','start',true);
   for(var i=0;i<5;i++){
     var x=30+i*46;
     b+=w3R(x,88,46,34,'var(--gold-soft)','var(--gold)',4,1.5);
     b+=w3T(x+23,110,'8',13,'var(--gold)','middle',false);
   }
-  b+=w3T(170,138,EN?'8 · 5 = 40 sheep':'8 · 5 = 40 овец',13,'var(--muted)','middle',false);
+  b+=w3T(170,138,EN?'8 · 5 = 40 sheep':HE?'8 · 5 = 40 כבשים':'8 · 5 = 40 овец',13,'var(--muted)','middle',false);
 
   b+=w3R(30,160,276,34,'var(--green-soft)','var(--green)',8,2);
   b+=w3T(168,182,'48',18,'var(--green)','middle',true);
-  b+=w3T(170,210,EN?'8 + 40 = 48 — animals in total':'8 + 40 = 48 — всего животных',13,'var(--ink)','middle',true);
-  return w3S(W,H,340,EN?'8 cows, 5 times as many sheep — 8 times 5 equals 40, and 8 plus 40 equals 48 animals in total':'8 коров, овец в 5 раз больше — 8 умножить на 5 равно 40, а всего животных 8 плюс 40 равно 48',b);
+  b+=w3T(170,210,EN?'8 + 40 = 48 — animals in total':HE?'8 + 40 = 48 — סך הכול בעלי חיים':'8 + 40 = 48 — всего животных',13,'var(--ink)','middle',true);
+  return w3S(W,H,340,EN?'8 cows, 5 times as many sheep — 8 times 5 equals 40, and 8 plus 40 equals 48 animals in total':HE?'8 פרות, כבשים פי 5 יותר — 8 כפול 5 שווה 40, ו-8 ועוד 40 שווה 48 בעלי חיים בסך הכול':'8 коров, овец в 5 раз больше — 8 умножить на 5 равно 40, а всего животных 8 плюс 40 равно 48',b);
 };
 
 /* ---------- WORD3_EX3_CARTRIP — пример 4: 65·3=195, 70·2=140, 335 ---------- */
 SVG_LIB.WORD3_EX3_CARTRIP = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=180,b='';
   b+=w3L(20,90,300,90,'var(--line)',3);
   b+=w3R(20,80,163,20,'var(--blue-soft)','var(--blue)',4,1.5);
   b+=w3R(183,80,117,20,'var(--gold-soft)','var(--gold)',4,1.5);
-  b+=w3T(101.5,66,EN?'65 km/h · 3 h':'65 км/ч · 3 ч',12,'var(--blue)','middle',true);
-  b+=w3T(101.5,116,EN?'195 km':'195 км',13,'var(--blue)','middle',false);
-  b+=w3T(241.5,66,EN?'70 km/h · 2 h':'70 км/ч · 2 ч',12,'var(--gold)','middle',true);
-  b+=w3T(241.5,116,EN?'140 km':'140 км',13,'var(--gold)','middle',false);
+  b+=w3T(101.5,66,EN?'65 km/h · 3 h':HE?'65 קמ"ש · 3 ש׳':'65 км/ч · 3 ч',12,'var(--blue)','middle',true);
+  b+=w3T(101.5,116,EN?'195 km':HE?'195 ק"מ':'195 км',13,'var(--blue)','middle',false);
+  b+=w3T(241.5,66,EN?'70 km/h · 2 h':HE?'70 קמ"ש · 2 ש׳':'70 км/ч · 2 ч',12,'var(--gold)','middle',true);
+  b+=w3T(241.5,116,EN?'140 km':HE?'140 ק"מ':'140 км',13,'var(--gold)','middle',false);
   b+=w3L(20,138,20,146,'var(--muted)',1.5);
   b+=w3L(300,138,300,146,'var(--muted)',1.5);
   b+=w3L(20,142,300,142,'var(--muted)',1.5);
-  b+=w3T(170,165,EN?'Whole trip: 195 + 140 = 335 km':'Весь путь: 195 + 140 = 335 км',14,'var(--ink)','middle',true);
-  return w3S(W,H,320,EN?'First leg of the trip 65 km/h times 3 hours equals 195 km, second leg 70 km/h times 2 hours equals 140 km, whole trip 335 km':'Первый участок пути 65 км/ч умножить на 3 часа равно 195 км, второй участок 70 км/ч умножить на 2 часа равно 140 км, весь путь 335 км',b);
+  b+=w3T(170,165,EN?'Whole trip: 195 + 140 = 335 km':HE?'כל הדרך: 195 + 140 = 335 ק"מ':'Весь путь: 195 + 140 = 335 км',14,'var(--ink)','middle',true);
+  return w3S(W,H,320,EN?'First leg of the trip 65 km/h times 3 hours equals 195 km, second leg 70 km/h times 2 hours equals 140 km, whole trip 335 km':HE?'הקטע הראשון של הדרך 65 קמ"ש כפול 3 שעות שווה 195 ק"מ, הקטע השני 70 קמ"ש כפול 2 שעות שווה 140 ק"מ, כל הדרך 335 ק"מ':'Первый участок пути 65 км/ч умножить на 3 часа равно 195 км, второй участок 70 км/ч умножить на 2 часа равно 140 км, весь путь 335 км',b);
 };
 
 /* ---------- WORD3_EX4_BUS — пример 5: 180 : 45 = 4 ч ---------- */
 SVG_LIB.WORD3_EX4_BUS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=165,b='';
-  b+=w3T(170,16,EN?'Whole trip 180 km, speed 45 km/h':'Весь путь 180 км, скорость 45 км/ч',12.5,'var(--ink)','middle',true);
+  b+=w3T(170,16,EN?'Whole trip 180 km, speed 45 km/h':HE?'כל הדרך 180 ק"מ, מהירות 45 קמ"ש':'Весь путь 180 км, скорость 45 км/ч',12.5,'var(--ink)','middle',true);
   var colors=[['var(--blue-soft)','var(--blue)'],['var(--gold-soft)','var(--gold)'],['var(--blue-soft)','var(--blue)'],['var(--gold-soft)','var(--gold)']];
   for(var i=0;i<4;i++){
     var x=20+i*65;
     b+=w3R(x,30,65,36,colors[i][0],colors[i][1],4,1.5);
-    b+=w3T(x+32.5,52,EN?'45 km':'45 км',12.5,colors[i][1],'middle',true);
-    b+=w3T(x+32.5,78,(i+1)+(EN?' h':' ч'),11,'var(--muted)','middle',false);
+    b+=w3T(x+32.5,52,EN?'45 km':HE?'45 ק"מ':'45 км',12.5,colors[i][1],'middle',true);
+    b+=w3T(x+32.5,78,(i+1)+(EN?' h':HE?' ש׳':' ч'),11,'var(--muted)','middle',false);
   }
-  b+=w3T(170,112,EN?'4 hours of 45 km — that is 180 km':'4 часа по 45 км — это 180 км',12,'var(--muted)','middle',false);
-  b+=w3T(170,140,EN?'180 : 45 = 4 hours':'180 : 45 = 4 часа',16,'var(--ink)','middle',true);
-  return w3S(W,H,320,EN?'A 180 km trip is split into 4 equal one-hour legs of 45 km: so the travel time, 180 divided by 45, equals 4 hours':'Путь 180 км разбит на 4 равных часовых участка по 45 км: значит время в пути 180 делить на 45 равно 4 часа',b);
+  b+=w3T(170,112,EN?'4 hours of 45 km — that is 180 km':HE?'4 שעות של 45 ק"מ — זה 180 ק"מ':'4 часа по 45 км — это 180 км',12,'var(--muted)','middle',false);
+  b+=w3T(170,140,EN?'180 : 45 = 4 hours':HE?'180 : 45 = 4 שעות':'180 : 45 = 4 часа',16,'var(--ink)','middle',true);
+  return w3S(W,H,320,EN?'A 180 km trip is split into 4 equal one-hour legs of 45 km: so the travel time, 180 divided by 45, equals 4 hours':HE?'דרך של 180 ק"מ מתחלקת ל-4 קטעים שווים של שעה כל אחד, 45 ק"מ לקטע: כלומר זמן הנסיעה, 180 חלקי 45, שווה 4 שעות':'Путь 180 км разбит на 4 равных часовых участка по 45 км: значит время в пути 180 делить на 45 равно 4 часа',b);
 };
 
 /* ---------- WORD3_EX5_RACE — пример 6: 54=30+24 (лишнее), 30:5=6 ---------- */
 SVG_LIB.WORD3_EX5_RACE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=190,b='';
-  b+=w3T(170,16,EN?'54 pupils in total':'Всего 54 ученика',13,'var(--ink)','middle',true);
+  b+=w3T(170,16,EN?'54 pupils in total':HE?'סך הכול 54 תלמידים':'Всего 54 ученика',13,'var(--ink)','middle',true);
   b+=w3R(20,24,156,34,'var(--blue-soft)','var(--blue)',6,2);
-  b+=w3T(98,45,EN?'30 boys':'30 мальчиков',12.5,'var(--blue)','middle',true);
+  b+=w3T(98,45,EN?'30 boys':HE?'30 בנים':'30 мальчиков',12.5,'var(--blue)','middle',true);
   b+=w3R(176,24,124,34,'var(--sheet2)','var(--line)',6,1.5,' stroke-dasharray="3 3"');
-  b+=w3T(238,41,EN?'24 girls':'24 девочки',11.5,'var(--muted)','middle',true);
-  b+=w3T(238,55,EN?'(extra information)':'(лишнее данное)',10,'var(--muted)','middle',false);
+  b+=w3T(238,41,EN?'24 girls':HE?'24 בנות':'24 девочки',11.5,'var(--muted)','middle',true);
+  b+=w3T(238,55,EN?'(extra information)':HE?'(מידע מיותר)':'(лишнее данное)',10,'var(--muted)','middle',false);
 
-  b+=w3T(98,88,EN?'the boys are split into 5 teams':'мальчиков делят на 5 команд',12,'var(--muted)','middle',false);
+  b+=w3T(98,88,EN?'the boys are split into 5 teams':HE?'הבנים מחולקים ל-5 קבוצות':'мальчиков делят на 5 команд',12,'var(--muted)','middle',false);
   for(var i=0;i<5;i++){
     var x=20+i*31.2;
     b+=w3R(x,96,31.2,34,'var(--green-soft)','var(--green)',4,1.5);
     b+=w3T(x+15.6,118,'6',14,'var(--green)','middle',true);
   }
-  b+=w3T(170,152,EN?'30 : 5 = 6 boys per team':'30 : 5 = 6 мальчиков в команде',13.5,'var(--ink)','middle',true);
-  b+=w3T(170,174,EN?'the number of girls (24) wasn&rsquo;t needed here':'число девочек (24) здесь не понадобилось',11,'var(--muted)','middle',false);
-  return w3S(W,H,320,EN?'Of 54 pupils, 30 are boys and 24 are girls; the number of girls is extra information; the 30 boys are split into 5 teams of 6':'Из 54 учеников 30 мальчиков и 24 девочки; число девочек — лишнее данное; 30 мальчиков делят на 5 команд по 6 человек',b);
+  b+=w3T(170,152,EN?'30 : 5 = 6 boys per team':HE?'30 : 5 = 6 בנים בכל קבוצה':'30 : 5 = 6 мальчиков в команде',13.5,'var(--ink)','middle',true);
+  b+=w3T(170,174,EN?'the number of girls (24) wasn&rsquo;t needed here':HE?'מספר הבנות (24) לא היה דרוש כאן':'число девочек (24) здесь не понадобилось',11,'var(--muted)','middle',false);
+  return w3S(W,H,320,EN?'Of 54 pupils, 30 are boys and 24 are girls; the number of girls is extra information; the 30 boys are split into 5 teams of 6':HE?'מתוך 54 תלמידים, 30 בנים ו-24 בנות; מספר הבנות הוא מידע מיותר; 30 הבנים מחולקים ל-5 קבוצות של 6':'Из 54 учеников 30 мальчиков и 24 девочки; число девочек — лишнее данное; 30 мальчиков делят на 5 команд по 6 человек',b);
 };
 
 /* ---------- WORD3_EX6_ZOO — пример 7: 16:4=4, 16−4=12 ---------- */
 SVG_LIB.WORD3_EX6_ZOO = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=185,b='';
-  b+=w3T(20,22,EN?'Parrots: 16':'Попугаев: 16',12.5,'var(--blue)','start',true);
+  b+=w3T(20,22,EN?'Parrots: 16':HE?'תוכים: 16':'Попугаев: 16',12.5,'var(--blue)','start',true);
   for(var i=0;i<4;i++){
     var x=20+i*50;
     b+=w3R(x,28,50,34,'var(--blue-soft)','var(--blue)',4,1.5);
     b+=w3T(x+25,50,'4',14,'var(--blue)','middle',false);
   }
-  b+=w3T(20,86,EN?'Storks: 4 times fewer':'Аистов: в 4 раза меньше',12.5,'var(--gold)','start',true);
+  b+=w3T(20,86,EN?'Storks: 4 times fewer':HE?'חסידות: פי 4 פחות':'Аистов: в 4 раза меньше',12.5,'var(--gold)','start',true);
   b+=w3R(20,92,50,34,'var(--gold-soft)','var(--gold)',4,2);
   b+=w3T(45,114,'4',16,'var(--gold)','middle',true);
-  b+=w3T(170,142,EN?'16 : 4 = 4 storks':'16 : 4 = 4 аиста',13.5,'var(--muted)','middle',false);
+  b+=w3T(170,142,EN?'16 : 4 = 4 storks':HE?'16 : 4 = 4 חסידות':'16 : 4 = 4 аиста',13.5,'var(--muted)','middle',false);
   b+=w3L(70,160,220,160,'var(--red)',1.5,' stroke-dasharray="4 4"');
-  b+=w3T(170,176,EN?'16 − 4 = 12 — that many fewer storks':'16 − 4 = 12 — на столько аистов меньше',13,'var(--red)','middle',true);
-  return w3S(W,H,320,EN?'16 parrots is 4 groups of 4; storks are 4 times fewer, that is, 4; the difference, 16 minus 4, equals 12':'16 попугаев — это 4 группы по 4; аистов в 4 раза меньше, то есть 4; разница 16 минус 4 равно 12',b);
+  b+=w3T(170,176,EN?'16 − 4 = 12 — that many fewer storks':HE?'16 − 4 = 12 — בכמה פחות חסידות':'16 − 4 = 12 — на столько аистов меньше',13,'var(--red)','middle',true);
+  return w3S(W,H,320,EN?'16 parrots is 4 groups of 4; storks are 4 times fewer, that is, 4; the difference, 16 minus 4, equals 12':HE?'16 תוכים הם 4 קבוצות של 4; חסידות יש פי 4 פחות, כלומר 4; ההפרש, 16 פחות 4, שווה 12':'16 попугаев — это 4 группы по 4; аистов в 4 раза меньше, то есть 4; разница 16 минус 4 равно 12',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -13998,159 +13998,159 @@ function g3Grid(x,y,cols,rows,cell,fill,stroke){
 
 /* ---------- GEO3_INTRO_BORDERFILL — интро: граница (периметр) и начинка (площадь) ---------- */
 SVG_LIB.GEO3_INTRO_BORDERFILL = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=190,b='';
-  b+=g3T(160,18,EN?'perimeter — the shape&rsquo;s border':'периметр — граница фигуры',13,'var(--blue)','middle',true);
+  b+=g3T(160,18,EN?'perimeter — the shape&rsquo;s border':HE?'היקף — גבול הצורה':'периметр — граница фигуры',13,'var(--blue)','middle',true);
   b+=g3R(60,30,200,90,'var(--green-soft)','var(--blue)',6,4.5);
   b+=g3L(110,30,110,120,'var(--green)',1,' stroke-dasharray="3 3"');
   b+=g3L(160,30,160,120,'var(--green)',1,' stroke-dasharray="3 3"');
   b+=g3L(210,30,210,120,'var(--green)',1,' stroke-dasharray="3 3"');
   b+=g3L(60,60,260,60,'var(--green)',1,' stroke-dasharray="3 3"');
   b+=g3L(60,90,260,90,'var(--green)',1,' stroke-dasharray="3 3"');
-  b+=g3T(160,145,EN?'area — the space inside (count the squares)':'площадь — место внутри (считаем клетки)',13,'var(--green)','middle',true);
-  b+=g3T(160,170,EN?'border — trace it with your finger along the edge; filling — the space inside it':'граница — обойти пальцем по краю; начинка — place внутри неё',11.5,'var(--muted)','middle',false);
-  return g3S(W,H,320,EN?'A rectangle: the thick blue border is the perimeter, the shaded squared interior is the area':'Прямоугольник: толстая синяя граница — это периметр, закрашенная клетчатая внутренность — это площадь',b);
+  b+=g3T(160,145,EN?'area — the space inside (count the squares)':HE?'שטח — המקום בפנים (סופרים את המשבצות)':'площадь — место внутри (считаем клетки)',13,'var(--green)','middle',true);
+  b+=g3T(160,170,EN?'border — trace it with your finger along the edge; filling — the space inside it':HE?'גבול — עוברים עליו באצבע לאורך הקצה; מילוי — המקום שבתוכו':'граница — обойти пальцем по краю; начинка — place внутри неё',11.5,'var(--muted)','middle',false);
+  return g3S(W,H,320,EN?'A rectangle: the thick blue border is the perimeter, the shaded squared interior is the area':HE?'מלבן: הגבול הכחול העבה הוא ההיקף, הפנים המשובצת והצבועה היא השטח':'Прямоугольник: толстая синяя граница — это периметр, закрашенная клетчатая внутренность — это площадь',b);
 };
 
 /* ---------- GEO3_SHAPES_GALLERY — интро: треугольник, четырёхугольник, прямоугольник, квадрат ---------- */
 SVG_LIB.GEO3_SHAPES_GALLERY = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=170,b='';
   b+=g3Poly([[42,45],[12,115],[72,115]],'var(--blue-soft)','var(--blue)',2.5);
-  b+=g3T(42,135,EN?'triangle':'треугольник',12,'var(--blue)','middle',true);
-  b+=g3T(42,150,EN?'3 sides, 3 angles':'3 стороны, 3 угла',10.5,'var(--muted)','middle',false);
+  b+=g3T(42,135,EN?'triangle':HE?'משולש':'треугольник',12,'var(--blue)','middle',true);
+  b+=g3T(42,150,EN?'3 sides, 3 angles':HE?'3 צלעות, 3 זוויות':'3 стороны, 3 угла',10.5,'var(--muted)','middle',false);
 
   b+=g3Poly([[102,55],[152,45],[157,110],[97,115]],'var(--gold-soft)','var(--gold)',2.5);
-  b+=g3T(127,135,EN?'quadrilateral':'четырёхугольник',12,'var(--gold)','middle',true);
-  b+=g3T(127,150,EN?'4 sides, 4 angles':'4 стороны, 4 угла',10.5,'var(--muted)','middle',false);
+  b+=g3T(127,135,EN?'quadrilateral':HE?'מרובע':'четырёхугольник',12,'var(--gold)','middle',true);
+  b+=g3T(127,150,EN?'4 sides, 4 angles':HE?'4 צלעות, 4 זוויות':'4 стороны, 4 угла',10.5,'var(--muted)','middle',false);
 
   b+=g3R(177,55,70,60,'var(--green-soft)','var(--green)',0,2.5);
   b+=g3R(183,61,8,8,'none','var(--ink)',0,1.2);
   b+=g3R(233,61,8,8,'none','var(--ink)',0,1.2);
   b+=g3R(233,101,8,8,'none','var(--ink)',0,1.2);
   b+=g3R(183,101,8,8,'none','var(--ink)',0,1.2);
-  b+=g3T(212,135,EN?'rectangle':'прямоугольник',12,'var(--green)','middle',true);
-  b+=g3T(212,150,EN?'all right angles':'все углы прямые',10.5,'var(--muted)','middle',false);
+  b+=g3T(212,135,EN?'rectangle':HE?'מלבן':'прямоугольник',12,'var(--green)','middle',true);
+  b+=g3T(212,150,EN?'all right angles':HE?'כל הזוויות ישרות':'все углы прямые',10.5,'var(--muted)','middle',false);
 
   b+=g3R(267,60,60,60,'var(--red-soft)','var(--red)',0,2.5);
   b+=g3L(297,56,297,64,'var(--red)',1.4);
   b+=g3L(297,116,297,124,'var(--red)',1.4);
   b+=g3L(263,90,271,90,'var(--red)',1.4);
   b+=g3L(323,90,331,90,'var(--red)',1.4);
-  b+=g3T(297,135,EN?'square':'квадрат',12,'var(--red)','middle',true);
-  b+=g3T(297,150,EN?'all sides equal':'все стороны равны',10.5,'var(--muted)','middle',false);
+  b+=g3T(297,135,EN?'square':HE?'ריבוע':'квадрат',12,'var(--red)','middle',true);
+  b+=g3T(297,150,EN?'all sides equal':HE?'כל הצלעות שוות':'все стороны равны',10.5,'var(--muted)','middle',false);
 
-  return g3S(W,H,340,EN?'Four shapes: a triangle with three sides, an arbitrary quadrilateral, a rectangle with right angles (marked with corners) and a square with equal sides (marked with tick marks)':'Четыре фигуры: треугольник с тремя сторонами, произвольный четырёхугольник, прямоугольник с прямыми углами (отмечены уголками) и квадрат с равными сторонами (отмечены штрихами)',b);
+  return g3S(W,H,340,EN?'Four shapes: a triangle with three sides, an arbitrary quadrilateral, a rectangle with right angles (marked with corners) and a square with equal sides (marked with tick marks)':HE?'ארבע צורות: משולש עם שלוש צלעות, מרובע כלשהו, מלבן עם זוויות ישרות (מסומנות בפינות) וריבוע עם צלעות שוות (מסומנות בקווים קצרים)':'Четыре фигуры: треугольник с тремя сторонами, произвольный четырёхугольник, прямоугольник с прямыми углами (отмечены уголками) и квадрат с равными сторонами (отмечены штрихами)',b);
 };
 
 /* ---------- GEO3_PERIM_DEF — интро: периметр = длина нитки, обведённой по краю ---------- */
 SVG_LIB.GEO3_PERIM_DEF = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=185,b='';
-  b+=g3T(150,18,EN?'trace the shape with a string along the edge — the string&rsquo;s length is the perimeter':'обведи фигуру ниткой по краю — длина нитки и есть периметр',11.5,'var(--muted)','middle',false);
+  b+=g3T(150,18,EN?'trace the shape with a string along the edge — the string&rsquo;s length is the perimeter':HE?'עוברים על הצורה בחוט לאורך הקצה — אורך החוט הוא ההיקף':'обведи фигуру ниткой по краю — длина нитки и есть периметр',11.5,'var(--muted)','middle',false);
   b+=g3Poly([[60,40],[240,35],[246,150],[55,157]],'none','var(--muted)',1.5,' stroke-dasharray="5 5"');
   b+=g3Poly([[70,50],[230,45],[235,140],[65,145]],'var(--blue-soft)','var(--blue)',2.5);
   b+=g3T(150,32,'a',14,'var(--ink)','middle',true);
   b+=g3T(248,95,'b',14,'var(--ink)','middle',true);
   b+=g3T(150,162,'c',14,'var(--ink)','middle',true);
   b+=g3T(48,98,'d',14,'var(--ink)','middle',true);
-  b+=g3T(150,178,EN?'P = a + b + c + d — the sum of the lengths of all sides':'P = a + b + c + d — сумма длин всех сторон',13,'var(--ink)','middle',true);
-  return g3S(W,H,300,EN?'A quadrilateral with sides a, b, c, d; the dashed line shows a string traced along the edge — its length equals the perimeter, that is, the sum of all the sides':'Четырёхугольник со сторонами a, b, c, d; пунктиром показана нитка, обведённая по краю — её длина равна периметру, то есть сумме всех сторон',b);
+  b+=g3T(150,178,EN?'P = a + b + c + d — the sum of the lengths of all sides':HE?'P = a + b + c + d — סכום אורכי כל הצלעות':'P = a + b + c + d — сумма длин всех сторон',13,'var(--ink)','middle',true);
+  return g3S(W,H,300,EN?'A quadrilateral with sides a, b, c, d; the dashed line shows a string traced along the edge — its length equals the perimeter, that is, the sum of all the sides':HE?'מרובע עם צלעות a, b, c, d; הקו המקווקו מראה חוט שעבר לאורך הקצה — אורכו שווה להיקף, כלומר לסכום כל הצלעות':'Четырёхугольник со сторонами a, b, c, d; пунктиром показана нитка, обведённая по краю — её длина равна периметру, то есть сумме всех сторон',b);
 };
 
 /* ---------- GEO3_EX0_RECT_PERIM — пример 1: периметр прямоугольника 6х4 ---------- */
 SVG_LIB.GEO3_EX0_RECT_PERIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=195,b='';
   b+=g3R(78,40,144,96,'var(--blue-soft)','var(--blue)',4,4);
-  b+=g3T(150,30,EN?'6 cm':'6 см',14,'var(--ink)','middle',true);
-  b+=g3T(150,150,EN?'6 cm':'6 см',14,'var(--ink)','middle',true);
-  b+=g3T(55,92,EN?'4 cm':'4 см',14,'var(--ink)','middle',true);
-  b+=g3T(245,92,EN?'4 cm':'4 см',14,'var(--ink)','middle',true);
-  b+=g3T(150,180,EN?'P = 2 · (6 + 4) = 2 · 10 = 20 cm':'P = 2 · (6 + 4) = 2 · 10 = 20 см',15,'var(--ink)','middle',true);
-  return g3S(W,H,300,EN?'A rectangle with sides 6 cm and 4 cm: the perimeter equals 2 times (6 plus 4), that is, 20 cm':'Прямоугольник со сторонами 6 см и 4 см: периметр равен 2 умножить на (6 плюс 4), то есть 20 см',b);
+  b+=g3T(150,30,EN?'6 cm':HE?'6 ס"מ':'6 см',14,'var(--ink)','middle',true);
+  b+=g3T(150,150,EN?'6 cm':HE?'6 ס"מ':'6 см',14,'var(--ink)','middle',true);
+  b+=g3T(55,92,EN?'4 cm':HE?'4 ס"מ':'4 см',14,'var(--ink)','middle',true);
+  b+=g3T(245,92,EN?'4 cm':HE?'4 ס"מ':'4 см',14,'var(--ink)','middle',true);
+  b+=g3T(150,180,EN?'P = 2 · (6 + 4) = 2 · 10 = 20 cm':HE?'P = 2 · (6 + 4) = 2 · 10 = 20 ס"מ':'P = 2 · (6 + 4) = 2 · 10 = 20 см',15,'var(--ink)','middle',true);
+  return g3S(W,H,300,EN?'A rectangle with sides 6 cm and 4 cm: the perimeter equals 2 times (6 plus 4), that is, 20 cm':HE?'מלבן עם צלעות 6 ס"מ ו-4 ס"מ: ההיקף שווה 2 כפול (6 ועוד 4), כלומר 20 ס"מ':'Прямоугольник со сторонами 6 см и 4 см: периметр равен 2 умножить на (6 плюс 4), то есть 20 см',b);
 };
 
 /* ---------- GEO3_EX1_RECT_AREA — пример 2: площадь того же прямоугольника 6х4 ---------- */
 SVG_LIB.GEO3_EX1_RECT_AREA = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=195,b='';
   b+=g3Grid(78,40,6,4,24,'var(--green-soft)','var(--line)');
   b+=g3R(78,40,144,96,'none','var(--green)',4,2.5);
-  b+=g3T(150,28,EN?'6 squares':'6 клеток',13,'var(--ink)','middle',true);
-  b+=g3T(50,92,EN?'4 squares':'4 клетки',13,'var(--ink)','middle',true);
-  b+=g3T(150,180,EN?'6 · 4 = 24 squares = 24 cm²':'6 · 4 = 24 клетки = 24 см²',15,'var(--ink)','middle',true);
-  return g3S(W,H,300,EN?'A grid of squares, 6 wide and 4 high: 24 squares in total, so the rectangle&rsquo;s area is 24 square centimeters':'Сетка из клеток 6 в ширину и 4 в высоту: всего 24 клетки, значит площадь прямоугольника 24 квадратных сантиметра',b);
+  b+=g3T(150,28,EN?'6 squares':HE?'6 משבצות':'6 клеток',13,'var(--ink)','middle',true);
+  b+=g3T(50,92,EN?'4 squares':HE?'4 משבצות':'4 клетки',13,'var(--ink)','middle',true);
+  b+=g3T(150,180,EN?'6 · 4 = 24 squares = 24 cm²':HE?'6 · 4 = 24 משבצות = 24 סמ"ר':'6 · 4 = 24 клетки = 24 см²',15,'var(--ink)','middle',true);
+  return g3S(W,H,300,EN?'A grid of squares, 6 wide and 4 high: 24 squares in total, so the rectangle&rsquo;s area is 24 square centimeters':HE?'רשת משבצות, 6 ברוחב ו-4 בגובה: סך הכול 24 משבצות, כלומר שטח המלבן הוא 24 סנטימטר רבוע':'Сетка из клеток 6 в ширину и 4 в высоту: всего 24 клетки, значит площадь прямоугольника 24 квадратных сантиметра',b);
 };
 
 /* ---------- GEO3_EX2_SQUARE_PERIM — пример 3: периметр квадрата со стороной 5 ---------- */
 SVG_LIB.GEO3_EX2_SQUARE_PERIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=215,b='';
   b+=g3R(100,40,120,120,'var(--blue-soft)','var(--blue)',4,4);
-  b+=g3T(160,30,EN?'5 cm':'5 см',14,'var(--ink)','middle',true);
-  b+=g3T(160,175,EN?'5 cm':'5 см',14,'var(--ink)','middle',true);
-  b+=g3T(82,100,EN?'5 cm':'5 см',14,'var(--ink)','middle',true);
-  b+=g3T(238,100,EN?'5 cm':'5 см',14,'var(--ink)','middle',true);
-  b+=g3T(160,200,EN?'P = 4 · 5 = 20 cm':'P = 4 · 5 = 20 см',16,'var(--ink)','middle',true);
-  return g3S(W,H,300,EN?'A square with a side of 5 cm: all 4 sides are equal, the perimeter equals 4 times 5, that is, 20 cm':'Квадрат со стороной 5 см: все 4 стороны равны, периметр равен 4 умножить на 5, то есть 20 см',b);
+  b+=g3T(160,30,EN?'5 cm':HE?'5 ס"מ':'5 см',14,'var(--ink)','middle',true);
+  b+=g3T(160,175,EN?'5 cm':HE?'5 ס"מ':'5 см',14,'var(--ink)','middle',true);
+  b+=g3T(82,100,EN?'5 cm':HE?'5 ס"מ':'5 см',14,'var(--ink)','middle',true);
+  b+=g3T(238,100,EN?'5 cm':HE?'5 ס"מ':'5 см',14,'var(--ink)','middle',true);
+  b+=g3T(160,200,EN?'P = 4 · 5 = 20 cm':HE?'P = 4 · 5 = 20 ס"מ':'P = 4 · 5 = 20 см',16,'var(--ink)','middle',true);
+  return g3S(W,H,300,EN?'A square with a side of 5 cm: all 4 sides are equal, the perimeter equals 4 times 5, that is, 20 cm':HE?'ריבוע עם צלע של 5 ס"מ: כל 4 הצלעות שוות, ההיקף שווה 4 כפול 5, כלומר 20 ס"מ':'Квадрат со стороной 5 см: все 4 стороны равны, периметр равен 4 умножить на 5, то есть 20 см',b);
 };
 
 /* ---------- GEO3_EX3_SQUARE_AREA — пример 4: площадь квадрата со стороной 5 ---------- */
 SVG_LIB.GEO3_EX3_SQUARE_AREA = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=215,b='';
   b+=g3Grid(100,40,5,5,24,'var(--green-soft)','var(--line)');
   b+=g3R(100,40,120,120,'none','var(--green)',4,2.5);
-  b+=g3T(160,28,EN?'5 squares':'5 клеток',13,'var(--ink)','middle',true);
-  b+=g3T(78,100,EN?'5 squares':'5 клеток',13,'var(--ink)','middle',true);
-  b+=g3T(160,197,EN?'5 · 5 = 25 squares = 25 cm²':'5 · 5 = 25 клеток = 25 см²',15,'var(--ink)','middle',true);
-  return g3S(W,H,300,EN?'A 5-by-5 grid of squares inside a square with a side of 5 cm: 25 squares in total, so the square&rsquo;s area is 25 square centimeters':'Сетка 5 на 5 клеток внутри квадрата со стороной 5 см: всего 25 клеток, значит площадь квадрата 25 квадратных сантиметров',b);
+  b+=g3T(160,28,EN?'5 squares':HE?'5 משבצות':'5 клеток',13,'var(--ink)','middle',true);
+  b+=g3T(78,100,EN?'5 squares':HE?'5 משבצות':'5 клеток',13,'var(--ink)','middle',true);
+  b+=g3T(160,197,EN?'5 · 5 = 25 squares = 25 cm²':HE?'5 · 5 = 25 משבצות = 25 סמ"ר':'5 · 5 = 25 клеток = 25 см²',15,'var(--ink)','middle',true);
+  return g3S(W,H,300,EN?'A 5-by-5 grid of squares inside a square with a side of 5 cm: 25 squares in total, so the square&rsquo;s area is 25 square centimeters':HE?'רשת של 5 על 5 משבצות בתוך ריבוע עם צלע של 5 ס"מ: סך הכול 25 משבצות, כלומר שטח הריבוע הוא 25 סנטימטר רבוע':'Сетка 5 на 5 клеток внутри квадрата со стороной 5 см: всего 25 клеток, значит площадь квадрата 25 квадратных сантиметров',b);
 };
 
 /* ---------- GEO3_EX4_FIND_SIDE_PERIM — пример 5: P=22, одна сторона 6, найти вторую ---------- */
 SVG_LIB.GEO3_EX4_FIND_SIDE_PERIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=215,b='';
   b+=g3R(70,40,160,90,'var(--gold-soft)','var(--gold)',4,3);
-  b+=g3T(150,30,EN?'6 cm':'6 см',15,'var(--ink)','middle',true);
+  b+=g3T(150,30,EN?'6 cm':HE?'6 ס"מ':'6 см',15,'var(--ink)','middle',true);
   b+=g3T(260,90,'?',24,'var(--gold)','middle',true);
-  b+=g3T(150,150,EN?'P = 22 cm':'P = 22 см',14,'var(--muted)','middle',false);
-  b+=g3T(150,172,EN?'a + b = 22 : 2 = 11 cm':'a + b = 22 : 2 = 11 см',14,'var(--ink)','middle',true);
-  b+=g3T(150,196,EN?'b = 11 − 6 = 5 cm':'b = 11 − 6 = 5 см',16,'var(--green)','middle',true);
-  return g3S(W,H,300,EN?'A rectangle with a perimeter of 22 cm and a known side of 6 cm: the sum of two sides, 22 divided by 2, equals 11, so the other side, 11 minus 6, equals 5 cm':'Прямоугольник с периметром 22 см и известной стороной 6 см: сумма двух сторон 22 делить на 2 равно 11, значит вторая сторона 11 минус 6 равно 5 см',b);
+  b+=g3T(150,150,EN?'P = 22 cm':HE?'P = 22 ס"מ':'P = 22 см',14,'var(--muted)','middle',false);
+  b+=g3T(150,172,EN?'a + b = 22 : 2 = 11 cm':HE?'a + b = 22 : 2 = 11 ס"מ':'a + b = 22 : 2 = 11 см',14,'var(--ink)','middle',true);
+  b+=g3T(150,196,EN?'b = 11 − 6 = 5 cm':HE?'b = 11 − 6 = 5 ס"מ':'b = 11 − 6 = 5 см',16,'var(--green)','middle',true);
+  return g3S(W,H,300,EN?'A rectangle with a perimeter of 22 cm and a known side of 6 cm: the sum of two sides, 22 divided by 2, equals 11, so the other side, 11 minus 6, equals 5 cm':HE?'מלבן עם היקף 22 ס"מ וצלע ידועה של 6 ס"מ: סכום שתי הצלעות, 22 חלקי 2, שווה 11, ולכן הצלע השנייה, 11 פחות 6, שווה 5 ס"מ':'Прямоугольник с периметром 22 см и известной стороной 6 см: сумма двух сторон 22 делить на 2 равно 11, значит вторая сторона 11 минус 6 равно 5 см',b);
 };
 
 /* ---------- GEO3_EX5_FIND_SIDE_AREA — пример 6: S=18, одна сторона 3, найти вторую ---------- */
 SVG_LIB.GEO3_EX5_FIND_SIDE_AREA = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=240,b='';
   b+=g3R(110,40,80,160,'var(--gold-soft)','var(--gold)',4,3);
-  b+=g3T(85,125,EN?'3 cm':'3 см',15,'var(--ink)','middle',true);
+  b+=g3T(85,125,EN?'3 cm':HE?'3 ס"מ':'3 см',15,'var(--ink)','middle',true);
   b+=g3T(150,215,'?',24,'var(--gold)','middle',true);
-  b+=g3T(150,20,EN?'S = 18 cm²':'S = 18 см²',14,'var(--muted)','middle',false);
-  b+=g3T(150,230,EN?'b = 18 : 3 = 6 cm':'b = 18 : 3 = 6 см',16,'var(--green)','middle',true);
-  return g3S(W,H,300,EN?'A rectangle with an area of 18 square centimeters and a known side of 3 cm: the other side equals 18 divided by 3, that is, 6 cm':'Прямоугольник с площадью 18 квадратных сантиметров и известной стороной 3 см: вторая сторона равна 18 разделить на 3, то есть 6 см',b);
+  b+=g3T(150,20,EN?'S = 18 cm²':HE?'S = 18 סמ"ר':'S = 18 см²',14,'var(--muted)','middle',false);
+  b+=g3T(150,230,EN?'b = 18 : 3 = 6 cm':HE?'b = 18 : 3 = 6 ס"מ':'b = 18 : 3 = 6 см',16,'var(--green)','middle',true);
+  return g3S(W,H,300,EN?'A rectangle with an area of 18 square centimeters and a known side of 3 cm: the other side equals 18 divided by 3, that is, 6 cm':HE?'מלבן עם שטח 18 סנטימטר רבוע וצלע ידועה של 3 ס"מ: הצלע השנייה שווה 18 חלקי 3, כלומר 6 ס"מ':'Прямоугольник с площадью 18 квадратных сантиметров и известной стороной 3 см: вторая сторона равна 18 разделить на 3, то есть 6 см',b);
 };
 
 /* ---------- GEO3_EX6_COMPARE — пример 7: прямоугольник 8х2 и квадрат 4х4 ---------- */
 SVG_LIB.GEO3_EX6_COMPARE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=230,b='';
   b+=g3R(30,70,112,28,'var(--blue-soft)','var(--blue)',3,2.5);
-  b+=g3T(86,60,EN?'8 cm':'8 см',12.5,'var(--ink)','middle',true);
+  b+=g3T(86,60,EN?'8 cm':HE?'8 ס"מ':'8 см',12.5,'var(--ink)','middle',true);
   b+=g3T(15,84,'2',11.5,'var(--ink)','middle',false);
-  b+=g3T(86,120,EN?'P = 2·(8+2) = 20 cm':'P = 2·(8+2) = 20 см',12,'var(--ink)','middle',true);
-  b+=g3T(86,138,EN?'S = 8·2 = 16 cm²':'S = 8·2 = 16 см²',12,'var(--ink)','middle',true);
+  b+=g3T(86,120,EN?'P = 2·(8+2) = 20 cm':HE?'P = 2·(8+2) = 20 ס"מ':'P = 2·(8+2) = 20 см',12,'var(--ink)','middle',true);
+  b+=g3T(86,138,EN?'S = 8·2 = 16 cm²':HE?'S = 8·2 = 16 סמ"ר':'S = 8·2 = 16 см²',12,'var(--ink)','middle',true);
 
   b+=g3R(230,30,70,70,'var(--red-soft)','var(--red)',3,2.5);
-  b+=g3T(265,20,EN?'4 cm':'4 см',12.5,'var(--ink)','middle',true);
-  b+=g3T(265,120,EN?'P = 4·4 = 16 cm':'P = 4·4 = 16 см',12,'var(--ink)','middle',true);
-  b+=g3T(265,138,EN?'S = 4·4 = 16 cm²':'S = 4·4 = 16 см²',12,'var(--ink)','middle',true);
+  b+=g3T(265,20,EN?'4 cm':HE?'4 ס"מ':'4 см',12.5,'var(--ink)','middle',true);
+  b+=g3T(265,120,EN?'P = 4·4 = 16 cm':HE?'P = 4·4 = 16 ס"מ':'P = 4·4 = 16 см',12,'var(--ink)','middle',true);
+  b+=g3T(265,138,EN?'S = 4·4 = 16 cm²':HE?'S = 4·4 = 16 סמ"ר':'S = 4·4 = 16 см²',12,'var(--ink)','middle',true);
 
-  b+=g3T(170,180,EN?'The perimeters differ (20 cm and 16 cm),':'Периметры разные (20 см и 16 см),',13,'var(--muted)','middle',false);
-  b+=g3T(170,198,EN?'but the areas match — 16 cm²':'а площади совпали — 16 см²',14,'var(--green)','middle',true);
-  return g3S(W,H,340,EN?'A rectangle 8 by 2 cm and a square with a side of 4 cm: the perimeters, 20 cm and 16 cm, differ, but both areas are 16 square centimeters — equal':'Прямоугольник 8 на 2 см и квадрат со стороной 4 см: периметры 20 см и 16 см — разные, а площади у обоих 16 квадратных сантиметров — одинаковые',b);
+  b+=g3T(170,180,EN?'The perimeters differ (20 cm and 16 cm),':HE?'ההיקפים שונים (20 ס"מ ו-16 ס"מ),':'Периметры разные (20 см и 16 см),',13,'var(--muted)','middle',false);
+  b+=g3T(170,198,EN?'but the areas match — 16 cm²':HE?'אבל השטחים זהים — 16 סמ"ר':'а площади совпали — 16 см²',14,'var(--green)','middle',true);
+  return g3S(W,H,340,EN?'A rectangle 8 by 2 cm and a square with a side of 4 cm: the perimeters, 20 cm and 16 cm, differ, but both areas are 16 square centimeters — equal':HE?'מלבן של 8 על 2 ס"מ וריבוע עם צלע של 4 ס"מ: ההיקפים, 20 ס"מ ו-16 ס"מ, שונים, אך שני השטחים הם 16 סנטימטר רבוע — שווים':'Прямоугольник 8 на 2 см и квадрат со стороной 4 см: периметры 20 см и 16 см — разные, а площади у обоих 16 квадратных сантиметров — одинаковые',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -25492,7 +25492,7 @@ SVG_LIB.WORD2_PERIM_ANIM = function(){
 
 /* ---------- N3_ROUND_ANIM — «Числа до 1000»: округление до сотен, 427 ≈ 400 и 468 ≈ 500 ---------- */
 SVG_LIB.N3_ROUND_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var LY=150, X400=70, X500=450;                 // числовая прямая: 1 (единица числа) = 3.8 px
   var XA=173, XB=328;                            // позиции 427 и 468 на прямой
   var b='';
@@ -25511,19 +25511,19 @@ SVG_LIB.N3_ROUND_ANIM = function(){
       '<circle cx="'+XB+'" cy="'+LY+'" r="9" fill="var(--red-soft)" stroke="var(--red)" stroke-width="2.5" data-in="3" data-hl="4" data-hl-fill="var(--green-soft)" data-hl-stroke="var(--green)"/>'
     +AN.g('data-in="3" data-out="4"','<text x="'+XB+'" y="'+(LY-18)+'" font-size="19" font-weight="700" text-anchor="middle" fill="var(--ink)">4<tspan fill="var(--gold)">6</tspan>8</text>')
     +AN.g('data-in="4"',AN.t(XB,LY-18,'≈ 500',{size:17,weight:700,fill:'var(--green)'})));
-  b+=AN.cap(0,EN?'We round to the nearest hundred: 427 and 468.':'Округляем до сотен: 427 и 468.',{y:210});
-  b+=AN.cap(1,EN?'In 427 the tens digit is 2.':'У числа 427 цифра десятков — 2.',{y:210});
-  b+=AN.cap(2,EN?'2 is less than 5 — jump down: 427 ≈ 400.':'2 меньше 5 — прыжок вниз: 427 ≈ 400.',{y:210});
-  b+=AN.cap(3,EN?'In 468 the tens digit is 6.':'У числа 468 цифра десятков — 6.',{y:210});
-  b+=AN.cap(4,EN?'6 is not less than 5 — jump up: 468 ≈ 500.':'6 не меньше 5 — прыжок вверх: 468 ≈ 500.',{y:210});
-  b+=AN.cap(5,EN?'Less than 5 — down; 5 and more — up. ≈ means &ldquo;approximately.&rdquo;':'Меньше 5 — вниз, 5 и больше — вверх. ≈ значит «примерно».',{y:210,last:true});
+  b+=AN.cap(0,EN?'We round to the nearest hundred: 427 and 468.':HE?'מעגלים למאות: 427 ו-468.':'Округляем до сотен: 427 и 468.',{y:210});
+  b+=AN.cap(1,EN?'In 427 the tens digit is 2.':HE?'במספר 427 ספרת העשרות היא 2.':'У числа 427 цифра десятков — 2.',{y:210});
+  b+=AN.cap(2,EN?'2 is less than 5 — jump down: 427 ≈ 400.':HE?'2 קטן מ-5 — קפיצה למטה: 427 ≈ 400.':'2 меньше 5 — прыжок вниз: 427 ≈ 400.',{y:210});
+  b+=AN.cap(3,EN?'In 468 the tens digit is 6.':HE?'במספר 468 ספרת העשרות היא 6.':'У числа 468 цифра десятков — 6.',{y:210});
+  b+=AN.cap(4,EN?'6 is not less than 5 — jump up: 468 ≈ 500.':HE?'6 אינה קטנה מ-5 — קפיצה למעלה: 468 ≈ 500.':'6 не меньше 5 — прыжок вверх: 468 ≈ 500.',{y:210});
+  b+=AN.cap(5,EN?'Less than 5 — down; 5 and more — up. ≈ means &ldquo;approximately.&rdquo;':HE?'פחות מ-5 — למטה, 5 ומעלה — למעלה. ≈ פירושו “שווה בקירוב”.':'Меньше 5 — вниз, 5 и больше — вверх. ≈ значит «примерно».',{y:210,last:true});
   return animFigure(b,{w:520,h:230,steps:6,dur:'3400,3800,3400,3800,4200',
-    label:EN?'Animation: a number line from 400 to 500; the number 427 jumps down to 400, because its tens digit 2 is less than 5; the number 468 jumps up to 500, because its tens digit 6 is not less than 5':'Анимация: числовая прямая от 400 до 500; число 427 прыгает вниз к 400, потому что цифра десятков 2 меньше 5; число 468 прыгает вверх к 500, потому что цифра десятков 6 не меньше 5'});
+    label:EN?'Animation: a number line from 400 to 500; the number 427 jumps down to 400, because its tens digit 2 is less than 5; the number 468 jumps up to 500, because its tens digit 6 is not less than 5':HE?'אנימציה: ציר מספרים מ-400 עד 500; המספר 427 קופץ למטה אל 400, כי ספרת העשרות שלו 2 קטנה מ-5; המספר 468 קופץ למעלה אל 500, כי ספרת העשרות שלו 6 אינה קטנה מ-5':'Анимация: числовая прямая от 400 до 500; число 427 прыгает вниз к 400, потому что цифра десятков 2 меньше 5; число 468 прыгает вверх к 500, потому что цифра десятков 6 не меньше 5'});
 };
 
 /* ---------- MUL3_REMAINDER_ANIM — «Деление с остатком»: 34 : 5 = 6 (ост. 4) ---------- */
 SVG_LIB.MUL3_REMAINDER_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var R=6.5;                                    // радиус кружка-«конфеты»
   // начальное (неразложенное) расположение — компактная сетка 7×5
   var GX=215, GY=74, gdx=15, gdy=16, gcols=7;
@@ -25557,20 +25557,20 @@ SVG_LIB.MUL3_REMAINDER_ANIM = function(){
   for (g=0; g<6; g++) b+=plateBox(colX[g%3], rowY[Math.floor(g/3)], 'var(--green)');
   b+=plateBox(colX[1], remY, 'var(--red)');
   for (i=0;i<34;i++) b+=dot(i);
-  b+=AN.g('data-in="3" data-pop', AN.t(260,228,EN?'34 : 5 = 6 (rem. 4)':'34 : 5 = 6 (ост. 4)',{size:21,weight:700}));
+  b+=AN.g('data-in="3" data-pop', AN.t(260,228,EN?'34 : 5 = 6 (rem. 4)':HE?'34 : 5 = 6 (שארית 4)':'34 : 5 = 6 (ост. 4)',{size:21,weight:700}));
   b+=AN.g('data-in="4" data-pop', AN.t(260,256,'5 · 6 + 4 = 34',{size:17,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'34 candies need to be laid out on plates, 5 per plate.':'34 конфеты нужно разложить по тарелкам, по 5 штук.');
-  b+=AN.cap(1,EN?'We lay them out in 5s — forming plate-groups.':'Раскладываем по 5 — получаются тарелки-группы.');
-  b+=AN.cap(2,EN?'6 plates of 5 is 30. 4 candies are left over — the remainder.':'6 тарелок по 5 — это 30. 4 конфеты лишние — остаток.');
-  b+=AN.cap(3,EN?'We write: 34 : 5 = 6 (rem. 4).':'Записываем: 34 : 5 = 6 (ост. 4).');
-  b+=AN.cap(4,EN?'Check: 5 · 6 + 4 = 34. The remainder is always less than the divisor.':'Проверка: 5 · 6 + 4 = 34. Остаток всегда меньше делителя.',{last:true});
+  b+=AN.cap(0,EN?'34 candies need to be laid out on plates, 5 per plate.':HE?'צריך לפזר 34 סוכריות על צלחות, 5 בכל צלחת.':'34 конфеты нужно разложить по тарелкам, по 5 штук.');
+  b+=AN.cap(1,EN?'We lay them out in 5s — forming plate-groups.':HE?'מפזרים אותן ב-5 — מתקבלות קבוצות-צלחות.':'Раскладываем по 5 — получаются тарелки-группы.');
+  b+=AN.cap(2,EN?'6 plates of 5 is 30. 4 candies are left over — the remainder.':HE?'6 צלחות של 5 הן 30. 4 סוכריות נותרות — זאת השארית.':'6 тарелок по 5 — это 30. 4 конфеты лишние — остаток.');
+  b+=AN.cap(3,EN?'We write: 34 : 5 = 6 (rem. 4).':HE?'רושמים: 34 : 5 = 6 (שארית 4).':'Записываем: 34 : 5 = 6 (ост. 4).');
+  b+=AN.cap(4,EN?'Check: 5 · 6 + 4 = 34. The remainder is always less than the divisor.':HE?'בדיקה: 5 · 6 + 4 = 34. השארית תמיד קטנה מהמחלק.':'Проверка: 5 · 6 + 4 = 34. Остаток всегда меньше делителя.',{last:true});
   return animFigure(b,{w:520,h:296,steps:5,dur:'3800,4000,3200,3200',
-    label:EN?'Animation: 34 candies are laid out 5 at a time — giving 6 full plates (30 candies) and 4 leftover candies, the remainder; 34 divided by 5 equals 6 with 4 left over, check: 5 times 6 plus 4 equals 34':'Анимация: 34 конфеты раскладывают по 5 штук — получается 6 полных тарелок (30 конфет) и 4 лишние конфеты, остаток; 34 разделить на 5 равно 6 и ещё 4 в остатке, проверка 5 умножить на 6 плюс 4 равно 34'});
+    label:EN?'Animation: 34 candies are laid out 5 at a time — giving 6 full plates (30 candies) and 4 leftover candies, the remainder; 34 divided by 5 equals 6 with 4 left over, check: 5 times 6 plus 4 equals 34':HE?'אנימציה: מפזרים 34 סוכריות ב-5 בכל פעם — מתקבלות 6 צלחות מלאות (30 סוכריות) ו-4 סוכריות נותרות, השארית; 34 חלקי 5 שווה 6 ונותרות 4, בדיקה: 5 כפול 6 ועוד 4 שווה 34':'Анимация: 34 конфеты раскладывают по 5 штук — получается 6 полных тарелок (30 конфет) и 4 лишние конфеты, остаток; 34 разделить на 5 равно 6 и ещё 4 в остатке, проверка 5 умножить на 6 плюс 4 равно 34'});
 };
 
 /* ---------- WORD3_TIMES_ANIM — «Во сколько раз больше»: у Пети 4 машинки, у Серёжи 12, 12 : 4 = 3 ---------- */
 SVG_LIB.WORD3_TIMES_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var COL=[130,220,310,400];           // 4 колонки — ширина ряда Пети и каждой группы Серёжи
   var PY=60, SH=[114,154,194];         // ряд Пети и 3 ряда Серёжи (по 4 машинки)
   var BX=94, BW=342, BH=36;            // рамка группы
@@ -25581,10 +25581,10 @@ SVG_LIB.WORD3_TIMES_ANIM = function(){
   }
   var b='';
   // ряд Пети — 4 машинки
-  b+=AN.g('data-in="0"',AN.t(20,65,EN?'Petya':'Петя',{size:14,weight:700,fill:'var(--blue)',anchor:'start'}));
+  b+=AN.g('data-in="0"',AN.t(20,65,EN?'Petya':HE?'פטיה':'Петя',{size:14,weight:700,fill:'var(--blue)',anchor:'start'}));
   COL.forEach(function(x){ b+=AN.g('data-in="0"',car(x,PY,'var(--blue-soft)','var(--blue)')); });
   // 12 машинок Серёжи — 3 ряда по 4, той же шириной, что ряд Пети
-  b+=AN.g('data-in="1"',AN.t(20,159,EN?'Serёzha':'Серёжа',{size:14,weight:700,fill:'var(--green)',anchor:'start'}));
+  b+=AN.g('data-in="1"',AN.t(20,159,EN?'Serёzha':HE?'סריוז\'ה':'Серёжа',{size:14,weight:700,fill:'var(--green)',anchor:'start'}));
   SH.forEach(function(y,ri){
     COL.forEach(function(x){
       var hl = ri===0 ? 'data-hl="3" data-hl-fill="var(--blue-soft)" data-hl-stroke="var(--blue)"' : '';
@@ -25602,18 +25602,18 @@ SVG_LIB.WORD3_TIMES_ANIM = function(){
   // итог: 12 : 4 = 3
   b+=AN.g('data-in="4" data-pop','<rect x="160" y="220" width="200" height="36" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>'
     +AN.t(260,244,'12 : 4 = 3',{size:22,weight:700}));
-  b+=AN.cap(0,EN?'Petya has 4 toy cars.':'У Пети 4 машинки.',{y:266});
-  b+=AN.cap(1,EN?'Serёzha has a whole 12 toy cars.':'У Серёжи целых 12 машинок.',{y:266});
-  b+=AN.cap(2,EN?'We split Serёzha&rsquo;s cars into groups of 4.':'Делим машинки Серёжи на группы по 4.',{y:266});
-  b+=AN.cap(3,EN?'Each group is just like Petya&rsquo;s — 3 groups in all.':'Каждая группа — как у Пети, групп всего 3.',{y:266});
-  b+=AN.cap(4,EN?'12 : 4 = 3 — Serёzha has 3 times as many cars!':'12 : 4 = 3 — у Серёжи в 3 раза больше машинок!',{y:266,weight:700,last:true});
+  b+=AN.cap(0,EN?'Petya has 4 toy cars.':HE?'לפטיה יש 4 מכוניות צעצוע.':'У Пети 4 машинки.',{y:266});
+  b+=AN.cap(1,EN?'Serёzha has a whole 12 toy cars.':HE?'לסריוז\'ה יש ממש 12 מכוניות.':'У Серёжи целых 12 машинок.',{y:266});
+  b+=AN.cap(2,EN?'We split Serёzha&rsquo;s cars into groups of 4.':HE?'מחלקים את המכוניות של סריוז\'ה לקבוצות של 4.':'Делим машинки Серёжи на группы по 4.',{y:266});
+  b+=AN.cap(3,EN?'Each group is just like Petya&rsquo;s — 3 groups in all.':HE?'כל קבוצה היא בדיוק כמו אצל פטיה — יש 3 קבוצות בסך הכול.':'Каждая группа — как у Пети, групп всего 3.',{y:266});
+  b+=AN.cap(4,EN?'12 : 4 = 3 — Serёzha has 3 times as many cars!':HE?'12 : 4 = 3 — לסריוז\'ה יש פי 3 יותר מכוניות!':'12 : 4 = 3 — у Серёжи в 3 раза больше машинок!',{y:266,weight:700,last:true});
   return animFigure(b,{w:520,h:286,steps:5,dur:'4000,4200,4000,3800',
-    label:EN?'Animation: Petya has 4 toy cars, Serёzha has 12; the 12 cars are split into groups of 4 — making 3 groups; the first group is the same as Petya&rsquo;s whole row; so 12 : 4 = 3, Serёzha has 3 times as many cars':'Анимация: у Пети 4 машинки, у Серёжи 12; 12 машинок делят на группы по 4 — получается 3 группы; первая группа такая же, как весь ряд Пети; значит 12 : 4 = 3, у Серёжи в 3 раза больше машинок'});
+    label:EN?'Animation: Petya has 4 toy cars, Serёzha has 12; the 12 cars are split into groups of 4 — making 3 groups; the first group is the same as Petya&rsquo;s whole row; so 12 : 4 = 3, Serёzha has 3 times as many cars':HE?'אנימציה: לפטיה יש 4 מכוניות צעצוע, לסריוז\'ה יש 12; 12 המכוניות מתחלקות לקבוצות של 4 — מתקבלות 3 קבוצות; הקבוצה הראשונה זהה לכל השורה של פטיה; כלומר 12 : 4 = 3, לסריוז\'ה יש פי 3 יותר מכוניות':'Анимация: у Пети 4 машинки, у Серёжи 12; 12 машинок делят на группы по 4 — получается 3 группы; первая группа такая же, как весь ряд Пети; значит 12 : 4 = 3, у Серёжи в 3 раза больше машинок'});
 };
 
 /* ---------- GEO3_PERIM_AREA_ANIM — «Периметр и площадь»: один прямоугольник 8×2 см — сначала обходим границу (P=20 см), потом считаем клеточки (S=16 см²) ---------- */
 SVG_LIB.GEO3_PERIM_AREA_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var CELL=42, COLS=8, ROWS=2;
   var X0=92, Y0=70, X1=X0+CELL*COLS, Y1=Y0+CELL*ROWS; // 92..428, 70..154
   var MX=(X0+X1)/2, MY=(Y0+Y1)/2+5;
@@ -25628,21 +25628,21 @@ SVG_LIB.GEO3_PERIM_AREA_ANIM = function(){
   var b='';
   // --- база: сам прямоугольник + подписи сторон (видны всегда) ---
   b+='<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'" fill="var(--sheet2)" stroke="var(--ink)" stroke-width="2.5"/>';
-  b+=AN.t(MX,Y0-14,EN?'8 cm':'8 см',{size:16,weight:700,fill:'var(--blue)'});
-  b+=AN.t(X0-14,MY,EN?'2 cm':'2 см',{size:16,weight:700,fill:'var(--blue)',anchor:'end'});
+  b+=AN.t(MX,Y0-14,EN?'8 cm':HE?'8 ס"מ':'8 см',{size:16,weight:700,fill:'var(--blue)'});
+  b+=AN.t(X0-14,MY,EN?'2 cm':HE?'2 ס"מ':'2 см',{size:16,weight:700,fill:'var(--blue)',anchor:'end'});
   // --- шаг 1: обходим границу по сторонам — каждая сторона подсвечивается и подписывается по очереди ---
   b+=AN.g('data-in="1" data-out="2"',
       '<line style="transition-delay:0s" data-in="1" data-out="2" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'"/>'
     + '<line style="transition-delay:.3s" data-in="1" data-out="2" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" x1="'+X1+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y1+'"/>'
     + '<line style="transition-delay:.6s" data-in="1" data-out="2" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" x1="'+X1+'" y1="'+Y1+'" x2="'+X0+'" y2="'+Y1+'"/>'
     + '<line style="transition-delay:.9s" data-in="1" data-out="2" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" x1="'+X0+'" y1="'+Y1+'" x2="'+X0+'" y2="'+Y0+'"/>'
-    + AN.g('data-pop style="transition-delay:0s;animation-delay:0s"',AN.t(MX,Y0-14,EN?'8 cm':'8 см',{size:16,weight:700,fill:'var(--gold)'}))
-    + AN.g('data-pop style="transition-delay:.3s;animation-delay:.3s"',AN.t(X1+14,MY,EN?'2 cm':'2 см',{size:16,weight:700,fill:'var(--gold)',anchor:'start'}))
-    + AN.g('data-pop style="transition-delay:.6s;animation-delay:.6s"',AN.t(MX,Y1+22,EN?'8 cm':'8 см',{size:16,weight:700,fill:'var(--gold)'}))
-    + AN.g('data-pop style="transition-delay:.9s;animation-delay:.9s"',AN.t(X0-14,MY,EN?'2 cm':'2 см',{size:16,weight:700,fill:'var(--gold)',anchor:'end'}))
-    + AN.g('data-pop style="transition-delay:1.3s;animation-delay:1.3s"',AN.t(MX,RESY,EN?'8+2+8+2=20 cm':'8+2+8+2=20 см',{size:17,weight:700,fill:'var(--gold)'})));
+    + AN.g('data-pop style="transition-delay:0s;animation-delay:0s"',AN.t(MX,Y0-14,EN?'8 cm':HE?'8 ס"מ':'8 см',{size:16,weight:700,fill:'var(--gold)'}))
+    + AN.g('data-pop style="transition-delay:.3s;animation-delay:.3s"',AN.t(X1+14,MY,EN?'2 cm':HE?'2 ס"מ':'2 см',{size:16,weight:700,fill:'var(--gold)',anchor:'start'}))
+    + AN.g('data-pop style="transition-delay:.6s;animation-delay:.6s"',AN.t(MX,Y1+22,EN?'8 cm':HE?'8 ס"מ':'8 см',{size:16,weight:700,fill:'var(--gold)'}))
+    + AN.g('data-pop style="transition-delay:.9s;animation-delay:.9s"',AN.t(X0-14,MY,EN?'2 cm':HE?'2 ס"מ':'2 см',{size:16,weight:700,fill:'var(--gold)',anchor:'end'}))
+    + AN.g('data-pop style="transition-delay:1.3s;animation-delay:1.3s"',AN.t(MX,RESY,EN?'8+2+8+2=20 cm':HE?'8+2+8+2=20 ס"מ':'8+2+8+2=20 см',{size:17,weight:700,fill:'var(--gold)'})));
   // --- шаг 2: итог «периметр» остаётся виден до начала шага 4 (когда его сменяет площадь) ---
-  b+=AN.g('data-in="2" data-out="4" data-pop',AN.t(MX,RESY,EN?'Perimeter = 20 cm':'Периметр = 20 см',{size:17,weight:700,fill:'var(--gold)'}));
+  b+=AN.g('data-in="2" data-out="4" data-pop',AN.t(MX,RESY,EN?'Perimeter = 20 cm':HE?'היקף = 20 ס"מ':'Периметр = 20 см',{size:17,weight:700,fill:'var(--gold)'}));
   // --- шаг 3: клеточки появляются по одной (8 в ширину, 2 ряда = 16 клеток) ---
   var cells='', r,c;
   for(r=0;r<ROWS;r++) for(c=0;c<COLS;c++){
@@ -25650,19 +25650,19 @@ SVG_LIB.GEO3_PERIM_AREA_ANIM = function(){
   }
   b+=cells;
   // --- шаг 4: подсчёт площади — временная формула ---
-  b+=AN.g('data-in="4" data-out="5" data-pop',AN.t(MX,RESY,EN?'8 · 2 = 16 cm²':'8 · 2 = 16 см²',{size:17,weight:700,fill:'var(--green)'}));
+  b+=AN.g('data-in="4" data-out="5" data-pop',AN.t(MX,RESY,EN?'8 · 2 = 16 cm²':HE?'8 · 2 = 16 סמ"ר':'8 · 2 = 16 см²',{size:17,weight:700,fill:'var(--green)'}));
   // --- шаг 5: итог — короткие P и S рядом, граница снова подсвечена золотом ---
   b+=borderLines('data-in="5"');
-  b+=AN.g('data-in="5" data-pop',AN.t(MX-90,RESY,EN?'P = 20 cm':'P = 20 см',{size:17,weight:700,fill:'var(--gold)'}));
-  b+=AN.g('data-in="5" data-pop style="animation-delay:.2s"',AN.t(MX+90,RESY,EN?'S = 16 cm²':'S = 16 см²',{size:17,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'A rectangle with sides 8 cm and 2 cm.':'Прямоугольник со сторонами 8 см и 2 см.',{y:230});
-  b+=AN.cap(1,EN?'We go around the border: 8+2+8+2=20 cm.':'Обходим границу: 8+2+8+2=20 см.',{y:230});
-  b+=AN.cap(2,EN?'This is the perimeter — the length of the whole border: 20 cm.':'Это периметр — длина всей границы: 20 см.',{y:230});
-  b+=AN.cap(3,EN?'Area — we count the squares inside the shape.':'Площадь — считаем клетки внутри фигуры.',{y:230});
-  b+=AN.cap(4,EN?'8 · 2 = 16 — so the area is 16 cm².':'8 · 2 = 16 — значит, площадь 16 см².',{y:230});
-  b+=AN.cap(5,EN?'One shape — perimeter 20 cm, area 16 cm².':'Одна фигура — периметр 20 см, площадь 16 см².',{y:230,size:15,weight:700,last:true});
+  b+=AN.g('data-in="5" data-pop',AN.t(MX-90,RESY,EN?'P = 20 cm':HE?'P = 20 ס"מ':'P = 20 см',{size:17,weight:700,fill:'var(--gold)'}));
+  b+=AN.g('data-in="5" data-pop style="animation-delay:.2s"',AN.t(MX+90,RESY,EN?'S = 16 cm²':HE?'S = 16 סמ"ר':'S = 16 см²',{size:17,weight:700,fill:'var(--green)'}));
+  b+=AN.cap(0,EN?'A rectangle with sides 8 cm and 2 cm.':HE?'מלבן עם צלעות 8 ס"מ ו-2 ס"מ.':'Прямоугольник со сторонами 8 см и 2 см.',{y:230});
+  b+=AN.cap(1,EN?'We go around the border: 8+2+8+2=20 cm.':HE?'עוברים על הגבול: 8+2+8+2=20 ס"מ.':'Обходим границу: 8+2+8+2=20 см.',{y:230});
+  b+=AN.cap(2,EN?'This is the perimeter — the length of the whole border: 20 cm.':HE?'זהו ההיקף — אורך כל הגבול: 20 ס"מ.':'Это периметр — длина всей границы: 20 см.',{y:230});
+  b+=AN.cap(3,EN?'Area — we count the squares inside the shape.':HE?'שטח — סופרים את המשבצות בתוך הצורה.':'Площадь — считаем клетки внутри фигуры.',{y:230});
+  b+=AN.cap(4,EN?'8 · 2 = 16 — so the area is 16 cm².':HE?'8 · 2 = 16 — כלומר השטח הוא 16 סמ"ר.':'8 · 2 = 16 — значит, площадь 16 см².',{y:230});
+  b+=AN.cap(5,EN?'One shape — perimeter 20 cm, area 16 cm².':HE?'צורה אחת — היקף 20 ס"מ, שטח 16 סמ"ר.':'Одна фигура — периметр 20 см, площадь 16 см².',{y:230,size:15,weight:700,last:true});
   return animFigure(b,{w:520,h:246,steps:6,dur:'3400,4200,3600,3800,4000',
-    label:EN?'Animation: a rectangle 8 by 2 centimeters; first we go around its border side by side — 8+2+8+2=20 centimeters, this is the perimeter; then we fill the same rectangle with 1-centimeter squares, 8 times 2 equals 16 such squares — this is the area, 16 square centimeters; conclusion: the same shape — perimeter 20 cm, area 16 square centimeters, two different numbers':'Анимация: прямоугольник 8 на 2 сантиметра; сначала обходим его границу по сторонам — 8+2+8+2=20 сантиметров, это периметр; затем заполняем тот же прямоугольник клеточками со стороной 1 сантиметр, 8 умножить на 2 равно 16 таких клеток — это площадь, 16 квадратных сантиметров; итог: одна и та же фигура — периметр 20 см, площадь 16 квадратных сантиметров, это два разных числа'});
+    label:EN?'Animation: a rectangle 8 by 2 centimeters; first we go around its border side by side — 8+2+8+2=20 centimeters, this is the perimeter; then we fill the same rectangle with 1-centimeter squares, 8 times 2 equals 16 such squares — this is the area, 16 square centimeters; conclusion: the same shape — perimeter 20 cm, area 16 square centimeters, two different numbers':HE?'אנימציה: מלבן של 8 על 2 סנטימטר; קודם עוברים על גבולו לאורך הצלעות — 8+2+8+2=20 סנטימטר, זהו ההיקף; אחר כך ממלאים את אותו מלבן במשבצות בגודל 1 סנטימטר, 8 כפול 2 שווה 16 משבצות כאלה — זהו השטח, 16 סנטימטר רבוע; מסקנה: אותה צורה בדיוק — היקף 20 ס"מ, שטח 16 סנטימטר רבוע, אלה שני מספרים שונים':'Анимация: прямоугольник 8 на 2 сантиметра; сначала обходим его границу по сторонам — 8+2+8+2=20 сантиметров, это периметр; затем заполняем тот же прямоугольник клеточками со стороной 1 сантиметр, 8 умножить на 2 равно 16 таких клеток — это площадь, 16 квадратных сантиметров; итог: одна и та же фигура — периметр 20 см, площадь 16 квадратных сантиметров, это два разных числа'});
 };
 
 /* в. 2.68.0 — новая тема 4 класса "Диаграммы" (charts4): закрывает ещё один пробел, найденный
@@ -25981,12 +25981,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.94.0';
+var APP_VERSION = '2.95.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.94.0",
+ "current": "2.95.0",
  "versions": [
+  {
+   "v": "2.95.0",
+   "date": "2026-12-21",
+   "title": "Иврит: 3 класс иллюстраций переведён полностью (37 функций: n3, mul3, word3, geo3) — впервые без единой ручной bidi-правки благодаря сквозному фиксу 2.94.0",
+   "titleEn": "Hebrew: grade-3 illustrations fully translated (37 functions: n3, mul3, word3, geo3) — for the first time with zero manual bidi fixes, thanks to the 2.94.0 sweeping fix",
+   "items": [
+    "Переведены все 37 функций `SVG_LIB`, отвечающих за иллюстрации 4 тем 3 класса: `n3` (10, включая анимированную `N3_ROUND_ANIM`), `mul3` (9, включая `MUL3_REMAINDER_ANIM`), `word3` (9, включая `WORD3_TIMES_ANIM`), `geo3` (11, включая `GEO3_PERIM_AREA_ANIM`). Метод тот же, что и для 2 класса (2.93.0): добавлена `var HE=getLang()==='he';`, каждая тройная конструкция `EN?'Eng':'Rus'` расширена до `EN?'Eng':HE?'Иврит':'Rus'` — но теперь без единого ручного `<tspan unicode-bidi=\"isolate\">`: сквозной постобработчик `wrapSvgTextBidi()` из 2.94.0 сам защищает числовые цепочки в любом новом ивритском тексте при рендере, прямо на лету.",
+    "Терминология и формулировки для новых иллюстраций не придумывались с нуля, а брались напрямую из уже переведённого и сверенного текста тем 3 класса (`content-he/g3.js`: поля `goal`, `explain`, `examples`) — извлечённого через Node vm и сопоставленного по конкретным числам в каждом примере (например, фраза «שארית תמיד קטנה מהמחלק» для `MUL3_REMAINDER_ANIM` взята дословно из `explain`-блока темы `mul3`). Это обеспечивает единообразие терминов между текстом темы и её иллюстрациями: מא׳/עש׳/יח׳ (сотни/десятки/единицы), מחולק/מחלק/מנה/שארית (делимое/делитель/частное/остаток), היקף/שטח (периметр/площадь), בכמה/פי כמה (на сколько/во сколько раз) и др.",
+    "Два персонажа задачи word3 (Петя и Серёжа в `WORD3_TIMES_ANIM`) переданы транслитерацией, тоже взятой из уже переведённого текста темы: פטיה и סריוז'ה.",
+    "Проверено: синтаксис (`node --check` на все 3 блока `<script>`) чист. Для всех 37 новых функций по отдельности и затем для всей `SVG_LIB` целиком (572 функции) повторён тот же посимвольный тест через `Range.getBoundingClientRect()`, что и в 2.94.0 — 0 новых несовпадений; остаются только те же 4 давно объяснённых случая (`POW_RULES` — мёртвый код, `FSU_DIFF`/`FSU_SQUARE_ANIM` — ложное срабатывание самой проверки на приподнятых показателях степени, см. 2.94.0). Регрессий по ранее переведённым 2 классу и всему ивритскому тексту тем нет.",
+    "3 класс иллюстраций — второй полностью переведённый класс после 2 класса (2.93.0). Дальше — классы 4–9, тем же способом, одним сплошным проходом по всем классам (без пилота и паузы, как решено для иврита)."
+   ],
+   "itemsEn": [
+    "Translated all 37 `SVG_LIB` functions behind grade 3's four topics: `n3` (10, including the animated `N3_ROUND_ANIM`), `mul3` (9, including `MUL3_REMAINDER_ANIM`), `word3` (9, including `WORD3_TIMES_ANIM`), `geo3` (11, including `GEO3_PERIM_AREA_ANIM`). Same method as grade 2 (2.93.0): added `var HE=getLang()==='he';`, extended every `EN?'Eng':'Rus'` ternary to `EN?'Eng':HE?'Hebrew':'Rus'` — but this time with zero manual `<tspan unicode-bidi=\"isolate\">` wraps: the sweeping post-processor `wrapSvgTextBidi()` from 2.94.0 now protects numeric chains in any new Hebrew text automatically, at render time.",
+    "Terminology and phrasing for the new illustrations weren't invented from scratch but pulled directly from the already-translated and verified grade-3 topic text (`content-he/g3.js`: the `goal`, `explain`, `examples` fields) — extracted via Node's vm module and matched to each illustration by its specific numbers (for example, the phrase \"שארית תמיד קטנה מהמחלק\" for `MUL3_REMAINDER_ANIM` was taken verbatim from `mul3`'s `explain` block). This keeps terminology consistent between a topic's text and its illustrations: מא׳/עש׳/יח׳ (hundreds/tens/ones), מחולק/מחלק/מנה/שארית (dividend/divisor/quotient/remainder), היקף/שטח (perimeter/area), בכמה/פי כמה (by how much/how many times), and others.",
+    "The two characters in word3's running example (Petya and Seryozha in `WORD3_TIMES_ANIM`) were rendered with transliterations likewise taken from the already-translated topic text: פטיה and סריוז'ה.",
+    "Verified: syntax (`node --check` on all 3 `<script>` blocks) is clean. For all 37 new functions individually, and then for the whole `SVG_LIB` (572 functions), the same per-character check via `Range.getBoundingClientRect()` from 2.94.0 was repeated — 0 new mismatches; only the same 4 long-explained cases remain (`POW_RULES` — dead code, `FSU_DIFF`/`FSU_SQUARE_ANIM` — a false positive in the check itself on raised exponents, see 2.94.0). No regressions in grade 2's already-translated illustrations or in any Hebrew topic text.",
+    "Grade 3's illustrations are the second grade fully translated, after grade 2 (2.93.0). Next: grades 4–9, the same way, in one continuous pass across all grades (no pilot or pause, as decided for Hebrew)."
+   ]
+  },
   {
    "v": "2.94.0",
    "date": "2026-12-21",
