@@ -25890,12 +25890,89 @@ SVG_LIB.GEO3_PERIM_AREA_ANIM = function(){
 })();
 
 var SVG_MARKERS = {"ALG6_BALANCE2": 1, "ALG6_DISTRIB": 1, "ALG6_LIKE": 1, "CIRC6_AREA": 1, "CIRC6_PARTS": 1, "CIRC6_UNROLL": 1, "COORD6_QUADRANTS": 1, "COORD6_RECT": 1, "COORD6_SYMMETRY": 1, "FRAC4_LINE": 1, "FRAC4_OF_NUMBER": 1, "FRAC4_PARTS": 1, "GEO4_ANGLES": 1, "GEO4_COMPOSITE": 1, "GEO4_TRIANGLES": 1, "MUL4_COLUMN": 1, "MUL4_LONGDIV": 1, "MUL4_LONGDIV2": 1, "N4_ADD": 1, "N4_CLASSES": 1, "N4_ROUND": 1, "RATIO_INVERSE": 1, "RATIO_MAP_SCALE": 1, "RATIO_PROPORTION": 1, "STAT6_DICE": 1, "STAT6_MEAN": 1, "STAT6_PIE": 1, "VAL4_AREA": 1, "VAL4_CLOCK": 1, "VAL4_LADDERS": 1, "WORD4_BARS": 1, "WORD4_PARTS": 1, "WORD4_TRIANGLE": 1, "NAT_CLASSES": 1, "NAT_COLUMN": 1, "EXPR_BAR": 1, "EXPR_PROGRAM": 1, "ORD_LADDER": 1, "ORD_TREE": 1, "UNITS_LENGTH_LADDER": 1, "UNITS_AREA_LADDER": 1, "UNITS_CUBE": 1, "BOX_ABC": 1, "DIV_VENN": 1, "DIV_SIEVE": 1, "DIV_REMAINDER": 1, "FACTOR_TREE": 1, "GCD_VENN": 1, "LCM_LINES": 1, "POW_SQUARE_CUBE": 1, "POW_DOUBLING": 1, "MOT_CASES": 1, "MOT_GRAPH": 1, "SET_EULER": 1, "LOGIC_FLOW": 1, "FRAC_STRIPS": 1, "FRAC_NUMLINE": 1, "FRAC_ADD": 1, "DEC_PLACE": 1, "DEC_GRID": 1, "DEC_ROUND": 1, "PERC_GRID": 1, "PERC_BARS": 1, "PERC_STEPS": 1, "NEG_THERMO": 1, "NEG_MOVES": 1, "GEO_AREAS": 1, "GEO_TRISUM": 1, "POW_RULES": 1, "POLY_TILES": 1, "FSU_SQUARE": 1, "FSU_DIFF": 1, "FUNC_LINE": 1, "FUNC_SLOPES": 1, "SYS_GRAPH": 1, "ANG_ADJ": 1, "ANG_CROSS": 1, "ANG_BISECT": 1, "PAR_TRANS": 1, "TRI_LINES": 1, "TRI_SIGNS": 1, "TRI_ISO": 1, "NUMLINE": 1, "PIE": 1, "BALANCE": 1, "RECT": 1, "TRIANGLE": 1, "COORD": 1, "CIRCLE": 1, "ANGLES": 1, "SQRT_SQUARE": 1, "SQRT_NUMLINE": 1, "QUAD_PARABOLA_CASES": 1, "QUAD_VIETA": 1, "RATF_ODZ": 1, "RATF_CANCEL": 1, "PYTH_SQUARES": 1, "PYTH_LADDER": 1, "CIRC8_ANGLES": 1, "CIRC8_TANGENT": 1, "QUADR_PARALLELOGRAM": 1, "QUADR_TRAPEZOID": 1, "INEQ_NUMLINE": 1, "INEQ_SYSTEM": 1, "FRAC_ADD_ANIM": 1, "NAT_CARRY_ANIM": 1, "EXPR_BAR_ANIM": 1, "ORD_BRACKETS_ANIM": 1, "UNITS_AREA_ANIM": 1, "DIV_SIEVE_ANIM": 1, "GCD_FACTOR_ANIM": 1, "DEG_REPEAT_ANIM": 1, "MOT_MEET_ANIM": 1, "SET_EULER_ANIM": 1, "DEC_COLUMN_ANIM": 1, "PERC_OF_ANIM": 1, "LIN_BALANCE_ANIM": 1, "POW_MULT_ANIM": 1, "POLY_TILES_ANIM": 1, "FSU_SQUARE_ANIM": 1, "FUNC_SLOPE_ANIM": 1, "SYS_GRAPH_ANIM": 1, "ANG_CROSS_ANIM": 1, "TRI_SAS_ANIM": 1, "PAR_TRANS_ANIM": 1, "SQRT_SQUARE_ANIM": 1, "QUAD_DISCRIMINANT_ANIM": 1, "RATF_CANCEL_ANIM": 1, "INEQ_FLIP_ANIM": 1, "PYTH_SQUARES_ANIM": 1, "CIRC8_ANGLES_ANIM": 1, "QUADR_MIDLINE_ANIM": 1, "N4_ADD_ANIM": 1, "MUL4_LONGDIV_ANIM": 1, "VAL4_CLOCK_ANIM": 1, "WORD4_TRIANGLE_ANIM": 1, "GEO4_COMPOSITE_ANIM": 1, "FRAC4_OF_NUMBER_ANIM": 1, "NEG6_THERMO_ANIM": 1, "RATIO6_PROPORTION_ANIM": 1, "COORD6_SYMMETRY_ANIM": 1, "ALG6_DISTRIB_ANIM": 1, "GEO6_TRISUM_ANIM": 1, "CIRC6_UNROLL_ANIM": 1, "STAT6_MEAN_ANIM": 1, "N4_COMPARE_ANIM": 1, "MUL4_SINGLE_ANIM": 1, "VAL4_CARRY_ANIM": 1, "WORD4_MEET_ANIM": 1, "GEO4_PERIM_AREA_ANIM": 1, "FRAC4_ADDSUB_ANIM": 1, "TRIG_RATIOS": 1, "N2_COLSUM_ANIM": 1, "MUL2_INVERSE_ANIM": 1, "WORD2_PERIM_ANIM": 1, "N3_ROUND_ANIM": 1, "MUL3_REMAINDER_ANIM": 1, "WORD3_TIMES_ANIM": 1, "GEO3_PERIM_AREA_ANIM": 1};
+/* в. 2.94.0 — bidi-изоляция числовых выражений внутри SVG-подписей (<text>/<tspan>), сквозным
+   проходом для ВСЕХ ~524 иллюстраций всех классов, а не только переведённых на иврит.
+   Причина: при dir="rtl" (ивритский режим) голая числовая/формульная подпись без буквы
+   вплотную со всех сторон (например, «7 − 3 = 4») рендерится в обратном порядке символов —
+   баг Unicode bidi (UAX#9), не связанный с переводом конкретной темы: это касается ЛЮБОГО
+   языка подписи (даже чисто русской), потому что направление наследуется от <html dir="rtl">
+   в любую встроенную SVG на странице.
+   Два разных случая требуют разных фиксов (проверено эмпирически через getBoundingClientRect
+   по каждому символу — порядок «isolate» на отдельном фрагменте защищает ТОЛЬКО внутренний
+   порядок символов внутри него самого, но не его позицию относительно соседних фрагментов,
+   когда он упирается в границу строки):
+   1) <text>, где нет ни одной буквы иврита (пока не переведённые темы — русский/английский
+      текст): направление для всего элемента неверно унаследовано как rtl, хотя язык содержимого
+      всегда LTR — ставим direction="ltr" на сам <text> целиком. Безопасно и просто: буквы
+      кириллицы/латиницы — строгие LTR-символы, при direction="ltr" ничего не меняется в
+      порядке слов, просто сам элемент перестаёт наследовать чужой rtl.
+   2) <text>, где есть иврит (уже переведённые темы): это ПОДЛИННО ивритский RTL-абзац —
+      его общее направление трогать нельзя (иначе сломается порядок ивритских фраз/слов
+      относительно друг друга). Чиним точечно: оборачиваем только вложенные числовые
+      цепочки (НЕ МЕНЕЕ ДВУХ отдельных групп цифр — то есть выражение из нескольких чисел,
+      не одно голое число) в <tspan unicode-bidi="isolate" direction="ltr">. Тот же метод и
+      то же правило, что уже проверено для текста тем (content-he/*.js, в. 2.93.0) и для
+      SVG 2 класса (в. 2.93.0) — без изменений.
+   Работает только с текстовыми узлами внутри <text>…</text> (включая вложенные <tspan>
+   для подсветки), никогда не трогает атрибуты — так что aria-label (всегда на <svg>/<g>,
+   не внутри <text>) остаётся нетронутым. */
+var SVG_BIDI_NEUTRAL = "0-9 %&'()*+,\\-./:;=^\\[\\]{}|\"\u00b0\u00b1\u00b7\u00d7\u2212\u221a\u2260\u2264\u2265\u2033\u2032";
+var SVG_HEBREW_LETTER_RE = /[\u05D0-\u05EA]/;
+function wrapSvgTextBidi(svgStr){
+  return String(svgStr).replace(/<text\b([^>]*)>([\s\S]*?)<\/text>/g, function(_,attrs,inner){
+    // уже вручную исправлено в более раннем проходе (2 класс, в. 2.93.0) — не трогаем повторно:
+    // двойная обёртка уже изолированного фрагмента на практике ломает его позицию (проверено).
+    if (inner.indexOf('unicode-bidi') !== -1) return '<text'+attrs+'>' + inner + '</text>';
+    var flat = inner.replace(/<[^>]*>/g,'');
+    if (SVG_HEBREW_LETTER_RE.test(flat)) {
+      return '<text'+attrs+'>' + wrapSvgTextInner(inner) + '</text>';
+    }
+    return '<text'+attrs+' direction="ltr">' + inner + '</text>';
+  });
+}
+/* Находит цепочки по «плоской» строке (теги вырезаны, HTML-сущности — по одному служебному
+   месту, чтобы их буквы не рвали цепочку), затем вставляет <tspan>/</tspan> в ИСХОДНУЮ строку
+   по сопоставленным смещениям — так цепочка оборачивается целиком, даже если её прямо
+   посередине разрывает отдельный <tspan> (например, цифра показателя степени — «2³» часто
+   собрана как база + отдельный приподнятый <tspan> с показателем, без разделителя между ними). */
+function wrapSvgTextInner(inner){
+  var entities = [];
+  var placeheld = inner.replace(/&(lt|gt|amp|le|ge|ne|ldquo|rdquo|laquo|raquo|hellip|mdash|ndash);/g, function(m){
+    entities.push(m);
+    return '\uE000';
+  });
+  var flatChars = [], flatToOrig = [];
+  var tagRe = /<[^>]*>/g, tm, lastIndex = 0;
+  while ((tm = tagRe.exec(placeheld))) {
+    for (var i = lastIndex; i < tm.index; i++) { flatChars.push(placeheld[i]); flatToOrig.push(i); }
+    lastIndex = tagRe.lastIndex;
+  }
+  for (var j = lastIndex; j < placeheld.length; j++) { flatChars.push(placeheld[j]); flatToOrig.push(j); }
+  var flat = flatChars.join('');
+
+  var runRe = new RegExp('['+SVG_BIDI_NEUTRAL+'\uE000]+','g'), rm;
+  var inserts = [];
+  while ((rm = runRe.exec(flat))) {
+    var digitGroups = rm[0].match(/\d+/g) || [];
+    if (digitGroups.length >= 2) {
+      inserts.push({at: flatToOrig[rm.index], text: '<tspan unicode-bidi="isolate" direction="ltr">'});
+      inserts.push({at: flatToOrig[rm.index+rm[0].length-1]+1, text: '</tspan>'});
+    }
+  }
+  var result = placeheld;
+  if (inserts.length) {
+    inserts.sort(function(a,b){ return b.at - a.at; }); // с конца строки, чтобы не сбивать смещения
+    for (var k = 0; k < inserts.length; k++) result = result.slice(0,inserts[k].at) + inserts[k].text + result.slice(inserts[k].at);
+  }
+  var ei = 0;
+  return result.replace(/\uE000/g, function(){ return entities[ei++]; });
+}
 function renderSvgMarkers(html){
   // нежадный \w+? — иначе два маркера подряд без разделителя между ними (как в некоторых
   // карточках «Шпаргалки» с в. 2.20.0) склеиваются в одно совпадение и не находят SVG_LIB[name]
   return String(html).replace(/__SVG_(\w+?)__/g, function(_,name){
     var fn = SVG_LIB[name];
-    return fn ? ('<div class="figure">'+fn()+'</div>') : '';
+    return fn ? ('<div class="figure">'+wrapSvgTextBidi(fn())+'</div>') : '';
   });
 }
 
@@ -25904,12 +25981,34 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.93.0';
+var APP_VERSION = '2.94.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.93.0",
+ "current": "2.94.0",
  "versions": [
+  {
+   "v": "2.94.0",
+   "date": "2026-12-21",
+   "title": "Иврит: bidi-баг обратного порядка чисел в SVG-иллюстрациях оказался шире, чем чинили в 2.93.0 — исправлен одним сквозным проходом по ВСЕЙ SVG_LIB (все ~524 иллюстрации, все 8 классов, независимо от перевода)",
+   "titleEn": "Hebrew: the SVG number-reversal bidi bug turned out wider than the 2.93.0 fix — fixed with one sweeping pass over the ENTIRE SVG_LIB (all ~524 illustrations, all 8 grades, regardless of translation status)",
+   "items": [
+    "**Найден более широкий масштаб уже известного бага**: при переводе иллюстраций 3 класса на иврит обнаружилось, что bidi-баг (переворот чисел, см. 2.93.0) задевает НЕ ТОЛЬКО ивритский текст. Проверено программно на примере `NEG6_EX0_DIFFSIGNS` (6 класс, чисто русская SVG-иллюстрация, иврита там вообще нет): «−7 + 3 — знаки разные» рендерилось как «знаки разные — 3 + 7−». Причина: в ивритском режиме вся страница получает `<html dir=\"rtl\">`, и это направление наследуется в ЛЮБУЮ встроенную SVG на странице — независимо от того, переведена ли конкретная тема. Значит, любая математическая подпись без буквы вплотную со всех сторон (голая формула вроде «7 − 3 = 4») уже отображалась неверно во всех ~524 SVG-иллюстрациях всех 8 классов при просмотре на иврите — включая темы, иллюстрации которых ещё не переведены и, возможно, не будут переведены ещё долго.",
+    "Вместо того чтобы чинить это по-старому (вручную искать и оборачивать такие места в каждой из оставшихся ~500 функций, классом за классом), сделан один сквозной, самостоятельный проход, не зависящий от прогресса перевода: все `__SVG_X__`-подписи резолвятся из единственной точки входа — функции `renderSvgMarkers()` (вызывает `SVG_LIB[name]()` и подставляет результат). Туда добавлен постобработчик `wrapSvgTextBidi()`, который сканирует КАЖДУЮ вызванную SVG-функцию и правит каждый `<text>…</text>` по одному из двух правил, без единой правки в самих ~524 функциях: (1) если в подписи нет ни одной буквы иврита — это ещё не переведённый русский/английский текст, ему только по ошибке досталось `dir=\"rtl\"` — ставится `direction=\"ltr\"` на весь `<text>` целиком; (2) если иврит есть — это подлинно ивритский RTL-абзац, его общее направление трогать нельзя (сломался бы порядок слов/фраз на иврите), поэтому точечно оборачиваются только вложенные числовые цепочки (от 2 отдельных групп цифр) в `<tspan unicode-bidi=\"isolate\" direction=\"ltr\">` — тот же метод и то же правило, что уже проверено для текста тем (2.93.0) и для SVG 2 класса (2.93.0).",
+    "Уже готовые ручные правки 2 класса (2.93.0) не трогаются повторно — постобработчик распознаёт уже вшитый `unicode-bidi` в разметке и пропускает такой `<text>` целиком (двойная обёртка на практике ломает позицию уже изолированного фрагмента — поймано при проверке и обойдено этим способом).",
+    "Отдельно обработан более тонкий случай: показатель степени, собранный как база + отдельный приподнятый `<tspan dy=\"-7\">` без разделителя между ними (например «5²» в `FSU_DIFF`) — цепочка чисел ищется не по тексту одного узла, а по «плоской» строке (все теги временно вырезаны, HTML-сущности вроде `&lt;` — как одно служебное место, чтобы их буквы не рвали цепочку), после чего `<tspan>`-обёртка вставляется в исходную строку по пересчитанным смещениям — так изоляция накрывает цепочку целиком, даже если её прямо посередине разрывает чужой тег.",
+    "Проверено: синтаксис (`node --check` на все 3 блока `<script>`) чист. Сквозной прогон ВСЕХ 572 функций `SVG_LIB` (вызов без ошибок + посимвольная проверка видимого порядка через `Range.getBoundingClientRect()` в реальном рендере `.sheet[dir=rtl]`) — из 1408 найденных числовых цепочек 1404 совпали сразу; из 4 несовпадений 2 — в `POW_RULES`, подтверждённо мёртвом коде (0 обращений `__SVG_POW_RULES__` в файле, see 2.74.0), 2 — в `FSU_DIFF`/`FSU_SQUARE_ANIM`, где несовпадение оказалось ложным срабатыванием самой проверки (её группировка «по строке» неверно отделяет приподнятый `dy`-сдвинутый показатель степени как «другую строку») — визуально подтверждено скриншотом: «5² − 3² = 25 − 9 = 16 = 2 · 8 ✓» рендерится верно. Отдельно перепроверены на регрессию уже переведённые на иврит иллюстрации 2 класса (17 функций, 31 числовая цепочка) — все 31 остались целыми и в правильном порядке; визуально подтверждено скриншотами («20 : 4 = 5 עפרונות בקופסה» и др.) — порядок ивритских слов и порядок чисел оба верны одновременно.",
+    "Перевод остальных иллюстраций (3–9 класс плюс `n2`) продолжается тем же способом, классом за классом — но теперь уже без ручной bidi-правки в каждой новой функции: достаточно просто дописать ивритскую ветку текстом, постобработчик сам защитит числа в ней при рендере."
+   ],
+   "itemsEn": [
+    "**Found a wider scope of the already-known bug**: while translating grade-3 illustrations to Hebrew, it turned out the bidi bug (number reversal, see 2.93.0) isn't limited to Hebrew text. Confirmed programmatically on `NEG6_EX0_DIFFSIGNS` (grade 6, a purely Russian SVG illustration with no Hebrew in it at all): \"−7 + 3 — signs differ\" rendered as \"signs differ — 3 + 7−\". Cause: in Hebrew mode the whole page gets `<html dir=\"rtl\">`, and that direction inherits into ANY embedded SVG on the page — regardless of whether that particular topic has been translated. So any math caption without a letter touching it on both sides (a bare formula like \"7 − 3 = 4\") was already rendering incorrectly across all ~524 SVG illustrations in all 8 grades under Hebrew mode — including topics whose illustrations haven't been translated yet and might not be for a long while.",
+    "Instead of fixing this the old way (manually hunting for and wrapping such spots in each of the remaining ~500 functions, grade by grade), one sweeping, translation-independent pass was done: every `__SVG_X__` caption is resolved from a single entry point — `renderSvgMarkers()` (calls `SVG_LIB[name]()` and substitutes the result). A post-processor, `wrapSvgTextBidi()`, was added there that scans every called SVG function and fixes each `<text>…</text>` by one of two rules, without touching any of the ~524 functions themselves: (1) if the caption has no Hebrew letter at all — it's still-untranslated Russian/English text that only inherited `dir=\"rtl\"` by mistake — set `direction=\"ltr\"` on the whole `<text>`; (2) if it has Hebrew — it's a genuinely Hebrew RTL paragraph whose overall direction must not be touched (that would break Hebrew word/phrase order), so only the embedded numeric chains (2+ separate digit groups) get isolated in `<tspan unicode-bidi=\"isolate\" direction=\"ltr\">` — the same method and rule already verified for topic text (2.93.0) and for grade-2 SVGs (2.93.0).",
+    "Grade 2's already-done manual fixes (2.93.0) are not touched again — the post-processor detects an already-present `unicode-bidi` in the markup and skips that `<text>` entirely (double-wrapping an already-isolated fragment turned out to break its position in practice — caught during verification and avoided this way).",
+    "A subtler case was handled separately: an exponent built as a base digit plus a separate raised `<tspan dy=\"-7\">` with no separator between them (e.g. \"5²\" in `FSU_DIFF`) — the numeric chain is searched for not within one text node but across a \"flattened\" string (all tags temporarily stripped, HTML entities like `&lt;` treated as one placeholder slot so their letters don't break the chain), after which the `<tspan>` wrap is inserted into the original string at recomputed offsets — so the isolation covers the whole chain even when a foreign tag splits it right down the middle.",
+    "Verified: syntax (`node --check` on all 3 `<script>` blocks) is clean. A sweep of ALL 572 `SVG_LIB` functions (calling each without error, plus a per-character visual-order check via `Range.getBoundingClientRect()` in a real `.sheet[dir=rtl]` render) — of 1408 qualifying numeric chains found, 1404 matched immediately; of the 4 mismatches, 2 were in `POW_RULES`, confirmed dead code (0 references to `__SVG_POW_RULES__` in the file, see 2.74.0), and 2 were in `FSU_DIFF`/`FSU_SQUARE_ANIM`, where the mismatch turned out to be a false positive in the check itself (its \"same line\" grouping wrongly treats a raised, `dy`-shifted exponent as \"a different line\") — confirmed correct visually by screenshot: \"5² − 3² = 25 − 9 = 16 = 2 · 8 ✓\" renders correctly. Separately re-checked for regressions on grade 2's already Hebrew-translated illustrations (17 functions, 31 numeric chains) — all 31 stayed intact and correctly ordered; confirmed visually by screenshot (\"20 : 4 = 5 עפרונות בקופסה\" and others) — both the Hebrew word order and the number order are correct at once.",
+    "Translating the remaining illustrations (grades 3–9 plus `n2`) continues the same way, grade by grade — but now without any manual bidi fix needed in each new function: just write the Hebrew branch as plain text, and the post-processor protects its numbers automatically at render time."
+   ]
+  },
   {
    "v": "2.93.0",
    "date": "2026-12-16",
