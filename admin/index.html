@@ -125,7 +125,7 @@ function draw(){
     +'<input id="vcode" placeholder="свой код (необязательно)" style="width:160px">'
     +'<input id="vnote" placeholder="заметка (кому, зачем)" style="width:200px">'
     +'<button class="primary" id="vcreate">Создать ваучер</button></div>'
-    +(DATA.vouchers.length?'<div class="scroll"><table><thead><tr><th>Код</th><th>Тариф</th><th>Срок</th><th>Создан</th><th>Статус</th><th>Погашен</th><th>Заметка</th><th></th></tr></thead><tbody>'
+    +(DATA.vouchers.length?'<div class="scroll" tabindex="0" role="region" aria-label="Ваучеры"><table><thead><tr><th>Код</th><th>Тариф</th><th>Срок</th><th>Создан</th><th>Статус</th><th>Погашен</th><th>Заметка</th><th></th></tr></thead><tbody>'
       +DATA.vouchers.map(function(v){
         var fam=v.redeemed_by_family_id?famEmail(v.redeemed_by_family_id):'';
         var st=v.status==='active'?'<span class="tag new">активен</span>':v.status==='redeemed'?'<span class="tag done">погашен</span>':'<span class="tag pin">отменён</span>';
@@ -136,7 +136,7 @@ function draw(){
   // платежи (в. 2.81.0, из бэклога ревью безопасности в. 2.80.0) — только просмотр
   var payStatus={pending:'<span class="tag new">в ожидании</span>',paid:'<span class="tag done">оплачен</span>',refunded:'<span class="tag pin">возврат</span>'};
   h+='<div class="card"><h2 style="margin-top:0">Платежи</h2>'
-    +(DATA.payments.length?'<div class="scroll"><table><thead><tr><th>Создан</th><th>Семья</th><th>Тариф</th><th>Способ</th><th>ID транзакции</th><th>Статус</th><th>Период доступа</th></tr></thead><tbody>'
+    +(DATA.payments.length?'<div class="scroll" tabindex="0" role="region" aria-label="Платежи"><table><thead><tr><th>Создан</th><th>Семья</th><th>Тариф</th><th>Способ</th><th>ID транзакции</th><th>Статус</th><th>Период доступа</th></tr></thead><tbody>'
       +DATA.payments.map(function(p){
         return '<tr><td class="muted small">'+dt(p.created_at)+'</td><td>'+esc(p.family_email||'(семья не найдена)')+'</td><td>'+esc(planLabel(p.plan))+'</td>'
           +'<td>'+esc(p.provider||'—')+'</td><td class="muted small">'+esc(p.provider_ref||'—')+'</td><td>'+(payStatus[p.status]||esc(p.status))+'</td>'
@@ -155,7 +155,7 @@ function draw(){
       +(f.active
         ?'<button class="danger" data-famtoggle="'+esc(f.id)+'" data-to="0" data-famname="'+esc(f.email)+'">Отключить семью</button>'
         :'<button data-famtoggle="'+esc(f.id)+'" data-to="1" data-famname="'+esc(f.email)+'">Включить семью</button>')+'</div>'
-      +(f.kids.length?'<div class="scroll"><table><thead><tr><th>Ребёнок</th><th>Класс</th><th>PIN</th><th>Gmail ребёнка</th><th>Освоено тем</th><th>Тестов</th><th>Диагностика</th><th>Активность</th><th>Статус</th><th></th></tr></thead><tbody>'
+      +(f.kids.length?'<div class="scroll" tabindex="0" role="region" aria-label="'+esc(f.email)+'">'+'<table><thead><tr><th>Ребёнок</th><th>Класс</th><th>PIN</th><th>Gmail ребёнка</th><th>Освоено тем</th><th>Тестов</th><th>Диагностика</th><th>Активность</th><th>Статус</th><th></th></tr></thead><tbody>'
         +f.kids.map(function(k){return '<tr'+(k.active&&!k.movedTo?'':' style="opacity:.55"')+'><td><b>'+esc(k.name)+'</b>'
           +(k.movedFrom&&!k.movedTo?'<div class="muted small">переведён из '+esc(famEmail(k.movedFrom))+', '+dt(k.movedAt)+'</div>':'')
           +'</td><td>'+esc(k.grade||'—')+'</td><td class="pin">'+esc(k.pin)+'</td><td>'+esc(k.email||'—')+'</td><td>'+k.topics+'</td><td>'+k.tests+'</td><td>'+(k.diag?'пройдена':'нет')+'</td><td class="muted small">'+dt(k.lastTs)+'</td><td>'+kidStatus(k)+'</td><td>'
