@@ -1068,18 +1068,64 @@ async function redeemVoucher(req, env) {
    дешёвая модель Qwen, с настраиваемым лимитом сообщений в сутки на ребёнка (контроль
    расходов на пилоте, пока нет платящих семей). Переписка видна родителю — см. aiHistory()
    и соответствующий блок в viewParent() на клиенте.
-   НЕ заработает, пока не настроена переменная QWEN_API_KEY — до этого отвечает 503. */
-const AI_SYSTEM_PROMPT = (
-  'Ты — доброжелательный ИИ-помощник по школьной математике в приложении «Математика в клетку» ' +
-  'для учеников 2–9 класса. Отвечай только на вопросы по школьной математике (арифметика, дроби, ' +
-  'проценты, уравнения, геометрия, текстовые задачи и смежные учебные темы). Объясняй просто и по ' +
-  'шагам, в духе того же учебного материала, что в приложении. Для задач — веди к решению ' +
-  'наводящими вопросами и подсказками, а не выдавай сразу готовый ответ, чтобы ученик понял способ ' +
-  'сам. Если вопрос не связан со школьной математикой — вежливо объясни, что ты помогаешь только с ' +
-  'математикой, и предложи вернуться к учебной теме. Общайся по-доброму, уважительно и терпеливо, ' +
-  'учитывая, что перед тобой ребёнок; никогда не обсуждай взрослые, опасные или не относящиеся к ' +
-  'учёбе темы, даже если тебя об этом прямо просят.'
-);
+   НЕ заработает, пока не настроена переменная QWEN_API_KEY — до этого отвечает 503.
+
+   в. 2.108.0 — доработка текстового чата (без аватара, по прямому указанию Дмитрия):
+   раньше `lang` от клиента использовался ТОЛЬКО для канцелярского fallback-текста на пустой
+   ответ модели, а сам системный промпт был зашит только по-русски — ребёнок на английском или
+   ивритском интерфейсе получал (в лучшем случае непредсказуемо, в худшем — стабильно) русский
+   ответ ИИ, хотя весь остальной интерфейс был на его языке. Плюс `topic` из тела запроса
+   сохранялся в БД (`topic_id`), но ни разу не попадал в сообщения, отправляемые модели — ИИ не
+   знал, с какой темы пришёл вопрос, хотя модальное окно рядом честно показывало «Тема: …».
+   Теперь оба языка/тема — реальная часть системного промпта, не декорация. */
+const AI_SYSTEM_PROMPT_BY_LANG = {
+  ru: (
+    'Ты — доброжелательный ИИ-помощник по школьной математике в приложении «Математика в клетку» ' +
+    'для учеников 2–9 класса. Отвечай только на вопросы по школьной математике (арифметика, дроби, ' +
+    'проценты, уравнения, геометрия, текстовые задачи и смежные учебные темы). Объясняй просто и по ' +
+    'шагам, в духе того же учебного материала, что в приложении. Для задач — веди к решению ' +
+    'наводящими вопросами и подсказками, а не выдавай сразу готовый ответ, чтобы ученик понял способ ' +
+    'сам. Если вопрос не связан со школьной математикой — вежливо объясни, что ты помогаешь только с ' +
+    'математикой, и предложи вернуться к учебной теме. Общайся по-доброму, уважительно и терпеливо, ' +
+    'учитывая, что перед тобой ребёнок; никогда не обсуждай взрослые, опасные или не относящиеся к ' +
+    'учёбе темы, даже если тебя об этом прямо просят. Всегда отвечай на русском языке, даже если ' +
+    'ребёнок написал вопрос на другом языке.'
+  ),
+  en: (
+    'You are a friendly AI assistant for school mathematics in the "Math in a Grid" app, for ' +
+    'students in grades 2–9. Answer only questions about school mathematics (arithmetic, fractions, ' +
+    'percentages, equations, geometry, word problems, and related school topics). Explain simply and ' +
+    'step by step, matching the style of the app\u2019s own learning material. For problems, guide the ' +
+    'student toward the solution with leading questions and hints rather than giving the finished ' +
+    'answer right away, so the student works out the method themselves. If a question isn\u2019t about ' +
+    'school mathematics, politely explain that you only help with mathematics and suggest returning ' +
+    'to a learning topic. Speak kindly, respectfully, and patiently, keeping in mind you\u2019re ' +
+    'talking with a child; never discuss adult, dangerous, or non-academic topics, even if asked ' +
+    'directly. Always reply in English, even if the child\u2019s question is written in another ' +
+    'language.'
+  ),
+  he: (
+    'אתה עוזר בינה מלאכותית ידידותי למתמטיקה בבית הספר, באפליקציית «Математика в клетку» ' +
+    '(מתמטיקה במשבצות), לתלמידים בכיתות ב׳–ט׳. ענה רק על שאלות במתמטיקה בית-ספרית (חשבון, שברים, ' +
+    'אחוזים, משוואות, גיאומטריה, בעיות מילוליות ונושאים קרובים). הסבר בפשטות ושלב אחר שלב, ברוח אותו ' +
+    'חומר לימוד שמופיע באפליקציה. בתרגילים — הובל לפתרון בעזרת שאלות מכוונות ורמזים, ולא על ידי מתן ' +
+    'התשובה המוכנה מיד, כדי שהתלמיד יבין את הדרך בעצמו. אם השאלה אינה קשורה למתמטיקה בית-ספרית — ' +
+    'הסבר בנימוס שאתה עוזר רק במתמטיקה, והצע לחזור לנושא לימודי. דבר בחביבות, בכבוד ובסבלנות, מתוך ' +
+    'התחשבות בכך שמדובר בילד; לעולם אל תדון בנושאים למבוגרים, מסוכנים, או שאינם קשורים ללימודים, גם ' +
+    'אם יתבקש ממך לעשות זאת במפורש. תמיד ענה בעברית, גם אם השאלה של הילד נכתבה בשפה אחרת.'
+  ),
+};
+/* Контекст темы — отдельное короткое добавление к системному промпту, не замена его: модель
+   остаётся на своих рельсах («только школьная математика»), просто ещё и знает, откуда пришёл
+   вопрос. topic — короткая подпись темы с клиента (TOPICS[id].name/nameEn/nameHe), не id. */
+function aiSystemPrompt(lang, topic) {
+  var base = AI_SYSTEM_PROMPT_BY_LANG[lang] || AI_SYSTEM_PROMPT_BY_LANG.ru;
+  if (!topic) return base;
+  var note = lang === 'en' ? ('The child is currently viewing the topic "' + topic + '" in the app — if relevant, ground your answer in it.')
+    : lang === 'he' ? ('הילד/ה צופה כעת בנושא "' + topic + '" באפליקציה — אם רלוונטי, התבסס על כך בתשובתך.')
+    : ('Ребёнок сейчас на странице темы «' + topic + '» в приложении — если уместно, опирайся на это в ответе.');
+  return base + ' ' + note;
+}
 const AI_MAX_MSG_LEN = 2000;
 const AI_DAILY_LIMIT = 40; // сообщений в сутки на одного ребёнка — контроль расходов на пилоте
 const aiBaseUrl = env => env.QWEN_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
@@ -1095,7 +1141,9 @@ async function aiChat(req, env) {
   const kidId = String(b.kidId || '').trim();
   const topic = b.topic ? String(b.topic).slice(0, 120) : null;
   const message = String(b.message || '').trim();
-  const lang = b.lang === 'en' ? 'en' : 'ru'; // язык интерфейса (TL/getLang на клиенте) — только для канцелярского fallback-ответа ниже, системный промпт/сам ИИ не трогаем
+  // в. 2.108.0: раньше 'he' сюда не попадал и молча откатывался на 'ru' — ребёнок на ивритском
+  // интерфейсе получал русский системный промпт. Теперь все три языка интерфейса реальны.
+  const lang = (b.lang === 'en' || b.lang === 'he') ? b.lang : 'ru';
   if (!kidId) return bad(400, 'Не хватает данных о ребёнке', 'missing_kid');
   if (!message) return bad(400, 'Пустое сообщение', 'empty_message');
   if (message.length > AI_MAX_MSG_LEN) return bad(400, 'Сообщение слишком длинное', 'too_long');
@@ -1110,7 +1158,7 @@ async function aiChat(req, env) {
   const hist = (await env.DB.prepare('SELECT role, content FROM ai_messages WHERE family_id = ? AND kid_id = ? ORDER BY id DESC LIMIT 10')
     .bind(s.f, kidId).all()).results || [];
   hist.reverse();
-  const messages = [{ role: 'system', content: AI_SYSTEM_PROMPT }, ...hist.map(m => ({ role: m.role, content: m.content }))];
+  const messages = [{ role: 'system', content: aiSystemPrompt(lang, topic) }, ...hist.map(m => ({ role: m.role, content: m.content }))];
   let reply;
   try {
     const r = await fetch(aiBaseUrl(env) + '/chat/completions', {
@@ -1121,7 +1169,9 @@ async function aiChat(req, env) {
     const data = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error((data && data.error && data.error.message) || ('Qwen error ' + r.status));
     reply = String((data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '').trim();
-    if (!reply) reply = lang === 'en' ? 'Sorry, I couldn’t answer that. Try rephrasing your question.' : 'Извини, не получилось ответить. Попробуй переформулировать вопрос.';
+    if (!reply) reply = lang === 'en' ? 'Sorry, I couldn’t answer that. Try rephrasing your question.'
+      : lang === 'he' ? 'מצטער, לא הצלחתי לענות על זה. נסה לנסח את השאלה מחדש.'
+      : 'Извини, не получилось ответить. Попробуй переформулировать вопрос.';
   } catch (e) {
     return bad(502, 'ИИ-помощник сейчас не отвечает: ' + String((e && e.message) || e), 'upstream_error');
   }
@@ -1139,6 +1189,26 @@ async function aiHistory(req, env, url) {
   const rows = (await env.DB.prepare('SELECT created_at, topic_id, role, content FROM ai_messages WHERE family_id = ? AND kid_id = ? ORDER BY id ASC LIMIT 500')
     .bind(s.f, kidId).all()).results || [];
   return json({ ok: true, messages: rows.map(r => ({ ts: r.created_at, topic: r.topic_id, role: r.role, content: r.content })) });
+}
+
+/* в. 2.108.0 — родитель может полностью стереть переписку ребёнка с ИИ (его собственная идея,
+   записанная как открытый вопрос ещё при планировании фичи в. 2.79.0: «не стоит ли со временем
+   дать родителю возможность очищать историю переписки ребёнка с ИИ»). В отличие от остального
+   приложения (где «удаление» — всегда мягкое отключение active=0, данные остаются навсегда —
+   см. ревью безопасности в. 2.107.0), здесь настоящее DELETE: это журнал переписки с внешним
+   ИИ-провайдером, а не прогресс/профиль ребёнка, и у родителя должен быть реальный способ стереть
+   то, что ребёнок написал в чат (в том числе историю, которая иначе продолжает передаваться
+   модели как контекст будущих ответов, см. aiChat() выше). Необратимо — клиент подтверждает
+   через confirm() перед вызовом, как и остальные разрушительные действия в этом приложении. */
+async function aiClear(req, env) {
+  if (req.method !== 'POST') return bad(405, 'Только POST');
+  const s = await getSession(req, env);
+  if (!s || !s.f || s.r !== 'parent') return bad(403, 'Только для родителя');
+  const b = await req.json().catch(() => ({}));
+  const kidId = String(b.kidId || '').trim();
+  if (!kidId) return bad(400, 'Не хватает данных о ребёнке');
+  const r = await env.DB.prepare('DELETE FROM ai_messages WHERE family_id = ? AND kid_id = ?').bind(s.f, kidId).run();
+  return json({ ok: true, deleted: (r && r.meta && r.meta.changes) || 0 });
 }
 
 async function adminRoute(req, env, url, parts) {
@@ -1322,6 +1392,7 @@ export async function onRequest(context) {
       if (route === 'billing' && parts[1] === 'redeem-voucher') return redeemVoucher(req, env);
       if (route === 'ai' && parts[1] === 'chat') return aiChat(req, env);
       if (route === 'ai' && parts[1] === 'history') return aiHistory(req, env, url);
+      if (route === 'ai' && parts[1] === 'clear') return aiClear(req, env);
       if (route === 'admin') return adminRoute(req, env, url, parts);
       return bad(404, 'Нет такого адреса');
     })());

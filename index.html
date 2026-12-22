@@ -26231,12 +26231,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.107.0';
+var APP_VERSION = '2.108.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.107.0",
+ "current": "2.108.0",
  "versions": [
+  {
+   "v": "2.108.0",
+   "date": "2026-12-22",
+   "title": "ИИ-помощник: ответ на языке интерфейса, знание темы урока, очистка истории родителем",
+   "titleEn": "AI helper: replies in the interface language, knows the lesson topic, parent can clear history",
+   "items": [
+    "По запросу «доработка ИИ-помощника» (уточнение: «улучшить текущий текстовый чат, без аватара») — прочитал реализацию ИИ-чата целиком (клиент и сервер) и нашёл 2 реальных пробела, не просто «общие улучшения».",
+    "1) На иврите ИИ отвечал по-русски: сервер проверял `lang` так: `b.lang === 'en' ? 'en' : 'ru'` — значение `'he'` незаметно подменялось на `'ru'`, и системный промпт вообще был только на русском. Теперь есть `AI_SYSTEM_PROMPT_BY_LANG` с тремя полными переведёнными версиями системного промпта (ru/en/he, каждая заканчивается явным «всегда отвечай на [языке]»), и сервер принимает `'he'` как отдельный язык.",
+    "2) ИИ не знал тему урока, хотя в модальном окне чата показывалась «Тема: X» — поле `topic`, которое клиент отправляет и которое сохраняется в базе, в само сообщение модели никогда не попадало. Добавлена функция `aiSystemPrompt(lang, topic)` — она добавляет к системному промпту короткую фразу о текущей теме (на том же языке), если тема передана.",
+    "3) Из давно открытого в статус-документе вопроса «не стоит ли дать родителю возможность очищать историю переписки ребёнка с ИИ» — реализовано: в карточке истории ИИ-переписки в кабинете родителя появилась кнопка «Очистить» (видна только если есть что чистить), с подтверждением через `confirm()` и новым серверным маршрутом `POST /api/ai/clear` (только для родителя, по `family_id`+`kid_id`). Это намеренное единственное исключение из общего правила «мягкое отключение вместо удаления» (см. находку аудита 2.107.0) — переписка с внешним ИИ-провайдером рассматривается как журнал разговора, а не основные данные профиля/прогресса, поэтому здесь уместно настоящее удаление строк из БД.",
+    "Проверено: синтаксис (`node --check`/`new Function` на все 3 блока `<script>` и на functions/api/[[route]].js) чист. Изолированно протестирована логика `aiSystemPrompt()` на ru/en/he/неизвестный-язык — во всех случаях корректный локализованный текст с темой. Через Playwright проверена кнопка «Очистить» в кабинете родителя: появляется только при непустой истории, корректно переведена на русский/английский/иврит (включая текст подтверждающего диалога), RTL-разметка верна на иврите."
+   ],
+   "itemsEn": [
+    "Following the request to \"refine the AI helper\" (clarified as \"improve the current text chat, without the avatar\") — read the whole AI chat implementation (client and server) and found 2 real gaps, not just vague \"improvements\".",
+    "1) On Hebrew, the AI replied in Russian: the server validated `lang` as `b.lang === 'en' ? 'en' : 'ru'` — silently coercing `'he'` to `'ru'`, and the system prompt itself was Russian-only. Now there's `AI_SYSTEM_PROMPT_BY_LANG` with three full, carefully translated system prompts (ru/en/he, each ending with an explicit \"always reply in [language]\"), and the server accepts `'he'` as its own language.",
+    "2) The AI didn't actually know the lesson topic, even though the chat modal showed \"Topic: X\" — the `topic` field the client sends (and that gets stored in the DB) was never included in the message sent to the model. Added an `aiSystemPrompt(lang, topic)` helper that appends a short, localized sentence grounding the model in the current topic when one is provided.",
+    "3) From a long-open question in the status doc (\"should the parent eventually be able to clear the child's AI chat history\") — implemented: the AI chat history card in the parent dashboard now has a \"Clear\" button (shown only when there's something to clear), with a `confirm()` prompt and a new `POST /api/ai/clear` server route (parent-only, scoped to family_id+kid_id). This is a deliberate, sole exception to the app's general \"soft-disable instead of delete\" rule (see the 2.107.0 audit finding) — AI chat transcripts are treated as a conversation log with an external provider, not core profile/progress data, so an actual DB row delete is appropriate here.",
+    "Verified: syntax (`node --check`/`new Function` on all 3 `<script>` blocks and on functions/api/[[route]].js) is clean. `aiSystemPrompt()`'s logic was unit-tested in isolation for ru/en/he/unknown-language — correct, localized, topic-grounded output in every case. The \"Clear\" button was Playwright-tested in the parent dashboard: it only appears with non-empty history, is correctly translated into Russian/English/Hebrew (including the confirm-dialog text), and renders correctly RTL in Hebrew."
+   ]
+  },
   {
    "v": "2.107.0",
    "date": "2026-12-22",
@@ -29091,6 +29111,10 @@ function themeLabel(){var t=getTheme(); return t==='light'?'Светлая те�
    остаётся на русском в этой версии — по решению Дмитрия, это следующий, более крупный этап. */
 var HE_DICT = {
   "Привет!": "שלום!",
+  "Очистить": "לנקות",
+  "Полностью удалить переписку этого ребёнка с ИИ-помощником? Отменить нельзя.": "למחוק לחלוטין את השיחה של הילד/ה עם עוזר הבינה המלאכותית? לא ניתן לבטל פעולה זו.",
+  "Не получилось очистить историю.": "לא הצלחנו למחוק את ההיסטוריה.",
+  "Не получилось очистить историю — проверьте соединение.": "לא הצלחנו למחוק את ההיסטוריה — בדקו את החיבור לרשת.",
   "Анимированная схема": "תרשים מונפש",
   "Анимация идёт": "האנימציה פועלת",
   "Показать ещё раз": "להציג שוב",
@@ -32434,11 +32458,31 @@ function ensureAiHistory(kidId){
     })
     .catch(function(){ AI_HIST[kidId]={loading:false,err:TL('Не получилось загрузить историю.','Couldn’t load history.')}; if(view.name==='parent') render(); });
 }
+/* в. 2.108.0 — родительская идея из в. 2.79.0 («не стоит ли со временем дать родителю
+   возможность очищать историю переписки ребёнка с ИИ»), теперь реализована. Необратимо
+   (настоящее удаление на сервере, не мягкое отключение) — поэтому confirm() перед вызовом,
+   как и у остальных разрушительных действий в приложении (ваучеры/перевод ребёнка в admin). */
+function clearAiHistory(kidId){
+  if(!kidId) return;
+  if(!confirm(TL('Полностью удалить переписку этого ребёнка с ИИ-помощником? Отменить нельзя.','Permanently delete this child’s chat history with the AI helper? This can’t be undone.'))) return;
+  fetch('/api/ai/clear',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({kidId:kidId})})
+    .then(function(r){return r.json().catch(function(){return {}})})
+    .then(function(j){
+      if(j&&j.ok){ delete AI_HIST[kidId]; if(view.name==='parent') render(); }
+      else alert((j&&j.error)||TL('Не получилось очистить историю.','Couldn’t clear the history.'));
+    })
+    .catch(function(){ alert(TL('Не получилось очистить историю — проверьте соединение.','Couldn’t clear the history — check your connection.')); });
+}
+/* в. 2.108.0 — кнопка «Очистить» видна только когда есть что чистить (st.messages.length) —
+   иначе на пустой истории она просто лишний элемент без действия. */
 function aiHistoryBlockHTML(kidId){
   ensureAiHistory(kidId);
   var st=AI_HIST[kidId];
-  var h='<div class="sheet"><h2 style="display:flex;align-items:center;gap:8px">'+TL('Переписка с ИИ-помощником','Chat with the AI helper')
-    +'<button class="btn small ghost" style="margin-inline-start:auto" data-ai-hist-refresh="'+esc(kidId)+'">'+TL('Обновить','Refresh')+'</button></h2>';
+  var canClear=st&&!st.loading&&!st.err&&st.messages&&st.messages.length;
+  var h='<div class="sheet"><h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+TL('Переписка с ИИ-помощником','Chat with the AI helper')
+    +'<span style="margin-inline-start:auto;display:flex;gap:8px">'
+    +(canClear?'<button class="btn small ghost" data-ai-hist-clear="'+esc(kidId)+'">'+TL('Очистить','Clear')+'</button>':'')
+    +'<button class="btn small ghost" data-ai-hist-refresh="'+esc(kidId)+'">'+TL('Обновить','Refresh')+'</button></span></h2>';
   if(!st||st.loading) h+='<p class="empty">'+TL('Загрузка…','Loading…')+'</p>';
   else if(st.err) h+='<p class="empty">'+esc(st.err)+'</p>';
   else if(!st.messages.length) h+='<p class="empty">'+TL('Переписки пока нет.','No messages yet.')+'</p>';
@@ -32468,6 +32512,8 @@ document.addEventListener('click',function(ev){
   if(t.hasAttribute('data-ai-send')){ sendAiMessage(); return; }
   var aiHistRefresh=t.getAttribute('data-ai-hist-refresh');
   if(aiHistRefresh!==null){ delete AI_HIST[aiHistRefresh]; render(); return; }
+  var aiHistClear=t.getAttribute('data-ai-hist-clear');
+  if(aiHistClear!==null){ clearAiHistory(aiHistClear); return; }
   var planBuy=t.getAttribute('data-plan-buy');
   if(planBuy){ buyPlan(planBuy); return; }
   var matOpen=t.getAttribute('data-materials-open');
