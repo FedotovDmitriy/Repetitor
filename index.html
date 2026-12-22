@@ -12907,38 +12907,38 @@ function n2C(x,y,r,fill,stroke,sw){
 
 /* ---------- N2_EX0_PLACEVALUE68 — пример 1: 68 = 60 + 8 ---------- */
 SVG_LIB.N2_EX0_PLACEVALUE68 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=170,b='';
   b+=n2T(150,28,'68',32,'var(--ink)','middle',true);
   b+=n2R(40,46,100,78,'var(--blue-soft)','var(--blue)',10,2);
   b+=n2T(90,88,'6',38,'var(--blue)','middle',true);
-  b+=n2T(90,114,EN?'tens = 60':'дес. = 60',13,'var(--blue)','middle',false);
+  b+=n2T(90,114,EN?'tens = 60':HE?'עש׳ = 60':'дес. = 60',13,'var(--blue)','middle',false);
   b+=n2R(160,46,100,78,'var(--gold-soft)','var(--gold)',10,2);
   b+=n2T(210,88,'8',38,'var(--gold)','middle',true);
-  b+=n2T(210,114,EN?'ones = 8':'ед. = 8',13,'var(--gold)','middle',false);
+  b+=n2T(210,114,EN?'ones = 8':HE?'יח׳ = 8':'ед. = 8',13,'var(--gold)','middle',false);
   b+=n2T(150,150,'68 = 60 + 8',18,'var(--ink)','middle',true);
-  return n2S(W,H,300,EN?'The number 68: 6 tens is 60, and 8 ones; 68 = 60 + 8':'Число 68: 6 десятков — это 60, и 8 единиц; 68 = 60 + 8',b);
+  return n2S(W,H,300,EN?'The number 68: 6 tens is 60, and 8 ones; 68 = 60 + 8':HE?'המספר 68: 6 עשרות הן 60, ו-8 אחדות; 68 = 60 + 8':'Число 68: 6 десятков — это 60, и 8 единиц; 68 = 60 + 8',b);
 };
 
 /* ---------- N2_EX1_WRITE74 — пример 2: «семь десятков четыре единицы» → 74 ---------- */
 SVG_LIB.N2_EX1_WRITE74 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=185,b='';
-  b+=n2T(160,22,EN?'&ldquo;seven tens, four ones&rdquo;':'«семь десятков четыре единицы»',13,'var(--muted)','middle',false);
+  b+=n2T(160,22,EN?'&ldquo;seven tens, four ones&rdquo;':HE?'"שבע עשרות וארבע אחדות"':'«семь десятков четыре единицы»',13,'var(--muted)','middle',false);
   b+=n2R(45,38,110,72,'var(--blue-soft)','var(--blue)',10,2);
   b+=n2T(100,78,'7',32,'var(--blue)','middle',true);
-  b+=n2T(100,100,EN?'tens':'десятков',12,'var(--blue)','middle',false);
+  b+=n2T(100,100,EN?'tens':HE?'עשרות':'десятков',12,'var(--blue)','middle',false);
   b+=n2R(165,38,110,72,'var(--gold-soft)','var(--gold)',10,2);
   b+=n2T(220,78,'4',32,'var(--gold)','middle',true);
-  b+=n2T(220,100,EN?'ones':'единицы',12,'var(--gold)','middle',false);
+  b+=n2T(220,100,EN?'ones':HE?'אחדות':'единицы',12,'var(--gold)','middle',false);
   b+=n2T(160,135,'↓',20,'var(--muted)','middle',false);
   b+=n2T(160,170,'74',30,'var(--ink)','middle',true);
-  return n2S(W,H,320,EN?'Seven tens and four ones: the digit 7 is in the tens place, the digit 4 is in the ones place — the number 74':'Семь десятков и четыре единицы: цифра 7 в разряде десятков, цифра 4 в разряде единиц — число 74',b);
+  return n2S(W,H,320,EN?'Seven tens and four ones: the digit 7 is in the tens place, the digit 4 is in the ones place — the number 74':HE?'שבע עשרות וארבע אחדות: הספרה 7 במקום העשרות, הספרה 4 במקום האחדות — המספר 74':'Семь десятков и четыре единицы: цифра 7 в разряде десятков, цифра 4 в разряде единиц — число 74',b);
 };
 
 /* ---------- N2_EX2_COMPARE — пример 3: сравнение 47 и 52 ---------- */
 SVG_LIB.N2_EX2_COMPARE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=210,b='';
   function row(y,tens,units){
     var r='';
@@ -12952,13 +12952,13 @@ SVG_LIB.N2_EX2_COMPARE = function(){
   b+=row(30,'4','7');
   b+=n2T(60,114+27,'52',15,'var(--red)','end',true);
   b+=row(114,'5','2');
-  b+=n2T(150,192,EN?'5 > 4 → 52 is bigger, so 47 < 52':'5 > 4 → 52 больше, значит 47 < 52',14,'var(--ink)','middle',true);
-  return n2S(W,H,300,EN?'Comparing 47 and 52: the number 52 has five tens, the number 47 has four; 5 is more than 4, so 52 is bigger and 47 is smaller':'Сравнение чисел 47 и 52: у числа 52 пять десятков, у числа 47 — четыре; 5 больше 4, поэтому 52 больше, а 47 меньше',b);
+  b+=n2T(150,192,EN?'5 > 4 → 52 is bigger, so 47 < 52':HE?'5 > 4 → 52 גדול יותר, כלומר 47 < 52':'5 > 4 → 52 больше, значит 47 < 52',14,'var(--ink)','middle',true);
+  return n2S(W,H,300,EN?'Comparing 47 and 52: the number 52 has five tens, the number 47 has four; 5 is more than 4, so 52 is bigger and 47 is smaller':HE?'השוואת המספרים 47 ו-52: למספר 52 יש חמש עשרות, למספר 47 — ארבע; 5 גדול מ-4, לכן 52 גדול יותר ו-47 קטן יותר':'Сравнение чисел 47 и 52: у числа 52 пять десятков, у числа 47 — четыре; 5 больше 4, поэтому 52 больше, а 47 меньше',b);
 };
 
 /* ---------- N2_EX3_NEIGHBORS — пример 4: соседи числа 90 ---------- */
 SVG_LIB.N2_EX3_NEIGHBORS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=150,b='';
   var vals=['88','89','90','91','92'];
   b+=n2L(20,80,320,80,'var(--line)',2);
@@ -12972,13 +12972,13 @@ SVG_LIB.N2_EX3_NEIGHBORS = function(){
   }
   b+=n2T(157.5,55,'−1',14,'var(--green)','middle',true);
   b+=n2T(222.5,55,'+1',14,'var(--green)','middle',true);
-  b+=n2T(170,125,EN?'the neighbors of 90 are 89 and 91':'соседи числа 90 — это 89 и 91',13,'var(--muted)','middle',false);
-  return n2S(W,H,340,EN?'Number line: the neighbors of 90 are 89 (1 less) and 91 (1 more)':'Числовая прямая: соседи числа 90 — это 89 (на 1 меньше) и 91 (на 1 больше)',b);
+  b+=n2T(170,125,EN?'the neighbors of 90 are 89 and 91':HE?'השכנים של 90 הם 89 ו-91':'соседи числа 90 — это 89 и 91',13,'var(--muted)','middle',false);
+  return n2S(W,H,340,EN?'Number line: the neighbors of 90 are 89 (1 less) and 91 (1 more)':HE?'ציר המספרים: השכנים של 90 הם 89 (פחות ב-1) ו-91 (יותר ב-1)':'Числовая прямая: соседи числа 90 — это 89 (на 1 меньше) и 91 (на 1 больше)',b);
 };
 
 /* ---------- N2_EX4_THROUGHTEN — пример 5: 29 + 6 через десяток ---------- */
 SVG_LIB.N2_EX4_THROUGHTEN = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=170,b='';
   b+=n2L(30,90,320,90,'var(--line)',2);
   b+='<path d="M70,90 Q120,42 170,90" fill="none" stroke="var(--blue)" stroke-width="2.5"/>';
@@ -12993,15 +12993,15 @@ SVG_LIB.N2_EX4_THROUGHTEN = function(){
   b+=n2T(290,96,'35',14,'var(--green)','middle',true);
   b+=n2T(170,130,'6 = 1 + 5',14,'var(--muted)','middle',false);
   b+=n2T(170,154,'29 + 6 = 35',17,'var(--ink)','middle',true);
-  return n2S(W,H,340,EN?'Making a ten to add: 29 plus 1 is 30, then 30 plus 5 is 35; so 29 plus 6 equals 35':'Сложение через десяток: 29 плюс 1 равно 30, затем 30 плюс 5 равно 35; значит 29 плюс 6 равно 35',b);
+  return n2S(W,H,340,EN?'Making a ten to add: 29 plus 1 is 30, then 30 plus 5 is 35; so 29 plus 6 equals 35':HE?'מעבר דרך העשרה בחיבור: 29 ועוד 1 שווה 30, ואז 30 ועוד 5 שווה 35; כלומר 29 ועוד 6 שווה 35':'Сложение через десяток: 29 плюс 1 равно 30, затем 30 плюс 5 равно 35; значит 29 плюс 6 равно 35',b);
 };
 
 /* ---------- N2_EX5_COLSUM — пример 6: столбиком 48 + 37 = 85 ---------- */
 SVG_LIB.N2_EX5_COLSUM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=210,b='';
-  b+=n2T(110,22,EN?'tens':'дес.',12,'var(--muted)','middle',false);
-  b+=n2T(180,22,EN?'ones':'ед.',12,'var(--muted)','middle',false);
+  b+=n2T(110,22,EN?'tens':HE?'עש׳':'дес.',12,'var(--muted)','middle',false);
+  b+=n2T(180,22,EN?'ones':HE?'יח׳':'ед.',12,'var(--muted)','middle',false);
   b+=n2T(128,40,'1',14,'var(--red)','middle',true);
   b+=n2T(110,68,'4',26,'var(--ink)','middle',true);
   b+=n2T(180,68,'8',26,'var(--ink)','middle',true);
@@ -13011,27 +13011,27 @@ SVG_LIB.N2_EX5_COLSUM = function(){
   b+=n2L(60,114,230,114,'var(--ink)',2.2);
   b+=n2T(110,146,'8',28,'var(--green)','middle',true);
   b+=n2T(180,146,'5',28,'var(--green)','middle',true);
-  b+=n2T(145,174,EN?'8 + 7 = 15 → write 5, carry the 1':'8 + 7 = 15 → пишем 5, 1 переносим',12,'var(--muted)','middle',false);
+  b+=n2T(145,174,EN?'8 + 7 = 15 → write 5, carry the 1':HE?'8 + 7 = 15 → כותבים 5, 1 בנשיאה':'8 + 7 = 15 → пишем 5, 1 переносим',12,'var(--muted)','middle',false);
   b+=n2T(145,192,'4 + 3 + 1 = 8 → 48 + 37 = 85',12.5,'var(--ink)','middle',true);
-  return n2S(W,H,300,EN?'Column addition 48 plus 37: ones 8 plus 7 equals 15, write 5 and carry 1 ten; tens 4 plus 3 plus 1 equals 8; the result is 85':'Сложение столбиком 48 плюс 37: единицы 8 плюс 7 равно 15, пишем 5 и переносим 1 десяток; десятки 4 плюс 3 плюс 1 равно 8; получаем 85',b);
+  return n2S(W,H,300,EN?'Column addition 48 plus 37: ones 8 plus 7 equals 15, write 5 and carry 1 ten; tens 4 plus 3 plus 1 equals 8; the result is 85':HE?'חיבור בטור 48 ועוד 37: אחדות 8 ועוד 7 שווה 15, כותבים 5 ו-1 בנשיאה; עשרות 4 ועוד 3 ועוד 1 שווה 8; התוצאה 85':'Сложение столбиком 48 плюс 37: единицы 8 плюс 7 равно 15, пишем 5 и переносим 1 десяток; десятки 4 плюс 3 плюс 1 равно 8; получаем 85',b);
 };
 
 /* ---------- N2_EX6_WINDOW — пример 7: окошко 54 − □ = 20 ---------- */
 SVG_LIB.N2_EX6_WINDOW = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=180,b='';
   b+='<text x="160" y="32" font-size="24" text-anchor="middle" font-weight="700"><tspan fill="var(--ink)">54 − </tspan><tspan fill="var(--gold)">□</tspan><tspan fill="var(--ink)"> = 20</tspan></text>';
-  b+=n2T(160,58,EN?'the box is what is subtracted':'окошко — то, что вычитают',12,'var(--muted)','middle',false);
+  b+=n2T(160,58,EN?'the box is what is subtracted':HE?'המשבצת היא המספר שמחסרים':'окошко — то, что вычитают',12,'var(--muted)','middle',false);
   b+=n2T(160,88,'54 − 20 = 34',20,'var(--gold)','middle',true);
   b+=n2L(40,106,280,106,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=n2T(160,132,EN?'check:':'проверка:',12,'var(--muted)','middle',false);
+  b+=n2T(160,132,EN?'check:':HE?'בדיקה:':'проверка:',12,'var(--muted)','middle',false);
   b+=n2T(160,158,'54 − 34 = 20 ✓',19,'var(--green)','middle',true);
-  return n2S(W,H,320,EN?'An equation with a box: 54 minus the box equals 20; the box equals 54 minus 20, that is 34; check: 54 minus 34 equals 20':'Уравнение с окошком: 54 минус окошко равно 20; окошко равно 54 минус 20, то есть 34; проверка: 54 минус 34 равно 20',b);
+  return n2S(W,H,320,EN?'An equation with a box: 54 minus the box equals 20; the box equals 54 minus 20, that is 34; check: 54 minus 34 equals 20':HE?'משוואה עם משבצת: 54 פחות המשבצת שווה 20; המשבצת שווה 54 פחות 20, כלומר 34; בדיקה: 54 פחות 34 שווה 20':'Уравнение с окошком: 54 минус окошко равно 20; окошко равно 54 минус 20, то есть 34; проверка: 54 минус 34 равно 20',b);
 };
 
 /* ---------- N2_MENTAL_TENS — интро-схема: приём «удобные числа» 34 + 42 ---------- */
 SVG_LIB.N2_MENTAL_TENS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=150,b='';
   b+=n2T(160,20,'34 + 42',18,'var(--ink)','middle',true);
   b+=n2R(40,34,110,40,'var(--blue-soft)','var(--blue)',8,1.5);
@@ -13040,15 +13040,15 @@ SVG_LIB.N2_MENTAL_TENS = function(){
   b+=n2T(225,59,'4 + 2 = 6',13.5,'var(--gold)','middle',true);
   b+=n2R(110,86,100,36,'var(--green-soft)','var(--green)',10,2);
   b+=n2T(160,110,'70 + 6 = 76',18,'var(--green)','middle',true);
-  return n2S(W,H,320,EN?'The friendly-numbers trick: 34 plus 42 — first the tens, 30 plus 40 equals 70, then the ones, 4 plus 2 equals 6, altogether 70 plus 6 equals 76':'Удобный счёт: 34 плюс 42 — сначала десятки 30 плюс 40 равно 70, потом единицы 4 плюс 2 равно 6, всего 70 плюс 6 равно 76',b);
+  return n2S(W,H,320,EN?'The friendly-numbers trick: 34 plus 42 — first the tens, 30 plus 40 equals 70, then the ones, 4 plus 2 equals 6, altogether 70 plus 6 equals 76':HE?'שיטת המספרים הנוחים: 34 ועוד 42 — קודם העשרות, 30 ועוד 40 שווה 70, אחר כך האחדות, 4 ועוד 2 שווה 6, ובסך הכול 70 ועוד 6 שווה 76':'Удобный счёт: 34 плюс 42 — сначала десятки 30 плюс 40 равно 70, потом единицы 4 плюс 2 равно 6, всего 70 плюс 6 равно 76',b);
 };
 
 /* ---------- N2_BORROW_54_28 — интро-схема: вычитание столбиком с переходом через десяток ---------- */
 SVG_LIB.N2_BORROW_54_28 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=215,b='';
-  b+=n2T(110,20,EN?'tens':'дес.',12,'var(--muted)','middle',false);
-  b+=n2T(180,20,EN?'ones':'ед.',12,'var(--muted)','middle',false);
+  b+=n2T(110,20,EN?'tens':HE?'עש׳':'дес.',12,'var(--muted)','middle',false);
+  b+=n2T(180,20,EN?'ones':HE?'יח׳':'ед.',12,'var(--muted)','middle',false);
   b+=n2T(110,65,'5',26,'var(--muted)','middle',true);
   b+=n2T(132,48,'→4',13,'var(--red)','middle',true);
   b+=n2T(180,65,'4',26,'var(--muted)','middle',true);
@@ -13059,9 +13059,9 @@ SVG_LIB.N2_BORROW_54_28 = function(){
   b+=n2L(60,112,230,112,'var(--ink)',2.2);
   b+=n2T(110,144,'2',28,'var(--green)','middle',true);
   b+=n2T(180,144,'6',28,'var(--green)','middle',true);
-  b+=n2T(145,172,EN?'14 − 8 = 6 (borrowed a ten)':'14 − 8 = 6 (заняли десяток)',12,'var(--muted)','middle',false);
+  b+=n2T(145,172,EN?'14 − 8 = 6 (borrowed a ten)':HE?'14 − 8 = 6 (שאלנו עשרה)':'14 − 8 = 6 (заняли десяток)',12,'var(--muted)','middle',false);
   b+=n2T(145,190,'4 − 2 = 2 → 54 − 28 = 26',12.5,'var(--ink)','middle',true);
-  return n2S(W,H,300,EN?'Column subtraction 54 minus 28: we borrow a ten — 4 ones becomes 14, 14 minus 8 equals 6; tens 4 minus 2 equals 2; the result is 26':'Вычитание столбиком 54 минус 28: занимаем десяток — 4 единицы превращаются в 14, 14 минус 8 равно 6; десятки 4 минус 2 равно 2; итог 26',b);
+  return n2S(W,H,300,EN?'Column subtraction 54 minus 28: we borrow a ten — 4 ones becomes 14, 14 minus 8 equals 6; tens 4 minus 2 equals 2; the result is 26':HE?'חיסור בטור 54 פחות 28: שואלים עשרה — 4 אחדות הופכות ל-14, 14 פחות 8 שווה 6; עשרות 4 פחות 2 שווה 2; התוצאה 26':'Вычитание столбиком 54 минус 28: занимаем десяток — 4 единицы превращаются в 14, 14 минус 8 равно 6; десятки 4 минус 2 равно 2; итог 26',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -25472,13 +25472,13 @@ SVG_LIB.TRIG_RATIOS = function(){
 
 /* ---------- N2_COLSUM_ANIM — «Числа до 100»: сложение столбиком с переносом десятка, 27 + 35 = 62 ---------- */
 SVG_LIB.N2_COLSUM_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var XT=225, XU=300, MID=262;
   var LABEL_Y=26, CARRY_Y=50, ROW1_Y=80, ROW2_Y=120, LINE_Y=138, SUM_Y=180;
   function D(x,y,s,attrs,fill,size){ return AN.t(x,y,s,{size:size||28,weight:700,fill:fill||'var(--ink)',attrs:attrs}); }
   var b='';
-  b+=AN.t(XT,LABEL_Y,EN?'tens':'дес.',{size:13,fill:'var(--muted)'});
-  b+=AN.t(XU,LABEL_Y,EN?'ones':'ед.',{size:13,fill:'var(--muted)'});
+  b+=AN.t(XT,LABEL_Y,EN?'tens':HE?'עש׳':'дес.',{size:13,fill:'var(--muted)'});
+  b+=AN.t(XU,LABEL_Y,EN?'ones':HE?'יח׳':'ед.',{size:13,fill:'var(--muted)'});
   b+='<line x1="'+MID+'" y1="54" x2="'+MID+'" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>';
   b+='<rect x="'+(XU-42)+'" y="54" width="84" height="150" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2" data-in="1" data-out="2"/>';
   b+='<rect x="'+(XT-42)+'" y="30" width="84" height="174" rx="10" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2" data-in="3" data-out="4"/>';
@@ -25493,13 +25493,13 @@ SVG_LIB.N2_COLSUM_ANIM = function(){
   b+=D(XU,SUM_Y,'2','data-in="2" data-hl="4" data-hl-fill="var(--green)"');
   b+=D(XT,SUM_Y,'6','data-in="3" data-hl="4" data-hl-fill="var(--green)"');
   b+=AN.g('data-in="4" data-pop',AN.t(500,ROW2_Y,'= 62',{size:24,weight:700,fill:'var(--green)',anchor:'end'}));
-  b+=AN.cap(0,EN?'Tens under tens, ones under ones.':'Десятки под десятками, единицы под единицами.',{y:220});
-  b+=AN.cap(1,EN?'Ones: 7 + 5 = 12 — more than 10.':'Единицы: 7 + 5 = 12 — больше 10.',{y:220});
-  b+=AN.cap(2,EN?'Write 2, and carry the 1 ten.':'Пишем 2, а 1 десяток переносим наверх.',{y:220});
-  b+=AN.cap(3,EN?'Tens: 2 + 3 + 1 (carried) = 6.':'Десятки: 2 + 3 + 1 (перенос) = 6.',{y:220});
+  b+=AN.cap(0,EN?'Tens under tens, ones under ones.':HE?'עשרות מתחת לעשרות, אחדות מתחת לאחדות.':'Десятки под десятками, единицы под единицами.',{y:220});
+  b+=AN.cap(1,EN?'Ones: 7 + 5 = 12 — more than 10.':HE?'אחדות: 7 + 5 = 12 — יותר מ-10.':'Единицы: 7 + 5 = 12 — больше 10.',{y:220});
+  b+=AN.cap(2,EN?'Write 2, and carry the 1 ten.':HE?'כותבים 2, ואת 1 העשרה מעבירים למעלה.':'Пишем 2, а 1 десяток переносим наверх.',{y:220});
+  b+=AN.cap(3,EN?'Tens: 2 + 3 + 1 (carried) = 6.':HE?'עשרות: 2 + 3 + 1 (בנשיאה) = 6.':'Десятки: 2 + 3 + 1 (перенос) = 6.',{y:220});
   b+=AN.cap(4,'27 + 35 = 62',{y:220,size:19,weight:700,last:true});
   return animFigure(b,{w:520,h:245,steps:5,dur:'3800,3800,3600,3200',
-    label:EN?'Animation: column addition 27 plus 35; ones 7 plus 5 equals 12, write 2 and carry 1 ten; tens 2 plus 3 plus 1 equals 6; the result is 62':'Анимация: сложение столбиком 27 плюс 35; единицы 7 плюс 5 равно 12, пишем 2 и переносим 1 десяток; десятки 2 плюс 3 плюс 1 равно 6; итог 62'});
+    label:EN?'Animation: column addition 27 plus 35; ones 7 plus 5 equals 12, write 2 and carry 1 ten; tens 2 plus 3 plus 1 equals 6; the result is 62':HE?'אנימציה: חיבור בטור 27 ועוד 35; אחדות 7 ועוד 5 שווה 12, כותבים 2 ו-1 עשרה בנשיאה; עשרות 2 ועוד 3 ועוד 1 שווה 6; התוצאה 62':'Анимация: сложение столбиком 27 плюс 35; единицы 7 плюс 5 равно 12, пишем 2 и переносим 1 десяток; десятки 2 плюс 3 плюс 1 равно 6; итог 62'});
 };
 
 /* ---------- MUL2_INVERSE_ANIM — «Умножение и деление»: 4 · 5 = 20, значит 20 : 4 = 5 и 20 : 5 = 4 ---------- */
@@ -26123,12 +26123,30 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.101.0';
+var APP_VERSION = '2.102.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.101.0",
+ "current": "2.102.0",
  "versions": [
+  {
+   "v": "2.102.0",
+   "date": "2026-12-22",
+   "title": "Иврит: тема n2 2 класса — иллюстрации переведены (ранее пропущенная задача закрыта)",
+   "titleEn": "Hebrew: grade-2 topic n2 — illustrations translated (closing a previously missed gap)",
+   "items": [
+    "При переводе иллюстраций иврита по классам (версии 2.93.0+) тема «Числа до 100» (n2, 2 класс) была по невнимательности пропущена: при пилотном переводе 2 класса (2.93.0) переведены были только mul2/word2, а n2 так и остался в бэклоге несколько версий подряд — обнаружено и закрыто этим выпуском.",
+    "10 функций: 9 примеров-иллюстраций (N2_EX0_PLACEVALUE68…N2_EX6_WINDOW, N2_MENTAL_TENS, N2_BORROW_54_28) + 1 общая анимация (N2_COLSUM_ANIM) — терминология: עשרות/אחדות (десятки/единицы), שכנים (соседи числа), משבצת (окошко/□), שואלים עשרה (занимаем десяток), בנשיאה (с переносом).",
+    "Этим иллюстрации 2 класса (все темы, включая n2) переведены на иврит целиком, наравне с классами 3–8.",
+    "Полная проверка bidi-движка по всем 572 функциям SVG_LIB: 0 новых регрессий — те же 4 давно известных ложных срабатывания теста (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, все из 7 класса)."
+   ],
+   "itemsEn": [
+    "While translating Hebrew illustrations grade by grade (v2.93.0+), the \"Numbers to 100\" topic (n2, grade 2) was accidentally skipped: the grade-2 pilot (2.93.0) only translated mul2/word2, leaving n2 in the backlog for several subsequent versions — found and closed in this release.",
+    "10 functions: 9 example illustrations (N2_EX0_PLACEVALUE68…N2_EX6_WINDOW, N2_MENTAL_TENS, N2_BORROW_54_28) + 1 shared animation (N2_COLSUM_ANIM) — terminology: עשרות/אחדות (tens/ones), שכנים (a number's neighbors), משבצת (the box/□), שואלים עשרה (borrow a ten), בנשיאה (with carrying).",
+    "This completes Hebrew translation of all of grade 2's illustrations (including n2), matching grades 3–8.",
+    "Full bidi-engine sweep across all 572 SVG_LIB functions: 0 new regressions — the same 4 long-known false positives (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, all from grade 7)."
+   ]
+  },
   {
    "v": "2.101.0",
    "date": "2026-12-22",
