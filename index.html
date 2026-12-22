@@ -18791,7 +18791,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
 
   // EX0: y = x^2 - 4x + 3, vertex (2;-1), branches up
   SVG_LIB.QFUNC_EX0_VERTEX_UP = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=260,pad=34,xMin=-1,xMax=5,yMin=-2,yMax=9;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var body=qfH_grid(m,xMin,xMax,yMin,yMax)
@@ -18802,13 +18802,13 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +qfH_dot(m,2,-1,'var(--red)',6)
       +'<text x="'+(m.toX(2)+10)+'" y="'+(m.toY(-1)+20)+'" font-size="13" font-weight="700" fill="var(--red)">(2; −1)</text>'
       +'<text x="'+(m.toX(2))+'" y="'+(m.toY(yMax)-6)+'" font-size="12" text-anchor="middle" fill="var(--blue)">x = 2</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared minus 4x plus 3, with vertex at the point (2; −1) and axis of symmetry x = 2; the branches point upward because a = 1 is greater than zero':'График параболы y = x в квадрате минус 4x плюс 3 с вершиной в точке (2; −1) и осью симметрии x = 2, ветви направлены вверх, так как a = 1 больше нуля')+'">'
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared minus 4x plus 3, with vertex at the point (2; −1) and axis of symmetry x = 2; the branches point upward because a = 1 is greater than zero':HE?'גרף הפרבולה y = x בריבוע פחות 4x ועוד 3, עם קודקוד בנקודה (2; −1) וציר סימטריה x = 2; הזרועות פונות למעלה כי a = 1 גדול מאפס':'График параболы y = x в квадрате минус 4x плюс 3 с вершиной в точке (2; −1) и осью симметрии x = 2, ветви направлены вверх, так как a = 1 больше нуля')+'">'
       +body+'</svg>';
   };
 
   // EX1: y = -x^2 + 6x - 5, vertex (3;4), branches down
   SVG_LIB.QFUNC_EX1_VERTEX_DOWN = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=260,pad=34,xMin=0,xMax=6,yMin=-6,yMax=5;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var body=qfH_grid(m,xMin,xMax,yMin,yMax)
@@ -18819,13 +18819,13 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +qfH_dot(m,3,4,'var(--red)',6)
       +'<text x="'+(m.toX(3)+10)+'" y="'+(m.toY(4)-10)+'" font-size="13" font-weight="700" fill="var(--red)">(3; 4)</text>'
       +'<text x="'+(m.toX(3))+'" y="'+(m.toY(yMin)+18)+'" font-size="12" text-anchor="middle" fill="var(--blue)">x = 3</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = −x squared plus 6x minus 5, with vertex at the point (3; 4) and axis of symmetry x = 3; the branches point downward because a = −1 is less than zero':'График параболы y = минус x в квадрате плюс 6x минус 5 с вершиной в точке (3; 4) и осью симметрии x = 3, ветви направлены вниз, так как a = −1 меньше нуля')+'">'
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = −x squared plus 6x minus 5, with vertex at the point (3; 4) and axis of symmetry x = 3; the branches point downward because a = −1 is less than zero':HE?'גרף הפרבולה y = מינוס x בריבוע ועוד 6x פחות 5, עם קודקוד בנקודה (3; 4) וציר סימטריה x = 3; הזרועות פונות למטה כי a = −1 קטן מאפס':'График параболы y = минус x в квадрате плюс 6x минус 5 с вершиной в точке (3; 4) и осью симметрии x = 3, ветви направлены вниз, так как a = −1 меньше нуля')+'">'
       +body+'</svg>';
   };
 
   // EX2: y = x^2 - x - 6, two roots x=-2 and x=3 (D>0)
   SVG_LIB.QFUNC_EX2_ROOTS = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=260,pad=34,xMin=-4,xMax=5,yMin=-7,yMax=15;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var body=qfH_grid(m,xMin,xMax,yMin,yMax)
@@ -18837,13 +18837,13 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +'<text x="'+m.toX(-2)+'" y="'+(m.toY(0)+20)+'" font-size="13" font-weight="700" text-anchor="middle" fill="var(--red)">x₁=−2</text>'
       +'<text x="'+m.toX(3)+'" y="'+(m.toY(0)+20)+'" font-size="13" font-weight="700" text-anchor="middle" fill="var(--red)">x₂=3</text>'
       +'<text x="'+(m.toX(xMin)+6)+'" y="'+(m.toY(yMax)+14)+'" font-size="12" fill="var(--muted)">D = 25 &gt; 0</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared minus x minus 6 crosses the x-axis at two points: x1 equals −2 and x2 equals 3, because the discriminant D = 25 is greater than zero':'График параболы y = x в квадрате минус x минус 6 пересекает ось x в двух точках: x1 равно минус 2 и x2 равно 3, так как дискриминант D = 25 больше нуля')+'">'
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared minus x minus 6 crosses the x-axis at two points: x1 equals −2 and x2 equals 3, because the discriminant D = 25 is greater than zero':HE?'גרף הפרבולה y = x בריבוע פחות x פחות 6 חוצה את ציר ה-x בשתי נקודות: x1 שווה −2 ו-x2 שווה 3, כי הדיסקרימיננטה D = 25 גדולה מאפס':'График параболы y = x в квадрате минус x минус 6 пересекает ось x в двух точках: x1 равно минус 2 и x2 равно 3, так как дискриминант D = 25 больше нуля')+'">'
       +body+'</svg>';
   };
 
   // EX3: y = x^2 + 3x + 5, D<0, no roots
   SVG_LIB.QFUNC_EX3_NOROOTS = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=260,pad=34,xMin=-4,xMax=1,yMin=0,yMax=10;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var body=qfH_grid(m,xMin,xMax,yMin,yMax)
@@ -18851,15 +18851,15 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +qfH_ticks(m,xMin,xMax,yMin,yMax,1)
       +qfH_curve(1,3,5,xMin,xMax,m,'var(--blue)')
       +qfH_dot(m,-1.5,2.75,'var(--red)',5.5)
-      +'<text x="'+(m.toX(-1.5))+'" y="'+(m.toY(2.75)-12)+'" font-size="12" text-anchor="middle" font-weight="700" fill="var(--red)">'+(EN?'vertex (−1.5; 2.75)':'вершина (−1.5; 2.75)')+'</text>'
-      +'<text x="'+(m.toX(xMin)+6)+'" y="'+(m.toY(yMax)+14)+'" font-size="12" fill="var(--muted)">'+(EN?'D = −11 &lt; 0 — no roots':'D = −11 &lt; 0 — нулей нет')+'</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared plus 3x plus 5 lies entirely above the x-axis and never crosses it, because the discriminant D = −11 is less than zero':'График параболы y = x в квадрате плюс 3x плюс 5 целиком расположен выше оси x и не пересекает её, так как дискриминант D = −11 меньше нуля')+'">'
+      +'<text x="'+(m.toX(-1.5))+'" y="'+(m.toY(2.75)-12)+'" font-size="12" text-anchor="middle" font-weight="700" fill="var(--red)">'+(EN?'vertex (−1.5; 2.75)':HE?'קודקוד (−1.5; 2.75)':'вершина (−1.5; 2.75)')+'</text>'
+      +'<text x="'+(m.toX(xMin)+6)+'" y="'+(m.toY(yMax)+14)+'" font-size="12" fill="var(--muted)">'+(EN?'D = −11 &lt; 0 — no roots':HE?'D = −11 &lt; 0 — אין אפסים':'D = −11 &lt; 0 — нулей нет')+'</text>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the parabola y = x squared plus 3x plus 5 lies entirely above the x-axis and never crosses it, because the discriminant D = −11 is less than zero':HE?'גרף הפרבולה y = x בריבוע ועוד 3x ועוד 5 נמצא כולו מעל ציר ה-x ואינו חוצה אותו, כי הדיסקרימיננטה D = −11 קטנה מאפס':'График параболы y = x в квадрате плюс 3x плюс 5 целиком расположен выше оси x и не пересекает её, так как дискриминант D = −11 меньше нуля')+'">'
       +body+'</svg>';
   };
 
   // EX4: y = x^2 - 4x + 3, sign intervals and monotonicity (roots 1,3, vertex x0=2)
   SVG_LIB.QFUNC_EX4_SIGN = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=280,pad=34,xMin=-1,xMax=5,yMin=-2,yMax=9;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var y0=m.toY(0);
@@ -18876,15 +18876,15 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +'<text x="'+((m.toX(xMin)+m.toX(1))/2)+'" y="'+(y0+26)+'" font-size="13" text-anchor="middle" font-weight="700" fill="var(--blue)">+</text>'
       +'<text x="'+m.toX(2)+'" y="'+(y0+26)+'" font-size="13" text-anchor="middle" font-weight="700" fill="var(--red)">−</text>'
       +'<text x="'+((m.toX(3)+m.toX(xMax))/2)+'" y="'+(y0+26)+'" font-size="13" text-anchor="middle" font-weight="700" fill="var(--blue)">+</text>'
-      +'<text x="'+((m.toX(xMin)+m.toX(2))/2)+'" y="'+(m.toY(7))+'" font-size="12" text-anchor="middle" fill="var(--muted)">'+(EN?'decreasing ↘':'убывает ↘')+'</text>'
-      +'<text x="'+((m.toX(2)+m.toX(xMax))/2)+'" y="'+(m.toY(7))+'" font-size="12" text-anchor="middle" fill="var(--muted)">'+(EN?'increasing ↗':'возрастает ↗')+'</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the function y = x squared minus 4x plus 3: between the roots 1 and 3 the function is negative (red band), outside that interval it is positive (blue band); to the left of the vertex x=2 the function is decreasing, to the right it is increasing':'График функции y = x в квадрате минус 4x плюс 3: между корнями 1 и 3 функция отрицательна (красная полоса), вне этого промежутка положительна (синяя полоса); слева от вершины x=2 функция убывает, справа возрастает')+'">'
+      +'<text x="'+((m.toX(xMin)+m.toX(2))/2)+'" y="'+(m.toY(7))+'" font-size="12" text-anchor="middle" fill="var(--muted)">'+(EN?'decreasing ↘':HE?'יורדת ↘':'убывает ↘')+'</text>'
+      +'<text x="'+((m.toX(2)+m.toX(xMax))/2)+'" y="'+(m.toY(7))+'" font-size="12" text-anchor="middle" fill="var(--muted)">'+(EN?'increasing ↗':HE?'עולה ↗':'возрастает ↗')+'</text>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Graph of the function y = x squared minus 4x plus 3: between the roots 1 and 3 the function is negative (red band), outside that interval it is positive (blue band); to the left of the vertex x=2 the function is decreasing, to the right it is increasing':HE?'גרף הפונקציה y = x בריבוע פחות 4x ועוד 3: בין האפסים 1 ו-3 הפונקציה שלילית (פס אדום), מחוץ לקטע זה היא חיובית (פס כחול); משמאל לקודקוד x=2 הפונקציה יורדת, מימינו היא עולה':'График функции y = x в квадрате минус 4x плюс 3: между корнями 1 и 3 функция отрицательна (красная полоса), вне этого промежутка положительна (синяя полоса); слева от вершины x=2 функция убывает, справа возрастает')+'">'
       +body+'</svg>';
   };
 
   // EX5: y = x^2 - 2x - 3, построение по точкам
   SVG_LIB.QFUNC_EX5_POINTS = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=260,pad=34,xMin=-2,xMax=4,yMin=-5,yMax=6;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var pts=[[0,-3],[2,-3],[-2,5],[4,5]];
@@ -18901,13 +18901,13 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +ptsSvg
       +qfH_dot(m,1,-4,'var(--red)',6)
       +'<text x="'+(m.toX(1)+10)+'" y="'+(m.toY(-4)+18)+'" font-size="12" font-weight="700" text-anchor="start" fill="var(--red)">(1; −4)</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Plotting the parabola y = x squared minus 2x minus 3 point by point: vertex (1; −4) and symmetric points (0;−3), (2;−3), (−2;5), (4;5), joined by a smooth curve':'Построение параболы y = x в квадрате минус 2x минус 3 по точкам: вершина (1; −4) и симметричные точки (0;−3), (2;−3), (−2;5), (4;5), соединённые плавной линией')+'">'
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Plotting the parabola y = x squared minus 2x minus 3 point by point: vertex (1; −4) and symmetric points (0;−3), (2;−3), (−2;5), (4;5), joined by a smooth curve':HE?'בניית הפרבולה y = x בריבוע פחות 2x פחות 3 לפי נקודות: קודקוד (1; −4) ונקודות סימטריות (0;−3), (2;−3), (−2;5), (4;5), מחוברות בקו חלק':'Построение параболы y = x в квадрате минус 2x минус 3 по точкам: вершина (1; −4) и симметричные точки (0;−3), (2;−3), (−2;5), (4;5), соединённые плавной линией')+'">'
       +body+'</svg>';
   };
 
   // Reference parabola y = x^2
   SVG_LIB.QFUNC_REF_PARABOLA = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=260,H=240,pad=30,xMin=-3,xMax=3,yMin=0,yMax=9;
     var m=qfH_map(xMin,xMax,yMin,yMax,W,H,pad);
     var body=qfH_grid(m,xMin,xMax,yMin,yMax)
@@ -18916,7 +18916,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       +qfH_curve(1,0,0,xMin,xMax,m,'var(--blue)')
       +qfH_dot(m,0,0,'var(--red)',6)
       +'<text x="'+(m.toX(0)+10)+'" y="'+(m.toY(0)+16)+'" font-size="13" font-weight="700" fill="var(--red)">(0; 0)</text>';
-    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Reference parabola y = x squared with vertex at the point (0; 0), symmetric about the y-axis, branches pointing upward':'Опорная парабола y = x в квадрате с вершиной в точке (0; 0), симметричная относительно оси y, ветви направлены вверх')+'">'
+    return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Reference parabola y = x squared with vertex at the point (0; 0), symmetric about the y-axis, branches pointing upward':HE?'פרבולה בסיסית y = x בריבוע עם קודקוד בנקודה (0; 0), סימטרית ביחס לציר y, הזרועות פונות למעלה':'Опорная парабола y = x в квадрате с вершиной в точке (0; 0), симметричная относительно оси y, ветви направлены вверх')+'">'
       +body+'</svg>';
   };
 })();
@@ -18965,7 +18965,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
   // ---------- NSYS_EX0_PARAB_LINE2 ----------
   // {y = x²; y = x + 2}: прямая пересекает параболу в двух точках (−1;1) и (2;4)
   SVG_LIB.NSYS_EX0_PARAB_LINE2 = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=204,H=300,cx=102,cy=246,s=24;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -18984,14 +18984,14 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     var p1=toPx(-1,1), p2=toPx(2,4);
     b+=nsysH_dot(p1[0],p1[1],5,'var(--gold)','var(--ink)')+nsysH_text(p1[0]-10,p1[1]+16,'(−1;1)',12,'var(--gold)','end',true);
     b+=nsysH_dot(p2[0],p2[1],5,'var(--green)','var(--ink)')+nsysH_text(p2[0]+10,p2[1]-10,'(2;4)',12,'var(--green)','start',true);
-    b+=nsysH_text(W/2,18,EN?'y = x²  and  y = x + 2':'y = x²  и  y = x + 2',13,'var(--ink)','middle',true);
-    return nsysH_wrap(W,H,220,EN?'The parabola y equals x squared and the line y equals x plus 2 intersect at two points: −1;1 and 2;4':'Парабола y равно x в квадрате и прямая y равно x плюс 2 пересекаются в двух точках: минус 1;1 и 2;4', b);
+    b+=nsysH_text(W/2,18,EN?'y = x²  and  y = x + 2':HE?'y = x²  ו-  y = x + 2':'y = x²  и  y = x + 2',13,'var(--ink)','middle',true);
+    return nsysH_wrap(W,H,220,EN?'The parabola y equals x squared and the line y equals x plus 2 intersect at two points: −1;1 and 2;4':HE?'הפרבולה y שווה x בריבוע והישר y שווה x ועוד 2 נחתכים בשתי נקודות: −1;1 ו-2;4':'Парабола y равно x в квадрате и прямая y равно x плюс 2 пересекаются в двух точках: минус 1;1 и 2;4', b);
   };
 
   // ---------- NSYS_EX1_CIRCLE_LINE2 ----------
   // {x² + y² = 25; y = x + 1}: прямая пересекает окружность радиуса 5 в двух точках (3;4) и (−4;−3)
   SVG_LIB.NSYS_EX1_CIRCLE_LINE2 = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=300,H=300,cx=150,cy=150,s=20;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -19008,14 +19008,14 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     var p1=toPx(3,4), p2=toPx(-4,-3);
     b+=nsysH_dot(p1[0],p1[1],5,'var(--gold)','var(--ink)')+nsysH_text(p1[0]+10,p1[1]-10,'(3;4)',12,'var(--gold)','start',true);
     b+=nsysH_dot(p2[0],p2[1],5,'var(--green)','var(--ink)')+nsysH_text(p2[0]-10,p2[1]+18,'(−4;−3)',12,'var(--green)','end',true);
-    b+=nsysH_text(W/2,18,EN?'x² + y² = 25  and  y = x + 1':'x² + y² = 25  и  y = x + 1',13,'var(--ink)','middle',true);
-    return nsysH_wrap(W,H,260,EN?'The circle of radius 5 centered at the origin and the line y equals x plus 1 intersect at two points: 3;4 and −4;−3':'Окружность радиуса 5 с центром в начале координат и прямая y равно x плюс 1 пересекаются в двух точках: 3;4 и минус 4; минус 3', b);
+    b+=nsysH_text(W/2,18,EN?'x² + y² = 25  and  y = x + 1':HE?'x² + y² = 25  ו-  y = x + 1':'x² + y² = 25  и  y = x + 1',13,'var(--ink)','middle',true);
+    return nsysH_wrap(W,H,260,EN?'The circle of radius 5 centered at the origin and the line y equals x plus 1 intersect at two points: 3;4 and −4;−3':HE?'המעגל ברדיוס 5 עם מרכז בראשית הצירים והישר y שווה x ועוד 1 נחתכים בשתי נקודות: 3;4 ו−4;−3':'Окружность радиуса 5 с центром в начале координат и прямая y равно x плюс 1 пересекаются в двух точках: 3;4 и минус 4; минус 3', b);
   };
 
   // ---------- NSYS_EX2_PARAB_TANGENT ----------
   // {y = x²; y = 4x − 4}: D = 0, прямая касается параболы в единственной точке (2;4)
   SVG_LIB.NSYS_EX2_PARAB_TANGENT = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=160,H=300,cx=50,cy=230,s=20;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -19030,14 +19030,14 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     b+=nsysH_dot(p[0],p[1],6,'var(--gold)','var(--ink)');
     b+=nsysH_text(p[0]+10,p[1]+4,'(2;4)',12,'var(--gold)','start',true);
     b+=nsysH_text(W/2,18,'D = 0:',13,'var(--ink)','middle',true);
-    b+=nsysH_text(W/2,34,EN?'tangency':'касание',12,'var(--ink)','middle',false);
-    return nsysH_wrap(W,H,180,EN?'The parabola y equals x squared and the line y equals 4x minus 4 touch each other at exactly one point, 2;4, because the discriminant equals zero':'Парабола y равно x в квадрате и прямая y равно 4x минус 4 касаются друг друга ровно в одной точке 2;4, так как дискриминант равен нулю', b);
+    b+=nsysH_text(W/2,34,EN?'tangency':HE?'השקה':'касание',12,'var(--ink)','middle',false);
+    return nsysH_wrap(W,H,180,EN?'The parabola y equals x squared and the line y equals 4x minus 4 touch each other at exactly one point, 2;4, because the discriminant equals zero':HE?'הפרבולה y שווה x בריבוע והישר y שווה 4x פחות 4 נוגעים זה בזה בדיוק בנקודה אחת, 2;4, כי הדיסקרימיננטה שווה אפס':'Парабола y равно x в квадрате и прямая y равно 4x минус 4 касаются друг друга ровно в одной точке 2;4, так как дискриминант равен нулю', b);
   };
 
   // ---------- NSYS_EX3_PARAB_MISS ----------
   // {y = x²; y = x − 3}: D < 0, прямая и парабола не пересекаются
   SVG_LIB.NSYS_EX3_PARAB_MISS = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=144,H=298,cx=58,cy=198,s=14;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -19049,14 +19049,14 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     b+=nsysH_curve(toPx, function(x){return x*x;}, -2, 3.46, 0.2, 'var(--blue)', 2.5);
     b+=nsysH_segment(toPx, -2,-5, 4,1, 'var(--red)', 2.5);
     b+=nsysH_text(W/2,18,'D < 0',13,'var(--ink)','middle',true);
-    b+=nsysH_text(W/2,34,EN?'no common points':'общих точек нет',11,'var(--muted)','middle',false);
-    return nsysH_wrap(W,H,170,EN?'The parabola y equals x squared and the line y equals x minus 3 do not intersect at all, because the discriminant is negative':'Парабола y равно x в квадрате и прямая y равно x минус 3 вообще не пересекаются, так как дискриминант отрицателен', b);
+    b+=nsysH_text(W/2,34,EN?'no common points':HE?'אין נקודות משותפות':'общих точек нет',11,'var(--muted)','middle',false);
+    return nsysH_wrap(W,H,170,EN?'The parabola y equals x squared and the line y equals x minus 3 do not intersect at all, because the discriminant is negative':HE?'הפרבולה y שווה x בריבוע והישר y שווה x פחות 3 אינם נחתכים כלל, כי הדיסקרימיננטה שלילית':'Парабола y равно x в квадрате и прямая y равно x минус 3 вообще не пересекаются, так как дискриминант отрицателен', b);
   };
 
   // ---------- NSYS_EX4_VIETA_ROOTS1 ----------
   // {x + y = 7; x·y = 10} → t² − 7t + 10 = 0, корни t₁ = 5, t₂ = 2
   SVG_LIB.NSYS_EX4_VIETA_ROOTS1 = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=200,H=340,cx=30,cy=250,s=20;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -19069,13 +19069,13 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     b+=nsysH_dot(p2[0],p2[1],5,'var(--green)','var(--ink)')+nsysH_text(p2[0],p2[1]+20,'t₁=5',12,'var(--green)','middle',true);
     b+=nsysH_text(W/2,18,'t² − 7t + 10 = 0',13,'var(--ink)','middle',true);
     b+=nsysH_text(W/2,34,'x + y = 7,  x·y = 10',11,'var(--muted)','middle',false);
-    return nsysH_wrap(W,H,210,EN?"The graph of t squared minus 7t plus 10 crosses the t-axis at the points 2 and 5 — these are exactly the numbers sought, by Vieta's theorem":'График t в квадрате минус 7t плюс 10 пересекает ось t в точках 2 и 5 — это и есть искомые числа по теореме Виета', b);
+    return nsysH_wrap(W,H,210,EN?"The graph of t squared minus 7t plus 10 crosses the t-axis at the points 2 and 5 — these are exactly the numbers sought, by Vieta's theorem":HE?'הגרף של t בריבוע פחות 7t ועוד 10 חוצה את ציר t בנקודות 2 ו-5 — אלה בדיוק המספרים המבוקשים, לפי משפט ויאטה':'График t в квадрате минус 7t плюс 10 пересекает ось t в точках 2 и 5 — это и есть искомые числа по теореме Виета', b);
   };
 
   // ---------- NSYS_EX5_VIETA_ROOTS2 ----------
   // сумма = 13, произведение = 36 → t² − 13t + 36 = 0, корни t₁ = 9, t₂ = 4
   SVG_LIB.NSYS_EX5_VIETA_ROOTS2 = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=186,H=396,cx=2,cy=254,s=14;
     var toPx=nsysH_mapper(cx,cy,s);
     var b='';
@@ -19087,8 +19087,8 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     b+=nsysH_dot(p1[0],p1[1],5,'var(--gold)','var(--ink)')+nsysH_text(p1[0],p1[1]+20,'t₂=4',12,'var(--gold)','middle',true);
     b+=nsysH_dot(p2[0],p2[1],5,'var(--green)','var(--ink)')+nsysH_text(p2[0],p2[1]+20,'t₁=9',12,'var(--green)','middle',true);
     b+=nsysH_text(W/2,18,'t² − 13t + 36 = 0',12,'var(--ink)','middle',true);
-    b+=nsysH_text(W/2,34,EN?'sum 13, product 36':'сумма 13, произведение 36',10,'var(--muted)','middle',false);
-    return nsysH_wrap(W,H,190,EN?'The graph of t squared minus 13t plus 36 crosses the t-axis at the points 4 and 9 — these are exactly the two numbers sought':'График t в квадрате минус 13t плюс 36 пересекает ось t в точках 4 и 9 — это и есть два искомых числа', b);
+    b+=nsysH_text(W/2,34,EN?'sum 13, product 36':HE?'סכום 13, מכפלה 36':'сумма 13, произведение 36',10,'var(--muted)','middle',false);
+    return nsysH_wrap(W,H,190,EN?'The graph of t squared minus 13t plus 36 crosses the t-axis at the points 4 and 9 — these are exactly the two numbers sought':HE?'הגרף של t בריבוע פחות 13t ועוד 36 חוצה את ציר t בנקודות 4 ו-9 — אלה בדיוק שני המספרים המבוקשים':'График t в квадрате минус 13t плюс 36 пересекает ось t в точках 4 и 9 — это и есть два искомых числа', b);
   };
 })();
 
@@ -19130,6 +19130,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
   /* ---------- EX0: a1=5,d=4 → a6=25 (столбики членов + шаг +4) ---------- */
   SVG_LIB.PROG_EX0_AP_BARS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=520,H=236;
     var vals=[5,9,13,17,21,25];
     var names=['a₁','a₂','a₃','a₄','a₅','a₆'];
@@ -19137,7 +19138,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     function h(v){ return 16+v*5.0; }
     function cx(i){ return x0+i*dx+barW/2; }
     var b='';
-    b+=pg_T(W/2,16,EN?'Arithmetic progression: a₁=5, d=4':'Арифметическая прогрессия: a₁=5, d=4',15,'var(--ink)','middle',true);
+    b+=pg_T(W/2,16,EN?'Arithmetic progression: a₁=5, d=4':HE?'סדרה חשבונית: a₁=5, d=4':'Арифметическая прогрессия: a₁=5, d=4',15,'var(--ink)','middle',true);
     for(var i=0;i<5;i++){ b+=pg_hop('pgEx0Arr'+i, cx(i)+12, cx(i+1)-12, 40, 'var(--red)', '+4'); }
     for(var j=0;j<vals.length;j++){
       var x=x0+j*dx, v=vals[j], ht=h(v), y=baseline-ht;
@@ -19146,13 +19147,14 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       b+=pg_T(x+barW/2, y-8, v, 15, isLast?'var(--red)':'var(--blue)', 'middle', true);
       b+=pg_T(x+barW/2, baseline+20, names[j], 14, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, baseline+40, EN?'Each next term is 4 more than the previous one — a₆ = 25':'Каждый следующий член на 4 больше предыдущего — a₆ = 25', 13, 'var(--ink)', 'middle', false);
-    return pg_S(W,H,480,EN?'Bar chart of the terms of an arithmetic progression 5, 9, 13, 17, 21, 25: each next term is 4 more than the previous one, the sixth term equals 25':'Столбики членов арифметической прогрессии 5, 9, 13, 17, 21, 25: каждый следующий на 4 больше предыдущего, шестой член равен 25', b);
+    b+=pg_T(W/2, baseline+40, EN?'Each next term is 4 more than the previous one — a₆ = 25':HE?'כל איבר הבא גדול ב-4 מהקודם — a₆ = 25':'Каждый следующий член на 4 больше предыдущего — a₆ = 25', 13, 'var(--ink)', 'middle', false);
+    return pg_S(W,H,480,EN?'Bar chart of the terms of an arithmetic progression 5, 9, 13, 17, 21, 25: each next term is 4 more than the previous one, the sixth term equals 25':HE?'תרשים עמודות של איברי סדרה חשבונית 5, 9, 13, 17, 21, 25: כל איבר הבא גדול ב-4 מהקודם, האיבר השישי שווה ל-25':'Столбики членов арифметической прогрессии 5, 9, 13, 17, 21, 25: каждый следующий на 4 больше предыдущего, шестой член равен 25', b);
   };
 
   /* ---------- EX1: сумма первых 6 членов той же прогрессии = 90 (парный приём Гаусса) ---------- */
   SVG_LIB.PROG_EX1_AP_SUM_PAIRS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=520,H=236;
     var vals=[5,9,13,17,21,25];
     var names=['a₁','a₂','a₃','a₄','a₅','a₆'];
@@ -19160,7 +19162,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     function h(v){ return 10+v*3.4; }
     function cx(i){ return x0+i*dx+barW/2; }
     var b='';
-    b+=pg_T(W/2,14,EN?'S₆ = a₁+a₂+…+a₆: add in pairs from the ends':'S₆ = a₁+a₂+…+a₆: складываем парами с краёв',14,'var(--ink)','middle',true);
+    b+=pg_T(W/2,14,EN?'S₆ = a₁+a₂+…+a₆: add in pairs from the ends':HE?'S₆ = a₁+a₂+…+a₆: מחברים בזוגות מהקצוות':'S₆ = a₁+a₂+…+a₆: складываем парами с краёв',14,'var(--ink)','middle',true);
     // скобки-пары над столбиками: (0,5) самая высокая, (1,4) средняя, (2,3) самая низкая
     b+=pg_brace(cx(0),cx(5),baseline-h(25)-6,34,'var(--blue)','5+25=30');
     b+=pg_brace(cx(1),cx(4),baseline-h(21)-6,62,'var(--green)','9+21=30');
@@ -19171,19 +19173,20 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       b+=pg_T(x+barW/2, y-8, v, 14, 'var(--blue)', 'middle', true);
       b+=pg_T(x+barW/2, baseline+20, names[j], 13, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, baseline+44, EN?'Three pairs of 30 → S₆ = 30 × 3 = 90':'Три пары по 30 → S₆ = 30 × 3 = 90', 15, 'var(--ink)', 'middle', true);
-    return pg_S(W,H,480,EN?'Six terms of the progression 5,9,13,17,21,25 are split into three pairs from the ends, each pair sums to 30, giving a total of 30 times 3 equals 90':'Шесть членов прогрессии 5,9,13,17,21,25 разбиты на три пары с краёв, каждая пара даёт в сумме 30, итог 30 умножить на 3 равно 90', b);
+    b+=pg_T(W/2, baseline+44, EN?'Three pairs of 30 → S₆ = 30 × 3 = 90':HE?'שלושה זוגות של 30 → S₆ = 30 × 3 = 90':'Три пары по 30 → S₆ = 30 × 3 = 90', 15, 'var(--ink)', 'middle', true);
+    return pg_S(W,H,480,EN?'Six terms of the progression 5,9,13,17,21,25 are split into three pairs from the ends, each pair sums to 30, giving a total of 30 times 3 equals 90':HE?'ששת האיברים של הסדרה 5,9,13,17,21,25 מחולקים לשלושה זוגות מהקצוות, כל זוג נותן בסכום 30, הסך הכול 30 כפול 3 שווה ל-90':'Шесть членов прогрессии 5,9,13,17,21,25 разбиты на три пары с краёв, каждая пара даёт в сумме 30, итог 30 умножить на 3 равно 90', b);
   };
 
   /* ---------- EX2: теплица a1=8,d=3,n=5 → a5=20 (ряды растений) ---------- */
   SVG_LIB.PROG_EX2_AP_ROWS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=480,H=236;
     var vals=[8,11,14,17,20];
     var x0=40,dx=86,barW=52,baseline=205;
     function h(v){ return 16+v*6.0; }
     var b='';
-    b+=pg_T(W/2,16,EN?'Rows of the greenhouse: each next row has 3 more plants':'Ряды теплицы: в каждом следующем ряду на 3 растения больше',13,'var(--ink)','middle',true);
+    b+=pg_T(W/2,16,EN?'Rows of the greenhouse: each next row has 3 more plants':HE?'שורות החממה: בכל שורה הבאה 3 צמחים יותר':'Ряды теплицы: в каждом следующем ряду на 3 растения больше',13,'var(--ink)','middle',true);
     for(var i=0;i<vals.length-1;i++){
       var x1=x0+i*dx+barW/2+12, x2=x0+(i+1)*dx+barW/2-12;
       b+=pg_hop('pgEx2Arr'+i, x1, x2, 42, 'var(--red)', '+3');
@@ -19193,15 +19196,16 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       var isLast=(j===vals.length-1);
       b+=pg_R(x,y,barW,ht, isLast?'var(--red-soft)':'var(--green-soft)', isLast?'var(--red)':'var(--green)', 6, 2);
       b+=pg_T(x+barW/2, y-8, v, 15, isLast?'var(--red)':'var(--green)', 'middle', true);
-      b+=pg_T(x+barW/2, baseline+20, (EN?'row ':'ряд ')+(j+1), 13, 'var(--muted)', 'middle', false);
+      b+=pg_T(x+barW/2, baseline+20, (EN?'row ':HE?'שורה ':'ряд ')+(j+1), 13, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, baseline+42, EN?'a₁=8, d=3 → a₅ = 8 + 3·4 = 20 plants':'a₁=8, d=3 → a₅ = 8 + 3·4 = 20 растений', 13, 'var(--ink)', 'middle', false);
-    return pg_S(W,H,440,EN?'Five rows of the greenhouse with plant counts 8, 11, 14, 17, 20: each next row is longer than the previous one by 3 plants, the fifth row has 20 plants':'Пять рядов теплицы с числом растений 8, 11, 14, 17, 20: каждый следующий ряд длиннее предыдущего на 3 растения, в пятом ряду 20 растений', b);
+    b+=pg_T(W/2, baseline+42, EN?'a₁=8, d=3 → a₅ = 8 + 3·4 = 20 plants':HE?'a₁=8, d=3 → a₅ = 8 + 3·4 = 20 צמחים':'a₁=8, d=3 → a₅ = 8 + 3·4 = 20 растений', 13, 'var(--ink)', 'middle', false);
+    return pg_S(W,H,440,EN?'Five rows of the greenhouse with plant counts 8, 11, 14, 17, 20: each next row is longer than the previous one by 3 plants, the fifth row has 20 plants':HE?'חמש שורות החממה עם מספרי צמחים 8, 11, 14, 17, 20: כל שורה הבאה ארוכה מהקודמת ב-3 צמחים, בשורה החמישית 20 צמחים':'Пять рядов теплицы с числом растений 8, 11, 14, 17, 20: каждый следующий ряд длиннее предыдущего на 3 растения, в пятом ряду 20 растений', b);
   };
 
   /* ---------- EX3: b1=2,q=3 → b4=54 (рост в геометрической прогрессии) ---------- */
   SVG_LIB.PROG_EX3_GP_BARS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=480,H=236;
     var vals=[2,6,18,54];
     var names=['b₁','b₂','b₃','b₄'];
@@ -19209,7 +19213,7 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
     function h(v){ return 16+Math.sqrt(v)*17.5; } // корневой масштаб, т.к. числа растут очень быстро
     function cx(i){ return x0+i*dx+barW/2; }
     var b='';
-    b+=pg_T(W/2,16,EN?'Geometric progression: b₁=2, q=3 — each term is 3 times larger':'Геометрическая прогрессия: b₁=2, q=3 — каждый член в 3 раза больше',13,'var(--ink)','middle',true);
+    b+=pg_T(W/2,16,EN?'Geometric progression: b₁=2, q=3 — each term is 3 times larger':HE?'סדרה הנדסית: b₁=2, q=3 — כל איבר גדול פי 3':'Геометрическая прогрессия: b₁=2, q=3 — каждый член в 3 раза больше',13,'var(--ink)','middle',true);
     for(var i=0;i<3;i++){ b+=pg_hop('pgEx3Arr'+i, cx(i)+14, cx(i+1)-14, 40, 'var(--gold)', '×3'); }
     for(var j=0;j<vals.length;j++){
       var x=x0+j*dx, v=vals[j], ht=h(v), y=baseline-ht;
@@ -19218,20 +19222,21 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       b+=pg_T(x+barW/2, y-8, v, 16, isLast?'var(--red)':'var(--blue)', 'middle', true);
       b+=pg_T(x+barW/2, baseline+20, names[j], 14, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, baseline+40, EN?'b₄ = 2·3³ = 2·27 = 54 (bar heights are not to scale)':'b₄ = 2·3³ = 2·27 = 54 (высота столбиков — не в масштабе значений)', 12, 'var(--muted)', 'middle', false);
-    return pg_S(W,H,440,EN?'Four terms of a geometric progression 2, 6, 18, 54: each next term is 3 times the previous one, the fourth term equals 54':'Четыре члена геометрической прогрессии 2, 6, 18, 54: каждый следующий член в 3 раза больше предыдущего, четвёртый член равен 54', b);
+    b+=pg_T(W/2, baseline+40, EN?'b₄ = 2·3³ = 2·27 = 54 (bar heights are not to scale)':HE?'b₄ = 2·3³ = 2·27 = 54 (גובה העמודות אינו לפי קנה מידה)':'b₄ = 2·3³ = 2·27 = 54 (высота столбиков — не в масштабе значений)', 12, 'var(--muted)', 'middle', false);
+    return pg_S(W,H,440,EN?'Four terms of a geometric progression 2, 6, 18, 54: each next term is 3 times the previous one, the fourth term equals 54':HE?'ארבעת האיברים של סדרה הנדסית 2, 6, 18, 54: כל איבר הבא גדול פי 3 מהקודם, האיבר הרביעי שווה ל-54':'Четыре члена геометрической прогрессии 2, 6, 18, 54: каждый следующий член в 3 раза больше предыдущего, четвёртый член равен 54', b);
   };
 
   /* ---------- EX4: сумма первых 4 членов той же геом. прогрессии = 80 (накопительная лестница) ---------- */
   SVG_LIB.PROG_EX4_GP_SUM_STAIR = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=480,H=250;
     var partial=[2,8,26,80];
     var add=['+2','+6','+18','+54'];
     var x0=50,dx=108,barW=58,baseline=215;
     function h(v){ return 14+Math.sqrt(v)*11.8; }
     var b='';
-    b+=pg_T(W/2,16,EN?'Running total Sₖ after each term':'Накопленная сумма Sₖ после каждого члена',14,'var(--ink)','middle',true);
+    b+=pg_T(W/2,16,EN?'Running total Sₖ after each term':HE?'סכום מצטבר Sₖ אחרי כל איבר':'Накопленная сумма Sₖ после каждого члена',14,'var(--ink)','middle',true);
     for(var j=0;j<partial.length;j++){
       var x=x0+j*dx, v=partial[j], ht=h(v), y=baseline-ht;
       var isLast=(j===partial.length-1);
@@ -19239,19 +19244,20 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
       b+=pg_T(x+barW/2, y-8, 'S'+(j+1)+'='+v, 14, isLast?'var(--green)':'var(--gold)', 'middle', true);
       b+=pg_T(x+barW/2, baseline+20, add[j], 13, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, baseline+42, EN?'We add term by term: 2, then +6, +18, +54 → S₄ = 80':'Складываем член за членом: 2, затем +6, +18, +54 → S₄ = 80', 13, 'var(--ink)', 'middle', false);
-    return pg_S(W,H,440,EN?'Staircase of running totals for the geometric progression 2,6,18,54: the partial sums 2, 8, 26, 80 grow as each next term is added':'Лестница накопленных сумм геометрической прогрессии 2,6,18,54: частичные суммы 2, 8, 26, 80 растут с добавлением каждого следующего члена', b);
+    b+=pg_T(W/2, baseline+42, EN?'We add term by term: 2, then +6, +18, +54 → S₄ = 80':HE?'מחברים איבר אחרי איבר: 2, ואז +6, +18, +54 → S₄ = 80':'Складываем член за членом: 2, затем +6, +18, +54 → S₄ = 80', 13, 'var(--ink)', 'middle', false);
+    return pg_S(W,H,440,EN?'Staircase of running totals for the geometric progression 2,6,18,54: the partial sums 2, 8, 26, 80 grow as each next term is added':HE?'מדרגות של סכומים מצטברים של הסדרה ההנדסית 2,6,18,54: הסכומים החלקיים 2, 8, 26, 80 גדלים עם הוספת כל איבר נוסף':'Лестница накопленных сумм геометрической прогрессии 2,6,18,54: частичные суммы 2, 8, 26, 80 растут с добавлением каждого следующего члена', b);
   };
 
   /* ---------- EX5: деление клетки, b1=1,q=2, через 4 часа b5=16 ---------- */
   SVG_LIB.PROG_EX5_GP_CELLS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var W=520,H=250;
     var vals=[1,2,4,8,16];
-    var hours=EN?['0 h','1 h','2 h','3 h','4 h']:['0 ч','1 ч','2 ч','3 ч','4 ч'];
+    var hours=EN?['0 h','1 h','2 h','3 h','4 h']:HE?['0 ש׳','1 ש׳','2 ש׳','3 ש׳','4 ש׳']:['0 ч','1 ч','2 ч','3 ч','4 ч'];
     var x0=40,dx=96,colW=70,baseline=210;
     var b='';
-    b+=pg_T(W/2,16,EN?'Cell division: the number of cells doubles every hour':'Деление клетки: каждый час число клеток умножается на 2',13,'var(--ink)','middle',true);
+    b+=pg_T(W/2,16,EN?'Cell division: the number of cells doubles every hour':HE?'התחלקות תא: מספר התאים מכפיל את עצמו בכל שעה':'Деление клетки: каждый час число клеток умножается на 2',13,'var(--ink)','middle',true);
     for(var i=0;i<vals.length-1;i++){
       var x1=x0+i*dx+colW/2+14, x2=x0+(i+1)*dx+colW/2-14;
       b+=pg_hop('pgEx5Arr'+i, x1, x2, 36, 'var(--green)', '×2');
@@ -19266,11 +19272,11 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
         var cxk=cx-21+col*14, cyk=baseline-row*14;
         b+=pg_C(cxk,cyk,5.5, j===vals.length-1?'var(--red-soft)':'var(--green-soft)', j===vals.length-1?'var(--red)':'var(--green)', 1.5);
       }
-      b+=pg_T(cx, baseline+22, count+(EN?' cells':' кл.'), 13, j===vals.length-1?'var(--red)':'var(--green)', 'middle', true);
+      b+=pg_T(cx, baseline+22, count+(EN?' cells':HE?' תאים':' кл.'), 13, j===vals.length-1?'var(--red)':'var(--green)', 'middle', true);
       b+=pg_T(cx, baseline+40, hours[j], 12, 'var(--muted)', 'middle', false);
     }
-    b+=pg_T(W/2, 236, EN?'b₁=1 (0 h) → after 4 hours this is b₅ = 1·2⁴ = 16 cells':'b₁=1 (0 ч) → через 4 часа это b₅ = 1·2⁴ = 16 клеток', 13, 'var(--ink)', 'middle', false);
-    return pg_S(W,H,480,EN?'Cell division each hour: 1, 2, 4, 8, 16 cells at times 0,1,2,3,4 hours — the number of cells doubles every hour':'Деление клетки каждый час: 1, 2, 4, 8, 16 клеток в моменты 0,1,2,3,4 часа — число клеток каждый час умножается на 2', b);
+    b+=pg_T(W/2, 236, EN?'b₁=1 (0 h) → after 4 hours this is b₅ = 1·2⁴ = 16 cells':HE?'b₁=1 (0 ש׳) → אחרי 4 שעות זה b₅ = 1·2⁴ = 16 תאים':'b₁=1 (0 ч) → через 4 часа это b₅ = 1·2⁴ = 16 клеток', 13, 'var(--ink)', 'middle', false);
+    return pg_S(W,H,480,EN?'Cell division each hour: 1, 2, 4, 8, 16 cells at times 0,1,2,3,4 hours — the number of cells doubles every hour':HE?'התחלקות תא בכל שעה: 1, 2, 4, 8, 16 תאים בזמנים 0,1,2,3,4 שעות — מספר התאים מכפיל את עצמו בכל שעה':'Деление клетки каждый час: 1, 2, 4, 8, 16 клеток в моменты 0,1,2,3,4 часа — число клеток каждый час умножается на 2', b);
   };
 })();
 
@@ -19303,10 +19309,11 @@ function s9hBar(x,base,w,h,fill,stroke){
 /* ---------- STAT9_EX0_MEAN182709 — пример 1: среднее чисел 18,34,9,27,22 ---------- */
 SVG_LIB.STAT9_EX0_MEAN182709 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=320,H=220,b='';
   var vals=[18,34,9,27,22];
   var x0=30, gap=58, bw=32, base=180, scale=4, i;
-  b+=s9hT(160,18,EN?'The numbers 18, 34, 9, 27, 22':'Числа 18, 34, 9, 27, 22',12.5,'var(--muted)','middle',false);
+  b+=s9hT(160,18,EN?'The numbers 18, 34, 9, 27, 22':HE?'המספרים 18, 34, 9, 27, 22':'Числа 18, 34, 9, 27, 22',12.5,'var(--muted)','middle',false);
   for(i=0;i<5;i++){
     var h=vals[i]*scale;
     b+=s9hBar(x0+i*gap, base, bw, h, 'var(--blue-soft)', 'var(--blue)');
@@ -19314,18 +19321,19 @@ SVG_LIB.STAT9_EX0_MEAN182709 = function(){
   }
   var meanY = base - 22*scale;
   b+=s9hL(15, meanY, 305, meanY, 'var(--gold)', 2, ' stroke-dasharray="5 4"');
-  b+=s9hT(300, meanY-7, EN?'mean 22':'среднее 22', 12.5, 'var(--gold)', 'end', true);
-  b+=s9hT(160, base+28, EN?'Sum 110 ÷ 5 = 22':'Сумма 110 : 5 = 22', 14, 'var(--ink)', 'middle', true);
-  return s9hS(W,H,320,EN?'Bar chart of the numbers 18, 34, 9, 27, 22 with a line marking the mean value 22: the sum of the numbers, 110, divided by their count, 5':'Столбиковая диаграмма чисел 18, 34, 9, 27, 22 с линией среднего значения 22: сумма чисел 110, делённая на их количество 5',b);
+  b+=s9hT(300, meanY-7, EN?'mean 22':HE?'ממוצע 22':'среднее 22', 12.5, 'var(--gold)', 'end', true);
+  b+=s9hT(160, base+28, EN?'Sum 110 ÷ 5 = 22':HE?'סכום 110 : 5 = 22':'Сумма 110 : 5 = 22', 14, 'var(--ink)', 'middle', true);
+  return s9hS(W,H,320,EN?'Bar chart of the numbers 18, 34, 9, 27, 22 with a line marking the mean value 22: the sum of the numbers, 110, divided by their count, 5':HE?'תרשים עמודות של המספרים 18, 34, 9, 27, 22 עם קו המסמן את הממוצע 22: סכום המספרים, 110, מחולק במספרם, 5':'Столбиковая диаграмма чисел 18, 34, 9, 27, 22 с линией среднего значения 22: сумма чисел 110, делённая на их количество 5',b);
 };
 
 /* ---------- STAT9_EX1_RANGEMEDIAN6 — пример 2: размах и медиана ряда 45,12,78,33,56,9 ---------- */
 SVG_LIB.STAT9_EX1_RANGEMEDIAN6 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=330,H=190,b='';
   var vals=[9,12,33,45,56,78]; // sorted order
   var x0=25, x1=305, y=70, i;
-  b+=s9hT(165,18,EN?'Sorted: 9, 12, 33, 45, 56, 78':'Упорядочим: 9, 12, 33, 45, 56, 78',12.5,'var(--muted)','middle',false);
+  b+=s9hT(165,18,EN?'Sorted: 9, 12, 33, 45, 56, 78':HE?'מסודר: 9, 12, 33, 45, 56, 78':'Упорядочим: 9, 12, 33, 45, 56, 78',12.5,'var(--muted)','middle',false);
   b+=s9hL(x0,y,x1,y,'var(--line)',2);
   var positions=[];
   for(i=0;i<6;i++){
@@ -19336,73 +19344,77 @@ SVG_LIB.STAT9_EX1_RANGEMEDIAN6 = function(){
   }
   /* range brace across the whole line (min=9, max=78 are the endpoints) */
   b+='<path d="M'+s9hN(x0)+',48 L'+s9hN(x0)+',38 L'+s9hN(x1)+',38 L'+s9hN(x1)+',48" fill="none" stroke="var(--gold)" stroke-width="2"/>';
-  b+=s9hT(165,28,EN?'range 78 − 9 = 69':'размах 78 − 9 = 69',13,'var(--gold)','middle',true);
+  b+=s9hT(165,28,EN?'range 78 − 9 = 69':HE?'טווח 78 − 9 = 69':'размах 78 − 9 = 69',13,'var(--gold)','middle',true);
   /* median marker between 33 and 45 (the two middle values of 6) */
   var midX=(positions[2]+positions[3])/2;
   b+=s9hL(midX,118,midX,70,'var(--green)',2,' stroke-dasharray="3 3"');
-  b+=s9hT(midX,136,EN?'median':'медиана',12.5,'var(--green)','middle',true);
+  b+=s9hT(midX,136,EN?'median':HE?'חציון':'медиана',12.5,'var(--green)','middle',true);
   b+=s9hT(midX,154,'(33+45):2 = 39',13.5,'var(--green)','middle',true);
-  return s9hS(W,H,330,EN?'The set 45, 12, 78, 33, 56, 9, sorted in increasing order: 9, 12, 33, 45, 56, 78. The range equals 78 minus 9, that is 69. The median is the average of the two middle numbers 33 and 45, that is 39':'Ряд 45, 12, 78, 33, 56, 9, упорядоченный по возрастанию: 9, 12, 33, 45, 56, 78. Размах равен 78 минус 9, то есть 69. Медиана — среднее двух средних чисел 33 и 45, то есть 39',b);
+  return s9hS(W,H,330,EN?'The set 45, 12, 78, 33, 56, 9, sorted in increasing order: 9, 12, 33, 45, 56, 78. The range equals 78 minus 9, that is 69. The median is the average of the two middle numbers 33 and 45, that is 39':HE?'הקבוצה 45, 12, 78, 33, 56, 9, מסודרת בסדר עולה: 9, 12, 33, 45, 56, 78. הטווח שווה ל-78 פחות 9, כלומר 69. החציון הוא הממוצע של שני המספרים האמצעיים 33 ו-45, כלומר 39':'Ряд 45, 12, 78, 33, 56, 9, упорядоченный по возрастанию: 9, 12, 33, 45, 56, 78. Размах равен 78 минус 9, то есть 69. Медиана — среднее двух средних чисел 33 и 45, то есть 39',b);
 };
 
 /* ---------- STAT9_EX2_URNPROB — пример 3: вероятность достать зелёный шар из 4 жёлтых и 5 зелёных ---------- */
 SVG_LIB.STAT9_EX2_URNPROB = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=230,b='';
-  b+=s9hT(150,18,EN?'Urn: 4 yellow and 5 green balls':'Урна: 4 жёлтых и 5 зелёных шаров',12.5,'var(--muted)','middle',false);
+  b+=s9hT(150,18,EN?'Urn: 4 yellow and 5 green balls':HE?'שק: 4 כדורים צהובים ו-5 ירוקים':'Урна: 4 жёлтых и 5 зелёных шаров',12.5,'var(--muted)','middle',false);
   var yellow=[[70,60],[110,55],[150,60],[190,55]];
   var green=[[90,100],[130,95],[170,95],[210,100],[150,130]];
   var i;
   for(i=0;i<yellow.length;i++) b+=s9hC(yellow[i][0],yellow[i][1],15,'var(--gold-soft)','var(--gold)',2);
   for(i=0;i<green.length;i++) b+=s9hC(green[i][0],green[i][1],15,'var(--green-soft)','var(--green)',2);
-  b+=s9hT(150,170,EN?'Total balls: 4 + 5 = 9, all equally likely':'Всего шаров: 4 + 5 = 9, все равновозможны',13.5,'var(--ink)','middle',true);
+  b+=s9hT(150,170,EN?'Total balls: 4 + 5 = 9, all equally likely':HE?'סך הכול כדורים: 4 + 5 = 9, כולם שוות-סיכוי':'Всего шаров: 4 + 5 = 9, все равновозможны',13.5,'var(--ink)','middle',true);
   b+=s9hR(65,182,170,34,'var(--green-soft)','var(--green)',8,2.2);
-  b+=s9hT(150,204,EN?'P(green) = {5|9}':'P(зелёный) = {5|9}',14.5,'var(--green)','middle',true);
-  return s9hS(W,H,300,EN?'An urn with 4 yellow and 5 green balls, 9 equally likely balls in total. The probability of drawing a green ball equals 5 out of 9':'Урна с 4 жёлтыми и 5 зелёными шарами, всего 9 равновозможных шаров. Вероятность достать зелёный шар равна 5 из 9',b);
+  b+=s9hT(150,204,EN?'P(green) = {5|9}':HE?'P(ירוק) = {5|9}':'P(зелёный) = {5|9}',14.5,'var(--green)','middle',true);
+  return s9hS(W,H,300,EN?'An urn with 4 yellow and 5 green balls, 9 equally likely balls in total. The probability of drawing a green ball equals 5 out of 9':HE?'שק עם 4 כדורים צהובים ו-5 ירוקים, סך הכול 9 כדורים שוות-סיכוי. ההסתברות להוציא כדור ירוק שווה ל-5 מתוך 9':'Урна с 4 жёлтыми и 5 зелёными шарами, всего 9 равновозможных шаров. Вероятность достать зелёный шар равна 5 из 9',b);
 };
 
 /* ---------- STAT9_EX3_PENCILS — пример 4: достоверное и невозможное событие с 12 красными карандашами ---------- */
 SVG_LIB.STAT9_EX3_PENCILS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=320,H=220,b='';
-  b+=s9hT(160,18,EN?'Box: 12 pencils, all red':'Коробка: 12 карандашей, все красные',12.5,'var(--muted)','middle',false);
+  b+=s9hT(160,18,EN?'Box: 12 pencils, all red':HE?'קופסה: 12 עפרונות, כולם אדומים':'Коробка: 12 карандашей, все красные',12.5,'var(--muted)','middle',false);
   var x0=54, gap=18, pw=14, ph=54, y0=36, i;
   b+=s9hR(38,30,246,70,'none','var(--line)',8,1.5);
   for(i=0;i<12;i++){
     b+=s9hR(x0+i*gap, y0, pw, ph, 'var(--red-soft)', 'var(--red)', 3, 1.3);
   }
   b+=s9hR(30,120,260,36,'var(--green-soft)','var(--green)',8,2.2);
-  b+=s9hT(160,143,EN?'red: P = 1 — a certain event':'красный: P = 1 — событие достоверное',13.5,'var(--green)','middle',true);
+  b+=s9hT(160,143,EN?'red: P = 1 — a certain event':HE?'אדום: P = 1 — מאורע ודאי':'красный: P = 1 — событие достоверное',13.5,'var(--green)','middle',true);
   b+=s9hR(30,164,260,36,'var(--sheet2)','var(--muted)',8,2.2);
   b+=s9hC(55,182,9,'var(--blue-soft)','var(--blue)',1.5);
   b+=s9hL(48,175,62,189,'var(--red)',2);
   b+=s9hL(62,175,48,189,'var(--red)',2);
-  b+=s9hT(172,187,EN?'blue: P = 0 — an impossible event':'синий: P = 0 — событие невозможное',13.2,'var(--muted)','middle',true);
-  return s9hS(W,H,320,EN?'A box with 12 red pencils. Drawing a red pencil is a certain event, with probability 1. Drawing a blue pencil is an impossible event, with probability 0':'Коробка с 12 красными карандашами. Вынуть красный карандаш — достоверное событие, его вероятность равна 1. Вынуть синий карандаш — невозможное событие, его вероятность равна 0',b);
+  b+=s9hT(172,187,EN?'blue: P = 0 — an impossible event':HE?'כחול: P = 0 — מאורע בלתי אפשרי':'синий: P = 0 — событие невозможное',13.2,'var(--muted)','middle',true);
+  return s9hS(W,H,320,EN?'A box with 12 red pencils. Drawing a red pencil is a certain event, with probability 1. Drawing a blue pencil is an impossible event, with probability 0':HE?'קופסה עם 12 עפרונות אדומים. הוצאת עפרון אדום היא מאורע ודאי, הסתברותו שווה ל-1. הוצאת עפרון כחול היא מאורע בלתי אפשרי, הסתברותו שווה ל-0':'Коробка с 12 красными карандашами. Вынуть красный карандаш — достоверное событие, его вероятность равна 1. Вынуть синий карандаш — невозможное событие, его вероятность равна 0',b);
 };
 
 /* ---------- STAT9_EX4_CAFEGRID — пример 5: правило умножения, 3 супа × 4 вторых блюда ---------- */
 SVG_LIB.STAT9_EX4_CAFEGRID = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=320,H=200,b='';
-  b+=s9hT(160,16,EN?'Soup (3 kinds) × main course (4 kinds)':'Суп (3 вида) × второе (4 вида)',12.5,'var(--muted)','middle',false);
+  b+=s9hT(160,16,EN?'Soup (3 kinds) × main course (4 kinds)':HE?'מרק (3 סוגים) × מנה עיקרית (4 סוגים)':'Суп (3 вида) × второе (4 вида)',12.5,'var(--muted)','middle',false);
   var cols=4, rows=3, cw=50, ch=34, gx=6, gy=6, x0=76, y0=42, r,c;
-  for(c=0;c<cols;c++) b+=s9hT(x0+c*(cw+gx)+cw/2, y0-10, (EN?'M':'В')+(c+1), 12, 'var(--ink)', 'middle', true);
-  for(r=0;r<rows;r++) b+=s9hT(x0-14, y0+r*(ch+gy)+ch/2+4, (EN?'S':'С')+(r+1), 12, 'var(--ink)', 'end', true);
+  for(c=0;c<cols;c++) b+=s9hT(x0+c*(cw+gx)+cw/2, y0-10, (EN?'M':HE?'ע':'В')+(c+1), 12, 'var(--ink)', 'middle', true);
+  for(r=0;r<rows;r++) b+=s9hT(x0-14, y0+r*(ch+gy)+ch/2+4, (EN?'S':HE?'מ':'С')+(r+1), 12, 'var(--ink)', 'end', true);
   for(r=0;r<rows;r++){
     for(c=0;c<cols;c++){
       b+=s9hR(x0+c*(cw+gx), y0+r*(ch+gy), cw, ch, 'var(--blue-soft)', 'var(--blue)', 5, 1.4);
     }
   }
-  b+=s9hT(160,188,EN?'3 · 4 = 12 different lunches':'3 · 4 = 12 различных обедов',14,'var(--ink)','middle',true);
-  return s9hS(W,H,320,EN?'A table with 3 rows (kinds of soup) and 4 columns (kinds of main course) — 12 cells, each one a possible lunch. By the multiplication rule, the number of lunches equals 3 times 4, that is 12':'Таблица из 3 строк (виды супа) и 4 столбцов (виды второго блюда) — 12 ячеек, каждая — один возможный обед. По правилу умножения число обедов равно 3 умножить на 4, то есть 12',b);
+  b+=s9hT(160,188,EN?'3 · 4 = 12 different lunches':HE?'3 · 4 = 12 ארוחות שונות':'3 · 4 = 12 различных обедов',14,'var(--ink)','middle',true);
+  return s9hS(W,H,320,EN?'A table with 3 rows (kinds of soup) and 4 columns (kinds of main course) — 12 cells, each one a possible lunch. By the multiplication rule, the number of lunches equals 3 times 4, that is 12':HE?'טבלה עם 3 שורות (סוגי מרק) ו-4 עמודות (סוגי מנה עיקרית) — 12 תאים, כל אחד ארוחה אפשרית. לפי כלל הכפל, מספר הארוחות שווה ל-3 כפול 4, כלומר 12':'Таблица из 3 строк (виды супа) и 4 столбцов (виды второго блюда) — 12 ячеек, каждая — один возможный обед. По правилу умножения число обедов равно 3 умножить на 4, то есть 12',b);
 };
 
 /* ---------- STAT9_EX5_DICESUM9 — пример 6: вероятность суммы 9 при броске двух костей ---------- */
 SVG_LIB.STAT9_EX5_DICESUM9 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=270,b='';
-  b+=s9hT(150,16,EN?'All pairs of pips on two dice (6 × 6 = 36)':'Все пары очков двух костей (6 × 6 = 36)',12,'var(--muted)','middle',false);
+  b+=s9hT(150,16,EN?'All pairs of pips on two dice (6 × 6 = 36)':HE?'כל הצמדים של פאות שתי קוביות (6 × 6 = 36)':'Все пары очков двух костей (6 × 6 = 36)',12,'var(--muted)','middle',false);
   var cell=28, gap=2, x0=60, y0=40, i,j;
   var favor={'3,6':1,'4,5':1,'5,4':1,'6,3':1};
   for(i=1;i<=6;i++) b+=s9hT(x0-14, y0+(i-1)*(cell+gap)+cell/2+4, String(i), 12, 'var(--ink)', 'end', true);
@@ -19417,10 +19429,10 @@ SVG_LIB.STAT9_EX5_DICESUM9 = function(){
     }
   }
   var bottomY = y0+6*(cell+gap)+18;
-  b+=s9hT(150, bottomY, EN?'Sum 9: pairs (3;6),(4;5),(5;4),(6;3) — 4 outcomes':'Сумма 9: пары (3;6),(4;5),(5;4),(6;3) — 4 исхода', 12.5, 'var(--ink)', 'middle', true);
+  b+=s9hT(150, bottomY, EN?'Sum 9: pairs (3;6),(4;5),(5;4),(6;3) — 4 outcomes':HE?'סכום 9: זוגות (3;6),(4;5),(5;4),(6;3) — 4 תוצאות':'Сумма 9: пары (3;6),(4;5),(5;4),(6;3) — 4 исхода', 12.5, 'var(--ink)', 'middle', true);
   b+=s9hR(85, bottomY+12, 130, 32, 'var(--green-soft)', 'var(--green)', 8, 2.2);
   b+=s9hT(150, bottomY+33, 'P = {4|36} = {1|9}', 14.5, 'var(--green)', 'middle', true);
-  return s9hS(W,H,300,EN?'A 6-by-6 table of all pairs of pips when rolling two dice, 36 equally likely outcomes in total. Highlighted in yellow are the 4 pairs with sum 9: (3;6), (4;5), (5;4), (6;3). The probability of sum 9 equals 4 out of 36, that is 1 out of 9':'Таблица 6 на 6 всех пар очков при броске двух костей, всего 36 равновозможных исходов. Жёлтым выделены 4 пары с суммой 9: (3;6), (4;5), (5;4), (6;3). Вероятность суммы 9 равна 4 из 36, то есть 1 из 9',b);
+  return s9hS(W,H,300,EN?'A 6-by-6 table of all pairs of pips when rolling two dice, 36 equally likely outcomes in total. Highlighted in yellow are the 4 pairs with sum 9: (3;6), (4;5), (5;4), (6;3). The probability of sum 9 equals 4 out of 36, that is 1 out of 9':HE?'טבלה של 6 על 6 עם כל הצמדים של פאות בהטלת שתי קוביות, סך הכול 36 תוצאות שוות-סיכוי. מסומנים בצהוב 4 הזוגות עם סכום 9: (3;6), (4;5), (5;4), (6;3). ההסתברות לסכום 9 שווה ל-4 מתוך 36, כלומר 1 מתוך 9':'Таблица 6 на 6 всех пар очков при броске двух костей, всего 36 равновозможных исходов. Жёлтым выделены 4 пары с суммой 9: (3;6), (4;5), (5;4), (6;3). Вероятность суммы 9 равна 4 из 36, то есть 1 из 9',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -19493,6 +19505,7 @@ function smhTriPts(x0,y0,s,ab,ac,bc){
 /* ---------- SIMIL_EX0_RATIO48 — пример 1: стороны 4,6,8 и 12,18,24, k=3 ---------- */
 SVG_LIB.SIMIL_EX0_RATIO48 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=440,H=260,b='';
   var T1=smhTriPts(30,220,14,8,6,4);   // маленький: AB=8,AC=6,BC=4 (масштаб 14px/ед.)
   var T2=smhTriPts(210,220,25.2,8,6,4); // большой: та же форма, крупнее на холсте (истинный k=3 указан в подписи)
@@ -19512,14 +19525,15 @@ SVG_LIB.SIMIL_EX0_RATIO48 = function(){
   b+=smhDot(T2.C[0],T2.C[1],'C₁',0,-10,'var(--ink)','middle');
   b+=smhT((T1.A[0]+T1.B[0])/2,T1.A[1]+20,'8',14,'var(--blue)','middle',true);
   b+=smhT((T2.A[0]+T2.B[0])/2,T2.A[1]+20,'24',15,'var(--gold)','middle',true);
-  b+=smhT(220,22,EN?'△ABC ∼ △A₁B₁C₁: sides 4,6,8 cm and 12,18,24 cm':'△ABC ∼ △A₁B₁C₁: стороны 4,6,8 см и 12,18,24 см',12,'var(--muted)','middle',false);
-  b+=smhT(220,244,EN?'k=12:4=3 (check: 18:6=3, 24:8=3)':'k=12:4=3 (проверка: 18:6=3, 24:8=3)',14.5,'var(--ink)','middle',true);
-  return smhS(W,H,420,EN?'Two similar triangles ABC and A1B1C1: the smaller with sides 4, 6 and 8 cm, the larger with corresponding sides 12, 18 and 24 cm, similarity ratio k=3':'Два подобных треугольника ABC и A1B1C1: меньший со сторонами 4, 6 и 8 см, больший со сходственными сторонами 12, 18 и 24 см, коэффициент подобия k=3',b);
+  b+=smhT(220,22,EN?'△ABC ∼ △A₁B₁C₁: sides 4,6,8 cm and 12,18,24 cm':HE?'△ABC ∼ △A₁B₁C₁: צלעות 4,6,8 ס"מ ו-12,18,24 ס"מ':'△ABC ∼ △A₁B₁C₁: стороны 4,6,8 см и 12,18,24 см',12,'var(--muted)','middle',false);
+  b+=smhT(220,244,EN?'k=12:4=3 (check: 18:6=3, 24:8=3)':HE?'k=12:4=3 (בדיקה: 18:6=3, 24:8=3)':'k=12:4=3 (проверка: 18:6=3, 24:8=3)',14.5,'var(--ink)','middle',true);
+  return smhS(W,H,420,EN?'Two similar triangles ABC and A1B1C1: the smaller with sides 4, 6 and 8 cm, the larger with corresponding sides 12, 18 and 24 cm, similarity ratio k=3':HE?'שני משולשים דומים ABC ו-A1B1C1: הקטן עם צלעות 4, 6 ו-8 ס"מ, הגדול עם צלעות מתאימות 12, 18 ו-24 ס"מ, יחס הדמיון k=3':'Два подобных треугольника ABC и A1B1C1: меньший со сторонами 4, 6 и 8 см, больший со сходственными сторонами 12, 18 и 24 см, коэффициент подобия k=3',b);
 };
 
 /* ---------- SIMIL_EX1_PERIM16K25 — пример 2: периметр 16 см, k=2.5, периметр большого 40 см ---------- */
 SVG_LIB.SIMIL_EX1_PERIM16K25 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=420,H=260,b='';
   var T1=smhTriPts(30,210,14,5,4,3);   // прямоугольный 3-4-5, маленький
   var T2=smhTriPts(190,232,25,5,4,3);  // та же форма, крупнее (истинный k=2,5 — в подписи)
@@ -19533,16 +19547,17 @@ SVG_LIB.SIMIL_EX1_PERIM16K25 = function(){
   b+=smhDot(T2.A[0],T2.A[1],'A₁',-12,4,'var(--ink)','end');
   b+=smhDot(T2.B[0],T2.B[1],'B₁',12,4,'var(--ink)','start');
   b+=smhDot(T2.C[0],T2.C[1],'C₁',0,-10,'var(--ink)','middle');
-  b+=smhT((T1.A[0]+T1.B[0])/2,T1.A[1]+22,EN?'P=16 cm':'P=16 см',14,'var(--green)','middle',true);
-  b+=smhT((T2.A[0]+T2.B[0])/2,T2.A[1]+22,EN?'P=40 cm':'P=40 см',15,'var(--gold)','middle',true);
-  b+=smhT(210,20,EN?'Similar triangles, similarity ratio k=2.5':'Подобные треугольники, коэффициент подобия k=2,5',12,'var(--muted)','middle',false);
-  b+=smhT(210,246,EN?'P₂=16·2.5=40 cm (perimeters are in ratio k)':'P₂=16·2,5=40 см (периметры относятся как k)',14,'var(--ink)','middle',true);
-  return smhS(W,H,400,EN?'Two similar triangles with similarity ratio 2.5: the perimeter of the smaller is 16 cm, the perimeter of the larger triangle is 2.5 times larger — 40 cm':'Два подобных треугольника с коэффициентом подобия 2,5: периметр меньшего 16 см, периметр большего треугольника в 2,5 раза больше — 40 см',b);
+  b+=smhT((T1.A[0]+T1.B[0])/2,T1.A[1]+22,EN?'P=16 cm':HE?'P=16 ס"מ':'P=16 см',14,'var(--green)','middle',true);
+  b+=smhT((T2.A[0]+T2.B[0])/2,T2.A[1]+22,EN?'P=40 cm':HE?'P=40 ס"מ':'P=40 см',15,'var(--gold)','middle',true);
+  b+=smhT(210,20,EN?'Similar triangles, similarity ratio k=2.5':HE?'משולשים דומים, יחס הדמיון k=2,5':'Подобные треугольники, коэффициент подобия k=2,5',12,'var(--muted)','middle',false);
+  b+=smhT(210,246,EN?'P₂=16·2.5=40 cm (perimeters are in ratio k)':HE?'P₂=16·2,5=40 ס"מ (היקפים יחסיים כמו k)':'P₂=16·2,5=40 см (периметры относятся как k)',14,'var(--ink)','middle',true);
+  return smhS(W,H,400,EN?'Two similar triangles with similarity ratio 2.5: the perimeter of the smaller is 16 cm, the perimeter of the larger triangle is 2.5 times larger — 40 cm':HE?'שני משולשים דומים עם יחס דמיון 2,5: היקף הקטן 16 ס"מ, היקף הגדול גדול פי 2,5 — 40 ס"מ':'Два подобных треугольника с коэффициентом подобия 2,5: периметр меньшего 16 см, периметр большего треугольника в 2,5 раза больше — 40 см',b);
 };
 
 /* ---------- SIMIL_EX2_AREA12K4 — пример 3: площадь 12 см², k=4, площадь большого 192 см² ---------- */
 SVG_LIB.SIMIL_EX2_AREA12K4 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=440,H=270,b='';
   var T1=smhTriPts(30,230,10,5,4,3);    // маленький, компактный масштаб
   var T2=smhTriPts(140,250,22,5,4,3);   // большой — заметно крупнее (истинный k=4 — в подписи)
@@ -19550,22 +19565,23 @@ SVG_LIB.SIMIL_EX2_AREA12K4 = function(){
   b+=smhPoly([T2.A,T2.B,T2.C],'var(--red-soft)','var(--red)',2);
   b+=smhRight(T1.C[0],T1.C[1],T1.A[0],T1.A[1],T1.B[0],T1.B[1],7);
   b+=smhRight(T2.C[0],T2.C[1],T2.A[0],T2.A[1],T2.B[0],T2.B[1],9);
-  b+=smhT((T1.A[0]+T1.B[0])/2,T1.A[1]-18,EN?'S=12 cm²':'S=12 см²',13,'var(--blue)','middle',true);
-  b+=smhT((T2.A[0]+T2.B[0])/2,T2.A[1]-50,EN?'S=192 cm²':'S=192 см²',16,'var(--red)','middle',true);
+  b+=smhT((T1.A[0]+T1.B[0])/2,T1.A[1]-18,EN?'S=12 cm²':HE?'S=12 ס"מ²':'S=12 см²',13,'var(--blue)','middle',true);
+  b+=smhT((T2.A[0]+T2.B[0])/2,T2.A[1]-50,EN?'S=192 cm²':HE?'S=192 ס"מ²':'S=192 см²',16,'var(--red)','middle',true);
   b+=smhDot(T1.A[0],T1.A[1],'A',-10,4,'var(--ink)','end');
   b+=smhDot(T1.B[0],T1.B[1],'B',10,4,'var(--ink)','start');
   b+=smhDot(T1.C[0],T1.C[1],'C',0,-8,'var(--ink)','middle');
   b+=smhDot(T2.A[0],T2.A[1],'A₁',-12,4,'var(--ink)','end');
   b+=smhDot(T2.B[0],T2.B[1],'B₁',12,4,'var(--ink)','start');
   b+=smhDot(T2.C[0],T2.C[1],'C₁',0,-8,'var(--ink)','middle');
-  b+=smhT(220,20,EN?'Similar triangles, similarity ratio k=4':'Подобные треугольники, коэффициент подобия k=4',12,'var(--muted)','middle',false);
-  b+=smhT(220,250,EN?'k²=16, S₂=12·16=192 cm² (not 12·4=48!)':'k²=16, S₂=12·16=192 см² (а не 12·4=48!)',13.5,'var(--ink)','middle',true);
-  return smhS(W,H,420,EN?'Two similar triangles with similarity ratio 4: the area of the smaller is 12 square centimeters, the area of the larger equals 12 times k squared, that is 192 square centimeters':'Два подобных треугольника с коэффициентом подобия 4: площадь меньшего 12 квадратных сантиметров, площадь большего равна 12 умножить на k в квадрате, то есть 192 квадратных сантиметра',b);
+  b+=smhT(220,20,EN?'Similar triangles, similarity ratio k=4':HE?'משולשים דומים, יחס הדמיון k=4':'Подобные треугольники, коэффициент подобия k=4',12,'var(--muted)','middle',false);
+  b+=smhT(220,250,EN?'k²=16, S₂=12·16=192 cm² (not 12·4=48!)':HE?'k²=16, S₂=12·16=192 ס"מ² (ולא 12·4=48!)':'k²=16, S₂=12·16=192 см² (а не 12·4=48!)',13.5,'var(--ink)','middle',true);
+  return smhS(W,H,420,EN?'Two similar triangles with similarity ratio 4: the area of the smaller is 12 square centimeters, the area of the larger equals 12 times k squared, that is 192 square centimeters':HE?'שני משולשים דומים עם יחס דמיון 4: שטח הקטן 12 סנטימטרים מרובעים, שטח הגדול שווה ל-12 כפול k בריבוע, כלומר 192 סנטימטרים מרובעים':'Два подобных треугольника с коэффициентом подобия 4: площадь меньшего 12 квадратных сантиметров, площадь большего равна 12 умножить на k в квадрате, то есть 192 квадратных сантиметра',b);
 };
 
 /* ---------- SIMIL_EX3_TWOANGLES — пример 4: углы A=50°,B=70°, M=50°,K=60° — подобны по двум углам ---------- */
 SVG_LIB.SIMIL_EX3_TWOANGLES = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=400,H=280,b='';
   // форма треугольника с углами 50°,70°,60° (в вершинах A,B,C), построена через пересечение двух лучей
   function shapeTri(x0,y0,L){
@@ -19596,14 +19612,15 @@ SVG_LIB.SIMIL_EX3_TWOANGLES = function(){
   b+=smhT(T2.A[0]+30,T2.A[1]-18,'50°',13,'var(--red)','middle',true);
   b+=smhT(T1.C[0],T1.C[1]+26,'60°',12.5,'var(--gold)','middle',true);
   b+=smhT(T2.C[0],T2.C[1]+26,'60°',13,'var(--gold)','middle',true);
-  b+=smhT(200,20,EN?'△ABC: angles A=50°, B=70°; △MNK: angles M=50°, K=60°':'△ABC: углы A=50°, B=70°; △MNK: углы M=50°, K=60°',11.5,'var(--muted)','middle',false);
-  b+=smhT(200,264,EN?'Angle C=180°−50°−70°=60°=angle K, and angle A=angle M ⇒ similar (by two angles)':'Угол C=180°−50°−70°=60°=угол K, и угол A=угол M ⇒ подобны (по двум углам)',11,'var(--ink)','middle',true);
-  return smhS(W,H,380,EN?'Triangle ABC with angles 50 and 70 degrees and triangle MNK with angles 50 and 60 degrees: the third angle of triangle ABC equals 60 degrees, matching angle K, so the triangles are similar by the two-angle criterion':'Треугольник ABC с углами 50 и 70 градусов и треугольник MNK с углами 50 и 60 градусов: третий угол треугольника ABC равен 60 градусам, совпадает с углом K, значит треугольники подобны по признаку двух углов',b);
+  b+=smhT(200,20,EN?'△ABC: angles A=50°, B=70°; △MNK: angles M=50°, K=60°':HE?'△ABC: זוויות A=50°, B=70°; △MNK: זוויות M=50°, K=60°':'△ABC: углы A=50°, B=70°; △MNK: углы M=50°, K=60°',11.5,'var(--muted)','middle',false);
+  b+=smhT(200,264,EN?'Angle C=180°−50°−70°=60°=angle K, and angle A=angle M ⇒ similar (by two angles)':HE?'זווית C=180°−50°−70°=60°=זווית K, וזווית A=זווית M ⇒ דומים (לפי שתי זוויות)':'Угол C=180°−50°−70°=60°=угол K, и угол A=угол M ⇒ подобны (по двум углам)',11,'var(--ink)','middle',true);
+  return smhS(W,H,380,EN?'Triangle ABC with angles 50 and 70 degrees and triangle MNK with angles 50 and 60 degrees: the third angle of triangle ABC equals 60 degrees, matching angle K, so the triangles are similar by the two-angle criterion':HE?'משולש ABC עם זוויות 50 ו-70 מעלות ומשולש MNK עם זוויות 50 ו-60 מעלות: הזווית השלישית של משולש ABC שווה ל-60 מעלות, תואמת לזווית K, לכן המשולשים דומים לפי סימן שתי הזוויות':'Треугольник ABC с углами 50 и 70 градусов и треугольник MNK с углами 50 и 60 градусов: третий угол треугольника ABC равен 60 градусам, совпадает с углом K, значит треугольники подобны по признаку двух углов',b);
 };
 
 /* ---------- SIMIL_EX4_SHADOW — пример 5: столб 1 м/тень 1,2 м, дерево/тень 7,2 м, h=6 м ---------- */
 SVG_LIB.SIMIL_EX4_SHADOW = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=340,H=260,b='';
   var groundY=220, scale=16; // 16 px/м
   var poleX=50, poleH=1*scale, poleShadow=1.2*scale;
@@ -19613,22 +19630,23 @@ SVG_LIB.SIMIL_EX4_SHADOW = function(){
   b+=smhL(poleX,groundY,poleX,groundY-poleH,'var(--blue)',4);
   b+=smhRight(poleX,groundY,poleX,groundY-poleH,poleX+poleShadow,groundY,7);
   b+=smhL(poleX,groundY-poleH,poleX+poleShadow,groundY,'var(--gold)',2,' stroke-dasharray="5,4"');
-  b+=smhT(poleX-14,groundY-poleH/2,EN?'1 m':'1 м',12.5,'var(--blue)','middle',true);
-  b+=smhT(poleX+poleShadow/2,groundY+16,EN?'1.2 m':'1,2 м',11.5,'var(--muted)','middle',false);
+  b+=smhT(poleX-14,groundY-poleH/2,EN?'1 m':HE?'1 מ׳':'1 м',12.5,'var(--blue)','middle',true);
+  b+=smhT(poleX+poleShadow/2,groundY+16,EN?'1.2 m':HE?'1,2 מ׳':'1,2 м',11.5,'var(--muted)','middle',false);
   // дерево
   b+=smhL(treeX,groundY,treeX,groundY-treeH,'var(--green)',5);
   b+=smhRight(treeX,groundY,treeX,groundY-treeH,treeX+treeShadow,groundY,9);
   b+=smhL(treeX,groundY-treeH,treeX+treeShadow,groundY,'var(--gold)',2,' stroke-dasharray="5,4"');
-  b+=smhT(treeX-16,groundY-treeH/2,EN?'h=6 m':'h=6 м',14,'var(--green)','middle',true);
-  b+=smhT(treeX+treeShadow/2,groundY+16,EN?'7.2 m':'7,2 м',12.5,'var(--muted)','middle',false);
-  b+=smhT(170,18,EN?"A 1 m pole casts a 1.2 m shadow; at the same moment the tree's shadow is 7.2 m":'Столб 1 м даёт тень 1,2 м; тень дерева в тот же момент — 7,2 м',11,'var(--muted)','middle',false);
-  b+=smhT(170,244,EN?'k=7.2:1.2=6, h=1·6=6 m':'k=7,2:1,2=6, h=1·6=6 м',14,'var(--ink)','middle',true);
-  return smhS(W,H,320,EN?"A pole 1 meter tall casts a shadow of 1.2 meters; at the same moment a tree casts a shadow of 7.2 meters: the pole with its shadow and the tree with its shadow form similar triangles, and the tree's height equals 6 meters":'Столб высотой 1 метр отбрасывает тень 1,2 метра, в тот же момент дерево отбрасывает тень 7,2 метра: столб с тенью и дерево с тенью образуют подобные треугольники, высота дерева равна 6 метрам',b);
+  b+=smhT(treeX-16,groundY-treeH/2,EN?'h=6 m':HE?'h=6 מ׳':'h=6 м',14,'var(--green)','middle',true);
+  b+=smhT(treeX+treeShadow/2,groundY+16,EN?'7.2 m':HE?'7,2 מ׳':'7,2 м',12.5,'var(--muted)','middle',false);
+  b+=smhT(170,18,EN?"A 1 m pole casts a 1.2 m shadow; at the same moment the tree's shadow is 7.2 m":HE?'עמוד בגובה 1 מ׳ מטיל צל של 1,2 מ׳; באותו רגע צל העץ הוא 7,2 מ׳':'Столб 1 м даёт тень 1,2 м; тень дерева в тот же момент — 7,2 м',11,'var(--muted)','middle',false);
+  b+=smhT(170,244,EN?'k=7.2:1.2=6, h=1·6=6 m':HE?'k=7,2:1,2=6, h=1·6=6 מ׳':'k=7,2:1,2=6, h=1·6=6 м',14,'var(--ink)','middle',true);
+  return smhS(W,H,320,EN?"A pole 1 meter tall casts a shadow of 1.2 meters; at the same moment a tree casts a shadow of 7.2 meters: the pole with its shadow and the tree with its shadow form similar triangles, and the tree's height equals 6 meters":HE?'עמוד בגובה 1 מטר מטיל צל של 1,2 מטר, באותו רגע עץ מטיל צל של 7,2 מטר: העמוד עם צלו והעץ עם צלו יוצרים משולשים דומים, וגובה העץ שווה ל-6 מטרים':'Столб высотой 1 метр отбрасывает тень 1,2 метра, в тот же момент дерево отбрасывает тень 7,2 метра: столб с тенью и дерево с тенью образуют подобные треугольники, высота дерева равна 6 метрам',b);
 };
 
 /* ---------- SIMIL_EX5_MIDSEGMENT — пример 6: BC=18, средняя линия MN=9 ---------- */
 SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=320,H=250,b='';
   var A=[150,40], Bp=[50,200], C=[250,200];
   var M=[(A[0]+Bp[0])/2,(A[1]+Bp[1])/2], N=[(A[0]+C[0])/2,(A[1]+C[1])/2];
@@ -19643,10 +19661,10 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   b+=smhDot(C[0],C[1],'C',12,6,'var(--ink)','start');
   b+=smhDot(M[0],M[1],'M',-14,2,'var(--ink)','end');
   b+=smhDot(N[0],N[1],'N',14,2,'var(--ink)','start');
-  b+=smhT((Bp[0]+C[0])/2,C[1]+22,EN?'BC=18 cm':'BC=18 см',14,'var(--blue)','middle',true);
-  b+=smhT((M[0]+N[0])/2,M[1]-12,EN?'MN=9 cm':'MN=9 см',13.5,'var(--gold)','middle',true);
-  b+=smhT(150,230,EN?'MN is the midsegment: MN ∥ BC and MN=BC:2=9 cm':'MN — средняя линия: MN ∥ BC и MN=BC:2=9 см',12,'var(--ink)','middle',true);
-  return smhS(W,H,300,EN?'Triangle ABC with side BC equal to 18 cm: M and N are the midpoints of sides AB and AC, the midsegment MN is parallel to BC and equals half of it, that is 9 cm':'Треугольник ABC со стороной BC, равной 18 см: M и N — середины сторон AB и AC, средняя линия MN параллельна BC и равна её половине, то есть 9 см',b);
+  b+=smhT((Bp[0]+C[0])/2,C[1]+22,EN?'BC=18 cm':HE?'BC=18 ס"מ':'BC=18 см',14,'var(--blue)','middle',true);
+  b+=smhT((M[0]+N[0])/2,M[1]-12,EN?'MN=9 cm':HE?'MN=9 ס"מ':'MN=9 см',13.5,'var(--gold)','middle',true);
+  b+=smhT(150,230,EN?'MN is the midsegment: MN ∥ BC and MN=BC:2=9 cm':HE?'MN — קו האמצעים: MN ∥ BC ו-MN=BC:2=9 ס"מ':'MN — средняя линия: MN ∥ BC и MN=BC:2=9 см',12,'var(--ink)','middle',true);
+  return smhS(W,H,300,EN?'Triangle ABC with side BC equal to 18 cm: M and N are the midpoints of sides AB and AC, the midsegment MN is parallel to BC and equals half of it, that is 9 cm':HE?'משולש ABC עם צלע BC השווה ל-18 ס"מ: M ו-N הן אמצעי הצלעות AB ו-AC, קו האמצעים MN מקביל ל-BC ושווה למחציתו, כלומר 9 ס"מ':'Треугольник ABC со стороной BC, равной 18 см: M и N — середины сторон AB и AC, средняя линия MN параллельна BC и равна её половине, то есть 9 см',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -19697,10 +19715,11 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX0: A(4;-3), B(4;-3) — zero vector
   SVG_LIB.VECT_EX0_ZERO = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-1,6,-6,1,26);
     var mk = 'vect-ex0-arrow';
     var p = pl.px(4,-3);
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Points A and B coincide at the point (4; −3) — the vector AB is the zero vector':'Точки A и B совпадают в точке (4;минус 3) — вектор AB нулевой')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:300px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Points A and B coincide at the point (4; −3) — the vector AB is the zero vector':HE?'הנקודות A ו-B חופפות בנקודה (4; −3) — הווקטור AB הוא וקטור האפס':'Точки A и B совпадают в точке (4;минус 3) — вектор AB нулевой')+'">'
       + vectHGrid(pl,-1,6,-6,1,1)
       + vectHAxes(pl,-1,6,-6,1,mk)
       + '<circle cx="'+p.x+'" cy="'+p.y+'" r="14" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="3,3"/>'
@@ -19713,10 +19732,11 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX1: A(1;2), B(4;6) -> AB=(3;4)
   SVG_LIB.VECT_EX1_COORDS = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-1,5,-1,7,26);
     var mk = 'vect-ex1-arrow';
     var A=pl.px(1,2), B=pl.px(4,6), K=pl.px(4,2);
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Vector AB from point A(1;2) to point B(4;6), coordinates (3;4)':'Вектор AB от точки A(1;2) до точки B(4;6), координаты (3;4)')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Vector AB from point A(1;2) to point B(4;6), coordinates (3;4)':HE?'וקטור AB מהנקודה A(1;2) אל הנקודה B(4;6), קואורדינטות (3;4)':'Вектор AB от точки A(1;2) до точки B(4;6), координаты (3;4)')+'">'
       + vectHGrid(pl,-1,5,-1,7,1)
       + vectHAxes(pl,-1,5,-1,7,mk)
       + '<line x1="'+A.x+'" y1="'+A.y+'" x2="'+K.x+'" y2="'+K.y+'" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4,3"/>'
@@ -19733,10 +19753,11 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX2: length of vector (3;4)
   SVG_LIB.VECT_EX2_LENGTH = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-1,5,-1,5,32);
     var mk = 'vect-ex2-arrow';
     var legX=pl.px(3,0);
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A vector with coordinates (3;4); its length is found using the Pythagorean theorem and equals 5':'Вектор с координатами (3;4), длина находится по теореме Пифагора и равна 5')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:260px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A vector with coordinates (3;4); its length is found using the Pythagorean theorem and equals 5':HE?'וקטור עם קואורדינטות (3;4); אורכו נמצא לפי משפט פיתגורס ושווה ל-5':'Вектор с координатами (3;4), длина находится по теореме Пифагора и равна 5')+'">'
       + vectHGrid(pl,-1,5,-1,5,1)
       + vectHAxes(pl,-1,5,-1,5,mk)
       + '<line x1="'+pl.px(0,0).x+'" y1="'+pl.px(0,0).y+'" x2="'+legX.x+'" y2="'+legX.y+'" stroke="var(--red)" stroke-width="2" stroke-dasharray="4,3"/>'
@@ -19751,9 +19772,10 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX3: a(2;5) + b(3;-1) = (5;4); a - b = (-1;6)
   SVG_LIB.VECT_EX3_ADDSUB = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-2,6,-2,7,24);
     var mk = 'vect-ex3-arrow';
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Adding vectors a(2;5) and b(3;−1) by the triangle rule: the sum is (5;4); the difference a minus b equals (−1;6)':'Сложение векторов a(2;5) и b(3;минус1) по правилу треугольника: сумма (5;4); разность a минус b равна (минус1;6)')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:340px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Adding vectors a(2;5) and b(3;−1) by the triangle rule: the sum is (5;4); the difference a minus b equals (−1;6)':HE?'חיבור הווקטורים a(2;5) ו-b(3;−1) לפי כלל המשולש: הסכום הוא (5;4); ההפרש a פחות b שווה ל-(−1;6)':'Сложение векторов a(2;5) и b(3;минус1) по правилу треугольника: сумма (5;4); разность a минус b равна (минус1;6)')+'">'
       + vectHGrid(pl,-2,6,-2,7,1)
       + vectHAxes(pl,-2,6,-2,7,mk)
       + vectHArrow(pl,0,0,2,5,'var(--blue)',mk,3)
@@ -19770,9 +19792,10 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX4: v(4;3), |v|=5; 3v=(12;9), |3v|=15; -2v=(-8;-6), |-2v|=10
   SVG_LIB.VECT_EX4_SCALAR = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-9,13,-7,10,13);
     var mk = 'vect-ex4-arrow';
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Multiplying the vector v(4;3) by a number: 3v is longer and in the same direction; −2v is in the direction opposite to v, and twice as long':'Умножение вектора v(4;3) на число: 3v длиннее и того же направления, минус 2v того же направления, что противоположно v, и длиннее вдвое')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:380px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Multiplying the vector v(4;3) by a number: 3v is longer and in the same direction; −2v is in the direction opposite to v, and twice as long':HE?'כפל הווקטור v(4;3) במספר: 3v ארוך יותר ובאותו כיוון; −2v בכיוון ההפוך ל-v, וארוך פי שניים':'Умножение вектора v(4;3) на число: 3v длиннее и того же направления, минус 2v того же направления, что противоположно v, и длиннее вдвое')+'">'
       + vectHGrid(pl,-9,13,-7,10,1)
       + vectHAxes(pl,-9,13,-7,10,mk)
       + vectHArrow(pl,0,0,-8,-6,'var(--green)',mk,3)
@@ -19787,10 +19810,11 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
   // EX5: a(2;3) and b(4;6) are collinear (b = 2a)
   SVG_LIB.VECT_EX5_COLLINEAR = function(){
     var EN=getLang()==='en';
+    var HE=getLang()==='he';
     var pl = vectHPlane(-1,5,-1,7,30);
     var mk = 'vect-ex5-arrow';
     var O=pl.px(0,0), far=pl.px(5,7.5);
-    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Vectors a(2;3) and b(4;6) lie on the same line — they are collinear, since b = 2a':'Векторы a(2;3) и b(4;6) лежат на одной прямой — они коллинеарны, так как b = 2a')+'">'
+    return '<svg viewBox="0 0 '+pl.W+' '+pl.H+'" width="100%" style="max-width:280px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'Vectors a(2;3) and b(4;6) lie on the same line — they are collinear, since b = 2a':HE?'הווקטורים a(2;3) ו-b(4;6) נמצאים על אותו ישר — הם קולינאריים, כי b = 2a':'Векторы a(2;3) и b(4;6) лежат на одной прямой — они коллинеарны, так как b = 2a')+'">'
       + vectHGrid(pl,-1,5,-1,7,1)
       + vectHAxes(pl,-1,5,-1,7,mk)
       + '<line x1="'+O.x+'" y1="'+O.y+'" x2="'+far.x+'" y2="'+far.y+'" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3,4"/>'
@@ -19798,7 +19822,7 @@ SVG_LIB.SIMIL_EX5_MIDSEGMENT = function(){
       + vectHLabel(pl,4,6,22,-4,'b(4;6)','var(--red)',13)
       + vectHArrow(pl,0,0,2,3,'var(--blue)',mk,3.5)
       + vectHLabel(pl,2,3,-24,-6,'a(2;3)','var(--blue)',13)
-      + vectHLabel(pl,2.2,0.2,0,16,EN?'b = 2a — one line':'b = 2a — одна прямая','var(--ink)',12,400)
+      + vectHLabel(pl,2.2,0.2,0,16,EN?'b = 2a — one line':HE?'b = 2a — ישר אחד':'b = 2a — одна прямая','var(--ink)',12,400)
       + '</svg>';
   };
 })();
@@ -19858,69 +19882,73 @@ function tgxhBisectorPt(vx,vy,p1x,p1y,p2x,p2y,r){
 /* ---------- TRIGEX_EX0_HYP10A60 — пример 1: гипотенуза 10 см, α=60°, ищем противолежащий катет ---------- */
 SVG_LIB.TRIGEX_EX0_HYP10A60 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=250,b='';
   var x0=90,y0=190,legW=70,legH=121; /* масштаб 14px/см: 5·14=70 (прилежащий), 8,66·14≈121 (противолежащий) */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'Hypotenuse 10 cm, angle α = 60°':'Гипотенуза 10 см, угол α = 60°',14,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'Hypotenuse 10 cm, angle α = 60°':HE?'יתר 10 ס"מ, זווית α = 60°':'Гипотенуза 10 см, угол α = 60°',14,'var(--ink)','middle',true);
   b+=tgxhTri(x0,y0,legW,legH,'var(--blue-soft)');
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,28,'var(--red)',2.4);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,46);
   b+=tgxhT(lp[0],lp[1]+5,'α',17,'var(--red)','middle',true);
-  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent':'прилежащий',12.5,'var(--green)','middle',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opposite':'против.',12.5,'var(--blue)','end',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'leg':'катет',12.5,'var(--blue)','end',true);
-  b+=tgxhT((Bx+Cx)/2+30,(By+Cy)/2-6,EN?'10 cm':'10 см',13.5,'var(--gold)','middle',true);
-  b+=tgxhT(W/2,H-34,EN?'opposite leg = 10 · sin 60° = 10 · (√3/2)':'против. катет = 10 · sin 60° = 10 · (√3/2)',13,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'≈ 10 · 0.87 = 8.66 cm':'≈ 10 · 0,87 = 8,66 см',13,'var(--ink)','middle',true);
-  return tgxhS(W,H,300,EN?'A right triangle with hypotenuse 10 cm and acute angle alpha 60 degrees at the bottom-right vertex; the opposite leg (blue) is found using sine and equals approximately 8.66 cm, the adjacent leg (green) equals 5 cm':'Прямоугольный треугольник с гипотенузой 10 см и острым углом альфа 60 градусов при нижней правой вершине; противолежащий катет (синий) найден через синус и равен примерно 8,66 см, прилежащий катет (зелёный) равен 5 см',b);
+  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent':HE?'סמוך':'прилежащий',12.5,'var(--green)','middle',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opposite':HE?'נגדי':'против.',12.5,'var(--blue)','end',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'leg':HE?'ניצב':'катет',12.5,'var(--blue)','end',true);
+  b+=tgxhT((Bx+Cx)/2+30,(By+Cy)/2-6,EN?'10 cm':HE?'10 ס"מ':'10 см',13.5,'var(--gold)','middle',true);
+  b+=tgxhT(W/2,H-34,EN?'opposite leg = 10 · sin 60° = 10 · (√3/2)':HE?'ניצב נגדי = 10 · sin 60° = 10 · (√3/2)':'против. катет = 10 · sin 60° = 10 · (√3/2)',13,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,H-14,EN?'≈ 10 · 0.87 = 8.66 cm':HE?'≈ 10 · 0,87 = 8,66 ס"מ':'≈ 10 · 0,87 = 8,66 см',13,'var(--ink)','middle',true);
+  return tgxhS(W,H,300,EN?'A right triangle with hypotenuse 10 cm and acute angle alpha 60 degrees at the bottom-right vertex; the opposite leg (blue) is found using sine and equals approximately 8.66 cm, the adjacent leg (green) equals 5 cm':HE?'משולש ישר-זווית עם יתר 10 ס"מ וזווית חדה אלפא 60 מעלות בקודקוד הימני התחתון; הניצב הנגדי (כחול) נמצא לפי סינוס ושווה בקירוב ל-8,66 ס"מ, הניצב הסמוך (ירוק) שווה ל-5 ס"מ':'Прямоугольный треугольник с гипотенузой 10 см и острым углом альфа 60 градусов при нижней правой вершине; противолежащий катет (синий) найден через синус и равен примерно 8,66 см, прилежащий катет (зелёный) равен 5 см',b);
 };
 
 /* ---------- TRIGEX_EX1_HYP8A45 — пример 2: гипотенуза 8 см, α=45°, ищем противолежащий катет ---------- */
 SVG_LIB.TRIGEX_EX1_HYP8A45 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=280,H=240,b='';
   var x0=90,y0=180,legW=79,legH=79; /* масштаб 14px/см: 5,66·14≈79 (оба катета равны при 45°) */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'Hypotenuse 8 cm, angle α = 45°':'Гипотенуза 8 см, угол α = 45°',14,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'Hypotenuse 8 cm, angle α = 45°':HE?'יתר 8 ס"מ, זווית α = 45°':'Гипотенуза 8 см, угол α = 45°',14,'var(--ink)','middle',true);
   b+=tgxhTri(x0,y0,legW,legH,'var(--blue-soft)');
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,26,'var(--red)',2.4);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,44);
   b+=tgxhT(lp[0],lp[1]+5,'α',17,'var(--red)','middle',true);
-  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent':'прилежащий',12.5,'var(--green)','middle',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opp-':'противо-',12.5,'var(--blue)','end',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'osite':'лежащий',12.5,'var(--blue)','end',true);
-  b+=tgxhT((Bx+Cx)/2+32,(By+Cy)/2-4,EN?'8 cm':'8 см',13.5,'var(--gold)','middle',true);
-  b+=tgxhT(W/2,H-34,EN?'leg = 8 · sin 45° = 8 · (√2/2)':'катет = 8 · sin 45° = 8 · (√2/2)',13,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'≈ 8 · 0.71 = 5.66 cm (both legs are equal)':'≈ 8 · 0,71 = 5,66 см (оба катета равны)',12.5,'var(--muted)','middle',false);
-  return tgxhS(W,H,280,EN?'A right triangle with hypotenuse 8 cm and acute angle alpha 45 degrees; at 45 degrees both legs are equal to each other and equal approximately 5.66 cm':'Прямоугольный треугольник с гипотенузой 8 см и острым углом альфа 45 градусов; при 45 градусах оба катета равны между собой и равны примерно 5,66 см',b);
+  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent':HE?'סמוך':'прилежащий',12.5,'var(--green)','middle',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opp-':HE?'נגדי':'противо-',12.5,'var(--blue)','end',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'osite':HE?'ניצב':'лежащий',12.5,'var(--blue)','end',true);
+  b+=tgxhT((Bx+Cx)/2+32,(By+Cy)/2-4,EN?'8 cm':HE?'8 ס"מ':'8 см',13.5,'var(--gold)','middle',true);
+  b+=tgxhT(W/2,H-34,EN?'leg = 8 · sin 45° = 8 · (√2/2)':HE?'ניצב = 8 · sin 45° = 8 · (√2/2)':'катет = 8 · sin 45° = 8 · (√2/2)',13,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,H-14,EN?'≈ 8 · 0.71 = 5.66 cm (both legs are equal)':HE?'≈ 8 · 0,71 = 5,66 ס"מ (שני הניצבים שווים)':'≈ 8 · 0,71 = 5,66 см (оба катета равны)',12.5,'var(--muted)','middle',false);
+  return tgxhS(W,H,280,EN?'A right triangle with hypotenuse 8 cm and acute angle alpha 45 degrees; at 45 degrees both legs are equal to each other and equal approximately 5.66 cm':HE?'משולש ישר-זווית עם יתר 8 ס"מ וזווית חדה אלפא 45 מעלות; בזווית 45 מעלות שני הניצבים שווים זה לזה ושווים בקירוב ל-5,66 ס"מ':'Прямоугольный треугольник с гипотенузой 8 см и острым углом альфа 45 градусов; при 45 градусах оба катета равны между собой и равны примерно 5,66 см',b);
 };
 
 /* ---------- TRIGEX_EX2_LEGS7_7R3 — пример 3: катеты 7 и 7√3, ищем угол α ---------- */
 SVG_LIB.TRIGEX_EX2_LEGS7_7R3 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=240,b='';
   var x0=70,y0=190,legW=121,legH=70; /* масштаб 10px/см: 7√3≈12,12·10≈121 (прилежащий), 7·10=70 (противолежащий) */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'Legs 7 cm and 7√3 cm — finding angle α':'Катеты 7 см и 7√3 см — ищем угол α',13.5,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'Legs 7 cm and 7√3 cm — finding angle α':HE?'ניצבים 7 ס"מ ו-7√3 ס"מ — מחפשים את הזווית α':'Катеты 7 см и 7√3 см — ищем угол α',13.5,'var(--ink)','middle',true);
   b+=tgxhTri(x0,y0,legW,legH,'var(--green-soft)');
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,30,'var(--red)',2.4);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,48);
   b+=tgxhT(lp[0],lp[1]+5,'α',17,'var(--red)','middle',true);
-  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent: 7√3 cm':'прилежащий: 7√3 см',12.5,'var(--green)','middle',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opposite:':'противолежащий:',12,'var(--blue)','end',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'7 cm':'7 см',12.5,'var(--blue)','end',true);
-  b+=tgxhT(W/2,H-34,EN?'tan α = 7 : 7√3 = 1/√3 ≈ 0.58 = tan 30°':'tg α = 7 : 7√3 = 1/√3 ≈ 0,58 = tg 30°',13,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'so α = 30°':'значит α = 30°',13,'var(--ink)','middle',true);
-  return tgxhS(W,H,300,EN?'A right triangle with opposite leg 7 cm and adjacent leg 7 times the square root of 3 cm; the tangent of angle alpha equals 7 divided by 7 times the square root of 3, that is approximately 0.58, which is the table value of the tangent of 30 degrees, so angle alpha equals 30 degrees':'Прямоугольный треугольник с противолежащим катетом 7 см и прилежащим катетом 7 корней из 3 см; тангенс угла альфа равен 7 делить на 7 корней из 3, то есть примерно 0,58, это табличное значение тангенса 30 градусов, значит угол альфа равен 30 градусам',b);
+  b+=tgxhT((Ax+Bx)/2,Ay+22,EN?'adjacent: 7√3 cm':HE?'סמוך: 7√3 ס"מ':'прилежащий: 7√3 см',12.5,'var(--green)','middle',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'opposite:':HE?'נגדי:':'противолежащий:',12,'var(--blue)','end',true);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2+16,EN?'7 cm':HE?'7 ס"מ':'7 см',12.5,'var(--blue)','end',true);
+  b+=tgxhT(W/2,H-34,EN?'tan α = 7 : 7√3 = 1/√3 ≈ 0.58 = tan 30°':HE?'tg α = 7 : 7√3 = 1/√3 ≈ 0,58 = tg 30°':'tg α = 7 : 7√3 = 1/√3 ≈ 0,58 = tg 30°',13,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,H-14,EN?'so α = 30°':HE?'משמע α = 30°':'значит α = 30°',13,'var(--ink)','middle',true);
+  return tgxhS(W,H,300,EN?'A right triangle with opposite leg 7 cm and adjacent leg 7 times the square root of 3 cm; the tangent of angle alpha equals 7 divided by 7 times the square root of 3, that is approximately 0.58, which is the table value of the tangent of 30 degrees, so angle alpha equals 30 degrees':HE?'משולש ישר-זווית עם ניצב נגדי 7 ס"מ וניצב סמוך 7 כפול השורש של 3 ס"מ; הטנגנס של זווית אלפא שווה ל-7 חלקי 7 כפול השורש של 3, כלומר בקירוב 0,58, זהו הערך הטבלאי של הטנגנס של 30 מעלות, לכן זווית אלפא שווה ל-30 מעלות':'Прямоугольный треугольник с противолежащим катетом 7 см и прилежащим катетом 7 корней из 3 см; тангенс угла альфа равен 7 делить на 7 корней из 3, то есть примерно 0,58, это табличное значение тангенса 30 градусов, значит угол альфа равен 30 градусам',b);
 };
 
 /* ---------- TRIGEX_EX3_SIN60FINDCOS — пример 4: sin α = √3/2, ищем cos α по тождеству ---------- */
 SVG_LIB.TRIGEX_EX3_SIN60FINDCOS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=250,b='';
   var x0=90,y0=190,legW=70,legH=121; /* условная единичная гипотенуза: катеты 1/2 и √3/2, масштаб 140px/ед. */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'Given sin α = √3/2 — finding cos α':'Известно sin α = √3/2 — ищем cos α',13.5,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'Given sin α = √3/2 — finding cos α':HE?'נתון sin α = √3/2 — מחפשים את cos α':'Известно sin α = √3/2 — ищем cos α',13.5,'var(--ink)','middle',true);
   b+=tgxhTri(x0,y0,legW,legH,'var(--gold-soft)');
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,28,'var(--red)',2.4);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,46);
@@ -19929,39 +19957,41 @@ SVG_LIB.TRIGEX_EX3_SIN60FINDCOS = function(){
   b+=tgxhT(Ax-14,(Ay+Cy)/2,'sin α = √3/2',12.5,'var(--blue)','end',true);
   b+=tgxhT((Bx+Cx)/2+28,(By+Cy)/2-6,'1',13.5,'var(--gold)','middle',true);
   b+=tgxhT(W/2,H-34,'cos α = √(1 − sin²α) = √(1 − 3/4)',12.5,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'= √(1/4) = 0.5':'= √(1/4) = 0,5',13,'var(--ink)','middle',true);
-  return tgxhS(W,H,300,EN?'A right triangle with the hypotenuse taken as one unit, and angle alpha for which the sine equals the square root of 3 over 2; by the fundamental trigonometric identity the cosine of alpha is found to equal 0.5':'Прямоугольный треугольник с гипотенузой, принятой за единицу, и углом альфа, для которого синус равен корень из 3 на 2; по основному тригонометрическому тождеству косинус альфа находится и равен 0,5',b);
+  b+=tgxhT(W/2,H-14,EN?'= √(1/4) = 0.5':HE?'= √(1/4) = 0,5':'= √(1/4) = 0,5',13,'var(--ink)','middle',true);
+  return tgxhS(W,H,300,EN?'A right triangle with the hypotenuse taken as one unit, and angle alpha for which the sine equals the square root of 3 over 2; by the fundamental trigonometric identity the cosine of alpha is found to equal 0.5':HE?'משולש ישר-זווית שבו היתר נלקח כיחידה אחת, וזווית אלפא שהסינוס שלה שווה לשורש של 3 חלקי 2; לפי הזהות הטריגונומטרית היסודית הקוסינוס של אלפא נמצא ושווה ל-0,5':'Прямоугольный треугольник с гипотенузой, принятой за единицу, и углом альфа, для которого синус равен корень из 3 на 2; по основному тригонометрическому тождеству косинус альфа находится и равен 0,5',b);
 };
 
 /* ---------- TRIGEX_EX4_CLIFF9A60 — пример 5: скала 9 м, угол понижения 60°, ищем расстояние до костра ---------- */
 SVG_LIB.TRIGEX_EX4_CLIFF9A60 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=300,H=250,b='';
   var x0=70,y0=190,legW=47,legH=81; /* масштаб 9px/м: высота 9·9=81, расстояние (9:tg60°≈5,2)·9≈47 */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'Cliff height 9 m, angle of depression 60°':'Высота скалы 9 м, угол понижения 60°',13,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'Cliff height 9 m, angle of depression 60°':HE?'גובה הצוק 9 מ׳, זווית שפל 60°':'Высота скалы 9 м, угол понижения 60°',13,'var(--ink)','middle',true);
   b+=tgxhL(30,Ay,230,Ay,'var(--line)',2); /* земля */
   b+=tgxhTri(x0,y0,legW,legH,'var(--blue-soft)');
   b+=tgxhL(Cx-30,Cy,Cx,Cy,'var(--muted)',1.6,' stroke-dasharray="4 4"'); /* горизонт на вершине скалы */
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,24,'var(--red)',2.2);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,40);
   b+=tgxhT(lp[0],lp[1]+5,'α',16,'var(--red)','middle',true);
-  b+=tgxhT(Cx-10,Cy-10,EN?'cliff':'скала',12,'var(--ink)','end',false);
-  b+=tgxhT(Bx+16,By-4,EN?'campfire':'костёр',12,'var(--ink)','start',false);
-  b+=tgxhT(Ax-16,(Ay+Cy)/2,EN?'9 m':'9 м',13.5,'var(--blue)','end',true);
-  b+=tgxhT((Ax+Bx)/2,Ay+20,EN?'? m':'? м',13,'var(--green)','middle',true);
-  b+=tgxhT(W/2,H-34,EN?'distance = 9 : tan 60° ≈ 9 : 1.73':'расстояние = 9 : tg 60° ≈ 9 : 1,73',13,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'≈ 5.2 m':'≈ 5,2 м',13,'var(--ink)','middle',true);
-  return tgxhS(W,H,300,EN?'A cliff 9 meters high, from whose top a campfire at its base is seen at an angle of depression of 60 degrees from the horizontal; the distance from the base of the cliff to the campfire is found using the tangent and equals approximately 5.2 meters':'Скала высотой 9 метров, с вершины которой под углом понижения 60 градусов к горизонту виден костёр у подножия; расстояние от подножия скалы до костра найдено через тангенс и равно примерно 5,2 метра',b);
+  b+=tgxhT(Cx-10,Cy-10,EN?'cliff':HE?'צוק':'скала',12,'var(--ink)','end',false);
+  b+=tgxhT(Bx+16,By-4,EN?'campfire':HE?'מדורה':'костёр',12,'var(--ink)','start',false);
+  b+=tgxhT(Ax-16,(Ay+Cy)/2,EN?'9 m':HE?'9 מ׳':'9 м',13.5,'var(--blue)','end',true);
+  b+=tgxhT((Ax+Bx)/2,Ay+20,EN?'? m':HE?'? מ׳':'? м',13,'var(--green)','middle',true);
+  b+=tgxhT(W/2,H-34,EN?'distance = 9 : tan 60° ≈ 9 : 1.73':HE?'מרחק = 9 : tg 60° ≈ 9 : 1,73':'расстояние = 9 : tg 60° ≈ 9 : 1,73',13,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,H-14,EN?'≈ 5.2 m':HE?'≈ 5,2 מ׳':'≈ 5,2 м',13,'var(--ink)','middle',true);
+  return tgxhS(W,H,300,EN?'A cliff 9 meters high, from whose top a campfire at its base is seen at an angle of depression of 60 degrees from the horizontal; the distance from the base of the cliff to the campfire is found using the tangent and equals approximately 5.2 meters':HE?'צוק בגובה 9 מטרים, שמראשו נראית מדורה בתחתיתו בזווית שפל של 60 מעלות מהאופק; המרחק מתחתית הצוק למדורה נמצא לפי הטנגנס ושווה בקירוב ל-5,2 מטרים':'Скала высотой 9 метров, с вершины которой под углом понижения 60 градусов к горизонту виден костёр у подножия; расстояние от подножия скалы до костра найдено через тангенс и равно примерно 5,2 метра',b);
 };
 
 /* ---------- TRIGEX_EX5_LADDER9A45 — пример 6: лестница 9 м под углом 45°, ищем высоту ---------- */
 SVG_LIB.TRIGEX_EX5_LADDER9A45 = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=280,H=240,b='';
   var x0=90,y0=180,legW=76,legH=76; /* масштаб 12px/м: 9·0,71·12≈76 (оба катета равны при 45°) */
   var Ax=x0,Ay=y0, Bx=x0+legW,By=y0, Cx=x0,Cy=y0-legH;
-  b+=tgxhT(W/2,20,EN?'A 9 m ladder at a 45° angle to the ground':'Лестница 9 м под углом 45° к земле',14,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,20,EN?'A 9 m ladder at a 45° angle to the ground':HE?'סולם באורך 9 מ׳ בזווית 45° לקרקע':'Лестница 9 м под углом 45° к земле',14,'var(--ink)','middle',true);
   b+=tgxhL(30,Ay,210,Ay,'var(--line)',2); /* земля */
   b+=tgxhL(Ax,Ay,Ax,Cy-20,'var(--muted)',2,' stroke-dasharray="4 4"'); /* стена */
   b+=tgxhTri(x0,y0,legW,legH,'var(--gold-soft)');
@@ -19973,12 +20003,12 @@ SVG_LIB.TRIGEX_EX5_LADDER9A45 = function(){
   b+=tgxhAngleArc(Bx,By,Ax,Ay,Cx,Cy,26,'var(--red)',2.4);
   var lp=tgxhBisectorPt(Bx,By,Ax,Ay,Cx,Cy,44);
   b+=tgxhT(lp[0],lp[1]+5,'α',17,'var(--red)','middle',true);
-  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'height':'высота',12.5,'var(--blue)','end',true);
-  b+=tgxhT((Ax+Bx)/2,Ay+20,EN?'adjacent':'прилежащий',12.5,'var(--green)','middle',true);
-  b+=tgxhT((Bx+Cx)/2+30,(By+Cy)/2-4,EN?'9 m':'9 м',13.5,'var(--gold)','middle',true);
-  b+=tgxhT(W/2,H-34,EN?'height = 9 · sin 45° = 9 · (√2/2)':'высота = 9 · sin 45° = 9 · (√2/2)',12.5,'var(--ink)','middle',true);
-  b+=tgxhT(W/2,H-14,EN?'≈ 9 · 0.71 = 6.36 m':'≈ 9 · 0,71 = 6,36 м',13,'var(--ink)','middle',true);
-  return tgxhS(W,H,280,EN?'A 9-meter ladder leans against a wall at a 45-degree angle to the ground; the height reached by the top of the ladder is found using sine and equals approximately 6.36 meters':'Лестница длиной 9 метров прислонена к стене под углом 45 градусов к земле; высота, на которую поднимается верхний конец лестницы, найдена через синус и равна примерно 6,36 метра',b);
+  b+=tgxhT(Ax-14,(Ay+Cy)/2,EN?'height':HE?'גובה':'высота',12.5,'var(--blue)','end',true);
+  b+=tgxhT((Ax+Bx)/2,Ay+20,EN?'adjacent':HE?'סמוך':'прилежащий',12.5,'var(--green)','middle',true);
+  b+=tgxhT((Bx+Cx)/2+30,(By+Cy)/2-4,EN?'9 m':HE?'9 מ׳':'9 м',13.5,'var(--gold)','middle',true);
+  b+=tgxhT(W/2,H-34,EN?'height = 9 · sin 45° = 9 · (√2/2)':HE?'גובה = 9 · sin 45° = 9 · (√2/2)':'высота = 9 · sin 45° = 9 · (√2/2)',12.5,'var(--ink)','middle',true);
+  b+=tgxhT(W/2,H-14,EN?'≈ 9 · 0.71 = 6.36 m':HE?'≈ 9 · 0,71 = 6,36 מ׳':'≈ 9 · 0,71 = 6,36 м',13,'var(--ink)','middle',true);
+  return tgxhS(W,H,280,EN?'A 9-meter ladder leans against a wall at a 45-degree angle to the ground; the height reached by the top of the ladder is found using sine and equals approximately 6.36 meters':HE?'סולם באורך 9 מטרים נשען על קיר בזווית 45 מעלות לקרקע; הגובה שאליו מגיע קצה הסולם נמצא לפי הסינוס ושווה בקירוב ל-6,36 מטרים':'Лестница длиной 9 метров прислонена к стене под углом 45 градусов к земле; высота, на которую поднимается верхний конец лестницы, найдена через синус и равна примерно 6,36 метра',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -25444,6 +25474,7 @@ SVG_LIB.FRAC4_ADDSUB_ANIM = function(){
    переиспользуют уже существующие и проверенные статичные/анимированные фигуры своих тем. */
 SVG_LIB.TRIG_RATIOS = function(){
   var EN=getLang()==='en';
+  var HE=getLang()==='he';
   var W=480, H=330;
   function t(x,y,s,fs,fill,anchor,weight){
     return '<text x="'+x+'" y="'+y+'" font-size="'+fs+'" fill="'+fill+'" text-anchor="'+(anchor||'middle')+'" font-weight="'+(weight||400)+'">'+s+'</text>';
@@ -25453,21 +25484,21 @@ SVG_LIB.TRIG_RATIOS = function(){
   }
   var A=[160,228], Bv=[410,228], Cv=[160,56]; // A — прямой угол, Bv — угол α, Cv — верхняя вершина
   var b='';
-  b+=t(W/2,22,EN?'Right triangle and angle α':'Прямоугольный треугольник и угол α',15,'var(--ink)','middle',700);
+  b+=t(W/2,22,EN?'Right triangle and angle α':HE?'משולש ישר-זווית וזווית α':'Прямоугольный треугольник и угол α',15,'var(--ink)','middle',700);
   b+=ln(A[0],A[1],Bv[0],Bv[1],'var(--green)',5);   // прилежащий катет
   b+=ln(A[0],A[1],Cv[0],Cv[1],'var(--blue)',5);    // противолежащий катет
   b+=ln(Bv[0],Bv[1],Cv[0],Cv[1],'var(--gold)',5);  // гипотенуза
   b+='<rect x="'+A[0]+'" y="'+(A[1]-16)+'" width="16" height="16" fill="none" stroke="var(--ink)" stroke-width="2"/>'; // прямой угол
   b+='<path d="M '+(Bv[0]-30)+' '+Bv[1]+' A 30 30 0 0 1 '+(Bv[0]-20)+' '+(Bv[1]-23)+'" fill="none" stroke="var(--red)" stroke-width="2.5"/>'; // дуга угла α
   b+=t(Bv[0]-42,Bv[1]-10,'α',18,'var(--red)','middle',700);
-  b+=t((A[0]+Bv[0])/2,A[1]+26,EN?'adjacent leg':'прилежащий катет',13,'var(--green)','middle',700);
-  b+=t(A[0]-12,(A[1]+Cv[1])/2-6,EN?'opposite':'противо-',13,'var(--blue)','end',700);
-  b+=t(A[0]-12,(A[1]+Cv[1])/2+12,EN?'leg':'лежащий катет',13,'var(--blue)','end',700);
-  b+=t((Bv[0]+Cv[0])/2+38,(Bv[1]+Cv[1])/2-4,EN?'hypotenuse':'гипотенуза',13,'var(--gold)','middle',700);
+  b+=t((A[0]+Bv[0])/2,A[1]+26,EN?'adjacent leg':HE?'ניצב סמוך':'прилежащий катет',13,'var(--green)','middle',700);
+  b+=t(A[0]-12,(A[1]+Cv[1])/2-6,EN?'opposite':HE?'ניצב':'противо-',13,'var(--blue)','end',700);
+  b+=t(A[0]-12,(A[1]+Cv[1])/2+12,EN?'leg':HE?'נגדי':'лежащий катет',13,'var(--blue)','end',700);
+  b+=t((Bv[0]+Cv[0])/2+38,(Bv[1]+Cv[1])/2-4,EN?'hypotenuse':HE?'יתר':'гипотенуза',13,'var(--gold)','middle',700);
   b+=ln(40,268,440,268,'var(--line)',1.5);
-  b+=t(W/2,292,EN?'sin α = opposite : hypotenuse     cos α = adjacent : hypotenuse':'sin α = противолежащий : гипотенуза     cos α = прилежащий : гипотенуза',12,'var(--muted)','middle',400);
-  b+=t(W/2,312,EN?'tan α = opposite : adjacent':'tg α = противолежащий : прилежащий',12,'var(--muted)','middle',400);
-  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A right triangle with angle alpha: the adjacent leg (green) next to the angle, the opposite leg (blue) across from the angle, the hypotenuse (yellow) — the longest side, opposite the right angle. Sine of alpha equals the opposite leg divided by the hypotenuse, cosine of alpha equals the adjacent leg divided by the hypotenuse, tangent of alpha equals the opposite leg divided by the adjacent leg':'Прямоугольный треугольник с углом альфа: прилежащий катет (зелёный) рядом с углом, противолежащий катет (синий) напротив угла, гипотенуза (жёлтый) — самая длинная сторона напротив прямого угла. Синус альфа равно противолежащий делить на гипотенузу, косинус альфа равно прилежащий делить на гипотенузу, тангенс альфа равно противолежащий делить на прилежащий')+'">'+b+'</svg>';
+  b+=t(W/2,292,EN?'sin α = opposite : hypotenuse     cos α = adjacent : hypotenuse':HE?'sin α = ניצב נגדי : יתר     cos α = ניצב סמוך : יתר':'sin α = противолежащий : гипотенуза     cos α = прилежащий : гипотенуза',12,'var(--muted)','middle',400);
+  b+=t(W/2,312,EN?'tan α = opposite : adjacent':HE?'tg α = ניצב נגדי : ניצב סמוך':'tg α = противолежащий : прилежащий',12,'var(--muted)','middle',400);
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="'+(EN?'A right triangle with angle alpha: the adjacent leg (green) next to the angle, the opposite leg (blue) across from the angle, the hypotenuse (yellow) — the longest side, opposite the right angle. Sine of alpha equals the opposite leg divided by the hypotenuse, cosine of alpha equals the adjacent leg divided by the hypotenuse, tangent of alpha equals the opposite leg divided by the adjacent leg':HE?'משולש ישר-זווית עם זווית אלפא: הניצב הסמוך (ירוק) ליד הזווית, הניצב הנגדי (כחול) מול הזווית, היתר (צהוב) — הצלע הארוכה ביותר, מול הזווית הישרה. הסינוס של אלפא שווה לניצב הנגדי חלקי היתר, הקוסינוס של אלפא שווה לניצב הסמוך חלקי היתר, הטנגנס של אלפא שווה לניצב הנגדי חלקי הניצב הסמוך':'Прямоугольный треугольник с углом альфа: прилежащий катет (зелёный) рядом с углом, противолежащий катет (синий) напротив угла, гипотенуза (жёлтый) — самая длинная сторона напротив прямого угла. Синус альфа равно противолежащий делить на гипотенузу, косинус альфа равно прилежащий делить на гипотенузу, тангенс альфа равно противолежащий делить на прилежащий')+'">'+b+'</svg>';
 };
 
 /* ---------- N2_COLSUM_ANIM — «Числа до 100»: сложение столбиком с переносом десятка, 27 + 35 = 62 ---------- */
@@ -26123,12 +26154,40 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.102.0';
+var APP_VERSION = '2.103.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.102.0",
+ "current": "2.103.0",
  "versions": [
+  {
+   "v": "2.103.0",
+   "date": "2026-12-22",
+   "title": "Иврит: иллюстрации 9 класса переведены полностью (все 7 тем) — перевод иллюстраций завершён целиком",
+   "titleEn": "Hebrew: grade-9 illustrations fully translated (all 7 topics) — the whole illustration-translation task is now complete",
+   "items": [
+    "Тема «Квадратичная функция» (qfunc): 6 функций-примеров + общая QFUNC_REF_PARABOLA — терминология: פונקציה ריבועית, פרבולה, קודקוד, ציר הסימטריה, אפסי הפונקציה, דיסקרימיננטה, עולה/יורדת (направление роста/убывания сохранено как в оригинале — график не зеркалится для RTL).",
+    "Тема «Нелинейные системы уравнений» (nsys): 6 функций-примеров — терминология: מערכת (לא)-ליניארית, ישר, פרבולה, מעגל, משיק, דיסקרימיננטה, נקודות חיתוך, משפט ויאטה.",
+    "Тема «Прогрессии» (prog): 6 функций-примеров — терминология: סדרה חשבונית, הפרש הסדרה (d), סדרה הנדסית, מנת הסדרה (q); часы в подписях сокращены как «ש׳» (по аналогии с «1 ש׳ = 60 דק׳» в других темах).",
+    "Тема «Статистика и вероятность» (stat, 9 класс — не путать с уже переведённой темой stat6 6 класса): 6 функций-примеров — терминология: ממוצע חשבוני, טווח, שכיח, חציון, מאורע מקרי, הסתברות קלאסית, מאורע ודאי/בלתי אפשרי, כלל הכפל, תדירות יחסית; пример с мешком шаров использует слово שק (как в тексте темы), а не כד.",
+    "Тема «Подобие треугольников» (simil): 6 функций-примеров — терминология: דומים, יחס הדמיון (k), סימני דמיון, היקפים יחסיים כ-k, שטחים יחסיים כ-k², קו האמצעים; единицы — ס\"מ/ס\"מ²/מ׳, как в остальном иврите приложения.",
+    "Тема «Векторы» (vect): 6 функций-примеров — терминология: וקטור, מודול (אורך), וקטור האפס, קואורדינטות הווקטור, כלל המשולש/המקבילית, קולינאריים.",
+    "Тема «Тригонометрия в прямоугольном треугольнике» (trig): 6 функций-примеров (TRIGEX_EX0–EX5) + общая TRIG_RATIOS — терминология: יתר, ניצב סמוך/נגדי, זווית חדה, זווית שפל; обозначение тангенса — «tg», как в уже переведённом тексте темы (а не «tan»).",
+    "Этим иллюстрации 9 класса (все 7 тем) переведены на иврит полностью. С учётом классов 2–8, переведённых ранее, перевод иллюстраций SVG_LIB на иврит теперь завершён для ВСЕХ классов (2–9).",
+    "Полная проверка bidi-движка по всем 572 функциям SVG_LIB: 0 новых регрессий — те же 4 давно известных ложных срабатывания теста (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, все из 7 класса)."
+   ],
+   "itemsEn": [
+    "\"Quadratic function\" topic (qfunc): 6 example functions + the shared QFUNC_REF_PARABOLA — terminology: פונקציה ריבועית (quadratic function), פרבולה (parabola), קודקוד (vertex), ציר הסימטריה (axis of symmetry), אפסי הפונקציה (zeros), דיסקרימיננטה (discriminant), עולה/יורדת (increasing/decreasing — kept matching the original's left/right sense, since the graph itself isn't mirrored for RTL).",
+    "\"Non-linear systems of equations\" topic (nsys): 6 example functions — terminology: מערכת (לא)-ליניארית ((non-)linear system), ישר (line), פרבולה (parabola), מעגל (circle), משיק (tangent), דיסקרימיננטה (discriminant), נקודות חיתוך (intersection points), משפט ויאטה (Vieta's theorem).",
+    "\"Progressions\" topic (prog): 6 example functions — terminology: סדרה חשבונית (arithmetic sequence), הפרש הסדרה (common difference, d), סדרה הנדסית (geometric sequence), מנת הסדרה (common ratio, q); hour labels abbreviated as \"ש׳\" (matching the \"1 ש׳ = 60 דק׳\" convention used elsewhere).",
+    "\"Statistics and probability\" topic (stat, grade 9 — distinct from the already-translated grade-6 stat6 topic): 6 example functions — terminology: ממוצע חשבוני (mean), טווח (range), שכיח (mode), חציון (median), מאורע מקרי (random event), הסתברות קלאסית (classical probability), מאורע ודאי/בלתי אפשרי (certain/impossible event), כלל הכפל (multiplication rule), תדירות יחסית (relative frequency); the bag-of-balls example uses שק (bag), matching the topic's own text, not כד (urn).",
+    "\"Triangle similarity\" topic (simil): 6 example functions — terminology: דומים (similar), יחס הדמיון (similarity ratio, k), סימני דמיון (similarity criteria), perimeters scale as k, areas scale as k², קו האמצעים (midsegment); units ס\"מ/ס\"מ²/מ׳, matching the rest of the app's Hebrew.",
+    "\"Vectors\" topic (vect): 6 example functions — terminology: וקטור (vector), מודול (אורך) (length/modulus), וקטור האפס (zero vector), קואורדינטות הווקטור (vector coordinates), כלל המשולש/המקבילית (triangle/parallelogram rule), קולינאריים (collinear).",
+    "\"Trigonometry in a right triangle\" topic (trig): 6 example functions (TRIGEX_EX0–EX5) + the shared TRIG_RATIOS — terminology: יתר (hypotenuse), ניצב סמוך/נגדי (adjacent/opposite leg), זווית חדה (acute angle), זווית שפל (angle of depression); tangent notation kept as \"tg\", matching the topic's own already-translated text (not \"tan\").",
+    "This completes Hebrew translation of all of grade 9's illustrations (all 7 topics). Combined with grades 2–8 translated earlier, Hebrew translation of the SVG_LIB illustrations is now complete for ALL grades (2–9).",
+    "Full bidi-engine sweep across all 572 SVG_LIB functions: 0 new regressions — the same 4 long-known false positives (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, all from grade 7)."
+   ]
+  },
   {
    "v": "2.102.0",
    "date": "2026-12-22",
