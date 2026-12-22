@@ -106,6 +106,19 @@ a{color:var(--blue)}
 .meter{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .meter .track{width:96px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .meter .fill{height:100%;background:var(--blue);border-radius:99px}
+/* в. 2.105.0 — круговой языковой диск (редизайн экрана входа, канва
+   https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, вариант Б). Заменяет кнопку-циклер
+   (клик менял язык сразу по кругу RU→EN→HE) на диск с тремя узлами — виден весь выбор сразу. */
+.lang-disc-wrap{position:relative;display:inline-flex}
+.lang-disc-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:12px;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(20,33,61,.18);transition:transform .15s ease}
+.lang-disc-btn.open{transform:scale(1.08)}
+.lang-disc-backdrop{position:fixed;inset:0;z-index:14}
+.lang-disc{position:absolute;top:48px;inset-inline-end:0;width:150px;height:150px;border-radius:50%;background:var(--blue-soft);opacity:.95;backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:var(--shadow);z-index:15}
+.lang-node{position:absolute;width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;font-weight:700;font-size:12px;font-family:inherit;background:rgba(35,64,200,.14);color:var(--ink);transition:transform .15s ease,background .15s ease}
+.lang-node:hover,.lang-node:focus-visible{background:var(--blue);color:var(--onblue);transform:scale(1.18)}
+.lang-node.cur{background:var(--blue);color:var(--onblue)}
+.lang-node.sel{animation:langPulse .45s ease}
+@keyframes langPulse{0%{box-shadow:0 0 0 0 rgba(35,64,200,.5)}70%{box-shadow:0 0 0 14px rgba(35,64,200,0)}100%{box-shadow:0 0 0 0 rgba(35,64,200,0)}}
 
 /* layout */
 .page{padding-block:24px}
@@ -525,8 +538,17 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
 @keyframes e67hue{0%{color:var(--blue)}20%{color:var(--gold)}40%{color:var(--green)}60%{color:var(--red)}80%{color:var(--blue)}100%{color:var(--gold)}}
 @media (prefers-reduced-motion: reduce){.e67 b{animation:e67fade .9s ease forwards;color:var(--blue)}}
 @keyframes e67fade{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
-.landing{text-align:center}
+/* в. 2.105.0 — обложка синей тетради (канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4,
+   вариант Б, выбран Дмитрием 07.12.2026). border-inline / border-block вместо обычного border-width,
+   чтобы загнутый уголок зеркалился на иврите автоматически, без отдельного правила [dir="rtl"]. */
+.landing{text-align:center;border-width:3px;border-color:var(--blue)}
+.landing::after{content:"";position:absolute;top:0;inset-inline-end:0;width:0;height:0;
+  border-style:solid;border-block-start-width:0;border-block-end-width:28px;border-inline-start-width:0;border-inline-end-width:28px;
+  border-block-end-color:transparent;border-inline-end-color:var(--blue-soft);
+  border-start-end-radius:11px}
 .landing .lead{margin-inline:auto;max-width:46ch}
+.landing-head{display:flex;align-items:flex-start;justify-content:center;gap:10px}
+.landing-head>div{text-align:start}
 .gbtn{font-size:18px;padding:13px 24px;margin-top:10px;text-decoration:none}
 .gbtn svg{width:22px;height:22px}
 .famstrip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--blue-soft);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:14.5px}
@@ -26180,12 +26202,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.104.0';
+var APP_VERSION = '2.105.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.104.0",
+ "current": "2.105.0",
  "versions": [
+  {
+   "v": "2.105.0",
+   "date": "2026-12-22",
+   "title": "Редизайн «Тетрадь — вход и переключатель языка» перенесён в код (вторая часть одобренного дизайн-концепта, без аватара Клетчика)",
+   "titleEn": "The \"notebook — sign-in and language switcher\" redesign ported into the live app (second half of the approved concept, without the Kletchik avatar)",
+   "items": [
+    "По запросу «начинай с редизайн» и ответу «оба, по очереди, сначала тетрадь урока» — вторая, последняя часть: канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, вариант Б (синяя фирменная тетрадь), выбранный Дмитрием 07.12.2026.",
+    "«Обложка синей тетради»: карточки .landing (главная маркетинговая страница и экран входа) получили фирменную синюю рамку и загнутый уголок в верхнем углу — сделано через border-block-*/border-inline-* логические свойства вместо обычного border-width, чтобы уголок автоматически зеркалился на иврите без отдельного правила [dir=\"rtl\"].",
+    "Рядом с заголовком добавлена клетчатая эмблема-улыбка (NOTEBOOK_FACE_SVG) — симметричная фигура (кружки+дуга), зеркалирования под RTL не требует; вынесена в общую функцию landingHeaderHTML(), используется и на главной маркетинговой странице, и на экране входа (было продублировано в обеих — теперь один источник правды).",
+    "Круговой языковой диск вместо прежней кнопки-циклера (клик подряд менял RU→EN→HE): клик по значку текущего языка открывает диск с тремя подписанными узлами сразу; выбор даёт короткий эффект-пульс и диск закрывается с задержкой 450 мс — та же механика, что в канве (pulseKey+setTimeout). Старая функция cycleLang() убрана как более не используемая.",
+    "Цвета диска и обложки взяты из уже существующих переменных --blue/--blue-soft/--ink (не новые хардкод-значения из канвы) — мокап и так использовал тот же синий #2340C8, что и акцентный цвет приложения, поэтому дизайн автоматически работает с тёмной темой и с разблокируемыми «скинами» (sunset/forest/space), которые перекрашивают --blue.",
+    "Не перенесено из канвы: круглый выпуклый аватар-«Клетчик» (вариант с анимацией — моргает, машет рукой, здоровается). Это мокап на выбор: Дмитрию нужно выбрать один из 3 цветов (синий/золотой/зелёный) прежде, чем переносить — ни в канве, ни тем более в коде этот выбор ещё не сделан, поэтому ничего не внедрено, чтобы не придумывать решение за него.",
+    "Проверено Playwright: экран входа (landing) и главная маркетинговая страница рендерятся без ошибок в консоли; диск открывается по клику, показывает все три языка, закрывается по клику вне диска и по Escape; смена языка через диск действительно переключает dir/lang на <html> (та же проверка, что и раньше для иврита)."
+   ],
+   "itemsEn": [
+    "Following \"start with the redesign\" and the answer \"both, in order, lesson notebook first\" — the second and last part: canvas https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, variant B (the blue signature notebook), the one Dmitriy picked on 2026-12-07.",
+    "\"Blue notebook cover\": .landing cards (the marketing home page and the sign-in screen) got the signature blue frame and a folded corner at the top — done with border-block-*/border-inline-* logical properties instead of plain border-width, so the fold mirrors automatically in Hebrew with no separate [dir=\"rtl\"] rule.",
+    "Added a checkered smiley emblem (NOTEBOOK_FACE_SVG) next to the heading — a symmetric shape (circles + an arc) that needs no RTL mirroring; factored into a shared landingHeaderHTML() function, used on both the marketing page and the sign-in screen (it used to be duplicated in both — now one source of truth).",
+    "A circular language dial replaces the old cycle-on-click button (clicking repeatedly stepped RU→EN→HE): clicking the current-language icon opens a dial with all three labeled nodes at once; picking one gives a short pulse effect and the dial closes after a 450ms delay — the same mechanic as the canvas (pulseKey+setTimeout). The old cycleLang() function was removed as no longer used.",
+    "The dial's and cover's colors come from the existing --blue/--blue-soft/--ink variables, not new hardcoded values from the canvas — the mockup already used the same blue #2340C8 as the app's own accent color, so the design works automatically with dark mode and with the unlockable \"skins\" (sunset/forest/space) that recolor --blue.",
+    "Not ported from the canvas: the round, raised \"Kletchik\" avatar (the animated version — blinking, waving, greeting). That's a pick-one mockup: Dmitriy still needs to choose one of 3 colors (blue/gold/green) before it can be ported — that choice hasn't been made yet, in the canvas or anywhere else, so nothing was wired in rather than guessing on his behalf.",
+    "Verified with Playwright: the sign-in screen and the marketing home page render with no console errors; the dial opens on click, shows all three languages, closes on an outside click and on Escape; switching language through the dial does update dir/lang on <html> (the same check used earlier for Hebrew)."
+   ]
+  },
   {
    "v": "2.104.0",
    "date": "2026-12-22",
@@ -28744,8 +28790,7 @@ var LOGIN_ERR={denied:'Вход отменён.',state:'Не получилос�
    Gmail/Яндекс/Yahoo) — сам вход и создание семьи этой версией не меняются. */
 function viewMarketing(){
   return '<div class="kidwrap"><div class="kidbox sheet landing" style="max-width:760px">'
-    +'<p class="kick hand" style="margin:0">'+TL('Тетрадь открыта — начнём','The notebook is open — let’s start')+'</p>'
-    +'<h1>'+TL('Математика в клетку','Math in a Grid')+'</h1>'
+    +landingHeaderHTML()
     +'<p class="lead">'+TL('Спокойные занятия по математике для 2–9 классов: находим пробелы, объясняем со схемами, тренируем на задачах с подсказками и проверяем тестами. Для русскоязычных семей по всему миру.','Calm math practice for grades 2–9: we find the gaps, explain with diagrams, drill with hinted problems, and check with tests. Built for Russian-speaking families anywhere in the world.')+'</p>'
     +'<div class="cta" style="justify-content:center;margin:14px 0"><button class="btn primary" data-nav="landing">'+TL('Попробовать бесплатно','Try it for free')+'</button><button class="btn ghost" data-nav="landing">'+TL('У меня уже есть семья — войти','I already have a family — sign in')+'</button></div>'
     +'<h2 style="margin:24px 0 2px">'+TL('Тарифы','Plans')+'</h2>'
@@ -28763,8 +28808,7 @@ function planCardHTML(p){
 }
 function viewLanding(){
   return '<div class="kidwrap"><div class="kidbox sheet landing">'
-    +'<p class="kick hand" style="margin:0">'+TL('Тетрадь открыта — начнём','The notebook is open — let’s start')+'</p>'
-    +'<h1>'+TL('Математика в клетку','Math in a Grid')+'</h1>'
+    +landingHeaderHTML()
     +'<p class="lead">'+TL('Спокойные занятия по математике для 2–9 классов: находим пробелы, объясняем со схемами, тренируем на задачах с подсказками и проверяем тестами.','Calm math practice for grades 2–9: we find the gaps, explain with diagrams, drill with hinted problems, and check with tests.')+'</p>'
     +(CLOUD.err?'<p class="fb bad" style="justify-content:center">'+esc(LOGIN_ERR[CLOUD.err]||TL('Не получилось войти.','Could not sign in.'))+'</p>':'')
     +'<button type="button" class="btn primary gbtn" data-google-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>'+TL('Войти через Gmail','Sign in with Gmail')+'</button>'
@@ -29577,9 +29621,34 @@ var HE_DICT = {
 var LANG_KEY='mvk-lang';
 function getLang(){ try{ var v=localStorage.getItem(LANG_KEY); return (v==='en'||v==='he')?v:'ru'; }catch(e){ return 'ru'; } }
 function setLang(l){ try{ if(l==='en'||l==='he') localStorage.setItem(LANG_KEY,l); else localStorage.removeItem(LANG_KEY); }catch(e){} applyLangDir(); render(); }
-function cycleLang(){ var l=getLang(); setLang(l==='ru'?'en':l==='en'?'he':'ru'); }
 function langIcon(){ var l=getLang(); return l==='en'?'EN':l==='he'?'HE':'RU'; }
 function langLabel(){ var l=getLang(); return l==='ru'?'Русский — переключить на English':l==='en'?'English — switch to עברית (Hebrew)':'עברית — החלף לרוסית (переключить на русский)'; }
+/* в. 2.105.0 — круговой языковой диск вместо клика-циклера (cycleLang убран, см. CHANGELOG):
+   открывает диск с тремя узлами RU/EN/HE сразу, выбор даёт короткий эффект-пульс, затем диск
+   закрывается (канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, вариант Б). */
+var LANGMENU={open:false,pulseKey:null};
+function toggleLangMenu(){ LANGMENU.open=!LANGMENU.open; render(); }
+function closeLangMenu(){ if(!LANGMENU.open) return; LANGMENU.open=false; render(); }
+function pickLangFromDisc(l){
+  LANGMENU.pulseKey=l;
+  setLang(l); // applyLangDir()+render() — диск остаётся открытым, узел «пульсирует»
+  setTimeout(function(){ LANGMENU.open=false; LANGMENU.pulseKey=null; render(); },450);
+}
+function langDiscHTML(){
+  var cur=getLang();
+  var btn='<button type="button" class="lang-disc-btn'+(LANGMENU.open?' open':'')+'" data-lang-disc-toggle title="'+esc(langLabel())+'" aria-haspopup="true" aria-expanded="'+(LANGMENU.open?'true':'false')+'" aria-label="Язык / Language">'+langIcon()+'</button>';
+  var overlay='';
+  if(LANGMENU.open){
+    var angles={ru:-90,en:150,he:30};
+    var nodes=[['ru','RU'],['en','EN'],['he','HE']].map(function(p){
+      var key=p[0], code=p[1], rad=angles[key]*Math.PI/180, r=48, cx=75+r*Math.cos(rad), cy=75+r*Math.sin(rad);
+      var cls='lang-node'+(key===cur?' cur':'')+(LANGMENU.pulseKey===key?' sel':'');
+      return '<button type="button" class="'+cls+'" data-lang-disc-pick="'+key+'" style="left:'+(cx-20).toFixed(1)+'px;top:'+(cy-20).toFixed(1)+'px" aria-label="'+code+'">'+code+'</button>';
+    }).join('');
+    overlay='<span class="lang-disc-backdrop" data-lang-disc-backdrop></span><span class="lang-disc">'+nodes+'</span>';
+  }
+  return '<span class="lang-disc-wrap" style="margin-inline-start:auto">'+btn+overlay+'</span>';
+}
 /* dir/lang на <html> — иврит требует RTL; обновляется при каждой смене языка (setLang) и один раз
    при самом первом запуске страницы (см. вызов ниже, рядом с применением темы). */
 function applyLangDir(){ var l=getLang(); try{ document.documentElement.setAttribute('lang',l); document.documentElement.setAttribute('dir',l==='he'?'rtl':'ltr'); }catch(e){} }
@@ -31286,7 +31355,7 @@ function visibleKids(){return KIDS.filter(function(k){return k.active!==false})}
 function paintBar(){
   if(view.name==='marketing'||view.name==='pickkid'||view.name==='landing'||view.name==='welcome'||view.name==='terms'){
     $('#bar').innerHTML='<button class="brand" data-nav="'+(view.name==='marketing'?'marketing':view.name==='landing'?'landing':'pickkid')+'"><span class="hand">'+TL('Математика','Math')+'</span><b>'+TL('в клетку','in a Grid')+'</b></button>'
-      +'<button class="btn small ghost" style="margin-inline-start:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'
+      +langDiscHTML()
       +'<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>';
     return;
   }
@@ -31300,7 +31369,7 @@ function paintBar(){
   $('#bar').innerHTML=
     '<button class="brand" data-nav="home"><span class="hand">'+TL('Математика','Math')+'</span><b>'+TL('в клетку','in a Grid')+'</b></button>'+
     '<nav class="nav">'+nav.map(function(n){return '<button data-nav="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+n[1]+'</button>'}).join('')+'</nav>'+
-    '<button class="btn small ghost" style="margin-inline-start:auto" data-lang-toggle title="'+esc(langLabel())+'" aria-label="Язык / Language">'+langIcon()+'</button>'+
+    langDiscHTML()+
     '<button class="btn small ghost" data-theme-toggle title="'+esc(themeLabel())+'" aria-label="'+TL('Тема оформления','Theme')+'">'+themeIcon()+'</button>'+
     (activeKid?'<button class="btn small ghost" data-nav="pickkid" title="'+TL('Сменить профиль','Switch profile')+'">'+kidAvatarIcon(activeKid)+' '+esc(kidName(activeKid))+' · '+TL('сменить','switch')+'</button>':'')+
     '<div class="meter" title="'+esc(sync)+'"><span>'+TL('Освоено','Mastered')+' '+o.done+' '+TL('из','of')+' '+o.total+'</span><span class="track"><span class="fill" style="display:block;width:'+pct(o.done,o.total)+'%"></span></span></div>';
@@ -31754,6 +31823,17 @@ function howStepHTML(label,text,rot){
   var m=/^(\d+)\.\s*([\s\S]*)$/.exec(label);
   var num=m?m[1]:'', word=m?m[2]:label;
   return '<div>'+circledNumHTML(num,rot)+'<div><b>'+word+'</b><p style="margin:2px 0 0">'+text+'</p></div></div>';
+}
+/* в. 2.105.0 — «обложка синей тетради» (канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4,
+   вариант Б): клетчатый квадрат-эмблема с улыбкой вместо универсальной иконки — та же метафора
+   «тетрадь», что у .sheet::before/.stamp/.circled-num из в. 2.104.0. Симметричная форма (кружки+дуга),
+   зеркалирования под RTL не требует. */
+var NOTEBOOK_FACE_SVG='<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><line x1="2" y1="14" x2="38" y2="14" stroke="var(--blue)" stroke-width="1" opacity=".4"/><line x1="2" y1="26" x2="38" y2="26" stroke="var(--blue)" stroke-width="1" opacity=".4"/><line x1="14" y1="2" x2="14" y2="38" stroke="var(--blue)" stroke-width="1" opacity=".4"/><line x1="26" y1="2" x2="26" y2="38" stroke="var(--blue)" stroke-width="1" opacity=".4"/><circle cx="15" cy="17" r="2.4" fill="var(--ink)"/><circle cx="25" cy="17" r="2.4" fill="var(--ink)"/><path d="M14 26 Q20 31 26 26" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+function landingHeaderHTML(){
+  return '<div class="landing-head"><div style="flex:none">'+NOTEBOOK_FACE_SVG+'</div><div>'
+    +'<p class="kick hand" style="margin:0">'+TL('Тетрадь открыта — начнём','The notebook is open — let’s start')+'</p>'
+    +'<h1 style="margin:0">'+TL('Математика в клетку','Math in a Grid')+'</h1>'
+    +'</div></div>';
 }
 var JFLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h13l-3 4 3 4H5"/></svg>';
 var JTROPHY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4"/><path d="M12 13v3M9 20h6M10 16.5h4v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2z"/></svg>';
@@ -32399,7 +32479,10 @@ document.addEventListener('click',function(ev){
   var diffPick=t.getAttribute('data-difficulty');
   if(diffPick){ S.prefs=S.prefs||{challenge:false}; S.prefs.challenge=(diffPick==='challenge'); scheduleSave(); render(); return; }
   if(t.hasAttribute('data-theme-toggle')){ cycleTheme(); return; }
-  if(t.hasAttribute('data-lang-toggle')){ cycleLang(); return; }
+  if(t.hasAttribute('data-lang-disc-toggle')){ toggleLangMenu(); return; }
+  if(t.hasAttribute('data-lang-disc-backdrop')){ closeLangMenu(); return; }
+  var langPick=t.getAttribute('data-lang-disc-pick');
+  if(langPick){ pickLangFromDisc(langPick); return; }
   var readTxt=t.getAttribute('data-read');
   if(readTxt!==null){ speakRu(readTxt,t); return; }
   /* --- мини-игры (в. 2.9.0, доработано в 2.9.1) --- */
@@ -32437,6 +32520,7 @@ document.addEventListener('click',function(ev){
   }
 });
 document.addEventListener('keydown',function(ev){
+  if(LANGMENU.open){ if(ev.key==='Escape') closeLangMenu(); return; }
   if(MAT){ if(ev.key==='Escape') closeMaterials(); return; }
   if(SUP.open){ if(ev.key==='Escape') closeSupport(); return; }
   if(view.name==='pickkid' && (pick.mode==='pin'||pick.mode==='newpin'||pick.mode==='newpin2')){
