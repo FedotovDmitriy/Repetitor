@@ -549,6 +549,35 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
 .landing .lead{margin-inline:auto;max-width:46ch}
 .landing-head{display:flex;align-items:flex-start;justify-content:center;gap:10px}
 .landing-head>div{text-align:start}
+/* в. 2.106.0 — аватар «Клетчик» на экране входа (мокап VariantAvatar.dc.html, канва
+   https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4), только синий вариант (выбор Дмитрия).
+   Форма монеты/лица — фиксированные цвета (иллюстрация, не семантический цвет интерфейса,
+   как и JOURNEY_CHAR); облачко с приветствием — var(--sheet)/var(--ink), как у .fabtip,
+   чтобы читалось и в тёмной теме. */
+.kletchik-wrap{display:flex;justify-content:center;margin-bottom:14px}
+.kletchik-coin{position:relative;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#9BB0FF,#2340C8 55%,#142A80 100%);
+  box-shadow:inset 0 -7px 12px rgba(0,0,0,.3),inset 0 7px 10px rgba(255,255,255,.35),0 12px 22px rgba(20,33,61,.35)}
+@media (prefers-reduced-motion: no-preference){.kletchik-coin{animation:kletchikBob 4.5s ease-in-out infinite}}
+@keyframes kletchikBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.k-eye{position:absolute;width:10px;height:12px;background:#fff;border-radius:50%;top:34px}
+.k-eye::after{content:"";position:absolute;width:5px;height:5px;background:#14213D;border-radius:50%;top:4px;left:2.5px}
+.k-eye-l{left:27px} .k-eye-r{right:27px}
+.k-mouth{position:absolute;left:38px;top:51px;width:20px;height:10px;border-bottom:3px solid #14213D;border-radius:0 0 50% 50%}
+.k-arm{position:absolute;top:29px;right:14px;width:4px;height:19px;background:#14213D;border-radius:2px;transform-origin:top center}
+.k-arm::before{content:"";position:absolute;top:-6px;left:-2px;width:7px;height:7px;background:#F2C94C;border-radius:1px}
+.k-bubble{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--sheet);color:var(--ink);font-size:11px;font-weight:700;padding:4px 10px;border-radius:10px;white-space:nowrap;box-shadow:var(--shadow)}
+/* без анимации (prefers-reduced-motion:reduce) облачко просто видно всегда, а не мигает */
+@media (prefers-reduced-motion: no-preference){.k-bubble{opacity:0}}
+.k-bubble::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);border-width:5px 5px 0;border-style:solid;border-color:var(--sheet) transparent transparent}
+@media (prefers-reduced-motion: no-preference){
+  .k-eye{animation:kletchikBlink 4.2s infinite}
+  .k-arm{animation:kletchikWave 6s ease-in-out infinite}
+  .k-bubble{animation:kletchikGreet 6s ease-in-out infinite}
+}
+@keyframes kletchikBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@keyframes kletchikWave{0%,46%,100%{transform:rotate(0deg)}54%{transform:rotate(-18deg)}62%{transform:rotate(14deg)}70%{transform:rotate(-12deg)}78%{transform:rotate(8deg)}86%{transform:rotate(0deg)}}
+@keyframes kletchikGreet{0%,70%,100%{opacity:0;transform:translateX(-50%) translateY(4px)}78%,92%{opacity:1;transform:translateX(-50%) translateY(0)}}
 .gbtn{font-size:18px;padding:13px 24px;margin-top:10px;text-decoration:none}
 .gbtn svg{width:22px;height:22px}
 .famstrip{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--blue-soft);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:14.5px}
@@ -26202,12 +26231,34 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.105.0';
+var APP_VERSION = '2.106.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.105.0",
+ "current": "2.106.0",
  "versions": [
+  {
+   "v": "2.106.0",
+   "date": "2026-12-22",
+   "title": "Аватар «Клетчик» на экране входа — синий вариант (третья, последняя часть редизайна «Тетрадь — вход»)",
+   "titleEn": "The \"Kletchik\" avatar on the sign-in screen — the blue variant (third and final part of the \"notebook sign-in\" redesign)",
+   "items": [
+    "Закрыт последний открытый пункт из в. 2.105.0: Дмитрий выбрал цвет — синий (канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, артборд VariantAvatar.dc.html, из 3 вариантов синий/золотой/зелёный). Золотой и зелёный варианты из мокапа не перенесены — они не выбраны.",
+    "Круглая выпуклая «монета»-аватар на чистых CSS-анимациях (без картинок и SVG-рисунка лица): моргает, периодически машет поднятой рукой и показывает облачко-приветствие («Привет!» / «Hi!» / «שלום!»). Появляется только на экране входа (viewLanding), не на общей маркетинговой странице — это аватар приветствия у формы входа, а не элемент бренда на лендинге.",
+    "Цвета самой монеты и лица (градиент, тени, глаза, рот, рука) — фиксированные значения из мокапа, не переменные темы: это нарисованный персонаж-иллюстрация, а не смысловой элемент интерфейса (то же решение, что уже действует для JOURNEY_CHAR). Облачко с текстом приветствия сделано наоборот — через var(--sheet)/var(--ink)/var(--shadow), как у уже существующей подсказки .fabtip, чтобы читалось и в тёмной теме.",
+    "Все анимации (покачивание монеты, моргание, взмах руки, появление облачка) — только внутри @media (prefers-reduced-motion: no-preference), как и у остальных декоративных анимаций приложения (.fab и т.п.); при reduced-motion монета неподвижна, а облачко с приветствием просто видно всегда, а не появляется и исчезает.",
+    "По пути поймал и исправил 2 собственные ошибки до показа: (1) непрозрачность облачка (opacity:0) была в безусловном правиле — при reduced-motion, где анимации нет, облачко осталось бы навсегда невидимым; перенёс opacity:0 внутрь того же @media-блока, что и анимацию; (2) у облачка был явный font-family с «Golos Text» — это перебило бы общее правило [dir=\"rtl\"] body{font-family:\"Rubik\"}, из-за чего на иврите облачко показывало бы латинский шрифт без ивритских глифов; убрал явный font-family, чтобы облачко наследовало шрифт страницы.",
+    "Проверено Playwright: монета корректно размещена над карточкой .landing без наложения/обрезки (в светлой и тёмной теме, на русском и иврите); под иврит (RTL) рамка и уголок карточки зеркалируются как и раньше, а сам персонаж (глаза/рот/рука) не зеркалируется — так же, как не зеркалируются существующие персонажи-иллюстрации приложения; отдельно проверено emulateMedia(reduced-motion:reduce) — все 4 анимации выключены, облачко видно постоянно (opacity:1)."
+   ],
+   "itemsEn": [
+    "Closes the one open item from v2.105.0: Dmitriy picked a color — blue (canvas https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4, artboard VariantAvatar.dc.html, one of 3: blue/gold/green). The gold and green mockup variants were not ported — they weren't chosen.",
+    "A round, raised \"coin\" avatar built with pure CSS animation (no images, no drawn SVG face): blinks, periodically raises an arm to wave, and shows a greeting speech bubble (\"Привет!\" / \"Hi!\" / \"שלום!\"). Appears only on the sign-in screen (viewLanding), not on the general marketing page — this is a greeter for the sign-in form, not a landing-page brand element.",
+    "The coin's and face's own colors (gradient, shadows, eyes, mouth, arm) are fixed values taken from the mockup, not theme variables: this is a painted mascot illustration, not semantic UI chrome (the same call already made for JOURNEY_CHAR). The greeting bubble is the opposite — it uses var(--sheet)/var(--ink)/var(--shadow), matching the existing .fabtip tooltip, so it reads correctly in dark mode too.",
+    "Every animation (the coin's bob, the blink, the arm wave, the bubble appearing) lives only inside @media (prefers-reduced-motion: no-preference), matching the app's other decorative animations (.fab and similar); under reduced motion the coin is still and the greeting bubble is simply always visible rather than fading in and out.",
+    "Caught and fixed 2 of my own bugs before showing this: (1) the bubble's opacity:0 was in an unconditional rule — under reduced motion, where no animation ever brings it back to 1, the bubble would have stayed invisible forever; moved opacity:0 into the same @media block as the animation; (2) the bubble had an explicit font-family naming \"Golos Text\", which would have overridden the app's existing [dir=\"rtl\"] body{font-family:\"Rubik\"} rule, leaving the bubble showing a Latin font with no Hebrew glyphs on the Hebrew UI; removed the explicit font-family so the bubble inherits the page's font correctly.",
+    "Verified with Playwright: the coin sits correctly above the .landing card with no overlap or clipping (light and dark theme, Russian and Hebrew); under Hebrew (RTL) the card's frame and folded corner still mirror as before, while the character itself (eyes/mouth/arm) is not mirrored — consistent with the app's other character illustrations, which aren't mirrored either; separately verified with emulateMedia(reduced-motion:reduce) — all 4 animations are off and the bubble stays visible (opacity:1)."
+   ]
+  },
   {
    "v": "2.105.0",
    "date": "2026-12-22",
@@ -28807,7 +28858,9 @@ function planCardHTML(p){
     +'</div>';
 }
 function viewLanding(){
-  return '<div class="kidwrap"><div class="kidbox sheet landing">'
+  return '<div class="kidwrap"><div class="kidbox">'
+    +kletchikCoinHTML()
+    +'<div class="sheet landing">'
     +landingHeaderHTML()
     +'<p class="lead">'+TL('Спокойные занятия по математике для 2–9 классов: находим пробелы, объясняем со схемами, тренируем на задачах с подсказками и проверяем тестами.','Calm math practice for grades 2–9: we find the gaps, explain with diagrams, drill with hinted problems, and check with tests.')+'</p>'
     +(CLOUD.err?'<p class="fb bad" style="justify-content:center">'+esc(LOGIN_ERR[CLOUD.err]||TL('Не получилось войти.','Could not sign in.'))+'</p>':'')
@@ -28815,7 +28868,7 @@ function viewLanding(){
     +(CLOUD.yandex?'<button type="button" class="btn primary gbtn" data-yandex-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 17l3-10 3 10"/></svg>'+TL('Войти через Яндекс','Sign in with Yandex')+'</button>':'')
     +(CLOUD.yahoo?'<button type="button" class="btn primary gbtn" data-yahoo-login><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l4 5.2V17M16 8l-4 5.2"/></svg>'+TL('Войти через Yahoo','Sign in with Yahoo')+'</button>':'')
     +'<p class="goal" style="font-size:14.5px;margin-inline:auto;max-width:48ch">'+TL('Родитель входит со своей почты, принимает условия и создаёт семью. Ученик входит со своей почтой и отправляет родителю запрос — после подтверждения выбирает свой значок и вводит PIN.','A parent signs in with their own email, accepts the terms, and creates a family. A student signs in with their own email and sends the parent a request — once approved, the student picks an icon and sets a PIN.')+'</p>'
-    +'</div></div>';
+    +'</div></div></div>';
 }
 function familyStrip(){
   if(!(CLOUD.on&&CLOUD.me)) return '';
@@ -29017,6 +29070,7 @@ function themeLabel(){var t=getTheme(); return t==='light'?'Светлая те�
    тем и шпаргалок (var EN=getLang()==='en' — отдельный, более старый приём, ~700 блоков) сознательно
    остаётся на русском в этой версии — по решению Дмитрия, это следующий, более крупный этап. */
 var HE_DICT = {
+  "Привет!": "שלום!",
   "Анимированная схема": "תרשים מונפש",
   "Анимация идёт": "האנימציה פועלת",
   "Показать ещё раз": "להציג שוב",
@@ -31833,6 +31887,17 @@ function landingHeaderHTML(){
   return '<div class="landing-head"><div style="flex:none">'+NOTEBOOK_FACE_SVG+'</div><div>'
     +'<p class="kick hand" style="margin:0">'+TL('Тетрадь открыта — начнём','The notebook is open — let’s start')+'</p>'
     +'<h1 style="margin:0">'+TL('Математика в клетку','Math in a Grid')+'</h1>'
+    +'</div></div>';
+}
+/* в. 2.106.0 — аватар «Клетчик» (канва https://claude.ai/artifact/UdFmY1L3DpDa8XAXi4ynA4,
+   артборд VariantAvatar.dc.html; синий вариант — выбор Дмитрия 22.12.2026, 2 других цвета
+   из мокапа — золотой/зелёный — остались неиспользованными). Круглая выпуклая «монета» с
+   морганием/взмахом/приветствием на чистом CSS, встречает на экране входа (viewLanding) —
+   второй концепт этого экрана (обложка+диск) появился версией 2.105.0, этим довершён. */
+function kletchikCoinHTML(){
+  return '<div class="kletchik-wrap"><div class="kletchik-coin">'
+    +'<span class="k-eye k-eye-l"></span><span class="k-eye k-eye-r"></span><span class="k-mouth"></span><span class="k-arm"></span>'
+    +'<span class="k-bubble">'+esc(TL('Привет!','Hi!'))+'</span>'
     +'</div></div>';
 }
 var JFLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h13l-3 4 3 4H5"/></svg>';
