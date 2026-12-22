@@ -26231,12 +26231,30 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.109.0';
+var APP_VERSION = '2.110.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.109.0",
+ "current": "2.110.0",
  "versions": [
+  {
+   "v": "2.110.0",
+   "date": "2026-12-22",
+   "title": "Шпаргалки на иврите: полный перевод 27 карточек + защита от bidi-переворота",
+   "titleEn": "Hebrew cheat sheets: all 27 cards fully translated + bidi-reversal protection",
+   "items": [
+    "Задача «перевод 27 шпаргалок на иврит» (CHEATSHEETS), отложенная при выпуске 2.109.0 — теперь сделана: все 27 карточек (заголовок, краткое описание и весь текст внутри — таблицы, формулы, правила, примеры) переведены на иврит, а не только то, что уже было видно сквозь `TL()` (заголовки/описания карточек были `TL()`-готовы и раньше, но содержимого внутри не было вовсе).",
+    "Перевод делался не прямым редактированием 71 КБ рукописного HTML внутри 27 функций (риск сломать код), а механически: из кода извлечены все 423 уникальные пары `EN?'...':'...'` построчно сбалансированным парсером (учитывающим вложенные скобки/кавычки), переведены тремя параллельными агентами по общему глоссарию терминов (сверенному с уже переведённым текстом тем — дробь/שבר, уравнение/משוואה, дискриминант/דיסקרימיננטה и т.д., отдельно разведена «медиана» статистики и медиана треугольника), и тем же парсером автоматически подставлены обратно как `HE?'...':` — без единой ручной правки кода. Отдельно вручную добавлена ивритская ветка для таблицы 20 математических знаков (единственная не-строковая конструкция среди 423).",
+    "При переводе нашёлся тот же bidi-риск «число-знак-число», что уже был исправлен в 2.93.0/2.94.0 для текста тем и в 2.109.0 для диапазона классов шпаргалки — но ещё не для текста внутри самих переведённых карточек: 50 формул/примеров (`7−3=4`, `3/5`, `12:18 = 2:3` и т.п.) визуально переворачивались бы на иврите. Написан отдельный скрипт, автоматически находящий и оборачивающий такие места в `<bdi dir=\"ltr\">`; по пути пойман и исправлен собственный баг первой версии скрипта — он чуть не обернул одиночные числа с ивритским предлогом-дефисом («ל-4» = «в 4») как будто это «число-знак-число», хотя там только одно число и переворачивать нечего. Критерий сужен: оборачивается только непрерывный фрагмент, где внутри реально есть минимум два числа, разделённых знаком.",
+    "Проверено эмпирически через Playwright (не на глаз): для каждого из 27 листов отрендерен реальный `<bdi>` и для каждого символа внутри него через `Range.getBoundingClientRect()` подтверждён правильный порядок отображения слева направо — все 60 обёрнутых фрагментов на всех 27 карточках прошли проверку. Отдельно пройден полный regression-тест (как в 2.109.0): ни на одной из 27 карточек не осталось русского текста под ивритом, ошибок в консоли нет. Синтаксис всех 4 блоков `<script>` index.html чист."
+   ],
+   "itemsEn": [
+    "The \"translate 27 cheat sheets into Hebrew\" (CHEATSHEETS) task, deferred when 2.109.0 shipped, is now done: all 27 cards (title, short blurb, and all of the inside content — tables, formulas, rules, examples) are translated into Hebrew, not just the parts already reachable through `TL()` (card titles/blurbs were already `TL()`-ready, but none of the inside content existed in Hebrew at all).",
+    "Rather than hand-editing 71 KB of hand-authored HTML across 27 functions directly (too much risk of mangling the code), the translation was done mechanically: all 423 unique `EN?'...':'...'` literal pairs were extracted with a balanced-paren/string parser (handling nested parens and strings), translated by three parallel agents sharing one terminology glossary (cross-checked against the already-translated topic content — fraction/שבר, equation/משוואה, discriminant/דיסקרימיננטה, etc., with the statistics \"median\" vs. the triangle median kept explicitly separate), and the same parser mechanically re-inserted the translations as `HE?'...':` — with no hand edits to the code itself. The one non-string construct among the 423 (a 20-entry table of math symbols) got its Hebrew branch added by hand separately.",
+    "Translating surfaced the same \"number-sign-number\" bidi risk already fixed in 2.93.0/2.94.0 for topic text and in 2.109.0 for a cheat sheet's grade range — but not yet for the text inside the newly-translated cards themselves: 50 formulas/examples (`7−3=4`, `3/5`, `12:18 = 2:3`, etc.) would visually reverse under Hebrew. Wrote a dedicated script that finds and wraps such spots in `<bdi dir=\"ltr\">`; along the way caught and fixed a bug in its first version — it nearly wrapped lone numbers attached to a Hebrew prefix-hyphen (\"ל-4\", meaning \"into 4\") as if they were \"number-sign-number\", even though there's only one number there and nothing to reorder. Tightened the rule: only wrap a contiguous run that genuinely contains at least two numbers separated by an operator.",
+    "Verified empirically with Playwright (not by eye): for each of the 27 sheets, rendered the real `<bdi>` elements and, for every character inside each one, confirmed correct left-to-right visual order via `Range.getBoundingClientRect()` — all 60 wrapped fragments across all 27 cards passed. Also re-ran the full 2.109.0-style regression test: none of the 27 cards show leftover Russian text under Hebrew, and there are no console errors. All 4 `<script>` blocks in index.html are syntax-clean."
+   ]
+  },
   {
    "v": "2.109.0",
    "date": "2026-12-22",
@@ -29738,6 +29756,61 @@ var HE_DICT = {
   'сложение, вычитание, умножение на число': 'חיבור, חיסור, כפל בסקלר',
   'Тригонометрия прямоугольного треугольника': 'טריגונומטריה במשולש ישר-זווית',
   'синус, косинус, тангенс острого угла': 'סינוס, קוסינוס, טנגנס של זווית חדה',
+  // в. 2.109.0 — заголовки/описания 27 шпаргалок (CHEATSHEETS) на иврите; cheatTitle()/cheatBlurb() берут их отсюда через TL().
+  'Слова-действия: сумма, разность, произведение, частное': 'מילות פעולה: סכום, הפרש, מכפלה, מנה',
+  'Как превратить слово в задаче в знак действия': 'איך הופכים מילה בתרגיל לסימן פעולה',
+  'Скорость, путь, время: треугольник-подсказка': 'מהירות, מרחק, זמן: משולש הרמז',
+  'Как не перепутать, что на что делить — и три частых типа задач на движение': 'איך לא להתבלבל מה מחלקים במה — ושלושה סוגי בעיות תנועה נפוצים',
+  'Дроби: сложение, вычитание, умножение, деление': 'שברים: חיבור, חיסור, כפל וחילוק',
+  'Все четыре действия с обыкновенными дробями на одном листе': 'כל ארבע הפעולות עם שברים פשוטים בדף אחד',
+  'Что такое дробь': 'מהו שבר',
+  'Числитель, знаменатель и доля целого — на примере пиццы': 'מונה, מכנה וחלק מהשלם — בעזרת דוגמת פיצה',
+  'Проценты без калькулятора': 'אחוזים בלי מחשבון',
+  'Как за секунду найти 10%, 1%, 5%, 25% и 50% от числа': 'איך למצוא תוך שנייה 10%, 1%, 5%, 25% ו-50% ממספר',
+  'Все правила знаков на одном листе': 'כל כללי הסימנים בדף אחד',
+  'Сложение, вычитание, умножение и деление отрицательных чисел — и что такое модуль': 'חיבור, חיסור, כפל וחילוק של מספרים שליליים — ומהו ערך מוחלט',
+  'Окружность и круг: радиус, диаметр, π': 'מעגל ועיגול: רדיוס, קוטר, π',
+  'Термины окружности и формулы длины окружности и площади круга': 'מושגי המעגל ונוסחאות היקף ושטח העיגול',
+  'Квадратные корни: база': 'שורשים ריבועיים: הבסיס',
+  'Когда корень существует, его свойства и частые ошибки': 'מתי השורש קיים, התכונות שלו והטעויות הנפוצות',
+  'Дискриминант и теорема Виета': 'דיסקרימיננטה ומשפט ויאטה',
+  'Как быстро понять, сколько корней — и когда их проще подобрать устно': 'איך להבין מהר כמה שורשים יש — ומתי קל יותר למצוא אותם בעל פה',
+  'Теорема Пифагора и пифагоровы тройки': 'משפט פיתגורס ושלשות פיתגוריות',
+  'Формула c² = a² + b² и готовые числа, чтобы не считать с нуля': 'הנוסחה c² = a² + b² ומספרים מוכנים כדי לא לחשב מאפס',
+  'Синус, косинус, тангенс: как не путать': 'סינוס, קוסינוס, טנגנס: איך לא להתבלבל',
+  'Что из них про высоту, что про горизонталь, а что про наклон подъёма': 'מי מהם עוסק בגובה, מי במרחק האופקי ומי בשיפוע העלייה',
+  'Единицы измерения: как переводить': 'יחידות מידה: איך ממירים',
+  'Длина, масса, время, площадь и объём — переводы между единицами': 'אורך, מסה, זמן, שטח ונפח — המרות בין יחידות',
+  'Координатная плоскость за 5 минут': 'מישור הקואורדינטות ב-5 דקות',
+  'Оси, начало координат и четыре четверти': 'צירים, ראשית הצירים וארבעת הרבעים',
+  'Отношения, пропорции и масштаб': 'יחסים, פרופורציות וקנה מידה',
+  'Основное свойство пропорции, прямая и обратная пропорциональность, масштаб карты': 'התכונה היסודית של הפרופורציה, יחס ישר והפוך, וקנה מידה של מפה',
+  'График линейной функции y = kx + b': 'גרף הפונקציה הליניארית y = kx + b',
+  'Что означают k и b, и как построить график по двум точкам': 'מה המשמעות של k ו-b, ואיך בונים גרף לפי שתי נקודות',
+  'Системы уравнений: подстановка и сложение': 'מערכות משוואות: הצבה וחיבור',
+  'Как решать систему двух уравнений двумя способами и не запутаться': 'איך פותרים מערכת של שתי משוואות בשתי דרכים בלי להתבלבל',
+  'Четырёхугольники: виды и свойства': 'מרובעים: סוגים ותכונות',
+  'Параллелограмм, прямоугольник, ромб, квадрат и трапеция — что у кого равно': 'מקבילית, מלבן, מעוין, ריבוע וטרפז — למי מה שווה',
+  'Окружность: вписанные углы и касательные': 'מעגל: זוויות היקפיות ומשיקים',
+  'Центральный и вписанный угол, перпендикулярность радиуса и касательной': 'זווית מרכזית וזווית היקפית, והניצבות בין רדיוס למשיק',
+  'Среднее, мода, медиана и вероятность': 'ממוצע, שכיח, חציון והסתברות',
+  'Как одним числом описать набор данных — и посчитать шанс события': 'איך מתארים קבוצת נתונים במספר אחד — ומחשבים את הסיכוי של אירוע',
+  'Формулы сокращённого умножения': 'נוסחאות הכפל המקוצר',
+  'Квадрат суммы и разности, разность квадратов — и формулы кубов про запас': 'ריבוע של סכום והפרש, הפרש ריבועים — ונוסחאות הקוביות לשימוש עתידי',
+  'Таблица умножения': 'לוח הכפל',
+  'Полная таблица от 1×1 до 10×10 — и самые трудные случаи': 'הטבלה המלאה מ-1×1 עד 10×10 — והמקרים הקשים ביותר',
+  'Математические символы': 'סמלים מתמטיים',
+  'Что означает каждый знак — шпаргалка-глоссарий': 'מה המשמעות של כל סימן — דף מושגים',
+  'Таблица кубов': 'טבלת קוביות',
+  'Кубы чисел от 1 до 20 — чтобы не считать в столбик': 'קוביות של מספרים מ-1 עד 20 — כדי שלא תצטרכו לחשב בעמודה',
+  'Римские цифры': 'ספרות רומיות',
+  'I, V, X, L, C, D, M — как записывать и переводить числа': 'I, V, X, L, C, D, M — איך לכתוב ולהמיר מספרים',
+  'ТОП ошибок: алгебра и дроби': 'הטעויות הכי נפוצות: אלגברה ושברים',
+  'Пять ошибок, на которых чаще всего теряют баллы — с 4 по 8 класс': 'חמש הטעויות שגורמות לאיבוד הכי הרבה נקודות — מכיתה ד׳ עד ח׳',
+  'ТОП ошибок: геометрия': 'טעויות נפוצות: גיאומטריה',
+  'Пять ошибок, из-за которых чаще всего теряют баллы в геометрии': 'חמש טעויות שבגללן הכי הרבה מאבדים נקודות בגיאומטריה',
+  'База 5–8 класса: что обязательно знать': 'הבסיס לכיתות ה׳–ח׳: מה חובה לדעת',
+  'По каждому классу — главные темы и формулы, проверь себя перед контрольной': 'לכל כיתה — הנושאים והנוסחאות העיקריים, בדוק את עצמך לפני המבחן',
 };
 
 var LANG_KEY='mvk-lang';
@@ -30197,20 +30270,20 @@ var CHEATSHEETS = [
     blurbEn: 'How to turn a word in a problem into an operation sign',
     grades: [4, 5, 6],
     html: function(){
-      var EN=getLang()==='en';
+      var EN=getLang()==='en', HE=getLang()==='he';
       return '<div class="opword-grid">'
-        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-sym">+</div><div class="opword-name">'+(EN?'Sum':'Сумма')+'</div><div class="opword-rule">'+(EN?'add':'сложить')+'</div><div class="opword-ex">'+(EN?'sum of 7 and 3':'сумма 7 и 3')+' → <b>7 + 3</b></div></div>'
-        +'<div class="opword-card" style="--c:var(--red);--cs:var(--red-soft)"><div class="opword-sym">−</div><div class="opword-name">'+(EN?'Difference':'Разность')+'</div><div class="opword-rule">'+(EN?'subtract':'вычесть')+'</div><div class="opword-ex">'+(EN?'difference of 7 and 3':'разность 7 и 3')+' → <b>7 − 3</b></div></div>'
-        +'<div class="opword-card" style="--c:var(--gold);--cs:var(--gold-soft)"><div class="opword-sym">·</div><div class="opword-name">'+(EN?'Product':'Произведение')+'</div><div class="opword-rule">'+(EN?'multiply':'умножить')+'</div><div class="opword-ex">'+(EN?'product of 7 and 3':'произведение 7 и 3')+' → <b>7 · 3</b></div></div>'
-        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-sym">:</div><div class="opword-name">'+(EN?'Quotient':'Частное')+'</div><div class="opword-rule">'+(EN?'divide':'разделить')+'</div><div class="opword-ex">'+(EN?'quotient of 7 and 3':'частное 7 и 3')+' → <b>7 : 3</b></div></div>'
+        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-sym">+</div><div class="opword-name">'+(EN?'Sum':HE?'סכום':'Сумма')+'</div><div class="opword-rule">'+(EN?'add':HE?'להוסיף':'сложить')+'</div><div class="opword-ex">'+(EN?'sum of 7 and 3':HE?'סכום של 7 ו-3':'сумма 7 и 3')+' → <b>7 + 3</b></div></div>'
+        +'<div class="opword-card" style="--c:var(--red);--cs:var(--red-soft)"><div class="opword-sym">−</div><div class="opword-name">'+(EN?'Difference':HE?'הפרש':'Разность')+'</div><div class="opword-rule">'+(EN?'subtract':HE?'לחסר':'вычесть')+'</div><div class="opword-ex">'+(EN?'difference of 7 and 3':HE?'הפרש של 7 ו-3':'разность 7 и 3')+' → <b>7 − 3</b></div></div>'
+        +'<div class="opword-card" style="--c:var(--gold);--cs:var(--gold-soft)"><div class="opword-sym">·</div><div class="opword-name">'+(EN?'Product':HE?'מכפלה':'Произведение')+'</div><div class="opword-rule">'+(EN?'multiply':HE?'להכפיל':'умножить')+'</div><div class="opword-ex">'+(EN?'product of 7 and 3':HE?'מכפלה של 7 ו-3':'произведение 7 и 3')+' → <b>7 · 3</b></div></div>'
+        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-sym">:</div><div class="opword-name">'+(EN?'Quotient':HE?'מנה':'Частное')+'</div><div class="opword-rule">'+(EN?'divide':HE?'לחלק':'разделить')+'</div><div class="opword-ex">'+(EN?'quotient of 7 and 3':HE?'מנה של 7 ו-3':'частное 7 и 3')+' → <b>7 : 3</b></div></div>'
         +'</div>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'How to remember:':'Как запомнить:')+'</b><br>'+(EN?'Sum → plus. Difference → minus. Product → multiplication. Quotient → division.':'Сумма → плюс. Разность → минус. Произведение → умножение. Частное → деление.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'With a letter instead of a number':'С буквой вместо числа')+'</h3>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'How to remember:':HE?'איך לזכור:':'Как запомнить:')+'</b><br>'+(EN?'Sum → plus. Difference → minus. Product → multiplication. Quotient → division.':HE?'סכום → חיבור. הפרש → חיסור. מכפלה → כפל. מנה → חילוק.':'Сумма → плюс. Разность → минус. Произведение → умножение. Частное → деление.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'With a letter instead of a number':HE?'עם אות במקום מספר':'С буквой вместо числа')+'</h3>'
         +'<div class="opword-examples">'
-        +'<div>'+(EN?'sum of the number':'сумма числа')+' <b>10</b> '+(EN?'and':'и')+' <b>a</b> → <code>10 + a</code></div>'
-        +'<div>'+(EN?'difference of the number':'разность числа')+' <b>10</b> '+(EN?'and':'и')+' <b>a</b> → <code>10 − a</code></div>'
-        +'<div>'+(EN?'product of':'произведение')+' <b>10</b> '+(EN?'and':'и')+' <b>a</b> → <code>10 · a</code></div>'
-        +'<div>'+(EN?'quotient of':'частное')+' <b>10</b> '+(EN?'and':'и')+' <b>a</b> → <code>10 : a</code></div>'
+        +'<div>'+(EN?'sum of the number':HE?'סכום המספר':'сумма числа')+' <b>10</b> '+(EN?'and':HE?'ו':'и')+' <b>a</b> → <code>10 + a</code></div>'
+        +'<div>'+(EN?'difference of the number':HE?'הפרש של המספר':'разность числа')+' <b>10</b> '+(EN?'and':HE?'ו':'и')+' <b>a</b> → <code>10 − a</code></div>'
+        +'<div>'+(EN?'product of':HE?'מכפלה':'произведение')+' <b>10</b> '+(EN?'and':HE?'ו':'и')+' <b>a</b> → <code>10 · a</code></div>'
+        +'<div>'+(EN?'quotient of':HE?'מנה':'частное')+' <b>10</b> '+(EN?'and':HE?'ו':'и')+' <b>a</b> → <code>10 : a</code></div>'
         +'</div>';
     }
   },
@@ -30227,23 +30300,23 @@ var CHEATSHEETS = [
     grades: [5],
     topics: ['mot'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<div class="fbox"><b>'+(EN?'Main trick:':'Главный приём:')+'</b> '+(EN?'cover with your finger whatever you’re looking for — what’s left is the operation you need.':'если закрыть пальцем то, что ищем — останется нужное действие.')+'<br>'
-        +'<b>S</b> '+(EN?'(distance) on top of the “triangle”,':'(путь) наверху «треугольника»,')+' <b>v</b> '+(EN?'(speed) and':'(скорость) и')+' <b>t</b> '+(EN?'(time) — below, side by side.':'(время) — внизу рядом.')+'</div>'
-        +'<table><thead><tr><th>'+(EN?'Looking for':'Ищем')+'</th><th>'+(EN?'Formula':'Формула')+'</th><th>'+(EN?'Example':'Пример')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Distance, S':'Путь, S')+'</td><td>S = v · t</td><td>'+(EN?'60 km/h, 3 h':'60 км/ч, 3 ч')+' → 60·3 = <b>'+(EN?'180 km':'180 км')+'</b></td></tr>'
-        +'<tr><td>'+(EN?'Speed, v':'Скорость, v')+'</td><td>v = S : t</td><td>'+(EN?'150 km, 3 h':'150 км, 3 ч')+' → 150:3 = <b>'+(EN?'50 km/h':'50 км/ч')+'</b></td></tr>'
-        +'<tr><td>'+(EN?'Time, t':'Время, t')+'</td><td>t = S : v</td><td>'+(EN?'240 km, 80 km/h':'240 км, 80 км/ч')+' → 240:80 = <b>'+(EN?'3 h':'3 ч')+'</b></td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<div class="fbox"><b>'+(EN?'Main trick:':HE?'הטריק המרכזי:':'Главный приём:')+'</b> '+(EN?'cover with your finger whatever you’re looking for — what’s left is the operation you need.':HE?'אם מכסים באצבע את מה שמחפשים — נשארת הפעולה הדרושה.':'если закрыть пальцем то, что ищем — останется нужное действие.')+'<br>'
+        +'<b>S</b> '+(EN?'(distance) on top of the “triangle”,':HE?'(המרחק) למעלה ב"משולש",':'(путь) наверху «треугольника»,')+' <b>v</b> '+(EN?'(speed) and':HE?'(מהירות) ו-':'(скорость) и')+' <b>t</b> '+(EN?'(time) — below, side by side.':HE?'(הזמן) — למטה, אחד ליד השני.':'(время) — внизу рядом.')+'</div>'
+        +'<table><thead><tr><th>'+(EN?'Looking for':HE?'מחפשים':'Ищем')+'</th><th>'+(EN?'Formula':HE?'נוסחה':'Формула')+'</th><th>'+(EN?'Example':HE?'דוגמה':'Пример')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Distance, S':HE?'מרחק, S':'Путь, S')+'</td><td>S = v · t</td><td>'+(EN?'60 km/h, 3 h':HE?'60 קמ"ש, 3 ש׳':'60 км/ч, 3 ч')+' → 60·3 = <b>'+(EN?'180 km':HE?'180 ק"מ':'180 км')+'</b></td></tr>'
+        +'<tr><td>'+(EN?'Speed, v':HE?'מהירות, v':'Скорость, v')+'</td><td>v = S : t</td><td>'+(EN?'150 km, 3 h':HE?'150 ק"מ, 3 ש׳':'150 км, 3 ч')+' → 150:3 = <b>'+(EN?'50 km/h':HE?'50 קמ"ש':'50 км/ч')+'</b></td></tr>'
+        +'<tr><td>'+(EN?'Time, t':HE?'זמן, t':'Время, t')+'</td><td>t = S : v</td><td>'+(EN?'240 km, 80 km/h':HE?'240 ק"מ, 80 קמ"ש':'240 км, 80 км/ч')+' → 240:80 = <b>'+(EN?'3 h':HE?'3 ש׳':'3 ч')+'</b></td></tr>'
         +'</tbody></table>'
-        +'<h3 style="margin-top:20px">'+(EN?'Three common problem types':'Три частых типа задач')+'</h3>'
+        +'<h3 style="margin-top:20px">'+(EN?'Three common problem types':HE?'שלושה סוגי בעיות נפוצים':'Три частых типа задач')+'</h3>'
         +'<div class="opword-grid">'
-        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-name">'+(EN?'Moving toward each other':'Навстречу друг другу')+'</div><div class="opword-rule">'+(EN?'add the speeds':'скорости складываем')+'</div><div class="opword-ex">'+(EN?'70+50=120 km/h — closing speed':'70+50=120 км/ч — скорость сближения')+'</div></div>'
-        +'<div class="opword-card" style="--c:var(--red);--cs:var(--red-soft)"><div class="opword-name">'+(EN?'One catching up to the other':'Один догоняет другого')+'</div><div class="opword-rule">'+(EN?'subtract the speeds':'скорости вычитаем')+'</div><div class="opword-ex">'+(EN?'8−5=3 m/min — closing speed':'8−5=3 м/мин — скорость сближения')+'</div></div>'
-        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-name">'+(EN?'On a river (with a current)':'По реке (течение)')+'</div><div class="opword-rule">'+(EN?'downstream plus, upstream minus':'по течению плюс, против — минус')+'</div><div class="opword-ex">'+(EN?'18+2=20 downstream, 18−2=16 upstream':'18+2=20 по течению, 18−2=16 против')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-name">'+(EN?'Moving toward each other':HE?'זה לקראת זה':'Навстречу друг другу')+'</div><div class="opword-rule">'+(EN?'add the speeds':HE?'מחברים את המהירויות':'скорости складываем')+'</div><div class="opword-ex">'+(EN?'70+50=120 km/h — closing speed':HE?'<bdi dir="ltr">70+50=120</bdi> קמ"ש — מהירות התקרבות':'70+50=120 км/ч — скорость сближения')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--red);--cs:var(--red-soft)"><div class="opword-name">'+(EN?'One catching up to the other':HE?'אחד משיג את השני':'Один догоняет другого')+'</div><div class="opword-rule">'+(EN?'subtract the speeds':HE?'מחסרים את המהירויות':'скорости вычитаем')+'</div><div class="opword-ex">'+(EN?'8−5=3 m/min — closing speed':HE?'<bdi dir="ltr">8−5=3</bdi> מ׳/דק׳ — מהירות התקרבות':'8−5=3 м/мин — скорость сближения')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-name">'+(EN?'On a river (with a current)':HE?'בנהר (עם הזרם)':'По реке (течение)')+'</div><div class="opword-rule">'+(EN?'downstream plus, upstream minus':HE?'עם הזרם — פלוס, נגד הזרם — מינוס':'по течению плюс, против — минус')+'</div><div class="opword-ex">'+(EN?'18+2=20 downstream, 18−2=16 upstream':HE?'<bdi dir="ltr">18+2=20</bdi> עם הזרם<bdi dir="ltr">, 18−2=16</bdi> נגד הזרם':'18+2=20 по течению, 18−2=16 против')+'</div></div>'
         +'</div>'
         +'__SVG_MOT_CASES__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'first work out what’s happening to the speeds (adding or subtracting), and only then calculate time or distance.':'сначала разберись, что происходит со скоростями (складываются или вычитаются), и только потом считай время или путь.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Example of moving toward each other — in motion':'Пример навстречу друг другу — в движении')+'</h3>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'first work out what’s happening to the speeds (adding or subtracting), and only then calculate time or distance.':HE?'קודם לברר מה קורה למהירויות (מתחברות או מתחסרות), ורק אחר כך לחשב זמן או מרחק.':'сначала разберись, что происходит со скоростями (складываются или вычитаются), и только потом считай время или путь.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Example of moving toward each other — in motion':HE?'דוגמה לתנועה זה לקראת זה — בתנועה':'Пример навстречу друг другу — в движении')+'</h3>'
         +'__SVG_MOT_MEET_ANIM__';
     }
   },
@@ -30257,16 +30330,16 @@ var CHEATSHEETS = [
     grades: [5],
     topics: ['frac'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<table><thead><tr><th>'+(EN?'Operation':'Действие')+'</th><th>'+(EN?'Rule':'Правило')+'</th><th>'+(EN?'Example':'Пример')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Addition / subtraction,<br>same denominator':'Сложение / вычитание,<br>одинаковый знаменатель')+'</td><td>'+(EN?'add/subtract the numerators, denominator stays the same':'складываем/вычитаем числители, знаменатель тот же')+'</td><td>2/7 + 3/7 = <b>5/7</b></td></tr>'
-        +'<tr><td>'+(EN?'Addition / subtraction,<br>different denominators':'Сложение / вычитание,<br>разные знаменатели')+'</td><td>'+(EN?'first bring to a common denominator':'сначала приводим к общему знаменателю')+'</td><td>1/2 + 1/3 = 3/6 + 2/6 = <b>5/6</b></td></tr>'
-        +'<tr><td>'+(EN?'Multiplication':'Умножение')+'</td><td>'+(EN?'numerator times numerator, denominator times denominator':'числитель на числитель, знаменатель на знаменатель')+'</td><td>2/3 · 4/5 = <b>8/15</b></td></tr>'
-        +'<tr><td>'+(EN?'Division':'Деление')+'</td><td>'+(EN?'multiply by the “flipped” second fraction':'умножаем на «перевёрнутую» вторую дробь')+'</td><td>3/4 : 2/5 = 3/4 · 5/2 = <b>15/8</b></td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<table><thead><tr><th>'+(EN?'Operation':HE?'פעולה':'Действие')+'</th><th>'+(EN?'Rule':HE?'כלל':'Правило')+'</th><th>'+(EN?'Example':HE?'דוגמה':'Пример')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Addition / subtraction,<br>same denominator':HE?'חיבור / חיסור,<br>אותו מכנה':'Сложение / вычитание,<br>одинаковый знаменатель')+'</td><td>'+(EN?'add/subtract the numerators, denominator stays the same':HE?'מחברים/מחסרים את המונים, המכנה נשאר אותו דבר':'складываем/вычитаем числители, знаменатель тот же')+'</td><td>2/7 + 3/7 = <b>5/7</b></td></tr>'
+        +'<tr><td>'+(EN?'Addition / subtraction,<br>different denominators':HE?'חיבור / חיסור,<br>מכנים שונים':'Сложение / вычитание,<br>разные знаменатели')+'</td><td>'+(EN?'first bring to a common denominator':HE?'קודם מביאים למכנה משותף':'сначала приводим к общему знаменателю')+'</td><td>1/2 + 1/3 = 3/6 + 2/6 = <b>5/6</b></td></tr>'
+        +'<tr><td>'+(EN?'Multiplication':HE?'כפל':'Умножение')+'</td><td>'+(EN?'numerator times numerator, denominator times denominator':HE?'מונה כפול מונה, מכנה כפול מכנה':'числитель на числитель, знаменатель на знаменатель')+'</td><td>2/3 · 4/5 = <b>8/15</b></td></tr>'
+        +'<tr><td>'+(EN?'Division':HE?'חילוק':'Деление')+'</td><td>'+(EN?'multiply by the “flipped” second fraction':HE?'מכפילים ב"שבר השני ההפוך"':'умножаем на «перевёрнутую» вторую дробь')+'</td><td>3/4 : 2/5 = 3/4 · 5/2 = <b>15/8</b></td></tr>'
         +'</tbody></table>'
-        +'<h3 style="margin-top:20px">'+(EN?'Different denominators — see how it works':'Разные знаменатели — смотри, как это работает')+'</h3>'
+        +'<h3 style="margin-top:20px">'+(EN?'Different denominators — see how it works':HE?'מכנים שונים — כך זה עובד':'Разные знаменатели — смотри, как это работает')+'</h3>'
         +'__SVG_FRAC_ADD_ANIM__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':'Частые ошибки:')+'</b> '+(EN?'when adding, you can’t add the denominators separately (1/2+1/3 ≠ 2/5); when multiplying, a common denominator is NOT needed; when dividing, flip the second fraction, not the first; at the end, reduce the fraction if possible.':'при сложении нельзя складывать знаменатели отдельно (1/2+1/3 ≠ 2/5); при умножении общий знаменатель НЕ нужен; при делении переворачиваем вторую дробь, а не первую; в конце дробь стоит сократить.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':HE?'טעויות נפוצות:':'Частые ошибки:')+'</b> '+(EN?'when adding, you can’t add the denominators separately (1/2+1/3 ≠ 2/5); when multiplying, a common denominator is NOT needed; when dividing, flip the second fraction, not the first; at the end, reduce the fraction if possible.':HE?'בחיבור אסור לחבר את המכנים בנפרד <bdi dir="ltr">(1/2+1/3 ≠ 2/5)</bdi>; בכפל אין צורך במכנה משותף; בחילוק הופכים את השבר השני, לא את הראשון; בסוף כדאי לצמצם את השבר.':'при сложении нельзя складывать знаменатели отдельно (1/2+1/3 ≠ 2/5); при умножении общий знаменатель НЕ нужен; при делении переворачиваем вторую дробь, а не первую; в конце дробь стоит сократить.')+'</div>';
     }
   },
   {
@@ -30279,14 +30352,14 @@ var CHEATSHEETS = [
     grades: [4],
     topics: ['frac4'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'A fraction shows part of a whole. The whole was split into equal parts — the fraction shows how many parts were taken.':'Дробь показывает часть целого. Целое разделили на равные части — дробь показывает, сколько частей взяли.')+'</p>'
-        +'<div class="fbox"><b>3/4</b> — '+(EN?'the numerator (3) shows how many parts were taken; the denominator (4) shows how many equal parts the whole was split into.':'числитель (3) показывает, сколько частей взяли; знаменатель (4) — на сколько равных частей разделили целое.')+'</div>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'A fraction shows part of a whole. The whole was split into equal parts — the fraction shows how many parts were taken.':HE?'שבר מראה חלק מהשלם. את השלם חילקו לחלקים שווים — השבר מראה כמה חלקים לקחו.':'Дробь показывает часть целого. Целое разделили на равные части — дробь показывает, сколько частей взяли.')+'</p>'
+        +'<div class="fbox"><b>3/4</b> — '+(EN?'the numerator (3) shows how many parts were taken; the denominator (4) shows how many equal parts the whole was split into.':HE?'המונה (3) מראה כמה חלקים לקחנו; המכנה (4) מראה לכמה חלקים שווים חילקנו את השלם.':'числитель (3) показывает, сколько частей взяли; знаменатель (4) — на сколько равных частей разделили целое.')+'</div>'
         +'__SVG_FRAC4_PARTS__'
-        +'<h3 style="margin-top:20px">'+(EN?'Example':'Пример')+'</h3>'
-        +'<p>'+(EN?'A pizza was split into 4 equal parts. 3 parts were eaten → <b>3/4</b> of the pizza was eaten.':'Пиццу разделили на 4 равные части. Съели 3 части → съели <b>3/4</b> пиццы.')+'</p>'
-        +'<p>'+(EN?'A chocolate bar was split into 6 equal parts. 2 parts were taken → that’s <b>2/6</b> of the bar.':'Шоколадку разделили на 6 равных частей. Взяли 2 части → это <b>2/6</b> шоколадки.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'the parts must be EQUAL — otherwise it’s not a fraction. The numerator is how many were taken, the denominator is how many it was split into.':'части должны быть РАВНЫМИ — иначе это не дробь. Числитель — сколько взяли, знаменатель — на сколько разделили.')+'</div>';
+        +'<h3 style="margin-top:20px">'+(EN?'Example':HE?'דוגמה':'Пример')+'</h3>'
+        +'<p>'+(EN?'A pizza was split into 4 equal parts. 3 parts were eaten → <b>3/4</b> of the pizza was eaten.':HE?'פיצה חולקה ל-4 חלקים שווים. אכלו 3 חלקים → אכלו <b><bdi dir="ltr">3/4</bdi></b> מהפיצה.':'Пиццу разделили на 4 равные части. Съели 3 части → съели <b>3/4</b> пиццы.')+'</p>'
+        +'<p>'+(EN?'A chocolate bar was split into 6 equal parts. 2 parts were taken → that’s <b>2/6</b> of the bar.':HE?'חילקו טבלת שוקולד ל-6 חלקים שווים. לקחו 2 חלקים → זה <b><bdi dir="ltr">2/6</bdi></b> מהטבלה.':'Шоколадку разделили на 6 равных частей. Взяли 2 части → это <b>2/6</b> шоколадки.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'the parts must be EQUAL — otherwise it’s not a fraction. The numerator is how many were taken, the denominator is how many it was split into.':HE?'החלקים חייבים להיות שווים — אחרת זה לא שבר. המונה הוא כמה לקחנו, המכנה הוא לכמה חילקנו.':'части должны быть РАВНЫМИ — иначе это не дробь. Числитель — сколько взяли, знаменатель — на сколько разделили.')+'</div>';
     }
   },
   {
@@ -30299,21 +30372,21 @@ var CHEATSHEETS = [
     grades: [5],
     topics: ['perc'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'A percent is one hundredth. It helps to picture the number as a 100-cell square: however many cells are shaded, that’s how many percent.':'Процент — это сотая часть. Удобно представить число как квадрат из 100 клеток: сколько клеток закрашено — столько и процентов.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'A percent is one hundredth. It helps to picture the number as a 100-cell square: however many cells are shaded, that’s how many percent.':HE?'אחוז הוא חלק אחד ממאה. נוח לדמיין את המספר כריבוע של 100 משבצות: כמה משבצות צבועות — כך גם האחוזים.':'Процент — это сотая часть. Удобно представить число как квадрат из 100 клеток: сколько клеток закрашено — столько и процентов.')+'</p>'
         +'__SVG_PERC_GRID__'
-        +'<table><thead><tr><th>'+(EN?'Percent':'Процент')+'</th><th>'+(EN?'What to do':'Что сделать')+'</th><th>'+(EN?'Example (of 800)':'Пример (от 800)')+'</th></tr></thead><tbody>'
-        +'<tr><td>10%</td><td>'+(EN?'divide by 10':'разделить на 10')+'</td><td>800:10 = <b>80</b></td></tr>'
-        +'<tr><td>1%</td><td>'+(EN?'divide by 100':'разделить на 100')+'</td><td>800:100 = <b>8</b></td></tr>'
-        +'<tr><td>5%</td><td>'+(EN?'find 10%, take half':'найти 10%, взять половину')+'</td><td>80:2 = <b>40</b></td></tr>'
-        +'<tr><td>25%</td><td>'+(EN?'divide by 4 (a quarter)':'разделить на 4 (четверть)')+'</td><td>800:4 = <b>200</b></td></tr>'
-        +'<tr><td>50%</td><td>'+(EN?'divide by 2 (half)':'разделить на 2 (половина)')+'</td><td>800:2 = <b>400</b></td></tr>'
+        +'<table><thead><tr><th>'+(EN?'Percent':HE?'אחוז':'Процент')+'</th><th>'+(EN?'What to do':HE?'מה לעשות':'Что сделать')+'</th><th>'+(EN?'Example (of 800)':HE?'דוגמה (מ-800)':'Пример (от 800)')+'</th></tr></thead><tbody>'
+        +'<tr><td>10%</td><td>'+(EN?'divide by 10':HE?'לחלק ב-10':'разделить на 10')+'</td><td>800:10 = <b>80</b></td></tr>'
+        +'<tr><td>1%</td><td>'+(EN?'divide by 100':HE?'לחלק ב-100':'разделить на 100')+'</td><td>800:100 = <b>8</b></td></tr>'
+        +'<tr><td>5%</td><td>'+(EN?'find 10%, take half':HE?'למצוא 10%, לקחת חצי':'найти 10%, взять половину')+'</td><td>80:2 = <b>40</b></td></tr>'
+        +'<tr><td>25%</td><td>'+(EN?'divide by 4 (a quarter)':HE?'לחלק ב-4 (רבע)':'разделить на 4 (четверть)')+'</td><td>800:4 = <b>200</b></td></tr>'
+        +'<tr><td>50%</td><td>'+(EN?'divide by 2 (half)':HE?'לחלק ב-2 (חצי)':'разделить на 2 (половина)')+'</td><td>800:2 = <b>400</b></td></tr>'
         +'</tbody></table>'
-        +'<h3 style="margin-top:20px">'+(EN?'Combining parts':'Собираем из частей')+'</h3>'
-        +'<p>15% = 10% + 5%. '+(EN?'For example, 15% of 600: 10%=60, 5%=30, together':'Например, 15% от 600: 10%=60, 5%=30, вместе')+' <b>90</b>.</p>'
-        +'<p>'+(EN?'A 25% discount on 4000₽: 4000:4=1000₽ off → you pay':'Скидка 25% на 4000₽: 4000:4=1000₽ скидки → платим')+' <b>3000₽</b>.</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Combining parts':HE?'מרכיבים מחלקים':'Собираем из частей')+'</h3>'
+        +'<p>15% = 10% + 5%. '+(EN?'For example, 15% of 600: 10%=60, 5%=30, together':HE?'לדוגמה, 15% מ<bdi dir="ltr">-600: 10%=60, 5%=30,</bdi> ביחד':'Например, 15% от 600: 10%=60, 5%=30, вместе')+' <b>90</b>.</p>'
+        +'<p>'+(EN?'A 25% discount on 4000₽: 4000:4=1000₽ off → you pay':HE?'הנחה של 25% על <bdi dir="ltr">4000₽: 4000:4=1000₽</bdi> הנחה → משלמים':'Скидка 25% на 4000₽: 4000:4=1000₽ скидки → платим')+' <b>3000₽</b>.</p>'
         +'__SVG_PERC_OF_ANIM__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'1% is always “divide by 100”. Any other percent can be built from 10%, 1%, 25%, or 50%.':'1% — всегда «раздели на 100». Любой другой процент можно собрать из 10%, 1%, 25% или 50%.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'1% is always “divide by 100”. Any other percent can be built from 10%, 1%, 25%, or 50%.':HE?'1% זה תמיד "לחלק ב-100". כל אחוז אחר אפשר להרכיב מ<bdi dir="ltr">-10%, 1%, 25%</bdi> או 50%.':'1% — всегда «раздели на 100». Любой другой процент можно собрать из 10%, 1%, 25% или 50%.')+'</div>';
     }
   },
   {
@@ -30326,24 +30399,24 @@ var CHEATSHEETS = [
     grades: [6],
     topics: ['neg'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<h3>'+(EN?'Addition and subtraction':'Сложение и вычитание')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Case':'Случай')+'</th><th>'+(EN?'What to do':'Что делать')+'</th><th>'+(EN?'Example':'Пример')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Same signs':'Одинаковые знаки')+'</td><td>'+(EN?'add the absolute values, keep the sign':'складываем модули, знак тот же')+'</td><td>(−3)+(−4) = <b>−7</b></td></tr>'
-        +'<tr><td>'+(EN?'Different signs':'Разные знаки')+'</td><td>'+(EN?'subtract the absolute values, take the sign of the larger one':'вычитаем модули, знак у большего по модулю')+'</td><td>(+8)+(−3) = <b>+5</b></td></tr>'
-        +'<tr><td>'+(EN?'Subtraction':'Вычитание')+'</td><td>'+(EN?'turn it into addition: a−b = a+(−b)':'заменяем на сложение: a−b = a+(−b)')+'</td><td>5−(−2) = 5+2 = <b>7</b></td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<h3>'+(EN?'Addition and subtraction':HE?'חיבור וחיסור':'Сложение и вычитание')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Case':HE?'מקרה':'Случай')+'</th><th>'+(EN?'What to do':HE?'מה לעשות':'Что делать')+'</th><th>'+(EN?'Example':HE?'דוגמה':'Пример')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Same signs':HE?'סימנים זהים':'Одинаковые знаки')+'</td><td>'+(EN?'add the absolute values, keep the sign':HE?'מחברים את הערכים המוחלטים, הסימן נשאר זהה':'складываем модули, знак тот же')+'</td><td>(−3)+(−4) = <b>−7</b></td></tr>'
+        +'<tr><td>'+(EN?'Different signs':HE?'סימנים שונים':'Разные знаки')+'</td><td>'+(EN?'subtract the absolute values, take the sign of the larger one':HE?'מחסרים את הערכים המוחלטים, הסימן נקבע לפי הגדול בערכו המוחלט':'вычитаем модули, знак у большего по модулю')+'</td><td>(+8)+(−3) = <b>+5</b></td></tr>'
+        +'<tr><td>'+(EN?'Subtraction':HE?'חיסור':'Вычитание')+'</td><td>'+(EN?'turn it into addition: a−b = a+(−b)':HE?'מחליפים בחיבור: a−b = a+(−b)':'заменяем на сложение: a−b = a+(−b)')+'</td><td>5−(−2) = 5+2 = <b>7</b></td></tr>'
         +'</tbody></table>'
         +'__SVG_NEG_MOVES__'
         +'__SVG_NEG6_THERMO_ANIM__'
-        +'<h3 style="margin-top:20px">'+(EN?'Multiplication and division':'Умножение и деление')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Signs':'Знаки')+'</th><th>'+(EN?'Result':'Результат')+'</th></tr></thead><tbody>'
-        +'<tr><td>+ '+(EN?'and':'и')+' +, − '+(EN?'and':'и')+' −</td><td><b>+</b> '+(EN?'(same signs → plus)':'(одинаковые знаки → плюс)')+'</td></tr>'
-        +'<tr><td>+ '+(EN?'and':'и')+' −, − '+(EN?'and':'и')+' +</td><td><b>−</b> '+(EN?'(different signs → minus)':'(разные знаки → минус)')+'</td></tr>'
+        +'<h3 style="margin-top:20px">'+(EN?'Multiplication and division':HE?'כפל וחילוק':'Умножение и деление')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Signs':HE?'סימנים':'Знаки')+'</th><th>'+(EN?'Result':HE?'תוצאה':'Результат')+'</th></tr></thead><tbody>'
+        +'<tr><td>+ '+(EN?'and':HE?'ו':'и')+' +, − '+(EN?'and':HE?'ו':'и')+' −</td><td><b>+</b> '+(EN?'(same signs → plus)':HE?'(סימנים זהים → פלוס)':'(одинаковые знаки → плюс)')+'</td></tr>'
+        +'<tr><td>+ '+(EN?'and':HE?'ו':'и')+' −, − '+(EN?'and':HE?'ו':'и')+' +</td><td><b>−</b> '+(EN?'(different signs → minus)':HE?'(סימנים שונים → מינוס)':'(разные знаки → минус)')+'</td></tr>'
         +'</tbody></table>'
-        +'<p style="margin-top:10px">'+(EN?'Example':'Пример')+': (−3)·(−2) = <b>6</b>; (−12):3 = <b>−4</b>.</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'Absolute value':'Модуль числа')+'</h3>'
-        +'<p>'+(EN?'The absolute value |a| is the distance from the number to zero, and it is always ≥ 0: |−5| = 5, |5| = 5, |0| = 0.':'Модуль |a| — это расстояние от числа до нуля, оно всегда ≥ 0: |−5| = 5, |5| = 5, |0| = 0.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':'Частые ошибки:')+'</b> '+(EN?'−2+5 is NOT −7 (it’s 3); −4·(−2) is NOT −8 (it’s 8); |−4| is NOT −4 (it’s 4).':'−2+5 это НЕ −7 (верно 3); −4·(−2) это НЕ −8 (верно 8); |−4| это НЕ −4 (верно 4).')+'</div>';
+        +'<p style="margin-top:10px">'+(EN?'Example':HE?'דוגמה':'Пример')+': (−3)·(−2) = <b>6</b>; (−12):3 = <b>−4</b>.</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Absolute value':HE?'ערך מוחלט':'Модуль числа')+'</h3>'
+        +'<p>'+(EN?'The absolute value |a| is the distance from the number to zero, and it is always ≥ 0: |−5| = 5, |5| = 5, |0| = 0.':HE?'הערך המוחלט |a| הוא המרחק מהמספר לאפס, והוא תמיד <bdi dir="ltr">≥ 0: |−5| = 5, |5| = 5, |0| = 0.</bdi>':'Модуль |a| — это расстояние от числа до нуля, оно всегда ≥ 0: |−5| = 5, |5| = 5, |0| = 0.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':HE?'טעויות נפוצות:':'Частые ошибки:')+'</b> '+(EN?'−2+5 is NOT −7 (it’s 3); −4·(−2) is NOT −8 (it’s 8); |−4| is NOT −4 (it’s 4).':HE?'<bdi dir="ltr">−2+5</bdi> זה לא −7 (נכון: 3); <bdi dir="ltr">−4·(−2)</bdi> זה לא −8 (נכון: 8); |−4| זה לא −4 (נכון: 4).':'−2+5 это НЕ −7 (верно 3); −4·(−2) это НЕ −8 (верно 8); |−4| это НЕ −4 (верно 4).')+'</div>';
     }
   },
   {
@@ -30356,22 +30429,22 @@ var CHEATSHEETS = [
     grades: [6],
     topics: ['circ6'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<table><thead><tr><th>'+(EN?'Term':'Понятие')+'</th><th>'+(EN?'What it is':'Что это')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Radius, r':'Радиус, r')+'</td><td>'+(EN?'from the center to the circle':'от центра до окружности')+'</td></tr>'
-        +'<tr><td>'+(EN?'Diameter, d':'Диаметр, d')+'</td><td>'+(EN?'through the center, edge to edge; d = 2r':'через центр, от края до края; d = 2r')+'</td></tr>'
-        +'<tr><td>'+(EN?'Chord':'Хорда')+'</td><td>'+(EN?'connects two points of the circle (a diameter is also a chord, but not every chord is a diameter)':'соединяет две точки окружности (диаметр — тоже хорда, но не каждая хорда — диаметр)')+'</td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<table><thead><tr><th>'+(EN?'Term':HE?'מושג':'Понятие')+'</th><th>'+(EN?'What it is':HE?'מה זה':'Что это')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Radius, r':HE?'רדיוס, r':'Радиус, r')+'</td><td>'+(EN?'from the center to the circle':HE?'מהמרכז עד המעגל':'от центра до окружности')+'</td></tr>'
+        +'<tr><td>'+(EN?'Diameter, d':HE?'קוטר, d':'Диаметр, d')+'</td><td>'+(EN?'through the center, edge to edge; d = 2r':HE?'דרך המרכז, מקצה לקצה; d = 2r':'через центр, от края до края; d = 2r')+'</td></tr>'
+        +'<tr><td>'+(EN?'Chord':HE?'מיתר':'Хорда')+'</td><td>'+(EN?'connects two points of the circle (a diameter is also a chord, but not every chord is a diameter)':HE?'מחבר שתי נקודות על המעגל (הקוטר הוא גם מיתר, אבל לא כל מיתר הוא קוטר)':'соединяет две точки окружности (диаметр — тоже хорда, но не каждая хорда — диаметр)')+'</td></tr>'
         +'</tbody></table>'
         +'__SVG_CIRC6_PARTS__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'The number π ≈ 3.14':'Число π ≈ 3,14')+'</b> — '+(EN?'this is how many times the circumference is longer than the diameter: π = C : d.':'это во сколько раз длина окружности больше диаметра: π = C : d.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Formulas':'Формулы')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'What we’re finding':'Что ищем')+'</th><th>'+(EN?'Formula':'Формула')+'</th><th>'+(EN?'Example (r=3 cm)':'Пример (r=3 см)')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Circumference':'Длина окружности')+'</td><td>C = 2πr</td><td>2·3.14·3 ≈ <b>'+(EN?'18.84 cm':'18,84 см')+'</b></td></tr>'
-        +'<tr><td>'+(EN?'Area of the disk':'Площадь круга')+'</td><td>S = πr²</td><td>3.14·9 ≈ <b>'+(EN?'28.26 cm²':'28,26 см²')+'</b></td></tr>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'The number π ≈ 3.14':HE?'המספר <bdi dir="ltr">π ≈ 3,14</bdi>':'Число π ≈ 3,14')+'</b> — '+(EN?'this is how many times the circumference is longer than the diameter: π = C : d.':HE?'זה פי כמה אורך המעגל גדול מהקוטר: π = C : d.':'это во сколько раз длина окружности больше диаметра: π = C : d.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Formulas':HE?'נוסחאות':'Формулы')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'What we’re finding':HE?'מה מחפשים':'Что ищем')+'</th><th>'+(EN?'Formula':HE?'נוסחה':'Формула')+'</th><th>'+(EN?'Example (r=3 cm)':HE?'דוגמה (r=3 ס"מ)':'Пример (r=3 см)')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Circumference':HE?'היקף המעגל':'Длина окружности')+'</td><td>C = 2πr</td><td>2·3.14·3 ≈ <b>'+(EN?'18.84 cm':HE?'<bdi dir="ltr">18,84</bdi> ס"מ':'18,84 см')+'</b></td></tr>'
+        +'<tr><td>'+(EN?'Area of the disk':HE?'שטח העיגול':'Площадь круга')+'</td><td>S = πr²</td><td>3.14·9 ≈ <b>'+(EN?'28.26 cm²':HE?'<bdi dir="ltr">28,26</bdi> ס"מ²':'28,26 см²')+'</b></td></tr>'
         +'</tbody></table>'
         +'__SVG_CIRC6_UNROLL_ANIM__'
         +'__SVG_CIRC6_AREA__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'the circle is the line (the boundary), the disk is everything inside it. 2πr is the length AROUND, πr² is the area INSIDE — don’t mix them up.':'окружность — это линия (граница), круг — всё, что внутри неё. 2πr — длина ВОКРУГ, πr² — площадь ВНУТРИ, не перепутай.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'the circle is the line (the boundary), the disk is everything inside it. 2πr is the length AROUND, πr² is the area INSIDE — don’t mix them up.':HE?'מעגל הוא הקו (הגבול), עיגול הוא כל מה שבתוכו. 2πr הוא האורך מסביב, πr² הוא השטח בפנים — אל תתבלבלו.':'окружность — это линия (граница), круг — всё, что внутри неё. 2πr — длина ВОКРУГ, πr² — площадь ВНУТРИ, не перепутай.')+'</div>';
     }
   },
   {
@@ -30384,18 +30457,18 @@ var CHEATSHEETS = [
     grades: [8],
     topics: ['sqrt'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'√a is the number which, when squared, gives a. For example, √25 = 5, because 5² = 25.':'√a — число, которое при возведении в квадрат даёт a. Например, √25 = 5, потому что 5² = 25.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'√a is the number which, when squared, gives a. For example, √25 = 5, because 5² = 25.':HE?'√a הוא המספר שבהעלאה בריבוע נותן את a. לדוגמה<bdi dir="ltr">, √25 = 5,</bdi> כי 5² = 25.':'√a — число, которое при возведении в квадрат даёт a. Например, √25 = 5, потому что 5² = 25.')+'</p>'
         +'__SVG_SQRT_SQUARE_ANIM__'
         +'__SVG_SQRT_NUMLINE__'
-        +'<h3>'+(EN?'Main rules':'Главные правила')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Rule':'Правило')+'</th><th>'+(EN?'Example':'Пример')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'√a exists only when a ≥ 0':'√a существует только при a ≥ 0')+'</td><td>√(−9) — '+(EN?'undefined':'не определено')+'</td></tr>'
-        +'<tr><td>'+(EN?'√a is always ≥ 0 (the arithmetic root)':'√a всегда ≥ 0 (арифметический корень)')+'</td><td>√16 = <b>4</b> ('+(EN?'not ±4':'не ±4')+')</td></tr>'
+        +'<h3>'+(EN?'Main rules':HE?'כללים עיקריים':'Главные правила')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Rule':HE?'כלל':'Правило')+'</th><th>'+(EN?'Example':HE?'דוגמה':'Пример')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'√a exists only when a ≥ 0':HE?'√a קיים רק כאשר a ≥ 0':'√a существует только при a ≥ 0')+'</td><td>√(−9) — '+(EN?'undefined':HE?'לא מוגדר':'не определено')+'</td></tr>'
+        +'<tr><td>'+(EN?'√a is always ≥ 0 (the arithmetic root)':HE?'√a תמיד ≥ 0 (השורש האריתמטי)':'√a всегда ≥ 0 (арифметический корень)')+'</td><td>√16 = <b>4</b> ('+(EN?'not ±4':HE?'לא ±4':'не ±4')+')</td></tr>'
         +'<tr><td>(√a)² = a</td><td>(√7)² = <b>7</b></td></tr>'
         +'<tr><td>√(ab) = √a · √b</td><td>√36 = √9·√4 = 3·2 = <b>6</b></td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':'Частые ошибки:')+'</b> '+(EN?'√16 = ±4 is wrong — the arithmetic root gives only <b>4</b> (±4 shows up only when solving the equation x²=16); √25 = 25 is wrong, the correct answer is <b>5</b>.':'√16 = ±4 — неверно, арифметический корень даёт только <b>4</b> (±4 бывает при решении уравнения x²=16); √25 = 25 — неверно, верно <b>5</b>.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistakes:':HE?'טעויות נפוצות:':'Частые ошибки:')+'</b> '+(EN?'√16 = ±4 is wrong — the arithmetic root gives only <b>4</b> (±4 shows up only when solving the equation x²=16); √25 = 25 is wrong, the correct answer is <b>5</b>.':HE?'√16 = ±4 — זה לא נכון, השורש האריתמטי נותן רק <b>4</b> (±4 מופיע בפתרון המשוואה x²=16); <bdi dir="ltr">√25 = 25 —</bdi> זה לא נכון, נכון <b>5</b>.':'√16 = ±4 — неверно, арифметический корень даёт только <b>4</b> (±4 бывает при решении уравнения x²=16); √25 = 25 — неверно, верно <b>5</b>.')+'</div>';
     }
   },
   {
@@ -30408,20 +30481,20 @@ var CHEATSHEETS = [
     grades: [8],
     topics: ['quad'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'For the equation ax² + bx + c = 0, the discriminant D = b² − 4ac shows how many roots it has.':'Для уравнения ax² + bx + c = 0 дискриминант D = b² − 4ac показывает, сколько у него корней.')+'</p>'
-        +'<table><thead><tr><th>'+(EN?'Discriminant':'Дискриминант')+'</th><th>'+(EN?'How many roots':'Сколько корней')+'</th></tr></thead><tbody>'
-        +'<tr><td>D &gt; 0</td><td><b>'+(EN?'2 roots':'2 корня')+'</b></td></tr>'
-        +'<tr><td>D = 0</td><td><b>'+(EN?'1 root':'1 корень')+'</b></td></tr>'
-        +'<tr><td>D &lt; 0</td><td><b>'+(EN?'no roots':'корней нет')+'</b></td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'For the equation ax² + bx + c = 0, the discriminant D = b² − 4ac shows how many roots it has.':HE?'עבור המשוואה ax² + bx + c = 0 הדיסקרימיננטה D = b² − 4ac מראה כמה שורשים יש לה.':'Для уравнения ax² + bx + c = 0 дискриминант D = b² − 4ac показывает, сколько у него корней.')+'</p>'
+        +'<table><thead><tr><th>'+(EN?'Discriminant':HE?'דיסקרימיננטה':'Дискриминант')+'</th><th>'+(EN?'How many roots':HE?'כמה שורשים':'Сколько корней')+'</th></tr></thead><tbody>'
+        +'<tr><td>D &gt; 0</td><td><b>'+(EN?'2 roots':HE?'2 שורשים':'2 корня')+'</b></td></tr>'
+        +'<tr><td>D = 0</td><td><b>'+(EN?'1 root':HE?'1 שורש':'1 корень')+'</b></td></tr>'
+        +'<tr><td>D &lt; 0</td><td><b>'+(EN?'no roots':HE?'אין שורשים':'корней нет')+'</b></td></tr>'
         +'</tbody></table>'
-        +'<p style="margin-top:10px">'+(EN?'Example':'Пример')+': x²−5x+6=0 → D=(−5)²−4·1·6=25−24=<b>1</b>, D&gt;0 → '+(EN?'2 roots':'2 корня')+'.</p>'
+        +'<p style="margin-top:10px">'+(EN?'Example':HE?'דוגמה':'Пример')+': x²−5x+6=0 → D=(−5)²−4·1·6=25−24=<b>1</b>, D&gt;0 → '+(EN?'2 roots':HE?'2 שורשים':'2 корня')+'.</p>'
         +'__SVG_QUAD_DISCRIMINANT_ANIM__'
-        +'<h3 style="margin-top:20px">'+(EN?'Vieta’s theorem — when you can skip the discriminant':'Теорема Виета — когда можно без дискриминанта')+'</h3>'
-        +'<p>'+(EN?'If the equation is monic (x²+bx+c=0), it’s often faster to guess the roots: x₁+x₂ = −b, x₁·x₂ = c.':'Если уравнение приведённое (x²+bx+c=0), часто быстрее подобрать корни: x₁+x₂ = −b, x₁·x₂ = c.')+'</p>'
-        +'<p>'+(EN?'Example':'Пример')+': x²−5x+6=0 → '+(EN?'sum of roots is 5, product is 6 → roots are':'сумма корней 5, произведение 6 → корни')+' <b>2 '+(EN?'and':'и')+' 3</b>.</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Vieta’s theorem — when you can skip the discriminant':HE?'משפט ויאטה — מתי אפשר בלי דיסקרימיננטה':'Теорема Виета — когда можно без дискриминанта')+'</h3>'
+        +'<p>'+(EN?'If the equation is monic (x²+bx+c=0), it’s often faster to guess the roots: x₁+x₂ = −b, x₁·x₂ = c.':HE?'אם המשוואה מצומצמת (x²+bx+c=0), לרוב מהיר יותר למצוא את השורשים בניחוש: x₁+x₂ = −b, x₁·x₂ = c.':'Если уравнение приведённое (x²+bx+c=0), часто быстрее подобрать корни: x₁+x₂ = −b, x₁·x₂ = c.')+'</p>'
+        +'<p>'+(EN?'Example':HE?'דוגמה':'Пример')+': x²−5x+6=0 → '+(EN?'sum of roots is 5, product is 6 → roots are':HE?'סכום השורשים 5, מכפלה 6 → השורשים':'сумма корней 5, произведение 6 → корни')+' <b>2 '+(EN?'and':HE?'ו':'и')+' 3</b>.</p>'
         +'__SVG_QUAD_VIETA__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'equation is simple and “nice” — try Vieta, the roots are quick to guess; equation looks “ugly” or isn’t monic — go straight for the discriminant.':'уравнение простое и «красивое» — пробуй Виета, корни подбираются быстро; уравнение «неудобное» или не приведённое — сразу считай дискриминант.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'equation is simple and “nice” — try Vieta, the roots are quick to guess; equation looks “ugly” or isn’t monic — go straight for the discriminant.':HE?'המשוואה פשוטה ו"יפה" — כדאי לנסות את ויאטה, השורשים מתגלים מהר; המשוואה "לא נוחה" או לא בצורה הרגילה — לחשב ישר את הדיסקרימיננטה.':'уравнение простое и «красивое» — пробуй Виета, корни подбираются быстро; уравнение «неудобное» или не приведённое — сразу считай дискриминант.')+'</div>';
     }
   },
   {
@@ -30434,19 +30507,19 @@ var CHEATSHEETS = [
     grades: [8],
     topics: ['pyth'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<div class="fbox"><b>'+(EN?'In a right triangle':'В прямоугольном треугольнике')+'</b> '+(EN?'the square of the hypotenuse equals the sum of the squares of the legs:':'квадрат гипотенузы равен сумме квадратов катетов:')+' <b>c² = a² + b²</b> (c — '+(EN?'hypotenuse, a and b — legs':'гипотенуза, a и b — катеты')+').</div>'
-        +'<p style="margin-top:12px">'+(EN?'Example: legs 3 and 4 → c²=3²+4²=9+16=25 → c=':'Пример: катеты 3 и 4 → c²=3²+4²=9+16=25 → c=')+'<b>5</b>.</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<div class="fbox"><b>'+(EN?'In a right triangle':HE?'במשולש ישר זווית':'В прямоугольном треугольнике')+'</b> '+(EN?'the square of the hypotenuse equals the sum of the squares of the legs:':HE?'ריבוע היתר שווה לסכום ריבועי הניצבים:':'квадрат гипотенузы равен сумме квадратов катетов:')+' <b>c² = a² + b²</b> (c — '+(EN?'hypotenuse, a and b — legs':HE?'יתר, a ו-b — ניצבים':'гипотенуза, a и b — катеты')+').</div>'
+        +'<p style="margin-top:12px">'+(EN?'Example: legs 3 and 4 → c²=3²+4²=9+16=25 → c=':HE?'דוגמה: הניצבים 3 ו-4 → <bdi dir="ltr">c²=3²+4²=9+16=25</bdi> → c=':'Пример: катеты 3 и 4 → c²=3²+4²=9+16=25 → c=')+'<b>5</b>.</p>'
         +'__SVG_PYTH_SQUARES_ANIM__'
-        +'<h3 style="margin-top:20px">'+(EN?'Ready-made triples — no need to calculate':'Готовые тройки — считать не нужно')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Legs':'Катеты')+'</th><th>'+(EN?'Hypotenuse':'Гипотенуза')+'</th></tr></thead><tbody>'
+        +'<h3 style="margin-top:20px">'+(EN?'Ready-made triples — no need to calculate':HE?'שלשות מוכנות — אין צורך לחשב':'Готовые тройки — считать не нужно')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Legs':HE?'ניצבים':'Катеты')+'</th><th>'+(EN?'Hypotenuse':HE?'יתר':'Гипотенуза')+'</th></tr></thead><tbody>'
         +'<tr><td>3, 4</td><td><b>5</b></td></tr>'
         +'<tr><td>5, 12</td><td><b>13</b></td></tr>'
         +'<tr><td>8, 15</td><td><b>17</b></td></tr>'
         +'<tr><td>7, 24</td><td><b>25</b></td></tr>'
         +'</tbody></table>'
         +'__SVG_PYTH_LADDER__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Life hack:':'Лайфхак:')+'</b> '+(EN?'multiply every number of a triple by the same number and you get a new triple: 3,4,5 ×2 → 6,8,10.':'если умножить все числа тройки на одно и то же число, получится новая тройка: 3,4,5 ×2 → 6,8,10.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Life hack:':HE?'טיפ שימושי:':'Лайфхак:')+'</b> '+(EN?'multiply every number of a triple by the same number and you get a new triple: 3,4,5 ×2 → 6,8,10.':HE?'אם מכפילים את כל המספרים בשלשה באותו מספר, מתקבלת שלשה חדשה<bdi dir="ltr">: 3,4,5 ×2</bdi> → <bdi dir="ltr">6,8,10.</bdi>':'если умножить все числа тройки на одно и то же число, получится новая тройка: 3,4,5 ×2 → 6,8,10.')+'</div>';
     }
   },
   {
@@ -30459,16 +30532,16 @@ var CHEATSHEETS = [
     grades: [9],
     topics: ['trig'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'All three are about a right triangle: angle α, the leg opposite it, the leg next to it, and the hypotenuse (the slanted side).':'Все три — про прямоугольный треугольник: угол α, напротив него катет, рядом с ним катет, и гипотенуза (наклонная сторона).')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'All three are about a right triangle: angle α, the leg opposite it, the leg next to it, and the hypotenuse (the slanted side).':HE?'שלושתם קשורים למשולש ישר זווית: זווית α, הניצב שמולה, הניצב שלידה, והיתר (הצלע האלכסונית).':'Все три — про прямоугольный треугольник: угол α, напротив него катет, рядом с ним катет, и гипотенуза (наклонная сторона).')+'</p>'
         +'__SVG_TRIG_RATIOS__'
         +'<div class="opword-grid">'
-        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-name">sin α</div><div class="opword-rule">'+(EN?'opposite : hypotenuse':'противолежащий : гипотенуза')+'</div><div class="opword-ex">'+(EN?'about the height of a climb':'про высоту подъёма')+'</div></div>'
-        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-name">cos α</div><div class="opword-rule">'+(EN?'adjacent : hypotenuse':'прилежащий : гипотенуза')+'</div><div class="opword-ex">'+(EN?'about distance along the ground':'про путь по земле')+'</div></div>'
-        +'<div class="opword-card" style="--c:var(--gold);--cs:var(--gold-soft)"><div class="opword-name">'+(EN?'tan α':'tg α')+'</div><div class="opword-rule">'+(EN?'opposite : adjacent':'противолежащий : прилежащий')+'</div><div class="opword-ex">'+(EN?'about the steepness of a slope':'про крутизну наклона')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--blue);--cs:var(--blue-soft)"><div class="opword-name">sin α</div><div class="opword-rule">'+(EN?'opposite : hypotenuse':HE?'הניצב שכנגד : היתר':'противолежащий : гипотенуза')+'</div><div class="opword-ex">'+(EN?'about the height of a climb':HE?'על גובה העלייה':'про высоту подъёма')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--green);--cs:var(--green-soft)"><div class="opword-name">cos α</div><div class="opword-rule">'+(EN?'adjacent : hypotenuse':HE?'ניצב סמוך : יתר':'прилежащий : гипотенуза')+'</div><div class="opword-ex">'+(EN?'about distance along the ground':HE?'על המרחק לאורך הקרקע':'про путь по земле')+'</div></div>'
+        +'<div class="opword-card" style="--c:var(--gold);--cs:var(--gold-soft)"><div class="opword-name">'+(EN?'tan α':HE?'tg α':'tg α')+'</div><div class="opword-rule">'+(EN?'opposite : adjacent':HE?'ניצב נגדי : ניצב סמוך':'противолежащий : прилежащий')+'</div><div class="opword-ex">'+(EN?'about the steepness of a slope':HE?'על תלילות השיפוע':'про крутизну наклона')+'</div></div>'
         +'</div>'
-        +'<p style="margin-top:14px">'+(EN?'Example: a 5 m ladder stands at a 30° angle. Height = 5 · sin30° = 5 · 0.5 = <b>2.5 m</b>.':'Пример: лестница длиной 5 м стоит под углом 30°. Высота = 5 · sin30° = 5 · 0,5 = <b>2,5 м</b>.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'the bigger the angle, the bigger sin and tan get, but the smaller cos gets. Have the angle and the slanted length and need the height — use sin; need the distance along the ground — use cos; comparing height and distance — use tan.':'чем больше угол, тем больше sin и tg, но меньше cos. Есть угол и наклонная длина, а нужна высота — sin; нужно расстояние по земле — cos; сравниваешь высоту и расстояние — tg.')+'</div>';
+        +'<p style="margin-top:14px">'+(EN?'Example: a 5 m ladder stands at a 30° angle. Height = 5 · sin30° = 5 · 0.5 = <b>2.5 m</b>.':HE?'דוגמה: סולם באורך 5 מ׳ עומד בזווית 30°. הגובה <bdi dir="ltr">= 5 · sin30° = 5 · 0,5 =</bdi> <b><bdi dir="ltr">2,5</bdi> מ׳</b>.':'Пример: лестница длиной 5 м стоит под углом 30°. Высота = 5 · sin30° = 5 · 0,5 = <b>2,5 м</b>.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'the bigger the angle, the bigger sin and tan get, but the smaller cos gets. Have the angle and the slanted length and need the height — use sin; need the distance along the ground — use cos; comparing height and distance — use tan.':HE?'ככל שהזווית גדולה יותר, כך sin ו-tg גדלים, אבל cos קטן. יש לך זווית ואורך אלכסוני וצריך את הגובה — sin; צריך את המרחק על הקרקע — cos; משווים גובה למרחק — tg.':'чем больше угол, тем больше sin и tg, но меньше cos. Есть угол и наклонная длина, а нужна высота — sin; нужно расстояние по земле — cos; сравниваешь высоту и расстояние — tg.')+'</div>';
     }
   },
   {
@@ -30481,22 +30554,22 @@ var CHEATSHEETS = [
     grades: [4, 5],
     topics: ['val4'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<div class="fbox"><b>'+(EN?'Rule:':'Правило:')+'</b> '+(EN?'moving to a smaller unit — <b>multiply</b>; to a bigger unit — <b>divide</b>.':'переходишь к единице помельче — <b>умножай</b>; к единице покрупнее — <b>дели</b>.')+'</div>'
-        +'<h3 style="margin-top:16px">'+(EN?'Length':'Длина')+'</h3>'
-        +'<p>'+(EN?'1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 cm = 10 mm, 1 dm = 10 cm':'1 км = 1000 м, 1 м = 100 см = 1000 мм, 1 см = 10 мм, 1 дм = 10 см')+'</p>'
-        +'<p>'+(EN?'Example: 3 km = 3000 m = 300,000 cm':'Пример: 3 км = 3000 м = 300 000 см')+'</p>'
-        +'<h3 style="margin-top:16px">'+(EN?'Mass':'Масса')+'</h3>'
-        +'<p>'+(EN?'1 t = 1000 kg, 1 kg = 1000 g, 1 g = 1000 mg':'1 т = 1000 кг, 1 кг = 1000 г, 1 г = 1000 мг')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<div class="fbox"><b>'+(EN?'Rule:':HE?'כלל:':'Правило:')+'</b> '+(EN?'moving to a smaller unit — <b>multiply</b>; to a bigger unit — <b>divide</b>.':HE?'כשעוברים ליחידה קטנה יותר — <b>מכפילים</b>; ליחידה גדולה יותר — <b>מחלקים</b>.':'переходишь к единице помельче — <b>умножай</b>; к единице покрупнее — <b>дели</b>.')+'</div>'
+        +'<h3 style="margin-top:16px">'+(EN?'Length':HE?'אורך':'Длина')+'</h3>'
+        +'<p>'+(EN?'1 km = 1000 m, 1 m = 100 cm = 1000 mm, 1 cm = 10 mm, 1 dm = 10 cm':HE?'1 ק"מ = 1000 מ׳, 1 מ׳ = 100 ס"מ = 1000 מ"מ, 1 ס"מ = 10 מ"מ, 1 ד"מ = 10 ס"מ':'1 км = 1000 м, 1 м = 100 см = 1000 мм, 1 см = 10 мм, 1 дм = 10 см')+'</p>'
+        +'<p>'+(EN?'Example: 3 km = 3000 m = 300,000 cm':HE?'דוגמה: 3 ק"מ = 3000 מ׳ = 300 000 ס"מ':'Пример: 3 км = 3000 м = 300 000 см')+'</p>'
+        +'<h3 style="margin-top:16px">'+(EN?'Mass':HE?'מסה':'Масса')+'</h3>'
+        +'<p>'+(EN?'1 t = 1000 kg, 1 kg = 1000 g, 1 g = 1000 mg':HE?'1 ט׳ = 1000 ק"ג, 1 ק"ג = 1000 ג׳, 1 ג׳ = 1000 מ"ג':'1 т = 1000 кг, 1 кг = 1000 г, 1 г = 1000 мг')+'</p>'
         +'__SVG_VAL4_LADDERS__'
-        +'<h3 style="margin-top:16px">'+(EN?'Time':'Время')+'</h3>'
-        +'<p>'+(EN?'1 day = 24 h, 1 h = 60 min, 1 min = 60 s':'1 сутки = 24 ч, 1 ч = 60 мин, 1 мин = 60 с')+'</p>'
-        +'<h3 style="margin-top:16px">'+(EN?'Area':'Площадь')+'</h3>'
-        +'<p>'+(EN?'1 m² = 100 dm² = 10,000 cm², 1 ha = 10,000 m²':'1 м² = 100 дм² = 10 000 см², 1 га = 10 000 м²')+'</p>'
+        +'<h3 style="margin-top:16px">'+(EN?'Time':HE?'זמן':'Время')+'</h3>'
+        +'<p>'+(EN?'1 day = 24 h, 1 h = 60 min, 1 min = 60 s':HE?'1 יממה = 24 שעות, 1 שעה = 60 דקות, 1 דקה = 60 שניות':'1 сутки = 24 ч, 1 ч = 60 мин, 1 мин = 60 с')+'</p>'
+        +'<h3 style="margin-top:16px">'+(EN?'Area':HE?'שטח':'Площадь')+'</h3>'
+        +'<p>'+(EN?'1 m² = 100 dm² = 10,000 cm², 1 ha = 10,000 m²':HE?'1 מ² = 100 דצ"מ² = 10 000 ס"מ², 1 הקטר = 10 000 מ²':'1 м² = 100 дм² = 10 000 см², 1 га = 10 000 м²')+'</p>'
         +'__SVG_VAL4_AREA__'
-        +'<h3 style="margin-top:16px">'+(EN?'Volume':'Объём')+'</h3>'
-        +'<p>'+(EN?'1 m³ = 1000 dm³, 1 dm³ = 1 L, 1 L = 1000 mL':'1 м³ = 1000 дм³, 1 дм³ = 1 л, 1 л = 1000 мл')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'mm &lt; cm &lt; dm &lt; m &lt; km. Smaller — multiply, bigger — divide.':'мм &lt; см &lt; дм &lt; м &lt; км. Мельче — умножаем, крупнее — делим.')+'</div>';
+        +'<h3 style="margin-top:16px">'+(EN?'Volume':HE?'נפח':'Объём')+'</h3>'
+        +'<p>'+(EN?'1 m³ = 1000 dm³, 1 dm³ = 1 L, 1 L = 1000 mL':HE?'1 מ׳³ = 1000 ד"מ³, 1 ד"מ³ = 1 ל׳, 1 ל׳ = 1000 מ"ל':'1 м³ = 1000 дм³, 1 дм³ = 1 л, 1 л = 1000 мл')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'mm &lt; cm &lt; dm &lt; m &lt; km. Smaller — multiply, bigger — divide.':HE?'מ"מ &lt; ס"מ &lt; דצ"מ &lt; מ׳ &lt; ק"מ. קטן יותר — מכפילים, גדול יותר — מחלקים.':'мм &lt; см &lt; дм &lt; м &lt; км. Мельче — умножаем, крупнее — делим.')+'</div>';
     }
   },
   {
@@ -30509,18 +30582,18 @@ var CHEATSHEETS = [
     grades: [6],
     topics: ['coord'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'The horizontal axis is x, the vertical axis is y. Their intersection is the origin, the point O(0;0).':'Горизонтальная ось — x, вертикальная — y. Их пересечение — начало координат, точка O(0;0).')+'</p>'
-        +'<p>'+(EN?'A point is written as (x;y) — x first, then y. For example, A(2;3): first 2 along x, then 3 along y.':'Точка записывается как (x;y) — сначала x, потом y. Например, A(2;3): сначала 2 по x, потом 3 по y.')+'</p>'
-        +'<h3 style="margin-top:18px">'+(EN?'The four quadrants':'Четыре четверти')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Quadrant':'Четверть')+'</th><th>'+(EN?'Signs (x;y)':'Знаки (x;y)')+'</th></tr></thead><tbody>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'The horizontal axis is x, the vertical axis is y. Their intersection is the origin, the point O(0;0).':HE?'הציר האופקי הוא x, הציר האנכי הוא y. נקודת החיתוך ביניהם היא ראשית הצירים, הנקודה O(0;0).':'Горизонтальная ось — x, вертикальная — y. Их пересечение — начало координат, точка O(0;0).')+'</p>'
+        +'<p>'+(EN?'A point is written as (x;y) — x first, then y. For example, A(2;3): first 2 along x, then 3 along y.':HE?'נקודה נכתבת כך: (x;y) — קודם x, אחר כך y. לדוגמה, A(2;3): קודם 2 בציר ה-x, אחר כך 3 בציר ה-y.':'Точка записывается как (x;y) — сначала x, потом y. Например, A(2;3): сначала 2 по x, потом 3 по y.')+'</p>'
+        +'<h3 style="margin-top:18px">'+(EN?'The four quadrants':HE?'ארבעת הרבעים':'Четыре четверти')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Quadrant':HE?'רביע':'Четверть')+'</th><th>'+(EN?'Signs (x;y)':HE?'סימנים (x;y)':'Знаки (x;y)')+'</th></tr></thead><tbody>'
         +'<tr><td>I</td><td>(+;+)</td></tr>'
         +'<tr><td>II</td><td>(−;+)</td></tr>'
         +'<tr><td>III</td><td>(−;−)</td></tr>'
         +'<tr><td>IV</td><td>(+;−)</td></tr>'
         +'</tbody></table>'
         +'__SVG_COORD6_QUADRANTS__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'x to the right — plus, to the left — minus; y up — plus, down — minus. Quadrants are numbered counterclockwise, starting from the upper right.':'x вправо — плюс, влево — минус; y вверх — плюс, вниз — минус. Четверти считаются против часовой стрелки, начиная с правой верхней.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'x to the right — plus, to the left — minus; y up — plus, down — minus. Quadrants are numbered counterclockwise, starting from the upper right.':HE?'x ימינה — פלוס, שמאלה — מינוס; y למעלה — פלוס, למטה — מינוס. הרבעים נספרים נגד כיוון השעון, החל מהרבע הימני העליון.':'x вправо — плюс, влево — минус; y вверх — плюс, вниз — минус. Четверти считаются против часовой стрелки, начиная с правой верхней.')+'</div>';
     }
   },
   /* в. 2.21.0 — вторая партия карточек из фото-шпаргалок пользователя (CHANGELOG.next 2.21.0).
@@ -30536,23 +30609,23 @@ var CHEATSHEETS = [
     grades: [6],
     topics: ['ratio'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'The ratio a:b shows how many times bigger a is than b. A proportion is an equality of two ratios.':'Отношение a:b показывает, во сколько раз a больше b. Пропорция — это равенство двух отношений.')+'</p>'
-        +'<div class="fbox"><b>'+(EN?'Example:':'Пример:')+'</b> '+(EN?'a class has 12 boys and 18 girls. The ratio 12:18 = 2:3 — for every 2 parts of boys there are 3 parts of girls.':'в классе 12 мальчиков и 18 девочек. Отношение 12:18 = 2:3 — на каждые 2 части мальчиков приходится 3 части девочек.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Fundamental property of a proportion':'Основное свойство пропорции')+'</h3>'
-        +'<p>'+(EN?'In the proportion a:b = c:d, the product of the outer terms equals the product of the inner terms: a·d = b·c. Watch how it works:':'В пропорции a:b = c:d произведение крайних членов равно произведению средних: a·d = b·c. Смотри, как это работает:')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'The ratio a:b shows how many times bigger a is than b. A proportion is an equality of two ratios.':HE?'היחס a:b מראה פי כמה a גדול מ-b. פרופורציה היא שוויון בין שני יחסים.':'Отношение a:b показывает, во сколько раз a больше b. Пропорция — это равенство двух отношений.')+'</p>'
+        +'<div class="fbox"><b>'+(EN?'Example:':HE?'דוגמה:':'Пример:')+'</b> '+(EN?'a class has 12 boys and 18 girls. The ratio 12:18 = 2:3 — for every 2 parts of boys there are 3 parts of girls.':HE?'בכיתה יש 12 בנים ו-18 בנות. היחס <bdi dir="ltr">12:18 = 2:3 —</bdi> על כל 2 חלקים של בנים יש 3 חלקים של בנות.':'в классе 12 мальчиков и 18 девочек. Отношение 12:18 = 2:3 — на каждые 2 части мальчиков приходится 3 части девочек.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Fundamental property of a proportion':HE?'התכונה היסודית של הפרופורציה':'Основное свойство пропорции')+'</h3>'
+        +'<p>'+(EN?'In the proportion a:b = c:d, the product of the outer terms equals the product of the inner terms: a·d = b·c. Watch how it works:':HE?'בפרופורציה a:b = c:d מכפלת האיברים הקיצוניים שווה למכפלת האיברים האמצעיים: a·d = b·c. תראה/י איך זה עובד:':'В пропорции a:b = c:d произведение крайних членов равно произведению средних: a·d = b·c. Смотри, как это работает:')+'</p>'
         +'__SVG_RATIO6_PROPORTION_ANIM__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Unknown term:':'Неизвестный член:')+'</b> '+(EN?'3:4 = x:12 → x = 3·12:4 = 9 (an inner term equals the product of the outer terms divided by the other inner term).':'3:4 = x:12 → x = 3·12:4 = 9 (средний член равен произведению крайних, делённому на другой средний).')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Direct and inverse proportionality':'Прямая и обратная пропорциональность')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Type':'Тип')+'</th><th>'+(EN?'Rule':'Правило')+'</th><th>'+(EN?'Example':'Пример')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Direct':'Прямая')+'</td><td>'+(EN?'more of one — more of the other':'больше одно — больше другое')+'</td><td>'+(EN?'3 kg — ₽240, 5 kg — x: 3:5=240:x, x=₽400':'3 кг — 240₽, 5 кг — x: 3:5=240:x, x=400₽')+'</td></tr>'
-        +'<tr><td>'+(EN?'Inverse':'Обратная')+'</td><td>'+(EN?'more of one — less of the other, the product stays constant':'больше одно — меньше другое, произведение постоянно')+'</td><td>'+(EN?'2 workers — 12 days, 4 workers — 6 days (2·12=4·6)':'2 рабочих — 12 дней, 4 рабочих — 6 дней (2·12=4·6)')+'</td></tr>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Unknown term:':HE?'האיבר הלא ידוע:':'Неизвестный член:')+'</b> '+(EN?'3:4 = x:12 → x = 3·12:4 = 9 (an inner term equals the product of the outer terms divided by the other inner term).':HE?'<bdi dir="ltr">3:4 = x:12</bdi> → <bdi dir="ltr">x = 3·12:4 = 9 (</bdi>איבר אמצעי שווה למכפלת האיברים הקיצוניים מחולקת באיבר האמצעי האחר).':'3:4 = x:12 → x = 3·12:4 = 9 (средний член равен произведению крайних, делённому на другой средний).')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Direct and inverse proportionality':HE?'יחס ישר ויחס הפוך':'Прямая и обратная пропорциональность')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Type':HE?'סוג':'Тип')+'</th><th>'+(EN?'Rule':HE?'כלל':'Правило')+'</th><th>'+(EN?'Example':HE?'דוגמה':'Пример')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Direct':HE?'ישר':'Прямая')+'</td><td>'+(EN?'more of one — more of the other':HE?'יותר באחד — יותר בשני':'больше одно — больше другое')+'</td><td>'+(EN?'3 kg — ₽240, 5 kg — x: 3:5=240:x, x=₽400':HE?'3 ק"ג — 240₽, 5 ק"ג <bdi dir="ltr">— x: 3:5=240:x, x=400₽</bdi>':'3 кг — 240₽, 5 кг — x: 3:5=240:x, x=400₽')+'</td></tr>'
+        +'<tr><td>'+(EN?'Inverse':HE?'הפוך':'Обратная')+'</td><td>'+(EN?'more of one — less of the other, the product stays constant':HE?'יותר באחד — פחות בשני, המכפלה קבועה':'больше одно — меньше другое, произведение постоянно')+'</td><td>'+(EN?'2 workers — 12 days, 4 workers — 6 days (2·12=4·6)':HE?'2 פועלים — 12 ימים, 4 פועלים — 6 ימים <bdi dir="ltr">(2·12=4·6)</bdi>':'2 рабочих — 12 дней, 4 рабочих — 6 дней (2·12=4·6)')+'</td></tr>'
         +'</tbody></table>'
         +'__SVG_RATIO_INVERSE__'
-        +'<h3 style="margin-top:20px">'+(EN?'Map scale':'Масштаб карты')+'</h3>'
-        +'<p>'+(EN?'A scale of 1:2,000,000 means: 1 cm on the map is 2,000,000 cm = 20 km in reality.':'Масштаб 1:2 000 000 значит: 1 см на карте — это 2 000 000 см = 20 км на местности.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Map scale':HE?'קנה מידה של מפה':'Масштаб карты')+'</h3>'
+        +'<p>'+(EN?'A scale of 1:2,000,000 means: 1 cm on the map is 2,000,000 cm = 20 km in reality.':HE?'קנה מידה <bdi dir="ltr">1:2 000 000</bdi> פירושו: 1 ס"מ על המפה הוא 2 000 000 ס"מ = 20 ק"מ בשטח.':'Масштаб 1:2 000 000 значит: 1 см на карте — это 2 000 000 см = 20 км на местности.')+'</p>'
         +'__SVG_RATIO_MAP_SCALE__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'from map to reality — multiply by the scale; from reality to map — divide. And always ask yourself: if one quantity grows, does the other grow or shrink?':'с карты на местность — умножай на масштаб; с местности на карту — дели. И всегда спрашивай себя: если одна величина растёт, другая растёт или уменьшается?')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'from map to reality — multiply by the scale; from reality to map — divide. And always ask yourself: if one quantity grows, does the other grow or shrink?':HE?'ממפה לשטח — להכפיל בקנה המידה; משטח למפה — לחלק. ותמיד לשאול את עצמך: אם גודל אחד גדל, האם השני גדל או קטן?':'с карты на местность — умножай на масштаб; с местности на карту — дели. И всегда спрашивай себя: если одна величина растёт, другая растёт или уменьшается?')+'</div>';
     }
   },
   {
@@ -30565,19 +30638,19 @@ var CHEATSHEETS = [
     grades: [7],
     topics: ['func'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'The linear function y = kx + b — its graph is always a straight line.':'Линейная функция y = kx + b — её графиком всегда является прямая линия.')+'</p>'
-        +'<div class="fbox"><b>b</b> — '+(EN?'the intersection point with the Oy axis (the value of y when x=0).':'точка пересечения с осью Oy (значение y при x=0).')+' <b>k</b> — '+(EN?'the slope coefficient, the steepness of the line.':'угловой коэффициент, наклон прямой.')+'</div>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'The linear function y = kx + b — its graph is always a straight line.':HE?'הפונקציה הליניארית y = kx + b — הגרף שלה הוא תמיד קו ישר.':'Линейная функция y = kx + b — её графиком всегда является прямая линия.')+'</p>'
+        +'<div class="fbox"><b>b</b> — '+(EN?'the intersection point with the Oy axis (the value of y when x=0).':HE?'נקודת החיתוך עם ציר Oy (הערך של y כאשר x=0).':'точка пересечения с осью Oy (значение y при x=0).')+' <b>k</b> — '+(EN?'the slope coefficient, the steepness of the line.':HE?'מקדם השיפוע, השיפוע של הישר.':'угловой коэффициент, наклон прямой.')+'</div>'
         +'__SVG_FUNC_SLOPE_ANIM__'
-        +'<table><thead><tr><th>'+(EN?'Sign of k':'Знак k')+'</th><th>'+(EN?'Graph behavior':'Поведение графика')+'</th></tr></thead><tbody>'
-        +'<tr><td>k &gt; 0</td><td>'+(EN?'the line goes up from left to right (the function is increasing)':'прямая идёт вверх слева направо (функция возрастает)')+'</td></tr>'
-        +'<tr><td>k &lt; 0</td><td>'+(EN?'the line goes down (the function is decreasing)':'прямая идёт вниз (функция убывает)')+'</td></tr>'
-        +'<tr><td>k = 0</td><td>'+(EN?'a horizontal line y = b':'горизонтальная прямая y = b')+'</td></tr>'
+        +'<table><thead><tr><th>'+(EN?'Sign of k':HE?'סימן k':'Знак k')+'</th><th>'+(EN?'Graph behavior':HE?'התנהגות הגרף':'Поведение графика')+'</th></tr></thead><tbody>'
+        +'<tr><td>k &gt; 0</td><td>'+(EN?'the line goes up from left to right (the function is increasing)':HE?'הישר עולה משמאל לימין (הפונקציה עולה)':'прямая идёт вверх слева направо (функция возрастает)')+'</td></tr>'
+        +'<tr><td>k &lt; 0</td><td>'+(EN?'the line goes down (the function is decreasing)':HE?'הקו יורד (הפונקציה יורדת)':'прямая идёт вниз (функция убывает)')+'</td></tr>'
+        +'<tr><td>k = 0</td><td>'+(EN?'a horizontal line y = b':HE?'ישר אופקי y = b':'горизонтальная прямая y = b')+'</td></tr>'
         +'</tbody></table>'
         +'__SVG_FUNC_SLOPES__'
-        +'<h3 style="margin-top:20px">'+(EN?'How to plot the graph from two points':'Как построить график по двум точкам')+'</h3>'
-        +'<ul><li>'+(EN?'1. Pick any convenient value of x (for example, x=0).':'1. Возьми любое удобное значение x (например, x=0).')+'</li><li>'+(EN?'2. Substitute it into y = kx + b and compute y.':'2. Подставь в y = kx + b и вычисли y.')+'</li><li>'+(EN?'3. Repeat for another value of x.':'3. Повтори для другого значения x.')+'</li><li>'+(EN?'4. Plot both points and draw a straight line through them.':'4. Отметь обе точки и проведи через них прямую линию.')+'</li></ul>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':'Частая ошибка:')+'</b> '+(EN?'the point (2;5) and the point (5;2) are DIFFERENT points! The first number in (x;y) is horizontal movement, the second is vertical.':'точка (2;5) и точка (5;2) — это РАЗНЫЕ точки! Первое число в (x;y) — движение по горизонтали, второе — по вертикали.')+'</div>';
+        +'<h3 style="margin-top:20px">'+(EN?'How to plot the graph from two points':HE?'איך לבנות גרף לפי שתי נקודות':'Как построить график по двум точкам')+'</h3>'
+        +'<ul><li>'+(EN?'1. Pick any convenient value of x (for example, x=0).':HE?'1. בחר/י ערך נוח כלשהו של x (למשל, x=0).':'1. Возьми любое удобное значение x (например, x=0).')+'</li><li>'+(EN?'2. Substitute it into y = kx + b and compute y.':HE?'2. הצב/י ב-y = kx + b וחשב/י את y.':'2. Подставь в y = kx + b и вычисли y.')+'</li><li>'+(EN?'3. Repeat for another value of x.':HE?'3. לחזור על כך עבור ערך אחר של x.':'3. Повтори для другого значения x.')+'</li><li>'+(EN?'4. Plot both points and draw a straight line through them.':HE?'4. סמן/י את שתי הנקודות והעבר/י דרכן קו ישר.':'4. Отметь обе точки и проведи через них прямую линию.')+'</li></ul>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':HE?'טעות נפוצה:':'Частая ошибка:')+'</b> '+(EN?'the point (2;5) and the point (5;2) are DIFFERENT points! The first number in (x;y) is horizontal movement, the second is vertical.':HE?'הנקודה (2;5) והנקודה (5;2) הן נקודות שונות! המספר הראשון ב-(x;y) הוא תנועה אופקית, השני — אנכית.':'точка (2;5) и точка (5;2) — это РАЗНЫЕ точки! Первое число в (x;y) — движение по горизонтали, второе — по вертикали.')+'</div>';
     }
   },
   {
@@ -30590,15 +30663,15 @@ var CHEATSHEETS = [
     grades: [7],
     topics: ['sys'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'A system of equations is a pair of equations that must hold at the same time. The solution is a pair of numbers (x;y) — the common point of two lines.':'Система уравнений — пара уравнений, которые должны выполняться одновременно. Решение — пара чисел (x;y), общая точка двух прямых.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'A system of equations is a pair of equations that must hold at the same time. The solution is a pair of numbers (x;y) — the common point of two lines.':HE?'מערכת משוואות היא זוג משוואות שצריכות להתקיים בו-זמנית. הפתרון הוא זוג מספרים (x;y) — הנקודה המשותפת לשני הישרים.':'Система уравнений — пара уравнений, которые должны выполняться одновременно. Решение — пара чисел (x;y), общая точка двух прямых.')+'</p>'
         +'__SVG_SYS_GRAPH_ANIM__'
-        +'<h3 style="margin-top:20px">'+(EN?'Substitution method':'Способ подстановки')+'</h3>'
-        +'<ul><li>'+(EN?'1. From one equation, express one variable in terms of the other.':'1. Из одного уравнения выразить одну переменную через другую.')+'</li><li>'+(EN?'2. Substitute that expression into the second equation.':'2. Подставить это выражение во второе уравнение.')+'</li><li>'+(EN?'3. Solve the resulting equation with one variable.':'3. Решить получившееся уравнение с одной переменной.')+'</li><li>'+(EN?'4. Find the second variable and check the answer in BOTH original equations.':'4. Найти вторую переменную и сделать проверку в ОБОИХ исходных уравнениях.')+'</li></ul>'
-        +'<h3 style="margin-top:20px">'+(EN?'Elimination method':'Способ сложения')+'</h3>'
-        +'<p>'+(EN?'If the coefficients of x (or y) are opposite or equal in absolute value, add or subtract the equations term by term and that variable disappears. It’s like a balance: whatever you do to one side of an equation, do to the other.':'Если коэффициенты при x (или y) противоположны или равны по модулю — сложи или вычти уравнения почленно, и эта переменная исчезнет. Это как весы: что сделал с одной частью равенства — делай и с другой.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Substitution method':HE?'שיטת ההצבה':'Способ подстановки')+'</h3>'
+        +'<ul><li>'+(EN?'1. From one equation, express one variable in terms of the other.':HE?'1. לבטא ממשוואה אחת משתנה אחד באמצעות השני.':'1. Из одного уравнения выразить одну переменную через другую.')+'</li><li>'+(EN?'2. Substitute that expression into the second equation.':HE?'2. להציב את הביטוי הזה במשוואה השנייה.':'2. Подставить это выражение во второе уравнение.')+'</li><li>'+(EN?'3. Solve the resulting equation with one variable.':HE?'3. לפתור את המשוואה שהתקבלה עם משתנה אחד.':'3. Решить получившееся уравнение с одной переменной.')+'</li><li>'+(EN?'4. Find the second variable and check the answer in BOTH original equations.':HE?'4. למצוא את המשתנה השני ולבדוק בשתי המשוואות המקוריות.':'4. Найти вторую переменную и сделать проверку в ОБОИХ исходных уравнениях.')+'</li></ul>'
+        +'<h3 style="margin-top:20px">'+(EN?'Elimination method':HE?'שיטת החיבור':'Способ сложения')+'</h3>'
+        +'<p>'+(EN?'If the coefficients of x (or y) are opposite or equal in absolute value, add or subtract the equations term by term and that variable disappears. It’s like a balance: whatever you do to one side of an equation, do to the other.':HE?'אם המקדמים של x (או y) הפוכים בסימן או שווים בערכם המוחלט — חבר/י או חסר/י את המשוואות איבר-איבר, והמשתנה הזה ייעלם. זה כמו מאזניים: מה שעושים לצד אחד של השוויון — עושים גם לצד השני.':'Если коэффициенты при x (или y) противоположны или равны по модулю — сложи или вычти уравнения почленно, и эта переменная исчезнет. Это как весы: что сделал с одной частью равенства — делай и с другой.')+'</p>'
         +'__SVG_BALANCE__'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':'Частая ошибка:')+'</b> '+(EN?'when multiplying an equation by a number, you must multiply the WHOLE equation — both sides, including the number on the right of the equals sign, not just the terms with the variable.':'умножая уравнение на число, нужно умножать ВСЁ уравнение целиком — обе части, включая число справа от знака равно, а не только слагаемые с переменной.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':HE?'טעות נפוצה:':'Частая ошибка:')+'</b> '+(EN?'when multiplying an equation by a number, you must multiply the WHOLE equation — both sides, including the number on the right of the equals sign, not just the terms with the variable.':HE?'כשמכפילים משוואה במספר, צריך להכפיל את כל המשוואה כולה — את שני האגפים, כולל המספר מימין לסימן השוויון, ולא רק את האיברים עם המשתנה.':'умножая уравнение на число, нужно умножать ВСЁ уравнение целиком — обе части, включая число справа от знака равно, а не только слагаемые с переменной.')+'</div>';
     }
   },
   {
@@ -30611,20 +30684,20 @@ var CHEATSHEETS = [
     grades: [8],
     topics: ['quadr'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'A parallelogram is a quadrilateral whose opposite sides are pairwise parallel.':'Параллелограмм — четырёхугольник, у которого противоположные стороны попарно параллельны.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'A parallelogram is a quadrilateral whose opposite sides are pairwise parallel.':HE?'מקבילית היא מרובע שבו הצלעות הנגדיות מקבילות זו לזו בזוגות.':'Параллелограмм — четырёхугольник, у которого противоположные стороны попарно параллельны.')+'</p>'
         +'__SVG_QUADR_PARALLELOGRAM__'
-        +'<table><thead><tr><th>'+(EN?'Shape':'Фигура')+'</th><th>'+(EN?'Sides':'Стороны')+'</th><th>'+(EN?'Angles':'Углы')+'</th><th>'+(EN?'Diagonals':'Диагонали')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Parallelogram':'Параллелограмм')+'</td><td>'+(EN?'opposite sides equal':'противоположные равны')+'</td><td>'+(EN?'opposite angles equal':'противоположные равны')+'</td><td>'+(EN?'bisect each other':'делятся пополам')+'</td></tr>'
-        +'<tr><td>'+(EN?'Rectangle':'Прямоугольник')+'</td><td>'+(EN?'opposite sides equal':'противоположные равны')+'</td><td>'+(EN?'all 90°':'все 90°')+'</td><td>'+(EN?'equal + bisect each other':'равны + делятся пополам')+'</td></tr>'
-        +'<tr><td>'+(EN?'Rhombus':'Ромб')+'</td><td>'+(EN?'all equal':'все равны')+'</td><td>'+(EN?'opposite angles equal':'противоположные равны')+'</td><td>'+(EN?'perpendicular, bisect each other and the angles':'перпендикулярны, делят пополам и углы')+'</td></tr>'
-        +'<tr><td>'+(EN?'Square':'Квадрат')+'</td><td>'+(EN?'all equal':'все равны')+'</td><td>'+(EN?'all 90°':'все 90°')+'</td><td>'+(EN?'equal, perpendicular, bisect each other and the angles':'равны, перпендикулярны, делят пополам и углы')+'</td></tr>'
+        +'<table><thead><tr><th>'+(EN?'Shape':HE?'צורה':'Фигура')+'</th><th>'+(EN?'Sides':HE?'צלעות':'Стороны')+'</th><th>'+(EN?'Angles':HE?'זוויות':'Углы')+'</th><th>'+(EN?'Diagonals':HE?'אלכסונים':'Диагонали')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Parallelogram':HE?'מקבילית':'Параллелограмм')+'</td><td>'+(EN?'opposite sides equal':HE?'הזוויות הנגדיות שוות':'противоположные равны')+'</td><td>'+(EN?'opposite angles equal':HE?'הזוויות הנגדיות שוות':'противоположные равны')+'</td><td>'+(EN?'bisect each other':HE?'חוצים זה את זה':'делятся пополам')+'</td></tr>'
+        +'<tr><td>'+(EN?'Rectangle':HE?'מלבן':'Прямоугольник')+'</td><td>'+(EN?'opposite sides equal':HE?'הזוויות הנגדיות שוות':'противоположные равны')+'</td><td>'+(EN?'all 90°':HE?'כולן 90°':'все 90°')+'</td><td>'+(EN?'equal + bisect each other':HE?'שווים + חוצים זה את זה':'равны + делятся пополам')+'</td></tr>'
+        +'<tr><td>'+(EN?'Rhombus':HE?'מעוין':'Ромб')+'</td><td>'+(EN?'all equal':HE?'כולן שוות':'все равны')+'</td><td>'+(EN?'opposite angles equal':HE?'הזוויות הנגדיות שוות':'противоположные равны')+'</td><td>'+(EN?'perpendicular, bisect each other and the angles':HE?'מאונכים, חוצים זה את זה וגם את הזוויות':'перпендикулярны, делят пополам и углы')+'</td></tr>'
+        +'<tr><td>'+(EN?'Square':HE?'ריבוע':'Квадрат')+'</td><td>'+(EN?'all equal':HE?'כולן שוות':'все равны')+'</td><td>'+(EN?'all 90°':HE?'כולן 90°':'все 90°')+'</td><td>'+(EN?'equal, perpendicular, bisect each other and the angles':HE?'שוות, מאונכות, חוצות זו את זו ואת הזוויות':'равны, перпендикулярны, делят пополам и углы')+'</td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':'Частая ошибка:')+'</b> '+(EN?'diagonals are EQUAL in a rectangle, and PERPENDICULAR in a rhombus — these are two different properties, don’t mix them up. In a plain parallelogram the diagonals only bisect each other.':'диагонали РАВНЫ у прямоугольника, а ПЕРПЕНДИКУЛЯРНЫ у ромба — это два разных свойства, не путай их. У обычного параллелограмма диагонали только делятся пополам.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Trapezoid and midsegment':'Трапеция и средняя линия')+'</h3>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Common mistake:':HE?'טעות נפוצה:':'Частая ошибка:')+'</b> '+(EN?'diagonals are EQUAL in a rectangle, and PERPENDICULAR in a rhombus — these are two different properties, don’t mix them up. In a plain parallelogram the diagonals only bisect each other.':HE?'האלכסונים שווים במלבן, ולעומת זאת מאונכים במעוין — אלה שני מאפיינים שונים, אל תבלבל/י ביניהם. במקבילית רגילה האלכסונים רק חוצים זה את זה.':'диагонали РАВНЫ у прямоугольника, а ПЕРПЕНДИКУЛЯРНЫ у ромба — это два разных свойства, не путай их. У обычного параллелограмма диагонали только делятся пополам.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Trapezoid and midsegment':HE?'טרפז וקו אמצעים':'Трапеция и средняя линия')+'</h3>'
         +'__SVG_QUADR_MIDLINE_ANIM__'
-        +'<p>'+(EN?'The midsegment of a trapezoid is half the sum of the bases: in the diagram above, the bases are 10 cm and 6 cm → midsegment (10+6):2 = <b>8 cm</b>.':'Средняя линия трапеции — полусумма оснований: на схеме выше основания 10 см и 6 см → средняя линия (10+6):2 = <b>8 см</b>.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'a trapezoid has only ONE pair of parallel sides (the bases). In an isosceles trapezoid, the legs are equal, and the angles at each base and the diagonals are equal too.':'у трапеции параллельна только ОДНА пара сторон (основания). У равнобедренной трапеции боковые стороны равны, а углы при каждом основании и диагонали — тоже равны.')+'</div>';
+        +'<p>'+(EN?'The midsegment of a trapezoid is half the sum of the bases: in the diagram above, the bases are 10 cm and 6 cm → midsegment (10+6):2 = <b>8 cm</b>.':HE?'קו האמצע של הטרפז הוא מחצית סכום הבסיסים: בתרשים למעלה הבסיסים הם 10 ס"מ ו-6 ס"מ → קו האמצע <bdi dir="ltr">(10+6):2 =</bdi> <b>8 ס"מ</b>.':'Средняя линия трапеции — полусумма оснований: на схеме выше основания 10 см и 6 см → средняя линия (10+6):2 = <b>8 см</b>.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'a trapezoid has only ONE pair of parallel sides (the bases). In an isosceles trapezoid, the legs are equal, and the angles at each base and the diagonals are equal too.':HE?'בטרפז רק זוג צלעות אחד מקביל (הבסיסים). בטרפז שווה-שוקיים הצלעות הצדדיות שוות, והזוויות שליד כל בסיס והאלכסונים — גם הם שווים.':'у трапеции параллельна только ОДНА пара сторон (основания). У равнобедренной трапеции боковые стороны равны, а углы при каждом основании и диагонали — тоже равны.')+'</div>';
     }
   },
   {
@@ -30637,18 +30710,18 @@ var CHEATSHEETS = [
     grades: [8],
     topics: ['circ8'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'A central angle has its vertex at the center of the circle, with sides that are radii. An inscribed angle has its vertex on the circle itself, with sides that are chords.':'Центральный угол — вершина в центре окружности, стороны — радиусы. Вписанный угол — вершина на самой окружности, стороны — хорды.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'A central angle has its vertex at the center of the circle, with sides that are radii. An inscribed angle has its vertex on the circle itself, with sides that are chords.':HE?'זווית מרכזית — הקודקוד במרכז המעגל, הצלעות הן רדיוסים. זווית היקפית — הקודקוד על המעגל עצמו, הצלעות הן מיתרים.':'Центральный угол — вершина в центре окружности, стороны — радиусы. Вписанный угол — вершина на самой окружности, стороны — хорды.')+'</p>'
         +'__SVG_CIRC8_ANGLES_ANIM__'
-        +'<div class="fbox"><b>'+(EN?'Main property:':'Главное свойство:')+'</b> '+(EN?'an inscribed angle equals HALF the central angle that subtends the same arc. Example: a central angle of 96° → inscribed angle of 48°.':'вписанный угол равен ПОЛОВИНЕ центрального угла, опирающегося на ту же дугу. Пример: центральный угол 96° → вписанный 48°.')+'</div>'
-        +'<div class="fbox" style="margin-top:12px"><b>'+(EN?'Special case:':'Частный случай:')+'</b> '+(EN?'an inscribed angle that subtends a diameter is always':'вписанный угол, опирающийся на диаметр, всегда равен')+' <b>90°</b>'+(EN?'.':'.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Tangent line':'Касательная')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Main property:':HE?'התכונה העיקרית:':'Главное свойство:')+'</b> '+(EN?'an inscribed angle equals HALF the central angle that subtends the same arc. Example: a central angle of 96° → inscribed angle of 48°.':HE?'זווית היקפית שווה למחצית הזווית המרכזית הנשענת על אותה קשת. לדוגמה: זווית מרכזית 96° → זווית היקפית 48°.':'вписанный угол равен ПОЛОВИНЕ центрального угла, опирающегося на ту же дугу. Пример: центральный угол 96° → вписанный 48°.')+'</div>'
+        +'<div class="fbox" style="margin-top:12px"><b>'+(EN?'Special case:':HE?'מקרה פרטי:':'Частный случай:')+'</b> '+(EN?'an inscribed angle that subtends a diameter is always':HE?'זווית היקפית הנשענת על קוטר תמיד שווה ל-':'вписанный угол, опирающийся на диаметр, всегда равен')+' <b>90°</b>'+(EN?'.':HE?'.':'.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Tangent line':HE?'משיק':'Касательная')+'</h3>'
         +'__SVG_CIRC8_TANGENT__'
-        +'<table><thead><tr><th>'+(EN?'Property':'Свойство')+'</th><th>'+(EN?'Rule':'Правило')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Radius at the point of tangency':'Радиус в точке касания')+'</td><td>'+(EN?'always perpendicular to the tangent (90° angle)':'всегда перпендикулярен касательной (угол 90°)')+'</td></tr>'
-        +'<tr><td>'+(EN?'Two tangents from the same external point':'Две касательные из одной внешней точки')+'</td><td>'+(EN?'equal to each other':'равны между собой')+'</td></tr>'
+        +'<table><thead><tr><th>'+(EN?'Property':HE?'תכונה':'Свойство')+'</th><th>'+(EN?'Rule':HE?'כלל':'Правило')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Radius at the point of tangency':HE?'רדיוס בנקודת ההשקה':'Радиус в точке касания')+'</td><td>'+(EN?'always perpendicular to the tangent (90° angle)':HE?'תמיד מאונך למשיק (זווית של 90°)':'всегда перпендикулярен касательной (угол 90°)')+'</td></tr>'
+        +'<tr><td>'+(EN?'Two tangents from the same external point':HE?'שני משיקים מאותה נקודה חיצונית':'Две касательные из одной внешней точки')+'</td><td>'+(EN?'equal to each other':HE?'שווים זה לזה':'равны между собой')+'</td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'since radius ⊥ tangent, the problem almost always hides a right triangle and the Pythagorean theorem: radius 5, distance to the point 13 → tangent = √(13²−5²) = <b>12</b>.':'раз радиус ⊥ касательная, в задаче почти всегда прячется прямоугольный треугольник и теорема Пифагора: радиус 5, расстояние до точки 13 → касательная = √(13²−5²) = <b>12</b>.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'since radius ⊥ tangent, the problem almost always hides a right triangle and the Pythagorean theorem: radius 5, distance to the point 13 → tangent = √(13²−5²) = <b>12</b>.':HE?'מכיוון שרדיוס ⊥ משיק, כמעט תמיד מסתתר בשאלה משולש ישר זווית ומשפט פיתגורס: רדיוס 5, מרחק לנקודה 13 → משיק = √(13²−5²) = <b>12</b>.':'раз радиус ⊥ касательная, в задаче почти всегда прячется прямоугольный треугольник и теорема Пифагора: радиус 5, расстояние до точки 13 → касательная = √(13²−5²) = <b>12</b>.')+'</div>';
     }
   },
   {
@@ -30661,23 +30734,23 @@ var CHEATSHEETS = [
     grades: [6, 9],
     topics: ['stat6', 'stat'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'Arithmetic mean = sum of all the numbers : how many numbers there are.':'Среднее арифметическое = сумма всех чисел : количество чисел.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'Arithmetic mean = sum of all the numbers : how many numbers there are.':HE?'ממוצע חשבוני = סכום כל המספרים : כמות המספרים.':'Среднее арифметическое = сумма всех чисел : количество чисел.')+'</p>'
         +'__SVG_STAT6_MEAN_ANIM__'
-        +'<table><thead><tr><th>'+(EN?'Term':'Понятие')+'</th><th>'+(EN?'What it is':'Что это')+'</th><th>'+(EN?'Example for the set 2,3,5,5,5,8,9':'Пример для ряда 2,3,5,5,5,8,9')+'</th></tr></thead><tbody>'
-        +'<tr><td>'+(EN?'Range':'Размах')+'</td><td>'+(EN?'largest minus smallest':'наибольшее минус наименьшее')+'</td><td>9−2=<b>7</b></td></tr>'
-        +'<tr><td>'+(EN?'Mode':'Мода')+'</td><td>'+(EN?'the most frequent number':'самое частое число')+'</td><td><b>5</b> ('+(EN?'occurs 3 times':'встречается 3 раза')+')</td></tr>'
-        +'<tr><td>'+(EN?'Median':'Медиана')+'</td><td>'+(EN?'the middle number (set sorted ascending)':'число посередине (ряд по возрастанию)')+'</td><td><b>5</b></td></tr>'
+        +'<table><thead><tr><th>'+(EN?'Term':HE?'מושג':'Понятие')+'</th><th>'+(EN?'What it is':HE?'מה זה':'Что это')+'</th><th>'+(EN?'Example for the set 2,3,5,5,5,8,9':HE?'דוגמה לרשימת המספרים <bdi dir="ltr">2,3,5,5,5,8,9</bdi>':'Пример для ряда 2,3,5,5,5,8,9')+'</th></tr></thead><tbody>'
+        +'<tr><td>'+(EN?'Range':HE?'טווח':'Размах')+'</td><td>'+(EN?'largest minus smallest':HE?'הגדול ביותר פחות הקטן ביותר':'наибольшее минус наименьшее')+'</td><td>9−2=<b>7</b></td></tr>'
+        +'<tr><td>'+(EN?'Mode':HE?'שכיח':'Мода')+'</td><td>'+(EN?'the most frequent number':HE?'המספר השכיח ביותר':'самое частое число')+'</td><td><b>5</b> ('+(EN?'occurs 3 times':HE?'מופיע 3 פעמים':'встречается 3 раза')+')</td></tr>'
+        +'<tr><td>'+(EN?'Median':HE?'חציון':'Медиана')+'</td><td>'+(EN?'the middle number (set sorted ascending)':HE?'המספר האמצעי (ברשימה עולה)':'число посередине (ряд по возрастанию)')+'</td><td><b>5</b></td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:12px"><b>'+(EN?'Common mistake:':'Частая ошибка:')+'</b> '+(EN?'looking for the median without first sorting the numbers in ascending order. If there’s an even number of values, the median is the average of the two middle numbers.':'искать медиану, не упорядочив числа по возрастанию. Если чисел чётное количество, медиана — среднее двух чисел посередине.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Pie chart':'Круговая диаграмма')+'</h3>'
+        +'<div class="fbox" style="margin-top:12px"><b>'+(EN?'Common mistake:':HE?'טעות נפוצה:':'Частая ошибка:')+'</b> '+(EN?'looking for the median without first sorting the numbers in ascending order. If there’s an even number of values, the median is the average of the two middle numbers.':HE?'לחפש את החציון בלי לסדר קודם את המספרים בסדר עולה. אם יש מספר זוגי של ערכים, החציון הוא הממוצע של שני המספרים האמצעיים.':'искать медиану, не упорядочив числа по возрастанию. Если чисел чётное количество, медиана — среднее двух чисел посередине.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Pie chart':HE?'תרשים עוגה':'Круговая диаграмма')+'</h3>'
         +'__SVG_STAT6_PIE__'
-        +'<p>'+(EN?'The whole circle is 100% (360°). A sector angle of 90° is 90/360 = 1/4, that is, a quarter: out of 120 people that’s 30.':'Весь круг — это 100% (360°). Угол сектора 90° — это 90/360 = 1/4, то есть четверть: из 120 человек это 30.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'Probability':'Вероятность')+'</h3>'
-        +'<div class="fbox"><b>'+(EN?'Probability = number of favorable outcomes : number of all outcomes.':'Вероятность = число благоприятных исходов : число всех исходов.')+'</b> '+(EN?'Coin: 1 out of 2 → 1/2. Die, even number: 3 out of 6 → 1/2.':'Монета: 1 из 2 → 1/2. Кубик, чётное число: 3 из 6 → 1/2.')+'</div>'
+        +'<p>'+(EN?'The whole circle is 100% (360°). A sector angle of 90° is 90/360 = 1/4, that is, a quarter: out of 120 people that’s 30.':HE?'כל העיגול הוא <bdi dir="ltr">100% (360°).</bdi> זווית של גזרה בגודל 90° היא <bdi dir="ltr">90/360 = 1/4,</bdi> כלומר רבע: מתוך 120 אנשים זה 30.':'Весь круг — это 100% (360°). Угол сектора 90° — это 90/360 = 1/4, то есть четверть: из 120 человек это 30.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'Probability':HE?'הסתברות':'Вероятность')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Probability = number of favorable outcomes : number of all outcomes.':HE?'הסתברות = מספר התוצאות הרצויות : מספר כל התוצאות.':'Вероятность = число благоприятных исходов : число всех исходов.')+'</b> '+(EN?'Coin: 1 out of 2 → 1/2. Die, even number: 3 out of 6 → 1/2.':HE?'מטבע: 1 מתוך 2 → <bdi dir="ltr">1/2.</bdi> קוביה, מספר זוגי: 3 מתוך 6 → <bdi dir="ltr">1/2.</bdi>':'Монета: 1 из 2 → 1/2. Кубик, чётное число: 3 из 6 → 1/2.')+'</div>'
         +'__SVG_STAT6_DICE__'
-        +'<p>'+(EN?'For two dice there are 36 outcomes in all. A sum of 7 occurs in 6 cells — probability 6/36 = 1/6.':'Для двух кубиков всего 36 исходов. Сумма 7 получается в 6 клетках — вероятность 6/36 = 1/6.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'probability is always between 0 (impossible event) and 1 (certain event).':'вероятность всегда от 0 (невозможное событие) до 1 (обязательное событие).')+'</div>';
+        +'<p>'+(EN?'For two dice there are 36 outcomes in all. A sum of 7 occurs in 6 cells — probability 6/36 = 1/6.':HE?'עבור שני קוביות יש בסך הכל 36 תוצאות. סכום 7 מתקבל ב-6 תאים — ההסתברות <bdi dir="ltr">6/36 = 1/6.</bdi>':'Для двух кубиков всего 36 исходов. Сумма 7 получается в 6 клетках — вероятность 6/36 = 1/6.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'probability is always between 0 (impossible event) and 1 (certain event).':HE?'ההסתברות תמיד בין 0 (אירוע בלתי אפשרי) ל-1 (אירוע ודאי).':'вероятность всегда от 0 (невозможное событие) до 1 (обязательное событие).')+'</div>';
     }
   },
   /* в. 2.22.0 — третья партия карточек из фото-шпаргалок пользователя (CHANGELOG.next 2.22.0):
@@ -30693,26 +30766,26 @@ var CHEATSHEETS = [
     grades: [7],
     topics: ['fsu'],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'Shortcut multiplication formulas (SMF) are ready-made templates for expanding brackets and factoring without long multiplication.':'Формулы сокращённого умножения (ФСУ) — готовые шаблоны для раскрытия скобок и разложения на множители без умножения «в столбик».')+'</p>'
-        +'<table><thead><tr><th>'+(EN?'Formula':'Формула')+'</th><th>'+(EN?'Name':'Название')+'</th></tr></thead><tbody>'
-        +'<tr><td>(a+b)² = a²+2ab+b²</td><td>'+(EN?'square of a sum':'квадрат суммы')+'</td></tr>'
-        +'<tr><td>(a−b)² = a²−2ab+b²</td><td>'+(EN?'square of a difference':'квадрат разности')+'</td></tr>'
-        +'<tr><td>a²−b² = (a−b)(a+b)</td><td>'+(EN?'difference of squares':'разность квадратов')+'</td></tr>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'Shortcut multiplication formulas (SMF) are ready-made templates for expanding brackets and factoring without long multiplication.':HE?'נוסחאות הכפל המקוצר — תבניות מוכנות לפתיחת סוגריים ולפירוק לגורמים בלי כפל "בעמודה".':'Формулы сокращённого умножения (ФСУ) — готовые шаблоны для раскрытия скобок и разложения на множители без умножения «в столбик».')+'</p>'
+        +'<table><thead><tr><th>'+(EN?'Formula':HE?'נוסחה':'Формула')+'</th><th>'+(EN?'Name':HE?'שם':'Название')+'</th></tr></thead><tbody>'
+        +'<tr><td>(a+b)² = a²+2ab+b²</td><td>'+(EN?'square of a sum':HE?'ריבוע של סכום':'квадрат суммы')+'</td></tr>'
+        +'<tr><td>(a−b)² = a²−2ab+b²</td><td>'+(EN?'square of a difference':HE?'ריבוע ההפרש':'квадрат разности')+'</td></tr>'
+        +'<tr><td>a²−b² = (a−b)(a+b)</td><td>'+(EN?'difference of squares':HE?'הפרש ריבועים':'разность квадратов')+'</td></tr>'
         +'</tbody></table>'
         +'__SVG_FSU_SQUARE_ANIM__'
-        +'<div class="fbox"><b>'+(EN?'Common mistake:':'Частая ошибка:')+'</b> '+(EN?'(a+b)² ≠ a²+b² — don’t forget the middle term 2ab! Check with numbers: (2+3)²=25, but 2²+3²=13 — they don’t match.':'(a+b)² ≠ a²+b² — нельзя забывать средний член 2ab! Проверка на числах: (2+3)²=25, а 2²+3²=13 — не совпадает.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Difference of squares — visually':'Разность квадратов — наглядно')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Common mistake:':HE?'טעות נפוצה:':'Частая ошибка:')+'</b> '+(EN?'(a+b)² ≠ a²+b² — don’t forget the middle term 2ab! Check with numbers: (2+3)²=25, but 2²+3²=13 — they don’t match.':HE?'(a+b)² ≠ a²+b² — אסור לשכוח את האיבר האמצעי 2ab! בדיקה עם מספרים<bdi dir="ltr">: (2+3)²=25,</bdi> ואילו 2²+3²=13 — לא תואם.':'(a+b)² ≠ a²+b² — нельзя забывать средний член 2ab! Проверка на числах: (2+3)²=25, а 2²+3²=13 — не совпадает.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Difference of squares — visually':HE?'הפרש ריבועים — להמחשה':'Разность квадратов — наглядно')+'</h3>'
         +'__SVG_FSU_DIFF__'
-        +'<p>'+(EN?'For mental math: 31² = (30+1)² = 900+60+1 = <b>961</b>. For factoring: x²−25 = (x−5)(x+5).':'Для устного счёта: 31² = (30+1)² = 900+60+1 = <b>961</b>. Для разложения на множители: x²−25 = (x−5)(x+5).')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'More formulas — useful in later grades':'Ещё формулы — пригодятся в старших классах')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Formula':'Формула')+'</th><th>'+(EN?'Name':'Название')+'</th></tr></thead><tbody>'
-        +'<tr><td>(a+b)³ = a³+3a²b+3ab²+b³</td><td>'+(EN?'cube of a sum':'куб суммы')+'</td></tr>'
-        +'<tr><td>(a−b)³ = a³−3a²b+3ab²−b³</td><td>'+(EN?'cube of a difference':'куб разности')+'</td></tr>'
-        +'<tr><td>a³+b³ = (a+b)(a²−ab+b²)</td><td>'+(EN?'sum of cubes':'сумма кубов')+'</td></tr>'
-        +'<tr><td>a³−b³ = (a−b)(a²+ab+b²)</td><td>'+(EN?'difference of cubes':'разность кубов')+'</td></tr>'
+        +'<p>'+(EN?'For mental math: 31² = (30+1)² = 900+60+1 = <b>961</b>. For factoring: x²−25 = (x−5)(x+5).':HE?'לחישוב מהיר בעל פה<bdi dir="ltr">: 31² = (30+1)² = 900+60+1 =</bdi> <b>961</b>. לפירוק לגורמים: x²−25 = (x−5)(x+5).':'Для устного счёта: 31² = (30+1)² = 900+60+1 = <b>961</b>. Для разложения на множители: x²−25 = (x−5)(x+5).')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'More formulas — useful in later grades':HE?'עוד נוסחאות — יועילו בכיתות הגבוהות יותר':'Ещё формулы — пригодятся в старших классах')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Formula':HE?'נוסחה':'Формула')+'</th><th>'+(EN?'Name':HE?'שם':'Название')+'</th></tr></thead><tbody>'
+        +'<tr><td>(a+b)³ = a³+3a²b+3ab²+b³</td><td>'+(EN?'cube of a sum':HE?'קוביית הסכום':'куб суммы')+'</td></tr>'
+        +'<tr><td>(a−b)³ = a³−3a²b+3ab²−b³</td><td>'+(EN?'cube of a difference':HE?'קוביית ההפרש':'куб разности')+'</td></tr>'
+        +'<tr><td>a³+b³ = (a+b)(a²−ab+b²)</td><td>'+(EN?'sum of cubes':HE?'סכום קוביות':'сумма кубов')+'</td></tr>'
+        +'<tr><td>a³−b³ = (a−b)(a²+ab+b²)</td><td>'+(EN?'difference of cubes':HE?'הפרש קוביות':'разность кубов')+'</td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'a and b don’t have to be a single letter — in (2x+5)², the role of “a” is played by 2x, and “b” by 5.':'a и b не обязательно одна буква — в (2x+5)² роль «a» играет 2x, а «b» играет 5.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'a and b don’t have to be a single letter — in (2x+5)², the role of “a” is played by 2x, and “b” by 5.':HE?'a ו-b לא חייבים להיות אות בודדת — ב-(2x+5)², את התפקיד של "a" ממלא 2x, ואת התפקיד של "b" ממלא 5.':'a и b не обязательно одна буква — в (2x+5)² роль «a» играет 2x, а «b» играет 5.')+'</div>';
     }
   },
   /* --- Справочник: общие таблицы и памятки без привязки к одной теме (без поля topics) --- */
@@ -30725,7 +30798,7 @@ var CHEATSHEETS = [
     blurbEn: 'The full table from 1×1 to 10×10 — plus the trickiest cases',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
+      var EN=getLang()==='en', HE=getLang()==='he';
       var rows='';
       for(var i=1;i<=10;i++){
         var cells='';
@@ -30733,8 +30806,8 @@ var CHEATSHEETS = [
         rows+='<tr><th>'+i+'</th>'+cells+'</tr>';
       }
       var head='<th></th>'; for(var k=1;k<=10;k++) head+='<th>'+k+'</th>';
-      return '<div class="scroll" tabindex="0" role="region" aria-label="'+(EN?'Multiplication table':'Таблица умножения')+'"><table><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'The trickiest cases':'Самые трудные случаи')+'</b> ('+(EN?'most often mixed up':'чаще всего путают')+'): 6×7=42, 7×8=56, 8×9=72. '+(EN?'If these come to mind quickly, the rest of the table is no longer scary.':'Если быстро вспоминаются именно они — остальная таблица уже не страшна.')+'</div>';
+      return '<div class="scroll" tabindex="0" role="region" aria-label="'+(EN?'Multiplication table':HE?'לוח הכפל':'Таблица умножения')+'"><table><thead><tr>'+head+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'The trickiest cases':HE?'המקרים הקשים ביותר':'Самые трудные случаи')+'</b> ('+(EN?'most often mixed up':HE?'הכי נפוץ לבלבל':'чаще всего путают')+'): 6×7=42, 7×8=56, 8×9=72. '+(EN?'If these come to mind quickly, the rest of the table is no longer scary.':HE?'אם זוכרים אותם מהר — שאר הלוח כבר לא מפחיד.':'Если быстро вспоминаются именно они — остальная таблица уже не страшна.')+'</div>';
     }
   },
   {
@@ -30746,13 +30819,19 @@ var CHEATSHEETS = [
     blurbEn: 'What each sign means — a glossary cheat sheet',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
+      var EN=getLang()==='en', HE=getLang()==='he';
       var list=EN?[
         ['+','plus (addition)'],['−','minus (subtraction)'],['×  or ·','multiplication'],[':  or ÷','division'],
         ['=','equals'],['≠','not equal'],['√','arithmetic (square) root'],['>','greater than'],['<','less than'],
         ['≥','greater than or equal'],['≤','less than or equal'],['%','percent'],['^','exponent (power)'],['°','degree'],
         ['π','pi (≈3.14)'],['!','factorial'],['| |','absolute value'],['≈','approximately equal'],
         ['∠','angle'],['∅','empty set']
+      ]:HE?[
+        ['+','פלוס (חיבור)'],['−','מינוס (חיסור)'],['×  או ·','כפל'],[':  או ÷','חילוק'],
+        ['=','שווה'],['≠','לא שווה'],['√','שורש אריתמטי'],['>','גדול מ'],['<','קטן מ'],
+        ['≥','גדול או שווה'],['≤','קטן או שווה'],['%','אחוז'],['^','חזקה'],['°','מעלה'],
+        ['π','פאי <bdi dir="ltr">(≈3.14)</bdi>'],['!','עצרת'],['| |','ערך מוחלט'],['≈','שווה בקירוב'],
+        ['∠','זווית'],['∅','קבוצה ריקה']
       ]:[
         ['+','плюс (сложение)'],['−','минус (вычитание)'],['×  или ·','умножение'],[':  или ÷','деление'],
         ['=','равно'],['≠','не равно'],['√','арифметический корень'],['>','больше'],['<','меньше'],
@@ -30772,14 +30851,14 @@ var CHEATSHEETS = [
     blurbEn: 'Cubes of numbers from 1 to 20 — so you don’t have to multiply it out by hand',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
+      var EN=getLang()==='en', HE=getLang()==='he';
       var rows='';
       for(var i=1;i<=20;i++){
         rows += '<tr><th>'+i+'</th><td'+(i<=10?' style="font-weight:700;color:var(--blue)"':'')+'>'+(i*i*i)+'</td></tr>';
       }
-      return '<p class="goal">'+(EN?'The cube of a number n is n·n·n, written n³.':'Куб числа n — это n·n·n, то есть n³.')+'</p>'
+      return '<p class="goal">'+(EN?'The cube of a number n is n·n·n, written n³.':HE?'קוביית המספר n היא n·n·n, כלומר n³.':'Куб числа n — это n·n·n, то есть n³.')+'</p>'
         +'<table><thead><tr><th>n</th><th>n³</th></tr></thead><tbody>'+rows+'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Worth memorizing:':'Стоит выучить наизусть:')+'</b> '+(EN?'1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 10³=1000 — these values come up most often in factoring and in volume-of-a-cube problems.':'1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 10³=1000 — эти значения чаще всего нужны в разложении на множители и в задачах на объём куба.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Worth memorizing:':HE?'כדאי לשנן בעל פה:':'Стоит выучить наизусть:')+'</b> '+(EN?'1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 10³=1000 — these values come up most often in factoring and in volume-of-a-cube problems.':HE?'<bdi dir="ltr">1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 10³=1000 —</bdi> הערכים האלה נחוצים לרוב בפירוק לגורמים ובבעיות על נפח הקוביה.':'1³=1, 2³=8, 3³=27, 4³=64, 5³=125, 10³=1000 — эти значения чаще всего нужны в разложении на множители и в задачах на объём куба.')+'</div>';
     }
   },
   {
@@ -30791,24 +30870,24 @@ var CHEATSHEETS = [
     blurbEn: 'I, V, X, L, C, D, M — how to write and convert numbers',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'Roman numerals are seven basic signs that combine to make any number.':'Римские цифры — семь основных знаков, из которых складывают любое число.')+'</p>'
-        +'<table><thead><tr><th>'+(EN?'Sign':'Знак')+'</th><th>'+(EN?'Value':'Значение')+'</th></tr></thead><tbody>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'Roman numerals are seven basic signs that combine to make any number.':HE?'ספרות רומיות — שבעה סימנים בסיסיים, שמהם מרכיבים כל מספר.':'Римские цифры — семь основных знаков, из которых складывают любое число.')+'</p>'
+        +'<table><thead><tr><th>'+(EN?'Sign':HE?'סימן':'Знак')+'</th><th>'+(EN?'Value':HE?'ערך':'Значение')+'</th></tr></thead><tbody>'
         +'<tr><td>I</td><td>1</td></tr><tr><td>V</td><td>5</td></tr><tr><td>X</td><td>10</td></tr>'
         +'<tr><td>L</td><td>50</td></tr><tr><td>C</td><td>100</td></tr><tr><td>D</td><td>500</td></tr><tr><td>M</td><td>1000</td></tr>'
         +'</tbody></table>'
-        +'<h3 style="margin-top:20px">'+(EN?'Two rules':'Два правила')+'</h3>'
-        +'<ul><li><b>'+(EN?'Addition.':'Сложение.')+'</b> '+(EN?'If a smaller sign comes AFTER a bigger one, the values add up: VI = 5+1 = 6, XV = 10+5 = 15, LX = 50+10 = 60.':'Если знак поменьше стоит ПОСЛЕ большего — значения складываются: VI = 5+1 = 6, XV = 10+5 = 15, LX = 50+10 = 60.')+'</li>'
-        +'<li><b>'+(EN?'Subtraction.':'Вычитание.')+'</b> '+(EN?'If a smaller sign comes BEFORE a bigger one, it is subtracted: IV = 5−1 = 4, IX = 10−1 = 9, XL = 50−10 = 40, XC = 100−10 = 90.':'Если знак поменьше стоит ПЕРЕД большим — его вычитают: IV = 5−1 = 4, IX = 10−1 = 9, XL = 50−10 = 40, XC = 100−10 = 90.')+'</li></ul>'
-        +'<div class="fbox"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'the same sign can repeat at most 3 times in a row (III = 3, but 4 is IV, not IIII). V, L, D never repeat in a row and are never subtracted.':'один и тот же знак подряд можно повторять не больше 3 раз (III = 3, но 4 — это IV, не IIII). Знаки V, L, D никогда не повторяются подряд и никогда не вычитаются.')+'</div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Example numbers':'Примеры чисел')+'</h3>'
-        +'<table><thead><tr><th>'+(EN?'Number':'Число')+'</th><th>'+(EN?'Roman form':'Римская запись')+'</th></tr></thead><tbody>'
+        +'<h3 style="margin-top:20px">'+(EN?'Two rules':HE?'שני כללים':'Два правила')+'</h3>'
+        +'<ul><li><b>'+(EN?'Addition.':HE?'חיבור.':'Сложение.')+'</b> '+(EN?'If a smaller sign comes AFTER a bigger one, the values add up: VI = 5+1 = 6, XV = 10+5 = 15, LX = 50+10 = 60.':HE?'אם הסימן הקטן יותר בא אחרי הגדול — הערכים מתחברים<bdi dir="ltr">: VI = 5+1 = 6, XV = 10+5 = 15, LX = 50+10 = 60.</bdi>':'Если знак поменьше стоит ПОСЛЕ большего — значения складываются: VI = 5+1 = 6, XV = 10+5 = 15, LX = 50+10 = 60.')+'</li>'
+        +'<li><b>'+(EN?'Subtraction.':HE?'חיסור.':'Вычитание.')+'</b> '+(EN?'If a smaller sign comes BEFORE a bigger one, it is subtracted: IV = 5−1 = 4, IX = 10−1 = 9, XL = 50−10 = 40, XC = 100−10 = 90.':HE?'אם סימן קטן יותר עומד לפני סימן גדול ממנו — מחסרים אותו<bdi dir="ltr">: IV = 5−1 = 4, IX = 10−1 = 9, XL = 50−10 = 40, XC = 100−10 = 90.</bdi>':'Если знак поменьше стоит ПЕРЕД большим — его вычитают: IV = 5−1 = 4, IX = 10−1 = 9, XL = 50−10 = 40, XC = 100−10 = 90.')+'</li></ul>'
+        +'<div class="fbox"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'the same sign can repeat at most 3 times in a row (III = 3, but 4 is IV, not IIII). V, L, D never repeat in a row and are never subtracted.':HE?'אפשר לחזור על אותו סימן ברצף לא יותר מ-3 פעמים (III = 3, אבל 4 זה IV, לא IIII). הסימנים V, L, D לעולם לא חוזרים ברצף ולעולם לא מחוסרים.':'один и тот же знак подряд можно повторять не больше 3 раз (III = 3, но 4 — это IV, не IIII). Знаки V, L, D никогда не повторяются подряд и никогда не вычитаются.')+'</div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Example numbers':HE?'דוגמאות למספרים':'Примеры чисел')+'</h3>'
+        +'<table><thead><tr><th>'+(EN?'Number':HE?'מספר':'Число')+'</th><th>'+(EN?'Roman form':HE?'כתיבה רומית':'Римская запись')+'</th></tr></thead><tbody>'
         +'<tr><td>14</td><td>XIV — X=10, IV=4 (5−1)</td></tr>'
         +'<tr><td>49</td><td>XLIX — XL=40 (50−10), IX=9 (10−1)</td></tr>'
         +'<tr><td>99</td><td>XCIX — XC=90 (100−10), IX=9 (10−1)</td></tr>'
         +'<tr><td>2026</td><td>MMXXVI — MM=2000, XX=20, VI=6</td></tr>'
         +'</tbody></table>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Where you’ll see them:':'Где встречаются:')+'</b> '+(EN?'century numbers (the 21st century), book chapters, clock faces, film credits.':'номера веков (XXI век), главы книг, часы на циферблате, титры фильмов.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Where you’ll see them:':HE?'איפה נתקלים בהן:':'Где встречаются:')+'</b> '+(EN?'century numbers (the 21st century), book chapters, clock faces, film credits.':HE?'מספרי מאות (המאה ה-XXI), פרקים בספרים, לוחות שעונים, קרדיטים של סרטים.':'номера веков (XXI век), главы книг, часы на циферблате, титры фильмов.')+'</div>';
     }
   },
   {
@@ -30820,26 +30899,26 @@ var CHEATSHEETS = [
     blurbEn: 'Five mistakes that cost the most points — from Grade 4 through Grade 8',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'Five mistakes that Grade 4–8 students make most often — save this so you don’t lose points on the simple stuff.':'Пять ошибок, которые чаще всего делают ученики 4–8 классов — сохрани, чтобы не терять баллы на простых местах.')+'</p>'
-        +'<h3>'+(EN?'1. Mixing up the order of operations (Grades 4–5)':'1. Путают порядок действий (4–5 класс)')+'</h3>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'Five mistakes that Grade 4–8 students make most often — save this so you don’t lose points on the simple stuff.':HE?'חמש טעויות שתלמידי כיתות ד׳–ח׳ עושים הכי הרבה — שמור/שמרי כדי לא לאבד נקודות על דברים פשוטים.':'Пять ошибок, которые чаще всего делают ученики 4–8 классов — сохрани, чтобы не терять баллы на простых местах.')+'</p>'
+        +'<h3>'+(EN?'1. Mixing up the order of operations (Grades 4–5)':HE?'1. מבלבלים בין סדר הפעולות (כיתות ד׳–ה׳)':'1. Путают порядок действий (4–5 класс)')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">2 + 3 × 4 = 20</span> → <b style="color:var(--green)">2 + 3 × 4 = 14</b></p>'
-        +'<p>'+(EN?'Multiply first: 3 × 4 = 12, then add: 2 + 12 = 14. It’s not always “left to right” — there’s an order of operations.':'Сначала умножение: 3 × 4 = 12, потом сложение: 2 + 12 = 14. Не всегда «слева направо» — есть порядок действий.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'2. Adding fractions the wrong way (Grades 5–6)':'2. Складывают дроби неправильно (5–6 класс)')+'</h3>'
+        +'<p>'+(EN?'Multiply first: 3 × 4 = 12, then add: 2 + 12 = 14. It’s not always “left to right” — there’s an order of operations.':HE?'קודם כפל<bdi dir="ltr">: 3 × 4 = 12,</bdi> אחר כך חיבור<bdi dir="ltr">: 2 + 12 = 14.</bdi> זה לא תמיד "משמאל לימין" — יש סדר פעולות.':'Сначала умножение: 3 × 4 = 12, потом сложение: 2 + 12 = 14. Не всегда «слева направо» — есть порядок действий.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'2. Adding fractions the wrong way (Grades 5–6)':HE?'2. מחברים שברים בצורה לא נכונה (כיתות ה׳–ו׳)':'2. Складывают дроби неправильно (5–6 класс)')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">1/2 + 1/3 = 2/5</span> → <b style="color:var(--green)">1/2 + 1/3 = 5/6</b></p>'
-        +'<p>'+(EN?'Find a common denominator first: 1/2 = 3/6, 1/3 = 2/6, sum 5/6. You add the numerators, but the denominator is shared — it doesn’t get added.':'Сначала общий знаменатель: 1/2 = 3/6, 1/3 = 2/6, сумма 5/6. Числители складываем, а знаменатель — общий, он не складывается.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'3. Losing the minus sign (Grade 6)':'3. Теряют знак минус (6 класс)')+'</h3>'
+        +'<p>'+(EN?'Find a common denominator first: 1/2 = 3/6, 1/3 = 2/6, sum 5/6. You add the numerators, but the denominator is shared — it doesn’t get added.':HE?'קודם מכנה משותף<bdi dir="ltr">: 1/2 = 3/6, 1/3 = 2/6,</bdi> הסכום <bdi dir="ltr">5/6.</bdi> את המונים מחברים, והמכנה — המשותף — לא מתחבר.':'Сначала общий знаменатель: 1/2 = 3/6, 1/3 = 2/6, сумма 5/6. Числители складываем, а знаменатель — общий, он не складывается.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'3. Losing the minus sign (Grade 6)':HE?'3. מאבדים את סימן המינוס (כיתה ו׳)':'3. Теряют знак минус (6 класс)')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">−3 · (−4) = −12</span> → <b style="color:var(--green)">−3 · (−4) = 12</b></p>'
         +'<p><span style="color:var(--red);text-decoration:line-through">7 − 10 = 3</span> → <b style="color:var(--green)">7 − 10 = −3</b></p>'
-        +'<p>'+(EN?'Minus times minus gives plus. If you subtract a bigger number from a smaller one, the answer is negative.':'Минус на минус даёт плюс. Если из меньшего вычитаем большее — ответ отрицательный.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'4. Expanding brackets incorrectly (Grade 7)':'4. Неправильно раскрывают скобки (7 класс)')+'</h3>'
+        +'<p>'+(EN?'Minus times minus gives plus. If you subtract a bigger number from a smaller one, the answer is negative.':HE?'מינוס כפול מינוס נותן פלוס. אם מחסרים מהמספר הקטן את הגדול — התשובה שלילית.':'Минус на минус даёт плюс. Если из меньшего вычитаем большее — ответ отрицательный.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'4. Expanding brackets incorrectly (Grade 7)':HE?'4. פותחים סוגריים בצורה לא נכונה (כיתה ז׳)':'4. Неправильно раскрывают скобки (7 класс)')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">3(x+2) = 3x+2</span> → <b style="color:var(--green)">3(x+2) = 3x+6</b></p>'
         +'<p><span style="color:var(--red);text-decoration:line-through">−(x−5) = −x−5</span> → <b style="color:var(--green)">−(x−5) = −x+5</b></p>'
-        +'<p>'+(EN?'Multiply the number by EVERY term inside the brackets. A minus sign before the brackets flips the sign of every term inside.':'Умножай число на КАЖДЫЙ член в скобках. Минус перед скобкой меняет знаки всех членов внутри.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'5. Mixing up the shortcut multiplication formulas (Grades 7–8)':'5. Путают формулы сокращённого умножения (7–8 класс)')+'</h3>'
+        +'<p>'+(EN?'Multiply the number by EVERY term inside the brackets. A minus sign before the brackets flips the sign of every term inside.':HE?'יש להכפיל את המספר בכל איבר בסוגריים. סימן מינוס לפני הסוגריים הופך את הסימן של כל האיברים בפנים.':'Умножай число на КАЖДЫЙ член в скобках. Минус перед скобкой меняет знаки всех членов внутри.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'5. Mixing up the shortcut multiplication formulas (Grades 7–8)':HE?'5. מבלבלים בין נוסחאות הכפל המקוצר (כיתות ז׳–ח׳)':'5. Путают формулы сокращённого умножения (7–8 класс)')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">(a+b)² = a²+b²</span> → <b style="color:var(--green)">(a+b)² = a²+2ab+b²</b></p>'
         +'<p><span style="color:var(--red);text-decoration:line-through">(x−3)² = x²−9</span> → <b style="color:var(--green)">(x−3)² = x²−6x+9</b></p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'don’t forget the middle term 2ab — check with simple numbers: (2+3)²=25, while 2²+3²=13, they don’t match.':'нельзя забывать средний член 2ab — проверяй на простых числах: (2+3)²=25, а 2²+3²=13, не совпадает.')+'</div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'don’t forget the middle term 2ab — check with simple numbers: (2+3)²=25, while 2²+3²=13, they don’t match.':HE?'אסור לשכוח את האיבר האמצעי 2ab — לבדוק עם מספרים פשוטים<bdi dir="ltr">: (2+3)²=25,</bdi> ואילו 2²+3²=13, לא מתאים.':'нельзя забывать средний член 2ab — проверяй на простых числах: (2+3)²=25, а 2²+3²=13, не совпадает.')+'</div>';
     }
   },
   {
@@ -30851,26 +30930,26 @@ var CHEATSHEETS = [
     blurbEn: 'Five mistakes that cost the most points in geometry',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'Five mistakes that cost the most points in geometry.':'Пять ошибок, из-за которых чаще всего теряют баллы в геометрии.')+'</p>'
-        +'<h3>'+(EN?'1. Mixing up perimeter and area':'1. Путают периметр и площадь')+'</h3>'
-        +'<p>'+(EN?'A rectangle with sides 6 cm and 4 cm.':'Прямоугольник со сторонами 6 см и 4 см.')+'</p>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'Five mistakes that cost the most points in geometry.':HE?'חמש טעויות שבגללן הכי הרבה מאבדים נקודות בגיאומטריה.':'Пять ошибок, из-за которых чаще всего теряют баллы в геометрии.')+'</p>'
+        +'<h3>'+(EN?'1. Mixing up perimeter and area':HE?'1. מבלבלים בין היקף לשטח':'1. Путают периметр и площадь')+'</h3>'
+        +'<p>'+(EN?'A rectangle with sides 6 cm and 4 cm.':HE?'מלבן שצלעותיו 6 ס"מ ו-4 ס"מ.':'Прямоугольник со сторонами 6 см и 4 см.')+'</p>'
         +'<p><span style="color:var(--red);text-decoration:line-through">P = 6 × 4 = 24</span> → <b style="color:var(--green)">P = (6+4) × 2 = 20</b></p>'
         +'<p><span style="color:var(--red);text-decoration:line-through">S = 6+4+6+4</span> → <b style="color:var(--green)">S = 6 × 4 = 24</b></p>'
-        +'<p><b>'+(EN?'Perimeter runs around a shape, area is what’s inside it.':'Периметр — вокруг фигуры, площадь — внутри неё.')+'</b></p>'
-        +'<h3 style="margin-top:20px">'+(EN?'2. Using the side length instead of the height':'2. Берут боковую сторону вместо высоты')+'</h3>'
-        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'height = side length':'высота = боковая сторона')+'</span> → <b style="color:var(--green)">'+(EN?'height is the perpendicular to the base':'высота — это перпендикуляр к основанию')+'</b></p>'
-        +'<p>'+(EN?'The height always forms a 90° angle with the side it’s drawn to.':'Высота всегда образует угол 90° с той стороной, к которой проведена.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'3. Mixing up the median, the angle bisector, and the height':'3. Путают медиану, биссектрису и высоту')+'</h3>'
-        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'they’re all the same thing':'это всё одно и то же')+'</span> → <b style="color:var(--green)">'+(EN?'they’re three different lines':'это три разные линии')+'</b></p>'
-        +'<p>'+(EN?'The median splits the opposite side in half. The angle bisector splits the angle in half. The height is the perpendicular to the side.':'Медиана делит противоположную сторону пополам. Биссектриса делит угол пополам. Высота — перпендикуляр к стороне.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'4. Proving things “by eye”':'4. Доказывают «на глаз»')+'</h3>'
-        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'the triangles are equal because they look alike in the picture':'треугольники равны, потому что похожи на рисунке')+'</span> → <b style="color:var(--green)">'+(EN?'you need to name a congruence criterion':'нужно назвать признак равенства')+'</b></p>'
-        +'<p>'+(EN?'Three criteria: by two sides and the angle between them; by a side and its two adjacent angles; by three sides.':'Три признака: по двум сторонам и углу между ними; по стороне и двум прилежащим углам; по трём сторонам.')+'</p>'
-        +'<h3 style="margin-top:20px">'+(EN?'5. Mixing up radius and diameter':'5. Путают радиус и диаметр')+'</h3>'
+        +'<p><b>'+(EN?'Perimeter runs around a shape, area is what’s inside it.':HE?'ההיקף הוא מסביב לצורה, השטח הוא בתוכה.':'Периметр — вокруг фигуры, площадь — внутри неё.')+'</b></p>'
+        +'<h3 style="margin-top:20px">'+(EN?'2. Using the side length instead of the height':HE?'2. לוקחים את הצלע הצדדית במקום הגובה':'2. Берут боковую сторону вместо высоты')+'</h3>'
+        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'height = side length':HE?'הגובה = הצלע הצדדית':'высота = боковая сторона')+'</span> → <b style="color:var(--green)">'+(EN?'height is the perpendicular to the base':HE?'הגובה הוא האנך לבסיס':'высота — это перпендикуляр к основанию')+'</b></p>'
+        +'<p>'+(EN?'The height always forms a 90° angle with the side it’s drawn to.':HE?'הגובה תמיד יוצר זווית של 90° עם הצלע שאליה הוא מורד.':'Высота всегда образует угол 90° с той стороной, к которой проведена.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'3. Mixing up the median, the angle bisector, and the height':HE?'3. מבלבלים בין התיכון, חוצה הזווית והגובה':'3. Путают медиану, биссектрису и высоту')+'</h3>'
+        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'they’re all the same thing':HE?'כולם אותו הדבר':'это всё одно и то же')+'</span> → <b style="color:var(--green)">'+(EN?'they’re three different lines':HE?'אלה שלושה קווים שונים':'это три разные линии')+'</b></p>'
+        +'<p>'+(EN?'The median splits the opposite side in half. The angle bisector splits the angle in half. The height is the perpendicular to the side.':HE?'התיכון מחלק את הצלע שממול לשניים. חוצה הזווית מחלק את הזווית לשניים. הגובה הוא האנך לצלע.':'Медиана делит противоположную сторону пополам. Биссектриса делит угол пополам. Высота — перпендикуляр к стороне.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'4. Proving things “by eye”':HE?'4. מוכיחים "על פי העין"':'4. Доказывают «на глаз»')+'</h3>'
+        +'<p><span style="color:var(--red);text-decoration:line-through">'+(EN?'the triangles are equal because they look alike in the picture':HE?'המשולשים שווים כי הם דומים בציור':'треугольники равны, потому что похожи на рисунке')+'</span> → <b style="color:var(--green)">'+(EN?'you need to name a congruence criterion':HE?'צריך לציין סימן חפיפה':'нужно назвать признак равенства')+'</b></p>'
+        +'<p>'+(EN?'Three criteria: by two sides and the angle between them; by a side and its two adjacent angles; by three sides.':HE?'שלושה קריטריונים: לפי שתי צלעות והזווית ביניהן; לפי צלע ושתי הזוויות הסמוכות לה; לפי שלוש צלעות.':'Три признака: по двум сторонам и углу между ними; по стороне и двум прилежащим углам; по трём сторонам.')+'</p>'
+        +'<h3 style="margin-top:20px">'+(EN?'5. Mixing up radius and diameter':HE?'5. מבלבלים בין רדיוס לקוטר':'5. Путают радиус и диаметр')+'</h3>'
         +'<p><span style="color:var(--red);text-decoration:line-through">r = d</span> → <b style="color:var(--green)">d = 2r</b></p>'
-        +'<p>'+(EN?'The radius goes from the center to the circle. The diameter goes through the center, edge to edge, and is 2 times the radius.':'Радиус — от центра до окружности. Диаметр — через центр, от края до края, в 2 раза больше радиуса.')+'</p>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':'Запомни:')+'</b> '+(EN?'in geometry, “seeing” it in the picture isn’t enough — you need to be able to prove it and name the exact rule.':'в геометрии мало «увидеть» на рисунке — нужно уметь доказать и назвать точное правило.')+'</div>';
+        +'<p>'+(EN?'The radius goes from the center to the circle. The diameter goes through the center, edge to edge, and is 2 times the radius.':HE?'הרדיוס — מהמרכז עד המעגל. הקוטר — דרך המרכז, מקצה לקצה, גדול פי 2 מהרדיוס.':'Радиус — от центра до окружности. Диаметр — через центр, от края до края, в 2 раза больше радиуса.')+'</p>'
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'Remember:':HE?'זכור/י:':'Запомни:')+'</b> '+(EN?'in geometry, “seeing” it in the picture isn’t enough — you need to be able to prove it and name the exact rule.':HE?'בגיאומטריה לא מספיק "לראות" בציור — צריך לדעת להוכיח ולציין את הכלל המדויק.':'в геометрии мало «увидеть» на рисунке — нужно уметь доказать и назвать точное правило.')+'</div>';
     }
   },
   {
@@ -30882,58 +30961,58 @@ var CHEATSHEETS = [
     blurbEn: 'The key topics and formulas for each grade — check yourself before a test',
     grades: [],
     html: function(){
-      var EN=getLang()==='en';
-      return '<p class="goal">'+(EN?'If you want a quick reminder of the essentials before a test or a new school year — here’s one list per grade.':'Если перед контрольной или новым учебным годом хочется быстро вспомнить главное — вот по одному списку на каждый класс.')+'</p>'
-        +'<h3>'+(EN?'Grade 5':'5 класс')+'</h3>'
+      var EN=getLang()==='en', HE=getLang()==='he';
+      return '<p class="goal">'+(EN?'If you want a quick reminder of the essentials before a test or a new school year — here’s one list per grade.':HE?'אם רוצים להיזכר מהר בעיקר לפני מבחן או לקראת שנת לימודים חדשה — הנה רשימה אחת לכל כיתה.':'Если перед контрольной или новым учебным годом хочется быстро вспомнить главное — вот по одному списку на каждый класс.')+'</p>'
+        +'<h3>'+(EN?'Grade 5':HE?'כיתה ה׳':'5 класс')+'</h3>'
         +'<ul>'
-        +'<li>'+(EN?'Fractions: numerator and denominator (3/5 — 3 is the numerator, 5 is the denominator)':'Обыкновенные дроби: числитель и знаменатель (3/5 — 3 числитель, 5 знаменатель)')+'</li>'
-        +'<li>'+(EN?'Mixed numbers: 2 1/3 = 7/3':'Смешанные числа: 2 1/3 = 7/3')+'</li>'
-        +'<li>'+(EN?'Comparing fractions: 1/2 &lt; 2/3':'Сравнение дробей: 1/2 &lt; 2/3')+'</li>'
-        +'<li>'+(EN?'Decimals: 0.4 = 4/10':'Десятичные дроби: 0,4 = 4/10')+'</li>'
-        +'<li>'+(EN?'Simple equations: x + 7 = 12 → x = 5':'Простые уравнения: x + 7 = 12 → x = 5')+'</li>'
-        +'<li>'+(EN?'Rectangle area S = a·b; rectangular box volume V = a·b·c':'Площадь прямоугольника S = a·b; объём параллелепипеда V = a·b·c')+'</li>'
+        +'<li>'+(EN?'Fractions: numerator and denominator (3/5 — 3 is the numerator, 5 is the denominator)':HE?'שברים פשוטים: מונה ומכנה <bdi dir="ltr">(3/5 — 3</bdi> הוא המונה, 5 הוא המכנה)':'Обыкновенные дроби: числитель и знаменатель (3/5 — 3 числитель, 5 знаменатель)')+'</li>'
+        +'<li>'+(EN?'Mixed numbers: 2 1/3 = 7/3':HE?'מספרים מעורבים<bdi dir="ltr">: 2 1/3 = 7/3</bdi>':'Смешанные числа: 2 1/3 = 7/3')+'</li>'
+        +'<li>'+(EN?'Comparing fractions: 1/2 &lt; 2/3':HE?'השוואת שברים<bdi dir="ltr">: 1/2 &lt; 2/3</bdi>':'Сравнение дробей: 1/2 &lt; 2/3')+'</li>'
+        +'<li>'+(EN?'Decimals: 0.4 = 4/10':HE?'שברים עשרוניים<bdi dir="ltr">: 0,4 = 4/10</bdi>':'Десятичные дроби: 0,4 = 4/10')+'</li>'
+        +'<li>'+(EN?'Simple equations: x + 7 = 12 → x = 5':HE?'משוואות פשוטות<bdi dir="ltr">: x + 7 = 12</bdi> → x = 5':'Простые уравнения: x + 7 = 12 → x = 5')+'</li>'
+        +'<li>'+(EN?'Rectangle area S = a·b; rectangular box volume V = a·b·c':HE?'שטח מלבן S = a·b; נפח תיבה V = a·b·c':'Площадь прямоугольника S = a·b; объём параллелепипеда V = a·b·c')+'</li>'
         +'</ul>'
-        +'<div class="fbox"><b>'+(EN?'If you don’t understand fractions, everything after this gets hard!':'Если не понимаешь дроби — дальше будет трудно!')+'</b></div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Grade 6':'6 класс')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'If you don’t understand fractions, everything after this gets hard!':HE?'אם לא מבינים שברים — מכאן והלאה יהיה קשה!':'Если не понимаешь дроби — дальше будет трудно!')+'</b></div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Grade 6':HE?'כיתה ו׳':'6 класс')+'</h3>'
         +'<ul>'
-        +'<li>'+(EN?'Negative numbers and sign rules: (+)·(−) = −, (−)·(−) = +':'Отрицательные числа и правила знаков: (+)·(−) = −, (−)·(−) = +')+'</li>'
-        +'<li>'+(EN?'Absolute value: |−5| = 5':'Модуль числа: |−5| = 5')+'</li>'
-        +'<li>'+(EN?'Divisors, GCD and LCM: GCD(12,18) = 6, LCM(6,8) = 24':'Делители, НОД и НОК: НОД(12,18) = 6, НОК(6,8) = 24')+'</li>'
-        +'<li>'+(EN?'Ratios and proportions: 2/3 = 4/6':'Отношения и пропорции: 2/3 = 4/6')+'</li>'
-        +'<li>'+(EN?'Percentages: 30% of 200 = 60':'Проценты: 30% от 200 = 60')+'</li>'
-        +'<li>'+(EN?'The coordinate line: point A(−2)':'Координатная прямая: точка A(−2)')+'</li>'
+        +'<li>'+(EN?'Negative numbers and sign rules: (+)·(−) = −, (−)·(−) = +':HE?'מספרים שליליים וכללי הסימנים: (+)·(−) = −, (−)·(−) = +':'Отрицательные числа и правила знаков: (+)·(−) = −, (−)·(−) = +')+'</li>'
+        +'<li>'+(EN?'Absolute value: |−5| = 5':HE?'ערך מוחלט<bdi dir="ltr">: |−5| = 5</bdi>':'Модуль числа: |−5| = 5')+'</li>'
+        +'<li>'+(EN?'Divisors, GCD and LCM: GCD(12,18) = 6, LCM(6,8) = 24':HE?'מחלקים, מחמ"ג וכמ"ק: מחמ"ג<bdi dir="ltr">(12,18) = 6,</bdi> כמ"ק<bdi dir="ltr">(6,8) = 24</bdi>':'Делители, НОД и НОК: НОД(12,18) = 6, НОК(6,8) = 24')+'</li>'
+        +'<li>'+(EN?'Ratios and proportions: 2/3 = 4/6':HE?'יחסים ופרופורציות<bdi dir="ltr">: 2/3 = 4/6</bdi>':'Отношения и пропорции: 2/3 = 4/6')+'</li>'
+        +'<li>'+(EN?'Percentages: 30% of 200 = 60':HE?'אחוזים: 30% מתוך <bdi dir="ltr">200 = 60</bdi>':'Проценты: 30% от 200 = 60')+'</li>'
+        +'<li>'+(EN?'The coordinate line: point A(−2)':HE?'ציר המספרים: נקודה A(−2)':'Координатная прямая: точка A(−2)')+'</li>'
         +'</ul>'
-        +'<div class="fbox"><b>'+(EN?'Signs and percentages are the most common mistakes!':'Знаки и проценты — самые частые ошибки!')+'</b></div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Grade 7':'7 класс')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Signs and percentages are the most common mistakes!':HE?'סימנים ואחוזים — הטעויות הנפוצות ביותר!':'Знаки и проценты — самые частые ошибки!')+'</b></div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Grade 7':HE?'כיתה ז׳':'7 класс')+'</h3>'
         +'<ul>'
-        +'<li>'+(EN?'Powers: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ':'Степени: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ')+'</li>'
-        +'<li>'+(EN?'Monomials and polynomials: 3x + 5x = 8x':'Одночлены и многочлены: 3x + 5x = 8x')+'</li>'
-        +'<li>'+(EN?'Expanding brackets: a(b+c) = ab+ac':'Раскрытие скобок: a(b+c) = ab+ac')+'</li>'
-        +'<li>'+(EN?'Shortcut multiplication formulas: (a+b)² = a²+2ab+b²':'Формулы сокращённого умножения: (a+b)² = a²+2ab+b²')+'</li>'
-        +'<li>'+(EN?'Linear equations: 3x−7=11 → x=6':'Линейные уравнения: 3x−7=11 → x=6')+'</li>'
-        +'<li>'+(EN?'Linear function: y = kx+b':'Линейная функция: y = kx+b')+'</li>'
+        +'<li>'+(EN?'Powers: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ':HE?'חזקות: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ':'Степени: aᵐ·aⁿ = aᵐ⁺ⁿ, aᵐ:aⁿ = aᵐ⁻ⁿ')+'</li>'
+        +'<li>'+(EN?'Monomials and polynomials: 3x + 5x = 8x':HE?'חד-איברים ורב-איברים: 3x + 5x = 8x':'Одночлены и многочлены: 3x + 5x = 8x')+'</li>'
+        +'<li>'+(EN?'Expanding brackets: a(b+c) = ab+ac':HE?'פתיחת סוגריים: a(b+c) = ab+ac':'Раскрытие скобок: a(b+c) = ab+ac')+'</li>'
+        +'<li>'+(EN?'Shortcut multiplication formulas: (a+b)² = a²+2ab+b²':HE?'נוסחאות הכפל המקוצר: (a+b)² = a²+2ab+b²':'Формулы сокращённого умножения: (a+b)² = a²+2ab+b²')+'</li>'
+        +'<li>'+(EN?'Linear equations: 3x−7=11 → x=6':HE?'משוואות ליניאריות<bdi dir="ltr">: 3x−7=11</bdi> → x=6':'Линейные уравнения: 3x−7=11 → x=6')+'</li>'
+        +'<li>'+(EN?'Linear function: y = kx+b':HE?'פונקציה ליניארית: y = kx+b':'Линейная функция: y = kx+b')+'</li>'
         +'</ul>'
-        +'<div class="fbox"><b>'+(EN?'Shortcut formulas and linear equations are the foundation for algebra ahead!':'ФСУ и линейные уравнения — база алгебры дальше!')+'</b></div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Grade 8':'8 класс')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Shortcut formulas and linear equations are the foundation for algebra ahead!':HE?'נוסחאות הכפל המקוצר ומשוואות ליניאריות — הבסיס לאלגברה בהמשך!':'ФСУ и линейные уравнения — база алгебры дальше!')+'</b></div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Grade 8':HE?'כיתה ח׳':'8 класс')+'</h3>'
         +'<ul>'
-        +'<li>'+(EN?'Domain of validity: √(x−4) → x≥4; 1/(x−3) → x≠3':'ОДЗ: √(x−4) → x≥4; 1/(x−3) → x≠3')+'</li>'
-        +'<li>'+(EN?'Square roots: √49=7, √(a²)=|a|':'Квадратные корни: √49=7, √(a²)=|a|')+'</li>'
-        +'<li>'+(EN?'Quadratic equations and the discriminant: ax²+bx+c=0, D=b²−4ac':'Квадратные уравнения и дискриминант: ax²+bx+c=0, D=b²−4ac')+'</li>'
-        +'<li>'+(EN?'Vieta’s theorem: x²−5x+6=0 → x₁+x₂=5, x₁·x₂=6':'Теорема Виета: x²−5x+6=0 → x₁+x₂=5, x₁·x₂=6')+'</li>'
-        +'<li>'+(EN?'Inequalities: x&gt;3, x≤0':'Неравенства: x&gt;3, x≤0')+'</li>'
-        +'<li>'+(EN?'The Pythagorean theorem: c² = a²+b²':'Теорема Пифагора: c² = a²+b²')+'</li>'
+        +'<li>'+(EN?'Domain of validity: √(x−4) → x≥4; 1/(x−3) → x≠3':HE?'תחום ההגדרה: √(x−4) → x≥4; 1/(x−3) → x≠3':'ОДЗ: √(x−4) → x≥4; 1/(x−3) → x≠3')+'</li>'
+        +'<li>'+(EN?'Square roots: √49=7, √(a²)=|a|':HE?'שורשים ריבועיים<bdi dir="ltr">: √49=7, √(a²)=|a|</bdi>':'Квадратные корни: √49=7, √(a²)=|a|')+'</li>'
+        +'<li>'+(EN?'Quadratic equations and the discriminant: ax²+bx+c=0, D=b²−4ac':HE?'משוואות ריבועיות ודיסקרימיננטה: ax²+bx+c=0, D=b²−4ac':'Квадратные уравнения и дискриминант: ax²+bx+c=0, D=b²−4ac')+'</li>'
+        +'<li>'+(EN?'Vieta’s theorem: x²−5x+6=0 → x₁+x₂=5, x₁·x₂=6':HE?'משפט ויאטה<bdi dir="ltr">: x²−5x+6=0</bdi> → x₁+x₂=5, x₁·x₂=6':'Теорема Виета: x²−5x+6=0 → x₁+x₂=5, x₁·x₂=6')+'</li>'
+        +'<li>'+(EN?'Inequalities: x&gt;3, x≤0':HE?'אי-שוויונות: x&gt;3, x≤0':'Неравенства: x&gt;3, x≤0')+'</li>'
+        +'<li>'+(EN?'The Pythagorean theorem: c² = a²+b²':HE?'משפט פיתגורס: c² = a²+b²':'Теорема Пифагора: c² = a²+b²')+'</li>'
         +'</ul>'
-        +'<div class="fbox"><b>'+(EN?'Domain of validity, roots, and quadratic equations are the key to Grade 8!':'ОДЗ, корни и квадратные уравнения — ключ к 8 классу!')+'</b></div>'
-        +'<h3 style="margin-top:20px">'+(EN?'Check yourself':'Проверь себя')+'</h3>'
+        +'<div class="fbox"><b>'+(EN?'Domain of validity, roots, and quadratic equations are the key to Grade 8!':HE?'תחום ההגדרה, שורשים ומשוואות ריבועיות — המפתח לכיתה ח׳!':'ОДЗ, корни и квадратные уравнения — ключ к 8 классу!')+'</b></div>'
+        +'<h3 style="margin-top:20px">'+(EN?'Check yourself':HE?'בדוק/בדקי את עצמך':'Проверь себя')+'</h3>'
         +'<ul>'
-        +'<li>'+(EN?'Do I understand fractions?':'Понимаю ли я дроби?')+'</li>'
-        +'<li>'+(EN?'Can I solve equations?':'Умею ли я решать уравнения?')+'</li>'
-        +'<li>'+(EN?'Do I mix up signs?':'Не путаюсь ли я в знаках?')+'</li>'
-        +'<li>'+(EN?'Do I know the shortcut multiplication formulas?':'Знаю ли я формулы сокращённого умножения?')+'</li>'
-        +'<li>'+(EN?'Can I work with roots?':'Умею ли я работать с корнями?')+'</li>'
-        +'<li>'+(EN?'Do I understand graphs and formulas?':'Понимаю ли я графики и формулы?')+'</li>'
+        +'<li>'+(EN?'Do I understand fractions?':HE?'האם אני מבין/ה שברים?':'Понимаю ли я дроби?')+'</li>'
+        +'<li>'+(EN?'Can I solve equations?':HE?'האם אני יודע/ת לפתור משוואות?':'Умею ли я решать уравнения?')+'</li>'
+        +'<li>'+(EN?'Do I mix up signs?':HE?'האם אני מתבלבל/מתבלבלת בסימנים?':'Не путаюсь ли я в знаках?')+'</li>'
+        +'<li>'+(EN?'Do I know the shortcut multiplication formulas?':HE?'האם אני יודע/ת את נוסחאות הכפל המקוצר?':'Знаю ли я формулы сокращённого умножения?')+'</li>'
+        +'<li>'+(EN?'Can I work with roots?':HE?'האם אני יודע/ת לעבוד עם שורשים?':'Умею ли я работать с корнями?')+'</li>'
+        +'<li>'+(EN?'Do I understand graphs and formulas?':HE?'האם אני מבין/ה גרפים ונוסחאות?':'Понимаю ли я графики и формулы?')+'</li>'
         +'</ul>'
-        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'If you’ve got this foundation, everything after is much easier to learn.':'Если эта база есть — дальше учиться намного легче.')+'</b></div>';
+        +'<div class="fbox" style="margin-top:16px"><b>'+(EN?'If you’ve got this foundation, everything after is much easier to learn.':HE?'אם הבסיס הזה קיים — ללמוד הלאה הרבה יותר קל.':'Если эта база есть — дальше учиться намного легче.')+'</b></div>';
     }
   }
 ];
