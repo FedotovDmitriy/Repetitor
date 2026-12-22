@@ -17662,9 +17662,9 @@ function sq8hC(x,y,r,fill,stroke,sw){
 
 /* ---------- SQRT8_EX0_PERFECTSQUARE81 — пример 1: √81 = 9 ---------- */
 SVG_LIB.SQRT8_EX0_PERFECTSQUARE81 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=190,b='';
-  b+=sq8hT(160,20,EN?'Finding a number whose square equals 81':'Подбираем число, квадрат которого равен 81',12,'var(--muted)','middle',false);
+  b+=sq8hT(160,20,EN?'Finding a number whose square equals 81':HE?'מחפשים מספר שריבועו שווה ל-81':'Подбираем число, квадрат которого равен 81',12,'var(--muted)','middle',false);
   b+=sq8hC(100,80,34,'var(--blue-soft)','var(--blue)',2.2);
   b+=sq8hT(100,87,'9',30,'var(--blue)','middle',true);
   b+=sq8hT(160,78,'×',18,'var(--ink)','middle',false);
@@ -17672,52 +17672,52 @@ SVG_LIB.SQRT8_EX0_PERFECTSQUARE81 = function(){
   b+=sq8hT(220,87,'9',30,'var(--blue)','middle',true);
   b+=sq8hL(30,130,290,130,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=sq8hT(160,130,'↓',16,'var(--muted)','middle',false);
-  b+=sq8hT(160,160,EN?'9² = 81, so √81 = 9':'9² = 81, значит √81 = 9',17,'var(--green)','middle',true);
-  return sq8hS(W,H,320,EN?'Finding a number whose square equals 81: 9 times 9 equals 81, so the square root of 81 is 9':'Подбираем число, квадрат которого равен 81: 9 умножить на 9 равно 81, значит квадратный корень из 81 равен 9',b);
+  b+=sq8hT(160,160,EN?'9² = 81, so √81 = 9':HE?'9²=81, לכן √81=9':'9² = 81, значит √81 = 9',17,'var(--green)','middle',true);
+  return sq8hS(W,H,320,EN?'Finding a number whose square equals 81: 9 times 9 equals 81, so the square root of 81 is 9':HE?'מחפשים מספר שריבועו שווה ל-81: 9 כפול 9 שווה 81, לכן השורש הריבועי של 81 הוא 9':'Подбираем число, квадрат которого равен 81: 9 умножить на 9 равно 81, значит квадратный корень из 81 равен 9',b);
 };
 
 /* ---------- SQRT8_EX1_PRODUCTTWOWAYS — пример 2: √(4·25) двумя способами ---------- */
 SVG_LIB.SQRT8_EX1_PRODUCTTWOWAYS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=210,b='';
-  b+=sq8hT(170,18,EN?'√(4 · 25) two ways':'√(4 · 25) двумя способами',13,'var(--muted)','middle',false);
+  b+=sq8hT(170,18,EN?'√(4 · 25) two ways':HE?'√(4 · 25) בשתי דרכים':'√(4 · 25) двумя способами',13,'var(--muted)','middle',false);
   b+=sq8hR(20,30,145,70,'var(--blue-soft)','var(--blue)',10,2);
-  b+=sq8hT(92,52,EN?'Way 1':'Способ 1',11.5,'var(--blue)','middle',true);
+  b+=sq8hT(92,52,EN?'Way 1':HE?'דרך 1':'Способ 1',11.5,'var(--blue)','middle',true);
   b+=sq8hT(92,74,'√4·√25=2·5',14,'var(--blue)','middle',true);
   b+=sq8hT(92,92,'=10',14,'var(--blue)','middle',true);
   b+=sq8hR(175,30,145,70,'var(--gold-soft)','var(--gold)',10,2);
-  b+=sq8hT(247,52,EN?'Way 2':'Способ 2',11.5,'var(--gold)','middle',true);
+  b+=sq8hT(247,52,EN?'Way 2':HE?'דרך 2':'Способ 2',11.5,'var(--gold)','middle',true);
   b+=sq8hT(247,74,'4·25=100',14,'var(--gold)','middle',true);
   b+=sq8hT(247,92,'√100=10',14,'var(--gold)','middle',true);
   b+=sq8hT(170,120,'↓',16,'var(--muted)','middle',false);
   b+=sq8hR(110,135,120,42,'var(--green-soft)','var(--green)',10,2.3);
-  b+=sq8hT(170,163,EN?'Answer: 10':'Ответ: 10',17,'var(--green)','middle',true);
-  b+=sq8hT(170,196,EN?'both ways give the same result':'оба способа дают одинаковый результат',11.5,'var(--muted)','middle',false);
-  return sq8hS(W,H,340,EN?'The value of the root of the product of 4 and 25 found two ways: via the property root of a product equals 2 times 5 equals 10, and directly via the root of 100 equals 10 — the answers match':'Значение корня из произведения 4 и 25 двумя способами: через свойство корня из произведения 2 умножить на 5 равно 10, и напрямую через корень из 100 равно 10 — ответы совпадают',b);
+  b+=sq8hT(170,163,EN?'Answer: 10':HE?'תשובה: 10':'Ответ: 10',17,'var(--green)','middle',true);
+  b+=sq8hT(170,196,EN?'both ways give the same result':HE?'שתי הדרכים נותנות אותה תוצאה':'оба способа дают одинаковый результат',11.5,'var(--muted)','middle',false);
+  return sq8hS(W,H,340,EN?'The value of the root of the product of 4 and 25 found two ways: via the property root of a product equals 2 times 5 equals 10, and directly via the root of 100 equals 10 — the answers match':HE?'ערך השורש של המכפלה של 4 ו-25 נמצא בשתי דרכים: לפי התכונה שורש של מכפלה שווה 2 כפול 5 שווה 10, וישירות לפי שורש של 100 שווה 10 — התשובות זהות':'Значение корня из произведения 4 и 25 двумя способами: через свойство корня из произведения 2 умножить на 5 равно 10, и напрямую через корень из 100 равно 10 — ответы совпадают',b);
 };
 
 /* ---------- SQRT8_EX2_FACTOROUT50 — пример 3: вынесение множителя √50=5√2 ---------- */
 SVG_LIB.SQRT8_EX2_FACTOROUT50 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=205,b='';
-  b+=sq8hT(165,18,EN?'Factor out of the root: √50':'Вынести множитель за знак корня: √50',12.5,'var(--muted)','middle',false);
+  b+=sq8hT(165,18,EN?'Factor out of the root: √50':HE?'הוצאת גורם מתחת לסימן השורש: √50':'Вынести множитель за знак корня: √50',12.5,'var(--muted)','middle',false);
   b+=sq8hR(55,34,220,44,'var(--sheet2)','var(--line)',8,1.5);
   b+=sq8hT(165,62,'50 = 25 · 2',17,'var(--ink)','middle',true);
-  b+=sq8hT(165,96,EN?'↓ a perfect square found':'↓ полный квадрат найден',11.5,'var(--muted)','middle',false);
+  b+=sq8hT(165,96,EN?'↓ a perfect square found':HE?'↓ נמצא ריבוע שלם':'↓ полный квадрат найден',11.5,'var(--muted)','middle',false);
   b+=sq8hR(30,108,130,44,'var(--blue-soft)','var(--blue)',8,2);
   b+=sq8hT(95,136,'√25 = 5',16,'var(--blue)','middle',true);
   b+=sq8hR(170,108,130,44,'var(--gold-soft)','var(--gold)',8,2);
-  b+=sq8hT(235,136,EN?'√2 — stays':'√2 — остаётся',13,'var(--gold)','middle',true);
+  b+=sq8hT(235,136,EN?'√2 — stays':HE?'√2 — נשאר':'√2 — остаётся',13,'var(--gold)','middle',true);
   b+=sq8hT(165,172,'↓',15,'var(--muted)','middle',false);
   b+=sq8hT(165,198,'√50 = 5√2',19,'var(--green)','middle',true);
-  return sq8hS(W,H,330,EN?'Factoring a perfect square out of the root in the expression square root of 50: we split 50 into 25 times 2, the root of 25 is 5, the root of 2 stays under the root — we get 5 root 2':'Вынесение множителя за знак корня в выражении квадратный корень из 50: раскладываем 50 на 25 умножить на 2, корень из 25 равен 5, корень из 2 остаётся под корнем — получаем 5 корень из 2',b);
+  return sq8hS(W,H,330,EN?'Factoring a perfect square out of the root in the expression square root of 50: we split 50 into 25 times 2, the root of 25 is 5, the root of 2 stays under the root — we get 5 root 2':HE?'הוצאת ריבוע שלם מתחת לסימן השורש בביטוי שורש ריבועי של 50: מפרקים את 50 ל-25 כפול 2, השורש של 25 הוא 5, השורש של 2 נשאר מתחת לשורש — מקבלים 5 שורש 2':'Вынесение множителя за знак корня в выражении квадратный корень из 50: раскладываем 50 на 25 умножить на 2, корень из 25 равен 5, корень из 2 остаётся под корнем — получаем 5 корень из 2',b);
 };
 
 /* ---------- SQRT8_EX3_LIKEROOTS — пример 4: 3√2+7√2−2√2=8√2 ---------- */
 SVG_LIB.SQRT8_EX3_LIKEROOTS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=185,b='';
-  b+=sq8hT(170,18,EN?'3√2 + 7√2 − 2√2 — all roots are like terms':'3√2 + 7√2 − 2√2 — все корни подобны',12,'var(--muted)','middle',false);
+  b+=sq8hT(170,18,EN?'3√2 + 7√2 − 2√2 — all roots are like terms':HE?'3√2 + 7√2 − 2√2 — כל השורשים דומים':'3√2 + 7√2 − 2√2 — все корни подобны',12,'var(--muted)','middle',false);
   function chip(x,fill,stroke,coef,op){
     var r='';
     if(op) r+=sq8hT(x-38,70,op,20,'var(--ink)','middle',true);
@@ -17732,16 +17732,16 @@ SVG_LIB.SQRT8_EX3_LIKEROOTS = function(){
   b+=sq8hR(276,46,50,48,'var(--green-soft)','var(--green)',8,2.3);
   b+=sq8hT(301,76,'8√2',16,'var(--green)','middle',true);
   b+=sq8hL(20,112,320,112,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=sq8hT(170,135,EN?'coefficients: 3+7−2=8, the √2 stays the same':'коэффициенты: 3+7−2=8, корень 2 не меняется',12,'var(--muted)','middle',false);
-  b+=sq8hT(170,165,EN?'Answer: 8√2':'Ответ: 8√2',17,'var(--ink)','middle',true);
-  return sq8hS(W,H,340,EN?'Adding and subtracting like roots: 3 root 2 plus 7 root 2 minus 2 root 2 — we add only the coefficients 3 plus 7 minus 2 equals 8, the root of 2 stays — we get 8 root 2':'Сложение и вычитание подобных корней: 3 корня из 2 плюс 7 корней из 2 минус 2 корня из 2 — складываем только коэффициенты 3 плюс 7 минус 2 равно 8, корень из 2 остаётся — получаем 8 корней из 2',b);
+  b+=sq8hT(170,135,EN?'coefficients: 3+7−2=8, the √2 stays the same':HE?'מקדמים: 3+7−2=8, השורש 2 לא משתנה':'коэффициенты: 3+7−2=8, корень 2 не меняется',12,'var(--muted)','middle',false);
+  b+=sq8hT(170,165,EN?'Answer: 8√2':HE?'תשובה: 8√2':'Ответ: 8√2',17,'var(--ink)','middle',true);
+  return sq8hS(W,H,340,EN?'Adding and subtracting like roots: 3 root 2 plus 7 root 2 minus 2 root 2 — we add only the coefficients 3 plus 7 minus 2 equals 8, the root of 2 stays — we get 8 root 2':HE?'חיבור וחיסור שורשים דומים: 3 שורש 2 ועוד 7 שורש 2 פחות 2 שורש 2 — מחברים ומחסרים רק את המקדמים 3 ועוד 7 פחות 2 שווה 8, השורש של 2 נשאר — מקבלים 8 שורש 2':'Сложение и вычитание подобных корней: 3 корня из 2 плюс 7 корней из 2 минус 2 корня из 2 — складываем только коэффициенты 3 плюс 7 минус 2 равно 8, корень из 2 остаётся — получаем 8 корней из 2',b);
 };
 
 /* ---------- SQRT8_EX4_RATIONALIZE — пример 5: 6/√3 = 2√3 ---------- */
 SVG_LIB.SQRT8_EX4_RATIONALIZE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=210,b='';
-  b+=sq8hT(165,18,EN?'Clear the root from the denominator: 6/√3':'Освободиться от корня в знаменателе: 6/√3',12,'var(--muted)','middle',false);
+  b+=sq8hT(165,18,EN?'Clear the root from the denominator: 6/√3':HE?'סילוק השורש מהמכנה: 6/√3':'Освободиться от корня в знаменателе: 6/√3',12,'var(--muted)','middle',false);
   b+=sq8hR(40,32,110,52,'var(--sheet2)','var(--line)',8,1.5);
   b+=sq8hT(95,54,'6',17,'var(--ink)','middle',true);
   b+=sq8hL(60,64,130,64,'var(--ink)',1.8);
@@ -17751,20 +17751,20 @@ SVG_LIB.SQRT8_EX4_RATIONALIZE = function(){
   b+=sq8hT(220,54,'√3',14,'var(--gold)','middle',true);
   b+=sq8hL(185,64,255,64,'var(--gold)',1.8);
   b+=sq8hT(220,80,'√3',14,'var(--gold)','middle',true);
-  b+=sq8hT(165,112,EN?'↓ multiply numerator and denominator by √3':'↓ умножаем числитель и знаменатель на √3',11.5,'var(--muted)','middle',false);
+  b+=sq8hT(165,112,EN?'↓ multiply numerator and denominator by √3':HE?'↓ מכפילים את המונה והמכנה ב-√3':'↓ умножаем числитель и знаменатель на √3',11.5,'var(--muted)','middle',false);
   b+=sq8hR(105,124,120,52,'var(--blue-soft)','var(--blue)',8,2);
   b+=sq8hT(165,146,'6√3',17,'var(--blue)','middle',true);
   b+=sq8hL(125,156,205,156,'var(--blue)',1.8);
   b+=sq8hT(165,172,'3',17,'var(--blue)','middle',true);
   b+=sq8hT(165,195,'= 2√3',19,'var(--green)','middle',true);
-  return sq8hS(W,H,330,EN?'Rationalizing the denominator of the fraction 6 divided by root of 3: we multiply numerator and denominator by root of 3, getting 6 root 3 divided by 3, which equals 2 root 3':'Освобождение от иррациональности в знаменателе дроби 6 делить на корень из 3: умножаем числитель и знаменатель на корень из 3, получаем 6 корень из 3 делить на 3, что равно 2 корня из 3',b);
+  return sq8hS(W,H,330,EN?'Rationalizing the denominator of the fraction 6 divided by root of 3: we multiply numerator and denominator by root of 3, getting 6 root 3 divided by 3, which equals 2 root 3':HE?'סילוק האי-רציונליות מהמכנה של השבר 6 חלקי שורש 3: מכפילים את המונה והמכנה בשורש 3, מקבלים 6 שורש 3 חלקי 3, ששווה ל-2 שורש 3':'Освобождение от иррациональности в знаменателе дроби 6 делить на корень из 3: умножаем числитель и знаменатель на корень из 3, получаем 6 корень из 3 делить на 3, что равно 2 корня из 3',b);
 };
 
 /* ---------- SQRT8_EX5_SQUARENEGATIVE — пример 6: √((−4)²)=4, не −4 ---------- */
 SVG_LIB.SQRT8_EX5_SQUARENEGATIVE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=195,b='';
-  b+=sq8hT(165,18,EN?'√((−4)²) — step by step':'√((−4)²) — считаем по шагам',12.5,'var(--muted)','middle',false);
+  b+=sq8hT(165,18,EN?'√((−4)²) — step by step':HE?'√((−4)²) — חישוב שלב-שלב':'√((−4)²) — считаем по шагам',12.5,'var(--muted)','middle',false);
   b+=sq8hR(30,32,120,44,'var(--sheet2)','var(--line)',8,1.5);
   b+=sq8hT(90,60,'(−4)² = 16',15,'var(--ink)','middle',true);
   b+=sq8hT(165,56,'→',18,'var(--muted)','middle',false);
@@ -17772,12 +17772,12 @@ SVG_LIB.SQRT8_EX5_SQUARENEGATIVE = function(){
   b+=sq8hT(242,60,'√16 = 4',15,'var(--blue)','middle',true);
   b+=sq8hL(20,96,310,96,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=sq8hR(30,108,120,46,'var(--green-soft)','var(--green)',8,2.3);
-  b+=sq8hT(90,137,EN?'correct: 4':'верно: 4',17,'var(--green)','middle',true);
+  b+=sq8hT(90,137,EN?'correct: 4':HE?'נכון: 4':'верно: 4',17,'var(--green)','middle',true);
   b+=sq8hT(165,135,'≠',18,'var(--muted)','middle',false);
   b+=sq8hR(185,108,115,46,'var(--red-soft, #fde2e1)','var(--red, #c0392b)',8,2.3);
-  b+=sq8hT(242,137,EN?'wrong: −4':'неверно: −4',14.5,'var(--red, #c0392b)','middle',true);
-  b+=sq8hT(165,172,EN?'the answer is the absolute value of −4, a root is never negative':'ответ — модуль числа −4, корень не бывает отрицательным',11,'var(--muted)','middle',false);
-  return sq8hS(W,H,330,EN?'Computing the root of the square of minus four: first minus four squared equals 16, then the root of 16 equals 4 — the correct answer is 4, not minus 4, because an arithmetic root can never be negative':'Вычисление корня из квадрата минус четырёх: сначала минус четыре в квадрате равно 16, затем корень из 16 равен 4 — правильный ответ 4, а не минус 4, потому что арифметический корень не может быть отрицательным',b);
+  b+=sq8hT(242,137,EN?'wrong: −4':HE?'שגוי: −4':'неверно: −4',14.5,'var(--red, #c0392b)','middle',true);
+  b+=sq8hT(165,172,EN?'the answer is the absolute value of −4, a root is never negative':HE?'התשובה היא הערך המוחלט של −4, השורש לעולם אינו שלילי':'ответ — модуль числа −4, корень не бывает отрицательным',11,'var(--muted)','middle',false);
+  return sq8hS(W,H,330,EN?'Computing the root of the square of minus four: first minus four squared equals 16, then the root of 16 equals 4 — the correct answer is 4, not minus 4, because an arithmetic root can never be negative':HE?'חישוב השורש של הריבוע של מינוס ארבע: קודם מינוס ארבע בריבוע שווה 16, ואז השורש של 16 שווה 4 — התשובה הנכונה היא 4, לא מינוס 4, מכיוון שהשורש האריתמטי לעולם אינו שלילי':'Вычисление корня из квадрата минус четырёх: сначала минус четыре в квадрате равно 16, затем корень из 16 равен 4 — правильный ответ 4, а не минус 4, потому что арифметический корень не может быть отрицательным',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17804,10 +17804,10 @@ function q8hC(x,y,r,fill,stroke,sw){
 
 /* ---------- QUAD8_EX0_FACTOR0 — пример 1: неполное 3x² − 12x = 0, вынесение за скобку ---------- */
 SVG_LIB.QUAD8_EX0_FACTOR0 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=224,b='';
   b+=q8hT(170,22,'3x² − 12x = 0',19,'var(--ink)','middle',true);
-  b+=q8hT(170,44,EN?'factor out 3x':'выносим 3x за скобку',11.5,'var(--muted)','middle',false);
+  b+=q8hT(170,44,EN?'factor out 3x':HE?'מוציאים 3x מחוץ לסוגריים':'выносим 3x за скобку',11.5,'var(--muted)','middle',false);
   b+=q8hT(170,70,'3x(x − 4) = 0',18,'var(--blue)','middle',true);
   b+=q8hR(30,88,130,54,'var(--blue-soft)','var(--blue)',10,2);
   b+=q8hT(95,110,'3x = 0',15,'var(--blue)','middle',true);
@@ -17815,15 +17815,15 @@ SVG_LIB.QUAD8_EX0_FACTOR0 = function(){
   b+=q8hR(180,88,130,54,'var(--gold-soft)','var(--gold)',10,2);
   b+=q8hT(245,110,'x − 4 = 0',15,'var(--gold)','middle',true);
   b+=q8hT(245,132,'x = 4',15,'var(--gold)','middle',true);
-  b+=q8hT(170,164,EN?'a product is zero when':'произведение равно нулю, когда',11,'var(--muted)','middle',false);
-  b+=q8hT(170,180,EN?'one of the factors is zero':'один из множителей равен нулю',11,'var(--muted)','middle',false);
-  b+=q8hT(170,206,EN?'x = 0 or x = 4':'x = 0 или x = 4',17,'var(--green)','middle',true);
-  return q8hS(W,H,340,EN?'The equation 3x squared minus 12x equals zero: we factor out 3x — 3x times (x minus 4) equals zero, so x equals 0 or x equals 4':'Уравнение 3x в квадрате минус 12x равно нулю: выносим 3x за скобку — 3x умножить на (x минус 4) равно нулю, значит x равен 0 или x равен 4',b);
+  b+=q8hT(170,164,EN?'a product is zero when':HE?'מכפלה שווה לאפס כאשר':'произведение равно нулю, когда',11,'var(--muted)','middle',false);
+  b+=q8hT(170,180,EN?'one of the factors is zero':HE?'אחד הגורמים שווה לאפס':'один из множителей равен нулю',11,'var(--muted)','middle',false);
+  b+=q8hT(170,206,EN?'x = 0 or x = 4':HE?'x = 0 או x = 4':'x = 0 или x = 4',17,'var(--green)','middle',true);
+  return q8hS(W,H,340,EN?'The equation 3x squared minus 12x equals zero: we factor out 3x — 3x times (x minus 4) equals zero, so x equals 0 or x equals 4':HE?'המשוואה 3x בריבוע פחות 12x שווה לאפס: מוציאים את 3x מחוץ לסוגריים — 3x כפול (x פחות 4) שווה לאפס, לכן x שווה 0 או x שווה 4':'Уравнение 3x в квадрате минус 12x равно нулю: выносим 3x за скобку — 3x умножить на (x минус 4) равно нулю, значит x равен 0 или x равен 4',b);
 };
 
 /* ---------- QUAD8_EX1_SQRT20 — пример 2: неполное 5x² − 20 = 0, извлечение корня ---------- */
 SVG_LIB.QUAD8_EX1_SQRT20 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=214,b='';
   b+=q8hT(160,22,'5x² − 20 = 0',19,'var(--ink)','middle',true);
   b+=q8hT(160,46,'5x² = 20,  x² = 4',16,'var(--blue)','middle',true);
@@ -17834,14 +17834,14 @@ SVG_LIB.QUAD8_EX1_SQRT20 = function(){
   b+=q8hT(220,107,'2',12.5,'var(--green)','middle',true);
   b+=q8hC(160,102,3.5,'var(--muted)','var(--muted)',1);
   b+=q8hT(160,124,'0',10.5,'var(--muted)','middle',false);
-  b+=q8hT(160,156,EN?'(±2)² = 4 — both numbers fit':'(±2)² = 4 — оба числа подходят',12,'var(--muted)','middle',false);
+  b+=q8hT(160,156,EN?'(±2)² = 4 — both numbers fit':HE?'(±2)² = 4 — שני המספרים מתאימים':'(±2)² = 4 — оба числа подходят',12,'var(--muted)','middle',false);
   b+=q8hT(160,190,'x = ±2',19,'var(--green)','middle',true);
-  return q8hS(W,H,320,EN?'The equation 5x squared minus 20 equals zero: 5x² = 20, x² = 4, x equals plus-or-minus 2 — both numbers fit, since their square equals 4':'Уравнение 5x в квадрате минус 20 равно нулю: 5x² = 20, x² = 4, x равно плюс-минус 2 — оба числа подходят, так как их квадрат равен 4',b);
+  return q8hS(W,H,320,EN?'The equation 5x squared minus 20 equals zero: 5x² = 20, x² = 4, x equals plus-or-minus 2 — both numbers fit, since their square equals 4':HE?'המשוואה 5x בריבוע פחות 20 שווה לאפס: 5x²=20, x²=4, x שווה פלוס-מינוס 2 — שני המספרים מתאימים, מכיוון שריבועם שווה 4':'Уравнение 5x в квадрате минус 20 равно нулю: 5x² = 20, x² = 4, x равно плюс-минус 2 — оба числа подходят, так как их квадрат равен 4',b);
 };
 
 /* ---------- QUAD8_EX2_DISC1 — пример 3: x² − 5x + 6 = 0 через дискриминант, D=1 ---------- */
 SVG_LIB.QUAD8_EX2_DISC1 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=200,b='';
   b+=q8hT(170,20,'x² − 5x + 6 = 0',18,'var(--ink)','middle',true);
   b+=q8hR(30,38,80,34,'var(--blue-soft)','var(--blue)',8,2);
@@ -17854,54 +17854,54 @@ SVG_LIB.QUAD8_EX2_DISC1 = function(){
   b+=q8hT(170,116,'D = 25 − 24 = 1',16,'var(--ink)','middle',true);
   b+=q8hT(170,142,'x = (−b ± √D)/(2a) = (5 ± 1)/2',12.5,'var(--muted)','middle',false);
   b+=q8hT(170,176,'x₁ = 3      x₂ = 2',21,'var(--green)','middle',true);
-  return q8hS(W,H,340,EN?'The equation x squared minus 5x plus 6 equals zero: a=1, b=−5, c=6; discriminant D = 25 − 24 = 1; roots x₁ = 3 and x₂ = 2':'Уравнение x в квадрате минус 5x плюс 6 равно нулю: a=1, b=−5, c=6; дискриминант D = 25 − 24 = 1; корни x₁ = 3 и x₂ = 2',b);
+  return q8hS(W,H,340,EN?'The equation x squared minus 5x plus 6 equals zero: a=1, b=−5, c=6; discriminant D = 25 − 24 = 1; roots x₁ = 3 and x₂ = 2':HE?'המשוואה x בריבוע פחות 5x ועוד 6 שווה לאפס: a=1, b=−5, c=6; הדיסקרימיננטה D=25−24=1; השורשים x₁=3 ו-x₂=2':'Уравнение x в квадрате минус 5x плюс 6 равно нулю: a=1, b=−5, c=6; дискриминант D = 25 − 24 = 1; корни x₁ = 3 и x₂ = 2',b);
 };
 
 /* ---------- QUAD8_EX3_DISC0 — пример 4: x² − 6x + 9 = 0, D=0, один корень ---------- */
 SVG_LIB.QUAD8_EX3_DISC0 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=212,b='';
   b+=q8hT(160,20,'x² − 6x + 9 = 0',18,'var(--ink)','middle',true);
   b+=q8hT(160,46,'D = b² − 4ac = 36 − 36 = 0',13.5,'var(--ink)','middle',true);
-  b+=q8hT(160,68,EN?'D = 0 → one root':'D = 0 → один корень',11.5,'var(--muted)','middle',false);
+  b+=q8hT(160,68,EN?'D = 0 → one root':HE?'D = 0 → שורש אחד':'D = 0 → один корень',11.5,'var(--muted)','middle',false);
   b+=q8hT(160,94,'x = −b/(2a) = 6/2 = 3',15,'var(--blue)','middle',true);
   b+=q8hL(60,128,260,128,'var(--line)',2);
   b+=q8hC(160,128,17,'var(--gold-soft)','var(--gold)',2.4);
   b+=q8hT(160,133,'3',14,'var(--gold)','middle',true);
-  b+=q8hT(160,154,EN?'a "double" root':'«два совпадающих» корня',11,'var(--muted)','middle',false);
-  b+=q8hT(160,180,EN?'check: x² − 6x + 9 = (x − 3)²':'проверка: x² − 6x + 9 = (x − 3)²',12,'var(--muted)','middle',false);
-  b+=q8hT(160,200,EN?'equals zero only at x = 3':'обращается в нуль только при x = 3',11,'var(--muted)','middle',false);
-  return q8hS(W,H,320,EN?'The equation x squared minus 6x plus 9 equals zero: discriminant D = 36 − 36 = 0, the single root is x = 3; check — (x − 3) squared equals zero only at x = 3':'Уравнение x в квадрате минус 6x плюс 9 равно нулю: дискриминант D = 36 − 36 = 0, единственный корень x = 3; проверка — (x − 3) в квадрате равно нулю только при x = 3',b);
+  b+=q8hT(160,154,EN?'a "double" root':HE?'"שני שורשים זהים"':'«два совпадающих» корня',11,'var(--muted)','middle',false);
+  b+=q8hT(160,180,EN?'check: x² − 6x + 9 = (x − 3)²':HE?'בדיקה: x² − 6x + 9 = (x − 3)²':'проверка: x² − 6x + 9 = (x − 3)²',12,'var(--muted)','middle',false);
+  b+=q8hT(160,200,EN?'equals zero only at x = 3':HE?'מתאפס רק כאשר x = 3':'обращается в нуль только при x = 3',11,'var(--muted)','middle',false);
+  return q8hS(W,H,320,EN?'The equation x squared minus 6x plus 9 equals zero: discriminant D = 36 − 36 = 0, the single root is x = 3; check — (x − 3) squared equals zero only at x = 3':HE?'המשוואה x בריבוע פחות 6x ועוד 9 שווה לאפס: הדיסקרימיננטה D=36−36=0, השורש היחיד הוא x=3; בדיקה — (x פחות 3) בריבוע מתאפס רק כאשר x=3':'Уравнение x в квадрате минус 6x плюс 9 равно нулю: дискриминант D = 36 − 36 = 0, единственный корень x = 3; проверка — (x − 3) в квадрате равно нулю только при x = 3',b);
 };
 
 /* ---------- QUAD8_EX4_DISCNEG — пример 5: x² + 2x + 5 = 0, D<0, корней нет ---------- */
 SVG_LIB.QUAD8_EX4_DISCNEG = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=200,b='';
   b+=q8hT(160,20,'x² + 2x + 5 = 0',18,'var(--ink)','middle',true);
   b+=q8hT(160,46,'D = b² − 4ac = 4 − 20 = −16',13.5,'var(--ink)','middle',true);
-  b+=q8hT(160,68,EN?'D &lt; 0 → no real roots':'D &lt; 0 → действительных корней нет',11.5,'var(--red)','middle',true);
+  b+=q8hT(160,68,EN?'D &lt; 0 → no real roots':HE?'D &lt; 0 → אין שורשים ממשיים':'D &lt; 0 → действительных корней нет',11.5,'var(--red)','middle',true);
   b+=q8hL(50,158,270,158,'var(--line)',2);
   b+='<path d="M70,118 Q160,46 250,118" fill="none" stroke="var(--blue)" stroke-width="2.3"/>';
-  b+=q8hT(160,184,EN?'the parabola never crosses the x-axis':'парабола нигде не пересекает ось x',11.5,'var(--muted)','middle',false);
-  return q8hS(W,H,320,EN?'The equation x squared plus 2x plus 5 equals zero: discriminant D = 4 − 20 = −16 is less than zero, there are no real roots — the parabola never crosses the x-axis':'Уравнение x в квадрате плюс 2x плюс 5 равно нулю: дискриминант D = 4 − 20 = −16 меньше нуля, действительных корней нет — парабола нигде не пересекает ось x',b);
+  b+=q8hT(160,184,EN?'the parabola never crosses the x-axis':HE?'הפרבולה לא חותכת כלל את ציר ה-x':'парабола нигде не пересекает ось x',11.5,'var(--muted)','middle',false);
+  return q8hS(W,H,320,EN?'The equation x squared plus 2x plus 5 equals zero: discriminant D = 4 − 20 = −16 is less than zero, there are no real roots — the parabola never crosses the x-axis':HE?'המשוואה x בריבוע ועוד 2x ועוד 5 שווה לאפס: הדיסקרימיננטה D=4−20=−16 קטנה מאפס, אין שורשים ממשיים — הפרבולה לא חותכת כלל את ציר ה-x':'Уравнение x в квадрате плюс 2x плюс 5 равно нулю: дискриминант D = 4 − 20 = −16 меньше нуля, действительных корней нет — парабола нигде не пересекает ось x',b);
 };
 
 /* ---------- QUAD8_EX5_VIETA34 — пример 6: x² − 7x + 12 = 0 по теореме Виета, корни 3 и 4 ---------- */
 SVG_LIB.QUAD8_EX5_VIETA34 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=204,b='';
   b+=q8hT(160,20,'x² − 7x + 12 = 0',18,'var(--ink)','middle',true);
   b+=q8hT(160,46,'x₁ + x₂ = 7,   x₁ · x₂ = 12',14,'var(--ink)','middle',true);
-  b+=q8hT(160,66,EN?'we look for two numbers:':'подбираем два числа:',11,'var(--muted)','middle',false);
+  b+=q8hT(160,66,EN?'we look for two numbers:':HE?'מחפשים שני מספרים:':'подбираем два числа:',11,'var(--muted)','middle',false);
   b+=q8hR(70,80,60,52,'var(--blue-soft)','var(--blue)',8,2);
   b+=q8hT(100,112,'3',22,'var(--blue)','middle',true);
-  b+=q8hT(160,110,EN?'and':'и',12.5,'var(--muted)','middle',false);
+  b+=q8hT(160,110,EN?'and':HE?'ו':'и',12.5,'var(--muted)','middle',false);
   b+=q8hR(190,80,60,52,'var(--gold-soft)','var(--gold)',8,2);
   b+=q8hT(220,112,'4',22,'var(--gold)','middle',true);
   b+=q8hT(155,152,'3 + 4 = 7     3 · 4 = 12',13.5,'var(--ink)','middle',true);
   b+=q8hT(155,184,'x₁ = 3      x₂ = 4',18,'var(--green)','middle',true);
-  return q8hS(W,H,320,EN?"The equation x squared minus 7x plus 12 equals zero, by Vieta's formulas: the sum of the roots is 7, the product is 12 — the numbers 3 and 4 fit, so x₁ = 3, x₂ = 4":'Уравнение x в квадрате минус 7x плюс 12 равно нулю по теореме Виета: сумма корней 7, произведение 12 — подходят числа 3 и 4, значит x₁ = 3, x₂ = 4',b);
+  return q8hS(W,H,320,EN?"The equation x squared minus 7x plus 12 equals zero, by Vieta's formulas: the sum of the roots is 7, the product is 12 — the numbers 3 and 4 fit, so x₁ = 3, x₂ = 4":HE?'המשוואה x בריבוע פחות 7x ועוד 12 שווה לאפס, לפי משפט ויאטה: סכום השורשים הוא 7, המכפלה היא 12 — מתאימים המספרים 3 ו-4, לכן x₁=3, x₂=4':'Уравнение x в квадрате минус 7x плюс 12 равно нулю по теореме Виета: сумма корней 7, произведение 12 — подходят числа 3 и 4, значит x₁ = 3, x₂ = 4',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -17928,9 +17928,9 @@ function rf8hC(x,y,r,fill,stroke,sw){
 
 /* ---------- RATF8_EX0_ODZLINE — пример 1: ОДЗ дроби 2x/(x−5) ---------- */
 SVG_LIB.RATF8_EX0_ODZLINE = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=185,b='';
-  b+=rf8hT(160,18,EN?'Find the domain of {2x|x−5}':'Найдём ОДЗ дроби {2x|x−5}',12.5,'var(--muted)','middle',false);
+  b+=rf8hT(160,18,EN?'Find the domain of {2x|x−5}':HE?'נמצא את תחום ההגדרה של {2x|x−5}':'Найдём ОДЗ дроби {2x|x−5}',12.5,'var(--muted)','middle',false);
   b+=rf8hT(78,55,'2x',22,'var(--ink)','middle',true);
   b+=rf8hL(50,65,106,65,'var(--ink)',2.2);
   b+=rf8hT(78,90,'x−5',19,'var(--ink)','middle',true);
@@ -17944,15 +17944,15 @@ SVG_LIB.RATF8_EX0_ODZLINE = function(){
   b+=rf8hL(154.5,126.5,165.5,137.5,'var(--red)',2);
   b+=rf8hL(154.5,137.5,165.5,126.5,'var(--red)',2);
   b+=rf8hT(160,148,'5',11,'var(--red)','middle',true);
-  b+=rf8hT(160,172,EN?'Domain: x ≠ 5':'ОДЗ: x ≠ 5',15,'var(--green)','middle',true);
-  return rf8hS(W,H,320,EN?'To find the domain of the fraction 2x divided by x minus 5, we set the denominator to zero: x−5=0, so x=5 — this point is excluded on the number line, and the domain is: x not equal to 5':'Чтобы найти ОДЗ дроби 2x делить на x минус 5, приравниваем знаменатель к нулю: x−5=0, значит x=5 — эта точка выколота на числовой прямой, а ОДЗ: x не равно 5',b);
+  b+=rf8hT(160,172,EN?'Domain: x ≠ 5':HE?'תחום ההגדרה: x ≠ 5':'ОДЗ: x ≠ 5',15,'var(--green)','middle',true);
+  return rf8hS(W,H,320,EN?'To find the domain of the fraction 2x divided by x minus 5, we set the denominator to zero: x−5=0, so x=5 — this point is excluded on the number line, and the domain is: x not equal to 5':HE?'כדי למצוא את תחום ההגדרה של השבר 2x חלקי x פחות 5, משווים את המכנה לאפס: x−5=0, לכן x=5 — נקודה זו מוחרגת על ציר המספרים, ותחום ההגדרה: x שונה מ-5':'Чтобы найти ОДЗ дроби 2x делить на x минус 5, приравниваем знаменатель к нулю: x−5=0, значит x=5 — эта точка выколота на числовой прямой, а ОДЗ: x не равно 5',b);
 };
 
 /* ---------- RATF8_EX1_CANCELCOMMON — пример 2: сокращение 4x²/8x ---------- */
 SVG_LIB.RATF8_EX1_CANCELCOMMON = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=210,b='';
-  b+=rf8hT(160,18,EN?'Simplify the fraction {4x²|8x}':'Сокращаем дробь {4x²|8x}',12.5,'var(--muted)','middle',false);
+  b+=rf8hT(160,18,EN?'Simplify the fraction {4x²|8x}':HE?'מצמצמים את השבר {4x²|8x}':'Сокращаем дробь {4x²|8x}',12.5,'var(--muted)','middle',false);
   b+=rf8hT(70,55,'4x²',21,'var(--ink)','middle',true);
   b+=rf8hL(40,65,100,65,'var(--ink)',2.2);
   b+=rf8hT(70,90,'8x',21,'var(--ink)','middle',true);
@@ -17964,19 +17964,19 @@ SVG_LIB.RATF8_EX1_CANCELCOMMON = function(){
   b+=rf8hL(201,64,217,46,'var(--red)',2.2);
   b+=rf8hL(201,81,217,99,'var(--red)',2.2);
   b+=rf8hL(201,99,217,81,'var(--red)',2.2);
-  b+=rf8hT(230,113,EN?'common factor 4x — we cancel it':'общий множитель 4x — сокращаем',10.5,'var(--muted)','middle',false);
+  b+=rf8hT(230,113,EN?'common factor 4x — we cancel it':HE?'גורם משותף 4x — מצמצמים אותו':'общий множитель 4x — сокращаем',10.5,'var(--muted)','middle',false);
   b+=rf8hL(140,135,300,135,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=rf8hT(160,160,'x',24,'var(--green)','middle',true);
   b+=rf8hL(142,170,178,170,'var(--green)',2.2);
   b+=rf8hT(160,192,'2',21,'var(--green)','middle',true);
-  return rf8hS(W,H,320,EN?'The fraction 4x squared divided by 8x factors as 4x times x, divided by 4x times 2; we cancel the common factor 4x and get x divided by 2':'Дробь 4x в квадрате делить на 8x раскладываем как 4x умножить на x, делить на 4x умножить на 2; сокращаем общий множитель 4x и получаем x делить на 2',b);
+  return rf8hS(W,H,320,EN?'The fraction 4x squared divided by 8x factors as 4x times x, divided by 4x times 2; we cancel the common factor 4x and get x divided by 2':HE?'השבר 4x בריבוע חלקי 8x מתפרק ל-4x כפול x, חלקי 4x כפול 2; מצמצמים את הגורם המשותף 4x ומקבלים x חלקי 2':'Дробь 4x в квадрате делить на 8x раскладываем как 4x умножить на x, делить на 4x умножить на 2; сокращаем общий множитель 4x и получаем x делить на 2',b);
 };
 
 /* ---------- RATF8_EX2_DIFSQUARES — пример 3: сокращение (x²−4)/(x+2) ---------- */
 SVG_LIB.RATF8_EX2_DIFSQUARES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=215,b='';
-  b+=rf8hT(165,18,EN?'Simplify the fraction {x²−4|x+2}':'Сокращаем дробь {x²−4|x+2}',12.5,'var(--muted)','middle',false);
+  b+=rf8hT(165,18,EN?'Simplify the fraction {x²−4|x+2}':HE?'מצמצמים את השבר {x²−4|x+2}':'Сокращаем дробь {x²−4|x+2}',12.5,'var(--muted)','middle',false);
   b+=rf8hT(78,55,'x²−4',20,'var(--ink)','middle',true);
   b+=rf8hL(42,65,114,65,'var(--ink)',2.2);
   b+=rf8hT(78,90,'x+2',20,'var(--ink)','middle',true);
@@ -17988,19 +17988,19 @@ SVG_LIB.RATF8_EX2_DIFSQUARES = function(){
   b+=rf8hL(282,63,310,47,'var(--red)',2.2);
   b+=rf8hL(232,81,260,99,'var(--red)',2.2);
   b+=rf8hL(232,99,260,81,'var(--red)',2.2);
-  b+=rf8hT(245,113,EN?'(x+2) cancels with (x+2)':'(x+2) сокращается с (x+2)',10.5,'var(--muted)','middle',false);
+  b+=rf8hT(245,113,EN?'(x+2) cancels with (x+2)':HE?'(x+2) מצטמצם עם (x+2)':'(x+2) сокращается с (x+2)',10.5,'var(--muted)','middle',false);
   b+=rf8hL(150,135,320,135,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=rf8hT(165,163,'x−2',24,'var(--green)','middle',true);
-  b+=rf8hT(165,190,EN?'(for x ≠ −2)':'(при x ≠ −2)',13,'var(--muted)','middle',false);
-  b+=rf8hT(165,208,EN?'the difference-of-squares formula':'формула разности квадратов',11.5,'var(--muted)','middle',false);
-  return rf8hS(W,H,330,EN?'The fraction x squared minus 4, divided by x plus 2: by the difference-of-squares formula the numerator equals (x−2)(x+2), we cancel the factor (x+2) and get x−2, for x not equal to −2':'Дробь x в квадрате минус 4, делить на x плюс 2: числитель по формуле разности квадратов равен (x−2)(x+2), сокращаем множитель (x+2) и получаем x−2 при x не равном −2',b);
+  b+=rf8hT(165,190,EN?'(for x ≠ −2)':HE?'(כאשר x ≠ −2)':'(при x ≠ −2)',13,'var(--muted)','middle',false);
+  b+=rf8hT(165,208,EN?'the difference-of-squares formula':HE?'נוסחת הפרש הריבועים':'формула разности квадратов',11.5,'var(--muted)','middle',false);
+  return rf8hS(W,H,330,EN?'The fraction x squared minus 4, divided by x plus 2: by the difference-of-squares formula the numerator equals (x−2)(x+2), we cancel the factor (x+2) and get x−2, for x not equal to −2':HE?'השבר x בריבוע פחות 4, חלקי x ועוד 2: לפי נוסחת הפרש הריבועים המונה שווה (x−2)(x+2), מצמצמים את הגורם (x+2) ומקבלים x−2, כאשר x שונה מ-−2':'Дробь x в квадрате минус 4, делить на x плюс 2: числитель по формуле разности квадратов равен (x−2)(x+2), сокращаем множитель (x+2) и получаем x−2 при x не равном −2',b);
 };
 
 /* ---------- RATF8_EX3_ADDSUBVAL — пример 4: 1/x + 1/(x+3) при x=2 ---------- */
 SVG_LIB.RATF8_EX3_ADDSUBVAL = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=220,b='';
-  b+=rf8hT(165,18,EN?'{1|x} + {1|x+3} at x = 2':'{1|x} + {1|x+3} при x = 2',13,'var(--muted)','middle',false);
+  b+=rf8hT(165,18,EN?'{1|x} + {1|x+3} at x = 2':HE?'{1|x} + {1|x+3} כאשר x = 2':'{1|x} + {1|x+3} при x = 2',13,'var(--muted)','middle',false);
   b+=rf8hT(90,50,'1',17,'var(--ink)','middle',true);
   b+=rf8hL(72,58,108,58,'var(--ink)',1.8);
   b+=rf8hT(90,76,'x',17,'var(--ink)','middle',true);
@@ -18024,16 +18024,16 @@ SVG_LIB.RATF8_EX3_ADDSUBVAL = function(){
   b+=rf8hT(238,148,'10',16,'var(--green)','middle',true);
   b+=rf8hT(265,135,'+',15,'var(--muted)','middle',false);
   b+=rf8hT(165,122,'',1,'transparent','middle',false);
-  b+=rf8hT(165,178,EN?'common denominator x(x+3) = 2·5 = 10':'общий знаменатель x(x+3) = 2·5 = 10',11,'var(--muted)','middle',false);
-  b+=rf8hT(165,204,EN?'5|10 + 2|10 = 7|10 = 0.7':'5|10 + 2|10 = 7|10 = 0,7',16,'var(--ink)','middle',true);
-  return rf8hS(W,H,330,EN?'Adding 1 divided by x plus 1 divided by x+3 at x=2: we get 1 divided by 2 plus 1 divided by 5, bring to the common denominator 10 and get 5/10 plus 2/10 equals 7/10, that is 0.7':'Складываем 1 делить на x плюс 1 делить на x+3 при x=2: получаем 1 делить на 2 плюс 1 делить на 5, приводим к общему знаменателю 10 и получаем 5/10 плюс 2/10 равно 7/10, то есть 0,7',b);
+  b+=rf8hT(165,178,EN?'common denominator x(x+3) = 2·5 = 10':HE?'מכנה משותף x(x+3) = 2·5 = 10':'общий знаменатель x(x+3) = 2·5 = 10',11,'var(--muted)','middle',false);
+  b+=rf8hT(165,204,EN?'5|10 + 2|10 = 7|10 = 0.7':HE?'5|10 + 2|10 = 7|10 = 0,7':'5|10 + 2|10 = 7|10 = 0,7',16,'var(--ink)','middle',true);
+  return rf8hS(W,H,330,EN?'Adding 1 divided by x plus 1 divided by x+3 at x=2: we get 1 divided by 2 plus 1 divided by 5, bring to the common denominator 10 and get 5/10 plus 2/10 equals 7/10, that is 0.7':HE?'מחברים 1 חלקי x ועוד 1 חלקי x+3 כאשר x=2: מקבלים 1 חלקי 2 ועוד 1 חלקי 5, מביאים למכנה משותף 10 ומקבלים 5/10 ועוד 2/10 שווה 7/10, כלומר 0,7':'Складываем 1 делить на x плюс 1 делить на x+3 при x=2: получаем 1 делить на 2 плюс 1 делить на 5, приводим к общему знаменателю 10 и получаем 5/10 плюс 2/10 равно 7/10, то есть 0,7',b);
 };
 
 /* ---------- RATF8_EX4_MULINDEP — пример 5: x/4 · 8/x при x=6 ---------- */
 SVG_LIB.RATF8_EX4_MULINDEP = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=210,b='';
-  b+=rf8hT(160,18,EN?'{x|4} · {8|x} at x = 6 (x ≠ 0)':'{x|4} · {8|x} при x = 6 (x ≠ 0)',12.5,'var(--muted)','middle',false);
+  b+=rf8hT(160,18,EN?'{x|4} · {8|x} at x = 6 (x ≠ 0)':HE?'{x|4} · {8|x} כאשר x = 6 (x ≠ 0)':'{x|4} · {8|x} при x = 6 (x ≠ 0)',12.5,'var(--muted)','middle',false);
   b+=rf8hT(70,52,'x',18,'var(--ink)','middle',true);
   b+=rf8hL(52,60,88,60,'var(--ink)',1.8);
   b+=rf8hT(70,78,'4',18,'var(--ink)','middle',true);
@@ -18049,19 +18049,19 @@ SVG_LIB.RATF8_EX4_MULINDEP = function(){
   b+=rf8hL(222,59,248,43,'var(--red)',2);
   b+=rf8hL(222,69,248,85,'var(--red)',2);
   b+=rf8hL(222,85,248,69,'var(--red)',2);
-  b+=rf8hT(235,100,EN?'x cancels':'x сокращается',10.5,'var(--muted)','middle',false);
+  b+=rf8hT(235,100,EN?'x cancels':HE?'x מצטמצם':'x сокращается',10.5,'var(--muted)','middle',false);
   b+=rf8hL(130,122,300,122,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=rf8hT(160,148,'2',26,'var(--green)','middle',true);
-  b+=rf8hT(160,172,EN?'does not depend on x':'не зависит от x',12.5,'var(--muted)','middle',false);
-  b+=rf8hT(160,196,EN?'check: x=6 → 6/4 · 8/6 = 2':'проверка: x=6 → 6/4 · 8/6 = 2',13.5,'var(--ink)','middle',true);
-  return rf8hS(W,H,320,EN?'The product x divided by 4 times 8 divided by x equals 8x divided by 4x; x cancels, giving 2 independently of x; at x=6 the check also gives 2':'Произведение x делить на 4 умножить на 8 делить на x равно 8x делить на 4x; x сокращается, получаем 2 независимо от x; при x=6 проверка также даёт 2',b);
+  b+=rf8hT(160,172,EN?'does not depend on x':HE?'אינו תלוי ב-x':'не зависит от x',12.5,'var(--muted)','middle',false);
+  b+=rf8hT(160,196,EN?'check: x=6 → 6/4 · 8/6 = 2':HE?'בדיקה: x=6 → 6/4 · 8/6 = 2':'проверка: x=6 → 6/4 · 8/6 = 2',13.5,'var(--ink)','middle',true);
+  return rf8hS(W,H,320,EN?'The product x divided by 4 times 8 divided by x equals 8x divided by 4x; x cancels, giving 2 independently of x; at x=6 the check also gives 2':HE?'המכפלה x חלקי 4 כפול 8 חלקי x שווה 8x חלקי 4x; x מצטמצם, מתקבל 2 ללא תלות ב-x; כאשר x=6 גם הבדיקה נותנת 2':'Произведение x делить на 4 умножить на 8 делить на x равно 8x делить на 4x; x сокращается, получаем 2 независимо от x; при x=6 проверка также даёт 2',b);
 };
 
 /* ---------- RATF8_EX5_SIMPSUB — пример 6: (x²−1)/(x−1) − 1 при x=10 ---------- */
 SVG_LIB.RATF8_EX5_SIMPSUB = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=225,b='';
-  b+=rf8hT(165,18,EN?'{x²−1|x−1} − 1 at x = 10':'{x²−1|x−1} − 1 при x = 10',13,'var(--muted)','middle',false);
+  b+=rf8hT(165,18,EN?'{x²−1|x−1} − 1 at x = 10':HE?'{x²−1|x−1} − 1 כאשר x = 10':'{x²−1|x−1} − 1 при x = 10',13,'var(--muted)','middle',false);
   b+=rf8hT(75,52,'x²−1',18,'var(--ink)','middle',true);
   b+=rf8hL(42,60,108,60,'var(--ink)',1.8);
   b+=rf8hT(75,78,'x−1',18,'var(--ink)','middle',true);
@@ -18077,11 +18077,11 @@ SVG_LIB.RATF8_EX5_SIMPSUB = function(){
   b+=rf8hL(226,84,252,70,'var(--red)',2);
   b+=rf8hL(150,100,320,100,'var(--line)',1.5,' stroke-dasharray="4 4"');
   b+=rf8hT(180,124,'(x+1) − 1 = x',17,'var(--green)','middle',true);
-  b+=rf8hT(180,150,EN?'the expression simplifies to x':'выражение упрощается до x',11.5,'var(--muted)','middle',false);
+  b+=rf8hT(180,150,EN?'the expression simplifies to x':HE?'הביטוי מתפשט ל-x':'выражение упрощается до x',11.5,'var(--muted)','middle',false);
   b+=rf8hL(150,168,320,168,'var(--line)',1.5,' stroke-dasharray="4 4"');
-  b+=rf8hT(180,194,EN?'x = 10 → answer 10':'x = 10 → ответ 10',16,'var(--ink)','middle',true);
-  b+=rf8hT(180,215,EN?'(for x ≠ 1)':'(при x ≠ 1)',12,'var(--muted)','middle',false);
-  return rf8hS(W,H,330,EN?'The fraction x squared minus 1, divided by x−1, minus 1: we factor the numerator as (x−1)(x+1), cancel (x−1), giving x+1 minus 1, that is x; at x=10 the answer is 10':'Дробь x в квадрате минус 1, делить на x−1, минус 1: числитель раскладываем как (x−1)(x+1), сокращаем (x−1), получаем x+1 минус 1, то есть x; при x=10 ответ равен 10',b);
+  b+=rf8hT(180,194,EN?'x = 10 → answer 10':HE?'x = 10 → תשובה 10':'x = 10 → ответ 10',16,'var(--ink)','middle',true);
+  b+=rf8hT(180,215,EN?'(for x ≠ 1)':HE?'(כאשר x ≠ 1)':'(при x ≠ 1)',12,'var(--muted)','middle',false);
+  return rf8hS(W,H,330,EN?'The fraction x squared minus 1, divided by x−1, minus 1: we factor the numerator as (x−1)(x+1), cancel (x−1), giving x+1 minus 1, that is x; at x=10 the answer is 10':HE?'השבר x בריבוע פחות 1, חלקי x−1, פחות 1: מפרקים את המונה ל-(x−1)(x+1), מצמצמים (x−1), מקבלים x+1 פחות 1, כלומר x; כאשר x=10 התשובה היא 10':'Дробь x в квадрате минус 1, делить на x−1, минус 1: числитель раскладываем как (x−1)(x+1), сокращаем (x−1), получаем x+1 минус 1, то есть x; при x=10 ответ равен 10',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -18118,7 +18118,7 @@ function py8hTri(x0,y0,legW,legH,fill,stroke,sw){
 
 /* ---------- PYTH8_EX0_LEGS68 — пример 1: катеты 6 и 8, гипотенуза c=10 ---------- */
 SVG_LIB.PYTH8_EX0_LEGS68 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=230,b='';
   var x0=90,y0=160,legW=112,legH=84; /* масштаб 14px/ед.: 8·14=112, 6·14=84, гипотенуза 10·14=140 */
   b+=py8hTri(x0,y0,legW,legH,'var(--blue-soft)','var(--blue)',2);
@@ -18126,15 +18126,15 @@ SVG_LIB.PYTH8_EX0_LEGS68 = function(){
   b+=py8hT(x0+legW/2,y0+20,'8',16,'var(--blue)','middle',true);
   b+=py8hT(x0-16,y0-legH/2,'6',16,'var(--blue)','middle',true);
   b+=py8hT(x0+legW/2+26,y0-legH/2-10,'c=10',16,'var(--gold)','middle',true);
-  b+=py8hT(160,14,EN?'A right triangle: legs 6 and 8':'Прямоугольный треугольник: катеты 6 и 8',12,'var(--muted)','middle',false);
+  b+=py8hT(160,14,EN?'A right triangle: legs 6 and 8':HE?'משולש ישר-זווית: ניצבים 6 ו-8':'Прямоугольный треугольник: катеты 6 и 8',12,'var(--muted)','middle',false);
   b+=py8hT(160,200,'c=√(6²+8²)=√(36+64)=√100=10',14.5,'var(--ink)','middle',true);
-  b+=py8hT(160,220,EN?'the 6-8-10 triple':'тройка 6-8-10',11.5,'var(--muted)','middle',false);
-  return py8hS(W,H,320,EN?'A right triangle with legs 6 and 8: by the Pythagorean theorem the hypotenuse c equals the root of 6 squared plus 8 squared, that is 10':'Прямоугольный треугольник с катетами 6 и 8: по теореме Пифагора гипотенуза c равна корню из 6 в квадрате плюс 8 в квадрате, то есть 10',b);
+  b+=py8hT(160,220,EN?'the 6-8-10 triple':HE?'השלשה 6-8-10':'тройка 6-8-10',11.5,'var(--muted)','middle',false);
+  return py8hS(W,H,320,EN?'A right triangle with legs 6 and 8: by the Pythagorean theorem the hypotenuse c equals the root of 6 squared plus 8 squared, that is 10':HE?'משולש ישר-זווית עם ניצבים 6 ו-8: לפי משפט פיתגורס היתר c שווה לשורש של 6 בריבוע ועוד 8 בריבוע, כלומר 10':'Прямоугольный треугольник с катетами 6 и 8: по теореме Пифагора гипотенуза c равна корню из 6 в квадрате плюс 8 в квадрате, то есть 10',b);
 };
 
 /* ---------- PYTH8_EX1_HYP13LEG5 — пример 2: гипотенуза 13, катет 5, второй катет b=12 ---------- */
 SVG_LIB.PYTH8_EX1_HYP13LEG5 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=220,b='';
   var x0=70,y0=150,legW=144,legH=60; /* масштаб 12px/ед.: 12·12=144 (искомый катет), 5·12=60 (известный катет), 13·12=156 (гипотенуза) */
   b+=py8hTri(x0,y0,legW,legH,'var(--blue-soft)','var(--blue)',2);
@@ -18142,15 +18142,15 @@ SVG_LIB.PYTH8_EX1_HYP13LEG5 = function(){
   b+=py8hT(x0+legW/2,y0+20,'b=12',16,'var(--green)','middle',true);
   b+=py8hT(x0-18,y0-legH/2,'a=5',15,'var(--blue)','middle',true);
   b+=py8hT(x0+legW/2+10,y0-legH/2-14,'c=13',16,'var(--ink)','middle',true);
-  b+=py8hT(160,16,EN?'Hypotenuse 13, one leg 5 — find the other leg':'Гипотенуза 13, один катет 5 — найти второй катет',12,'var(--muted)','middle',false);
+  b+=py8hT(160,16,EN?'Hypotenuse 13, one leg 5 — find the other leg':HE?'יתר 13, ניצב אחד 5 — למצוא את הניצב השני':'Гипотенуза 13, один катет 5 — найти второй катет',12,'var(--muted)','middle',false);
   b+=py8hT(160,190,'b=√(13²−5²)=√(169−25)=√144=12',14.5,'var(--ink)','middle',true);
-  b+=py8hT(160,210,EN?'the 5-12-13 triple':'тройка 5-12-13',11.5,'var(--muted)','middle',false);
-  return py8hS(W,H,320,EN?'A right triangle with hypotenuse 13 and a known leg of 5: the other leg b is found by the Pythagorean theorem and equals 12':'Прямоугольный треугольник с гипотенузой 13 и известным катетом 5: второй катет b находится по теореме Пифагора и равен 12',b);
+  b+=py8hT(160,210,EN?'the 5-12-13 triple':HE?'השלשה 5-12-13':'тройка 5-12-13',11.5,'var(--muted)','middle',false);
+  return py8hS(W,H,320,EN?'A right triangle with hypotenuse 13 and a known leg of 5: the other leg b is found by the Pythagorean theorem and equals 12':HE?'משולש ישר-זווית עם יתר 13 וניצב ידוע 5: הניצב השני b נמצא לפי משפט פיתגורס ושווה 12':'Прямоугольный треугольник с гипотенузой 13 и известным катетом 5: второй катет b находится по теореме Пифагора и равен 12',b);
 };
 
 /* ---------- PYTH8_EX2_TRIPLE72425 — пример 3: проверка прямоугольности 7-24-25 ---------- */
 SVG_LIB.PYTH8_EX2_TRIPLE72425 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=230,b='';
   var x0=90,y0=140,legW=144,legH=42; /* масштаб 6px/ед.: 24·6=144, 7·6=42, 25·6=150 */
   b+=py8hTri(x0,y0,legW,legH,'var(--green-soft)','var(--green)',2);
@@ -18158,15 +18158,15 @@ SVG_LIB.PYTH8_EX2_TRIPLE72425 = function(){
   b+=py8hT(x0+legW/2,y0+20,'24',16,'var(--green)','middle',true);
   b+=py8hT(x0-14,y0-legH/2,'7',16,'var(--green)','middle',true);
   b+=py8hT(x0+legW/2+16,y0-legH/2-16,'25',16,'var(--green)','middle',true);
-  b+=py8hT(160,16,EN?'Checking: are the sides 7, 24, 25 a right triangle?':'Проверяем: стороны 7, 24, 25 — прямоугольный треугольник?',11.5,'var(--muted)','middle',false);
+  b+=py8hT(160,16,EN?'Checking: are the sides 7, 24, 25 a right triangle?':HE?'בודקים: האם הצלעות 7, 24, 25 מהוות משולש ישר-זווית?':'Проверяем: стороны 7, 24, 25 — прямоугольный треугольник?',11.5,'var(--muted)','middle',false);
   b+=py8hT(160,196,'7²+24²=49+576=625=25² ✓',15,'var(--ink)','middle',true);
-  b+=py8hT(160,218,EN?'the equality holds — the triangle is right-angled (the 7-24-25 triple)':'равенство верно — треугольник прямоугольный (тройка 7-24-25)',11.5,'var(--muted)','middle',false);
-  return py8hS(W,H,320,EN?'A triangle with sides 7, 24 and 25: the sum of the squares of legs 7 and 24 equals the square of side 25, so by the converse Pythagorean theorem the triangle is right-angled':'Треугольник со сторонами 7, 24 и 25: сумма квадратов катетов 7 и 24 равна квадрату стороны 25, значит по обратной теореме Пифагора треугольник прямоугольный',b);
+  b+=py8hT(160,218,EN?'the equality holds — the triangle is right-angled (the 7-24-25 triple)':HE?'השוויון נכון — המשולש ישר-זווית (השלשה 7-24-25)':'равенство верно — треугольник прямоугольный (тройка 7-24-25)',11.5,'var(--muted)','middle',false);
+  return py8hS(W,H,320,EN?'A triangle with sides 7, 24 and 25: the sum of the squares of legs 7 and 24 equals the square of side 25, so by the converse Pythagorean theorem the triangle is right-angled':HE?'משולש שצלעותיו 7, 24 ו-25: סכום ריבועי הניצבים 7 ו-24 שווה לריבוע הצלע 25, לכן לפי המשפט ההפוך של פיתגורס המשולש ישר-זווית':'Треугольник со сторонами 7, 24 и 25: сумма квадратов катетов 7 и 24 равна квадрату стороны 25, значит по обратной теореме Пифагора треугольник прямоугольный',b);
 };
 
 /* ---------- PYTH8_EX3_SQUAREDIAG6 — пример 4: диагональ квадрата со стороной 6 ---------- */
 SVG_LIB.PYTH8_EX3_SQUAREDIAG6 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=230,b='';
   var x0=80,y0=40,side=120; /* квадрат 120×120 px = сторона 6 (масштаб 20px/ед.) */
   b+='<polygon points="'+x0+','+y0+' '+x0+','+(y0+side)+' '+(x0+side)+','+(y0+side)+'" fill="var(--blue-soft)" stroke="none"/>';
@@ -18178,15 +18178,15 @@ SVG_LIB.PYTH8_EX3_SQUAREDIAG6 = function(){
   b+=py8hT(x0+side/2,y0+side+22,'6',16,'var(--blue)','middle',true);
   b+=py8hT(x0-16,y0+side/2,'6',16,'var(--blue)','middle',true);
   b+=py8hT(x0+side/2+24,y0+side/2+6,'d=6√2',16,'var(--gold)','middle',true);
-  b+=py8hT(150,18,EN?'A square with side 6 and its diagonal':'Квадрат со стороной 6 и его диагональ',12,'var(--muted)','middle',false);
-  b+=py8hT(150,196,EN?'d=6√2 ≈ 8.49':'d=6√2 ≈ 8,49',15,'var(--ink)','middle',true);
-  b+=py8hT(150,216,EN?'both legs equal 6: d=√(6²+6²)=√72=6√2':'оба катета равны 6: d=√(6²+6²)=√72=6√2',11,'var(--muted)','middle',false);
-  return py8hS(W,H,300,EN?'A square with side 6: its diagonal splits the square into two right triangles with legs 6 and 6, the diagonal equals 6√2, that is about 8.49':'Квадрат со стороной 6: его диагональ делит квадрат на два прямоугольных треугольника с катетами 6 и 6, диагональ равна 6√2, то есть примерно 8,49',b);
+  b+=py8hT(150,18,EN?'A square with side 6 and its diagonal':HE?'ריבוע שצלעו 6 ואלכסונו':'Квадрат со стороной 6 и его диагональ',12,'var(--muted)','middle',false);
+  b+=py8hT(150,196,EN?'d=6√2 ≈ 8.49':HE?'d=6√2 ≈ 8,49':'d=6√2 ≈ 8,49',15,'var(--ink)','middle',true);
+  b+=py8hT(150,216,EN?'both legs equal 6: d=√(6²+6²)=√72=6√2':HE?'שני הניצבים שווים ל-6: d=√(6²+6²)=√72=6√2':'оба катета равны 6: d=√(6²+6²)=√72=6√2',11,'var(--muted)','middle',false);
+  return py8hS(W,H,300,EN?'A square with side 6: its diagonal splits the square into two right triangles with legs 6 and 6, the diagonal equals 6√2, that is about 8.49':HE?'ריבוע שצלעו 6: אלכסונו מחלק את הריבוע לשני משולשים ישרי-זווית עם ניצבים 6 ו-6, האלכסון שווה ל-6√2, כלומר בקירוב 8,49':'Квадрат со стороной 6: его диагональ делит квадрат на два прямоугольных треугольника с катетами 6 и 6, диагональ равна 6√2, то есть примерно 8,49',b);
 };
 
 /* ---------- PYTH8_EX4_LADDER10x6 — пример 5: лестница длиной 10 м, основание в 6 м от стены ---------- */
 SVG_LIB.PYTH8_EX4_LADDER10x6 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=230,b='';
   var wallX=90,groundY=170,base=84,height=112; /* масштаб 14px/ед.: 6·14=84, 8·14=112, 10·14=140 */
   b+=py8hL(60,groundY,220,groundY,'var(--line)',3);
@@ -18204,15 +18204,15 @@ SVG_LIB.PYTH8_EX4_LADDER10x6 = function(){
   b+=py8hT(wallX-18,(topY+groundY)/2,'h',16,'var(--green)','middle',true);
   b+=py8hT((wallX+baseX)/2,groundY+20,'6',16,'var(--blue)','middle',true);
   b+=py8hT((wallX+baseX)/2+22,(topY+groundY)/2-10,'10',16,'var(--gold)','middle',true);
-  b+=py8hT(150,16,EN?'A 10 m ladder against a wall, base 6 m from the wall':'Лестница 10 м у стены, основание в 6 м от стены',11.5,'var(--muted)','middle',false);
-  b+=py8hT(150,196,EN?'h=√(10²−6²)=√(100−36)=√64=8 m':'h=√(10²−6²)=√(100−36)=√64=8 м',14.5,'var(--ink)','middle',true);
-  b+=py8hT(150,216,EN?'the 6-8-10 triple':'тройка 6-8-10',11.5,'var(--muted)','middle',false);
-  return py8hS(W,H,300,EN?'A ladder 10 meters long leans against a wall, its base 6 meters from the wall: by the Pythagorean theorem, the height h where the top of the ladder reaches equals 8 meters':'Лестница длиной 10 метров стоит у стены, основание отстоит от стены на 6 метров: высота h, на которой находится верх лестницы, по теореме Пифагора равна 8 метрам',b);
+  b+=py8hT(150,16,EN?'A 10 m ladder against a wall, base 6 m from the wall':HE?'סולם באורך 10 מ\' נשען על קיר, בסיס במרחק 6 מ\' מהקיר':'Лестница 10 м у стены, основание в 6 м от стены',11.5,'var(--muted)','middle',false);
+  b+=py8hT(150,196,EN?'h=√(10²−6²)=√(100−36)=√64=8 m':HE?'h=√(10²−6²)=√(100−36)=√64=8 מ\'':'h=√(10²−6²)=√(100−36)=√64=8 м',14.5,'var(--ink)','middle',true);
+  b+=py8hT(150,216,EN?'the 6-8-10 triple':HE?'השלשה 6-8-10':'тройка 6-8-10',11.5,'var(--muted)','middle',false);
+  return py8hS(W,H,300,EN?'A ladder 10 meters long leans against a wall, its base 6 meters from the wall: by the Pythagorean theorem, the height h where the top of the ladder reaches equals 8 meters':HE?'סולם באורך 10 מטר נשען על קיר, בסיסו במרחק 6 מטר מהקיר: לפי משפט פיתגורס, הגובה h שבו נמצא ראש הסולם שווה 8 מטר':'Лестница длиной 10 метров стоит у стены, основание отстоит от стены на 6 метров: высота h, на которой находится верх лестницы, по теореме Пифагора равна 8 метрам',b);
 };
 
 /* ---------- PYTH8_EX5_RECTDIAG912 — пример 6: диагональ прямоугольника со сторонами 9 и 12 ---------- */
 SVG_LIB.PYTH8_EX5_RECTDIAG912 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=220,b='';
   var x0=90,y0=50,w=120,h=90; /* масштаб 10px/ед.: 12·10=120, 9·10=90, диагональ 15·10=150 */
   b+='<polygon points="'+x0+','+y0+' '+(x0+w)+','+y0+' '+(x0+w)+','+(y0+h)+'" fill="var(--blue-soft)" stroke="none"/>';
@@ -18224,10 +18224,10 @@ SVG_LIB.PYTH8_EX5_RECTDIAG912 = function(){
   b+=py8hT(x0+w/2,y0-14,'12',16,'var(--blue)','middle',true);
   b+=py8hT(x0+w+18,y0+h/2,'9',16,'var(--blue)','middle',true);
   b+=py8hT(x0+w/2-20,y0+h/2+22,'d=15',16,'var(--gold)','middle',true);
-  b+=py8hT(160,18,EN?'A rectangle with sides 9 and 12 and its diagonal':'Прямоугольник со сторонами 9 и 12 и его диагональ',11.5,'var(--muted)','middle',false);
+  b+=py8hT(160,18,EN?'A rectangle with sides 9 and 12 and its diagonal':HE?'מלבן שצלעותיו 9 ו-12 ואלכסונו':'Прямоугольник со сторонами 9 и 12 и его диагональ',11.5,'var(--muted)','middle',false);
   b+=py8hT(160,190,'d=√(9²+12²)=√(81+144)=√225=15',14.5,'var(--ink)','middle',true);
-  b+=py8hT(160,210,EN?'the 9-12-15 triple (3-4-5 scaled by 3)':'тройка 9-12-15 (3-4-5, умноженная на 3)',11,'var(--muted)','middle',false);
-  return py8hS(W,H,320,EN?'A rectangle with sides 9 and 12: its diagonal d splits the rectangle into two right triangles with legs 9 and 12, the diagonal equals 15':'Прямоугольник со сторонами 9 и 12: его диагональ d делит прямоугольник на два прямоугольных треугольника с катетами 9 и 12, диагональ равна 15',b);
+  b+=py8hT(160,210,EN?'the 9-12-15 triple (3-4-5 scaled by 3)':HE?'השלשה 9-12-15 (השלשה 3-4-5 כפול 3)':'тройка 9-12-15 (3-4-5, умноженная на 3)',11,'var(--muted)','middle',false);
+  return py8hS(W,H,320,EN?'A rectangle with sides 9 and 12: its diagonal d splits the rectangle into two right triangles with legs 9 and 12, the diagonal equals 15':HE?'מלבן שצלעותיו 9 ו-12: אלכסונו d מחלק את המלבן לשני משולשים ישרי-זווית עם ניצבים 9 ו-12, האלכסון שווה 15':'Прямоугольник со сторонами 9 и 12: его диагональ d делит прямоугольник на два прямоугольных треугольника с катетами 9 и 12, диагональ равна 15',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -18272,13 +18272,13 @@ function c8hRight(px,py,v1x,v1y,v2x,v2y,size){
 
 /* ---------- CIRC8_EX0_CENTRALINSCRIBED96 — пример 1: центральный 96°, вписанный на той же дуге ---------- */
 SVG_LIB.CIRC8_EX0_CENTRALINSCRIBED96 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=300,ox=170,oy=158,r=100,b='';
   function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
   var A=pt(220), B=pt(316), Cc=pt(88);
   var a1=c8hAng(Cc[0],Cc[1],A[0],A[1]), a2=c8hAng(Cc[0],Cc[1],B[0],B[1]);
   var diff=a2-a1; if(diff>180) a2-=360; else if(diff<-180) a2+=360;
-  b+=c8hT(W/2,20,EN?'Central angle AOB = 96°':'Центральный угол AOB = 96°',14.5,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'Central angle AOB = 96°':HE?'זווית מרכזית AOB = 96°':'Центральный угол AOB = 96°',14.5,'var(--ink)','middle',true);
   b+=c8hC(ox,oy,r,'none','var(--ink)',2.3);
   b+=c8hArc(ox,oy,r,220,316,'var(--gold)',6);
   b+=c8hL(ox,oy,A[0],A[1],'var(--gold)',2.6);
@@ -18293,17 +18293,17 @@ SVG_LIB.CIRC8_EX0_CENTRALINSCRIBED96 = function(){
   b+=c8hDot(A[0],A[1],'A',-12,4,'end');
   b+=c8hDot(B[0],B[1],'B',12,4,'start');
   b+=c8hDot(Cc[0],Cc[1],'C',0,-14,'middle');
-  b+=c8hT(W/2,H-14,EN?'96° : 2 = 48° — the inscribed angle is half the central angle':'96° : 2 = 48° — вписанный угол вдвое меньше центрального',12.5,'var(--muted)','middle');
-  return c8hS(W,H,340,EN?'A circle centered at O, with points A and B on it; the central angle AOB equals 96 degrees; point C is on the circle, and the inscribed angle ACB, subtending the same arc AB, equals 48 degrees':'Окружность с центром O, точки A и B на ней, центральный угол AOB равен 96 градусов; точка C на окружности, вписанный угол ACB, опирающийся на ту же дугу AB, равен 48 градусов',b);
+  b+=c8hT(W/2,H-14,EN?'96° : 2 = 48° — the inscribed angle is half the central angle':HE?'96° : 2 = 48° — הזווית ההיקפית שווה למחצית הזווית המרכזית':'96° : 2 = 48° — вписанный угол вдвое меньше центрального',12.5,'var(--muted)','middle');
+  return c8hS(W,H,340,EN?'A circle centered at O, with points A and B on it; the central angle AOB equals 96 degrees; point C is on the circle, and the inscribed angle ACB, subtending the same arc AB, equals 48 degrees':HE?'מעגל שמרכזו O, עם נקודות A ו-B עליו; הזווית המרכזית AOB שווה 96 מעלות; הנקודה C על המעגל, והזווית ההיקפית ACB, הנשענת על אותה קשת AB, שווה 48 מעלות':'Окружность с центром O, точки A и B на ней, центральный угол AOB равен 96 градусов; точка C на окружности, вписанный угол ACB, опирающийся на ту же дугу AB, равен 48 градусов',b);
 };
 
 /* ---------- CIRC8_EX1_DIAMETER90 — пример 2: вписанный угол на диаметре = 90° ---------- */
 SVG_LIB.CIRC8_EX1_DIAMETER90 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=290,ox=170,oy=150,r=95,b='';
   function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
   var A=pt(180), B=pt(0), Cc=pt(55);
-  b+=c8hT(W/2,20,EN?'Inscribed angle ACB subtends diameter AB':'Вписанный угол ACB опирается на диаметр AB',13.5,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'Inscribed angle ACB subtends diameter AB':HE?'הזווית ההיקפית ACB נשענת על הקוטר AB':'Вписанный угол ACB опирается на диаметр AB',13.5,'var(--ink)','middle',true);
   b+=c8hC(ox,oy,r,'none','var(--ink)',2.3);
   b+=c8hL(A[0],A[1],B[0],B[1],'var(--gold)',2.6);
   b+=c8hL(Cc[0],Cc[1],A[0],A[1],'var(--blue)',2.6);
@@ -18314,16 +18314,16 @@ SVG_LIB.CIRC8_EX1_DIAMETER90 = function(){
   b+=c8hDot(B[0],B[1],'B',12,4,'start');
   b+=c8hDot(Cc[0],Cc[1],'C',10,-10,'start');
   b+=c8hT(Cc[0]+34,Cc[1]+22,'90°',15,'var(--blue)','middle',true);
-  b+=c8hT(W/2,H-14,EN?'AB is a diameter, so angle ACB = 90°':'AB — диаметр, значит угол ACB = 90°',12.5,'var(--muted)','middle');
-  return c8hS(W,H,340,EN?'A circle centered at O with diameter AB; point C on the circle is joined to A and B; the inscribed angle ACB, subtending the diameter, equals 90 degrees':'Окружность с центром O и диаметром AB; точка C на окружности соединена с A и B; вписанный угол ACB, опирающийся на диаметр, равен 90 градусов',b);
+  b+=c8hT(W/2,H-14,EN?'AB is a diameter, so angle ACB = 90°':HE?'AB הוא קוטר, לכן הזווית ACB = 90°':'AB — диаметр, значит угол ACB = 90°',12.5,'var(--muted)','middle');
+  return c8hS(W,H,340,EN?'A circle centered at O with diameter AB; point C on the circle is joined to A and B; the inscribed angle ACB, subtending the diameter, equals 90 degrees':HE?'מעגל שמרכזו O עם קוטר AB; הנקודה C על המעגל מחוברת ל-A ול-B; הזווית ההיקפית ACB, הנשענת על הקוטר, שווה 90 מעלות':'Окружность с центром O и диаметром AB; точка C на окружности соединена с A и B; вписанный угол ACB, опирающийся на диаметр, равен 90 градусов',b);
 };
 
 /* ---------- CIRC8_EX2_TANGENTLEN12 — пример 3: длина касательной, r=5, d=13, t=12 ---------- */
 SVG_LIB.CIRC8_EX2_TANGENTLEN12 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=300,H=300,b='';
   var O=[90,230], A=[90,180], P=[210,180];
-  b+=c8hT(W/2,20,EN?'Radius 5 cm, distance to center 13 cm':'Радиус 5 см, расстояние до центра 13 см',13,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'Radius 5 cm, distance to center 13 cm':HE?'רדיוס 5 ס"מ, מרחק מהמרכז 13 ס"מ':'Радиус 5 см, расстояние до центра 13 см',13,'var(--ink)','middle',true);
   b+=c8hC(O[0],O[1],50,'none','var(--ink)',2.3);
   b+=c8hL(O[0],O[1],P[0],P[1],'var(--muted)',1.8,' stroke-dasharray="5,4"');
   b+=c8hL(O[0],O[1],A[0],A[1],'var(--gold)',3);
@@ -18335,19 +18335,19 @@ SVG_LIB.CIRC8_EX2_TANGENTLEN12 = function(){
   b+=c8hT(O[0]-26,(O[1]+A[1])/2,'5',14,'var(--gold)','middle',true);
   b+=c8hT((A[0]+P[0])/2,A[1]-12,'t = 12',15,'var(--blue)','middle',true);
   b+=c8hT((O[0]+P[0])/2+20,(O[1]+P[1])/2-6,'13',14,'var(--muted)','middle',true);
-  b+=c8hT(W/2,H-14,EN?'t = √(13² − 5²) = √144 = 12 cm':'t = √(13² − 5²) = √144 = 12 см',13,'var(--ink)','middle',true);
-  return c8hS(W,H,300,EN?'A circle centered at O, with radius OA of 5 cm, perpendicular to tangent AP; the distance from external point P to center O is 13 cm; the length of tangent AP is 12 cm':'Окружность с центром O, радиус OA равен 5 см, перпендикулярен касательной AP; расстояние от внешней точки P до центра O равно 13 см; длина касательной AP равна 12 см',b);
+  b+=c8hT(W/2,H-14,EN?'t = √(13² − 5²) = √144 = 12 cm':HE?'t = √(13² − 5²) = √144 = 12 ס"מ':'t = √(13² − 5²) = √144 = 12 см',13,'var(--ink)','middle',true);
+  return c8hS(W,H,300,EN?'A circle centered at O, with radius OA of 5 cm, perpendicular to tangent AP; the distance from external point P to center O is 13 cm; the length of tangent AP is 12 cm':HE?'מעגל שמרכזו O, רדיוס OA שווה 5 ס"מ, ניצב למשיק AP; המרחק מהנקודה החיצונית P עד המרכז O שווה 13 ס"מ; אורך המשיק AP שווה 12 ס"מ':'Окружность с центром O, радиус OA равен 5 см, перпендикулярен касательной AP; расстояние от внешней точки P до центра O равно 13 см; длина касательной AP равна 12 см',b);
 };
 
 /* ---------- CIRC8_EX3_TWOTANGENTS9 — пример 4: PA = PB = 9 (отрезки касательных равны) ---------- */
 SVG_LIB.CIRC8_EX3_TWOTANGENTS9 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=300,ox=160,oy=120,r=55,d=100,b='';
   function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
   var phi=Math.acos(r/d)*180/Math.PI;
   var P=[ox,oy+d];
   var A=pt(270-phi), B=pt(270+phi);
-  b+=c8hT(W/2,20,EN?'Two tangents are drawn from point P':'Из точки P проведены две касательные',14,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'Two tangents are drawn from point P':HE?'מהנקודה P מעבירים שני משיקים':'Из точки P проведены две касательные',14,'var(--ink)','middle',true);
   b+=c8hC(ox,oy,r,'none','var(--ink)',2.3);
   b+=c8hL(ox,oy,A[0],A[1],'var(--gold)',2.6);
   b+=c8hL(ox,oy,B[0],B[1],'var(--gold)',2.6);
@@ -18361,16 +18361,16 @@ SVG_LIB.CIRC8_EX3_TWOTANGENTS9 = function(){
   b+=c8hDot(B[0],B[1],'B',12,-4,'start');
   b+=c8hT((P[0]+A[0])/2-20,(P[1]+A[1])/2,'9',15,'var(--blue)','middle',true);
   b+=c8hT((P[0]+B[0])/2+20,(P[1]+B[1])/2,'9',15,'var(--blue)','middle',true);
-  b+=c8hT(W/2,H-14,EN?'PA = PB = 9 cm — tangent segments from one point are equal':'PA = PB = 9 см — отрезки касательных из одной точки равны',12.5,'var(--muted)','middle');
-  return c8hS(W,H,320,EN?'A circle centered at O and an external point P, from which two tangents are drawn, touching the circle at points A and B; the segments PA and PB are equal to each other, each 9 cm':'Окружность с центром O и внешняя точка P, из которой проведены две касательные, касающиеся окружности в точках A и B; отрезки PA и PB равны между собой, каждый по 9 см',b);
+  b+=c8hT(W/2,H-14,EN?'PA = PB = 9 cm — tangent segments from one point are equal':HE?'PA = PB = 9 ס"מ — קטעי המשיקים מאותה נקודה שווים זה לזה':'PA = PB = 9 см — отрезки касательных из одной точки равны',12.5,'var(--muted)','middle');
+  return c8hS(W,H,320,EN?'A circle centered at O and an external point P, from which two tangents are drawn, touching the circle at points A and B; the segments PA and PB are equal to each other, each 9 cm':HE?'מעגל שמרכזו O ונקודה חיצונית P, שממנה מועברים שני משיקים, הנוגעים במעגל בנקודות A ו-B; הקטעים PA ו-PB שווים זה לזה, כל אחד 9 ס"מ':'Окружность с центром O и внешняя точка P, из которой проведены две касательные, касающиеся окружности в точках A и B; отрезки PA и PB равны между собой, каждый по 9 см',b);
 };
 
 /* ---------- CIRC8_EX4_CHORD24RADIUS13 — пример 5: хорда 24, расстояние 5, радиус 13 ---------- */
 SVG_LIB.CIRC8_EX4_CHORD24RADIUS13 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=270,b='';
   var O=[170,95], M=[170,120], A=[110,120], B=[230,120];
-  b+=c8hT(W/2,20,EN?'Chord 24 cm, distance from center 5 cm':'Хорда 24 см, расстояние от центра 5 см',13,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'Chord 24 cm, distance from center 5 cm':HE?'מיתר 24 ס"מ, מרחק מהמרכז 5 ס"מ':'Хорда 24 см, расстояние от центра 5 см',13,'var(--ink)','middle',true);
   b+=c8hC(O[0],O[1],65,'none','var(--ink)',2.3);
   b+=c8hL(A[0],A[1],B[0],B[1],'var(--blue)',3.2);
   b+=c8hL(O[0],O[1],M[0],M[1],'var(--muted)',1.8,' stroke-dasharray="5,4"');
@@ -18384,17 +18384,17 @@ SVG_LIB.CIRC8_EX4_CHORD24RADIUS13 = function(){
   b+=c8hT((A[0]+M[0])/2,M[1]+22,'12',14,'var(--blue)','middle',true);
   b+=c8hT((B[0]+M[0])/2,M[1]+22,'12',14,'var(--blue)','middle',true);
   b+=c8hT((O[0]+A[0])/2-24,(O[1]+A[1])/2-8,'R',14,'var(--gold)','middle',true);
-  b+=c8hT(W/2,H-14,EN?'R = √(12² + 5²) = √169 = 13 cm':'R = √(12² + 5²) = √169 = 13 см',13,'var(--ink)','middle',true);
-  return c8hS(W,H,340,EN?'A circle centered at O with chord AB of length 24 cm; the perpendicular OM from the center bisects the chord into two 12 cm halves; the distance OM equals 5 cm; the radius OA — the hypotenuse of a right triangle — equals 13 cm':'Окружность с центром O и хордой AB длиной 24 см; перпендикуляр OM из центра делит хорду пополам по 12 см; расстояние OM равно 5 см; радиус OA — гипотенуза прямоугольного треугольника, равен 13 см',b);
+  b+=c8hT(W/2,H-14,EN?'R = √(12² + 5²) = √169 = 13 cm':HE?'R = √(12² + 5²) = √169 = 13 ס"מ':'R = √(12² + 5²) = √169 = 13 см',13,'var(--ink)','middle',true);
+  return c8hS(W,H,340,EN?'A circle centered at O with chord AB of length 24 cm; the perpendicular OM from the center bisects the chord into two 12 cm halves; the distance OM equals 5 cm; the radius OA — the hypotenuse of a right triangle — equals 13 cm':HE?'מעגל שמרכזו O עם מיתר AB באורך 24 ס"מ; האנך OM מהמרכז חוצה את המיתר לשני חצאים של 12 ס"מ כל אחד; המרחק OM שווה 5 ס"מ; הרדיוס OA — יתר של משולש ישר-זווית — שווה 13 ס"מ':'Окружность с центром O и хордой AB длиной 24 см; перпендикуляр OM из центра делит хорду пополам по 12 см; расстояние OM равно 5 см; радиус OA — гипотенуза прямоугольного треугольника, равен 13 см',b);
 };
 
 /* ---------- CIRC8_EX5_ARCEQUALSANGLE70 — пример 6: центральный угол = градусная мера дуги, 70° ---------- */
 SVG_LIB.CIRC8_EX5_ARCEQUALSANGLE70 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=280,ox=170,oy=150,r=100,b='';
   function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
   var A=pt(250), B=pt(320);
-  b+=c8hT(W/2,20,EN?'The central angle subtending arc AB equals 70°':'Центральный угол, опирающийся на дугу AB, равен 70°',12.5,'var(--ink)','middle',true);
+  b+=c8hT(W/2,20,EN?'The central angle subtending arc AB equals 70°':HE?'הזווית המרכזית הנשענת על הקשת AB שווה 70°':'Центральный угол, опирающийся на дугу AB, равен 70°',12.5,'var(--ink)','middle',true);
   b+=c8hC(ox,oy,r,'none','var(--ink)',2.3);
   b+=c8hArc(ox,oy,r,250,320,'var(--gold)',7);
   b+=c8hL(ox,oy,A[0],A[1],'var(--blue)',2.6);
@@ -18404,9 +18404,9 @@ SVG_LIB.CIRC8_EX5_ARCEQUALSANGLE70 = function(){
   b+=c8hDot(ox,oy,'O',14,0,'start');
   b+=c8hDot(A[0],A[1],'A',-12,0,'end');
   b+=c8hDot(B[0],B[1],'B',14,2,'start');
-  b+=c8hT((A[0]+B[0])/2,(A[1]+B[1])/2-50,EN?'arc AB = 70°':'дуга AB = 70°',14,'var(--gold)','middle',true);
-  b+=c8hT(W/2,H-14,EN?"An arc's degree measure equals the central angle subtending it":'Градусная мера дуги равна центральному углу, на неё опирающемуся',12,'var(--muted)','middle');
-  return c8hS(W,H,340,EN?'A circle centered at O, with points A and B on it; the central angle AOB equals 70 degrees; the arc AB, highlighted in gold, also equals 70 degrees, because an arc\'s degree measure equals the central angle subtending it':'Окружность с центром O, точки A и B на ней; центральный угол AOB равен 70 градусов; выделенная золотым дуга AB тоже равна 70 градусам, потому что градусная мера дуги равна центральному углу',b);
+  b+=c8hT((A[0]+B[0])/2,(A[1]+B[1])/2-50,EN?'arc AB = 70°':HE?'קשת AB = 70°':'дуга AB = 70°',14,'var(--gold)','middle',true);
+  b+=c8hT(W/2,H-14,EN?"An arc's degree measure equals the central angle subtending it":HE?'המידה בזוויות של קשת שווה לזווית המרכזית הנשענת עליה':'Градусная мера дуги равна центральному углу, на неё опирающемуся',12,'var(--muted)','middle');
+  return c8hS(W,H,340,EN?'A circle centered at O, with points A and B on it; the central angle AOB equals 70 degrees; the arc AB, highlighted in gold, also equals 70 degrees, because an arc\'s degree measure equals the central angle subtending it':HE?'מעגל שמרכזו O, עם נקודות A ו-B עליו; הזווית המרכזית AOB שווה 70 מעלות; הקשת AB, המסומנת בזהב, שווה גם היא 70 מעלות, מכיוון שהמידה בזוויות של קשת שווה לזווית המרכזית הנשענת עליה':'Окружность с центром O, точки A и B на ней; центральный угол AOB равен 70 градусов; выделенная золотым дуга AB тоже равна 70 градусам, потому что градусная мера дуги равна центральному углу',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -18462,29 +18462,29 @@ function qd8hArc(v,p1,p2,rad,color,sw){
 
 /* ---------- QUADR8_EX0_PERIM — пример 1: периметр параллелограмма 40, сторона 12, соседняя 8 ---------- */
 SVG_LIB.QUADR8_EX0_PERIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=260,b='';
   var A=[60,210],B=[250,210],D=[100,70],Cc=[290,70];
-  b+=qd8hT(W/2,20,EN?'Parallelogram ABCD, perimeter 40 cm':'Параллелограмм ABCD, периметр 40 см',13.5,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'Parallelogram ABCD, perimeter 40 cm':HE?'מקבילית ABCD, היקף 40 ס"מ':'Параллелограмм ABCD, периметр 40 см',13.5,'var(--ink)','middle',true);
   b+=qd8hPoly([A,B,Cc,D],'var(--blue-soft)','var(--ink)',2.5);
   b+=qd8hTick(A,B,1,'var(--ink)'); b+=qd8hTick(D,Cc,1,'var(--ink)');
   b+=qd8hTick(A,D,2,'var(--green)'); b+=qd8hTick(B,Cc,2,'var(--green)');
   b+=qd8hDot(A,'A',-10,18,'end'); b+=qd8hDot(B,'B',10,18,'start');
   b+=qd8hDot(Cc,'C',10,-10,'start'); b+=qd8hDot(D,'D',-10,-10,'end');
-  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 12 cm':'AB = 12 см',13,'var(--ink)','middle',true);
-  b+=qd8hT((A[0]+D[0])/2-28,(A[1]+D[1])/2,EN?'AD = 8 cm':'AD = 8 см',13,'var(--green)','middle',true);
-  b+=qd8hT(W/2,H-28,EN?'40 : 2 = 20 (half-perimeter)':'40 : 2 = 20 (полупериметр)',12.5,'var(--muted)','middle',false);
-  b+=qd8hT(W/2,H-10,EN?'20 − 12 = 8 cm':'20 − 12 = 8 см',14,'var(--green)','middle',true);
-  return qd8hS(W,H,320,EN?'Parallelogram ABCD with perimeter 40 cm: side AB equals 12 cm, the adjacent side AD is found by subtracting from the half-perimeter and equals 8 cm':'Параллелограмм ABCD с периметром 40 см: сторона AB равна 12 см, соседняя сторона AD найдена вычитанием из полупериметра и равна 8 см',b);
+  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 12 cm':HE?'AB = 12 ס"מ':'AB = 12 см',13,'var(--ink)','middle',true);
+  b+=qd8hT((A[0]+D[0])/2-28,(A[1]+D[1])/2,EN?'AD = 8 cm':HE?'AD = 8 ס"מ':'AD = 8 см',13,'var(--green)','middle',true);
+  b+=qd8hT(W/2,H-28,EN?'40 : 2 = 20 (half-perimeter)':HE?'40 : 2 = 20 (חצי היקף)':'40 : 2 = 20 (полупериметр)',12.5,'var(--muted)','middle',false);
+  b+=qd8hT(W/2,H-10,EN?'20 − 12 = 8 cm':HE?'20 − 12 = 8 ס"מ':'20 − 12 = 8 см',14,'var(--green)','middle',true);
+  return qd8hS(W,H,320,EN?'Parallelogram ABCD with perimeter 40 cm: side AB equals 12 cm, the adjacent side AD is found by subtracting from the half-perimeter and equals 8 cm':HE?'מקבילית ABCD בהיקף 40 ס"מ: הצלע AB שווה 12 ס"מ, הצלע הסמוכה AD נמצאת בחיסור מחצי ההיקף ושווה 8 ס"מ':'Параллелограмм ABCD с периметром 40 см: сторона AB равна 12 см, соседняя сторона AD найдена вычитанием из полупериметра и равна 8 см',b);
 };
 
 /* ---------- QUADR8_EX1_DIAG_HALF — пример 2: диагонали делятся пополам, AO=OC=7 ---------- */
 SVG_LIB.QUADR8_EX1_DIAG_HALF = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=260,b='';
   var A=[60,210],B=[250,210],D=[100,70],Cc=[290,70];
   var O=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2];
-  b+=qd8hT(W/2,20,EN?'The diagonals of parallelogram ABCD intersect at O':'Диагонали параллелограмма ABCD пересекаются в O',13,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'The diagonals of parallelogram ABCD intersect at O':HE?'אלכסוני המקבילית ABCD נחתכים בנקודה O':'Диагонали параллелограмма ABCD пересекаются в O',13,'var(--ink)','middle',true);
   b+=qd8hPoly([A,B,Cc,D],'var(--blue-soft)','var(--ink)',2.5);
   b+=qd8hL(A[0],A[1],Cc[0],Cc[1],'var(--green)',2.2);
   b+=qd8hL(B[0],B[1],D[0],D[1],'var(--muted)',1.5);
@@ -18492,18 +18492,18 @@ SVG_LIB.QUADR8_EX1_DIAG_HALF = function(){
   b+=qd8hDot(Cc,'C',10,-10,'start'); b+=qd8hDot(D,'D',-10,-10,'end');
   b+=qd8hC(O[0],O[1],4,'var(--red)','var(--red)',1);
   b+=qd8hT(O[0]+10,O[1]-8,'O',15,'var(--red)','start',true);
-  b+=qd8hT((A[0]+O[0])/2-6,(A[1]+O[1])/2+20,EN?'AO = 7 cm':'AO = 7 см',12.5,'var(--green)','middle',true);
-  b+=qd8hT((Cc[0]+O[0])/2+10,(Cc[1]+O[1])/2-14,EN?'OC = 7 cm':'OC = 7 см',12.5,'var(--green)','middle',true);
-  b+=qd8hT(W/2,H-14,EN?'the diagonals bisect each other at their intersection point: AO = OC':'диагонали делятся точкой пересечения пополам: AO = OC',13,'var(--muted)','middle',false);
-  return qd8hS(W,H,320,EN?'Parallelogram ABCD: diagonals AC and BD intersect at point O; segment AO equals 7 cm, and since the diagonals bisect each other, OC also equals 7 cm':'Параллелограмм ABCD: диагонали AC и BD пересекаются в точке O; отрезок AO равен 7 см, и так как диагонали делятся пополам, OC тоже равен 7 см',b);
+  b+=qd8hT((A[0]+O[0])/2-6,(A[1]+O[1])/2+20,EN?'AO = 7 cm':HE?'AO = 7 ס"מ':'AO = 7 см',12.5,'var(--green)','middle',true);
+  b+=qd8hT((Cc[0]+O[0])/2+10,(Cc[1]+O[1])/2-14,EN?'OC = 7 cm':HE?'OC = 7 ס"מ':'OC = 7 см',12.5,'var(--green)','middle',true);
+  b+=qd8hT(W/2,H-14,EN?'the diagonals bisect each other at their intersection point: AO = OC':HE?'האלכסונים חוצים זה את זה בנקודת החיתוך: AO = OC':'диагонали делятся точкой пересечения пополам: AO = OC',13,'var(--muted)','middle',false);
+  return qd8hS(W,H,320,EN?'Parallelogram ABCD: diagonals AC and BD intersect at point O; segment AO equals 7 cm, and since the diagonals bisect each other, OC also equals 7 cm':HE?'מקבילית ABCD: האלכסונים AC ו-BD נחתכים בנקודה O; הקטע AO שווה 7 ס"מ, ומכיוון שהאלכסונים חוצים זה את זה, גם OC שווה 7 ס"מ':'Параллелограмм ABCD: диагонали AC и BD пересекаются в точке O; отрезок AO равен 7 см, и так как диагонали делятся пополам, OC тоже равен 7 см',b);
 };
 
 /* ---------- QUADR8_EX2_ANGLES — пример 3: соседние углы 65° и 115° ---------- */
 SVG_LIB.QUADR8_EX2_ANGLES = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=260,b='';
   var A=[60,210],B=[250,210],D=[100,70],Cc=[290,70];
-  b+=qd8hT(W/2,20,EN?'Adjacent angles of parallelogram ABCD':'Соседние углы параллелограмма ABCD',13.5,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'Adjacent angles of parallelogram ABCD':HE?'זוויות סמוכות במקבילית ABCD':'Соседние углы параллелограмма ABCD',13.5,'var(--ink)','middle',true);
   b+=qd8hPoly([A,B,Cc,D],'var(--blue-soft)','var(--ink)',2.5);
   b+=qd8hArc(A,B,D,30,'var(--gold)',2.8);
   b+=qd8hArc(B,A,Cc,30,'var(--blue)',2.8);
@@ -18511,17 +18511,17 @@ SVG_LIB.QUADR8_EX2_ANGLES = function(){
   b+=qd8hDot(Cc,'C',10,-10,'start'); b+=qd8hDot(D,'D',-10,-10,'end');
   b+=qd8hT(A[0]+34,A[1]-18,'65°',13,'var(--gold)','middle',true);
   b+=qd8hT(B[0]-34,B[1]-18,'115°',13,'var(--blue)','middle',true);
-  b+=qd8hT(W/2,H-14,EN?'65° + 115° = 180° (sum of adjacent angles)':'65° + 115° = 180° (сумма соседних углов)',13,'var(--muted)','middle',false);
-  return qd8hS(W,H,320,EN?'Parallelogram ABCD: angle A equals 65°, the adjacent angle B is found from the fact that adjacent angles sum to 180°, and comes to 115°':'Параллелограмм ABCD: угол A равен 65°, соседний угол B найден из того, что сумма соседних углов равна 180°, и составляет 115°',b);
+  b+=qd8hT(W/2,H-14,EN?'65° + 115° = 180° (sum of adjacent angles)':HE?'65° + 115° = 180° (סכום זוויות סמוכות)':'65° + 115° = 180° (сумма соседних углов)',13,'var(--muted)','middle',false);
+  return qd8hS(W,H,320,EN?'Parallelogram ABCD: angle A equals 65°, the adjacent angle B is found from the fact that adjacent angles sum to 180°, and comes to 115°':HE?'מקבילית ABCD: זווית A שווה 65°, הזווית הסמוכה B נמצאת מכך שסכום זוויות סמוכות הוא 180°, ומסתכמת ב-115°':'Параллелограмм ABCD: угол A равен 65°, соседний угол B найден из того, что сумма соседних углов равна 180°, и составляет 115°',b);
 };
 
 /* ---------- QUADR8_EX3_RHOMBUS — пример 4: диагонали ромба 6 и 8, сторона 5 ---------- */
 SVG_LIB.QUADR8_EX3_RHOMBUS = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=260,b='';
   var O=[160,145], scale=15;
   var Lft=[O[0]-4*scale,O[1]], Rgt=[O[0]+4*scale,O[1]], Top=[O[0],O[1]-3*scale], Bot=[O[0],O[1]+3*scale];
-  b+=qd8hT(W/2,20,EN?'Rhombus: diagonals AC = 8 cm, BD = 6 cm':'Ромб: диагонали AC = 8 см, BD = 6 см',13,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'Rhombus: diagonals AC = 8 cm, BD = 6 cm':HE?'מעוין: אלכסונים AC = 8 ס"מ, BD = 6 ס"מ':'Ромб: диагонали AC = 8 см, BD = 6 см',13,'var(--ink)','middle',true);
   b+=qd8hPoly([Lft,Top,Rgt,Bot],'var(--gold-soft)','var(--ink)',2.5);
   b+=qd8hPoly([O,Rgt,Bot],'var(--green-soft)','none',0);
   b+=qd8hL(Lft[0],Lft[1],Rgt[0],Rgt[1],'var(--muted)',1.5);
@@ -18533,45 +18533,45 @@ SVG_LIB.QUADR8_EX3_RHOMBUS = function(){
   b+=qd8hT((O[0]+Rgt[0])/2,O[1]-8,'4',12.5,'var(--ink)','middle',true);
   b+=qd8hT(O[0]+10,(O[1]+Bot[1])/2,'3',12.5,'var(--ink)','middle',true);
   b+=qd8hT((Rgt[0]+Bot[0])/2+18,(Rgt[1]+Bot[1])/2+6,'5',14,'var(--green)','middle',true);
-  b+=qd8hT(W/2,H-14,EN?'√(3² + 4²) = √25 = 5 cm — the side of the rhombus':'√(3² + 4²) = √25 = 5 см — сторона ромба',13,'var(--muted)','middle',false);
-  return qd8hS(W,H,320,EN?'Rhombus ABCD with diagonals AC = 8 cm and BD = 6 cm, intersecting at a right angle and bisected into segments of 4 cm and 3 cm; the side of the rhombus — the hypotenuse of a right triangle — equals 5 cm':'Ромб ABCD с диагоналями AC = 8 см и BD = 6 см, пересекающимися под прямым углом и делящимися пополам на отрезки 4 см и 3 см; сторона ромба — гипотенуза прямоугольного треугольника и равна 5 см',b);
+  b+=qd8hT(W/2,H-14,EN?'√(3² + 4²) = √25 = 5 cm — the side of the rhombus':HE?'√(3² + 4²) = √25 = 5 ס"מ — צלע המעוין':'√(3² + 4²) = √25 = 5 см — сторона ромба',13,'var(--muted)','middle',false);
+  return qd8hS(W,H,320,EN?'Rhombus ABCD with diagonals AC = 8 cm and BD = 6 cm, intersecting at a right angle and bisected into segments of 4 cm and 3 cm; the side of the rhombus — the hypotenuse of a right triangle — equals 5 cm':HE?'מעוין ABCD עם אלכסונים AC = 8 ס"מ ו-BD = 6 ס"מ, הנחתכים בזווית ישרה ומתחלקים לקטעים של 4 ס"מ ו-3 ס"מ; צלע המעוין — יתר של משולש ישר-זווית — שווה 5 ס"מ':'Ромб ABCD с диагоналями AC = 8 см и BD = 6 см, пересекающимися под прямым углом и делящимися пополам на отрезки 4 см и 3 см; сторона ромба — гипотенуза прямоугольного треугольника и равна 5 см',b);
 };
 
 /* ---------- QUADR8_EX4_TRAPEZOID_MID — пример 5: основания 10 и 16, средняя линия 13 ---------- */
 SVG_LIB.QUADR8_EX4_TRAPEZOID_MID = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=240,b='';
   var A=[40,200],B=[280,200],D=[90,70],Cc=[230,70];
   var M1=[(A[0]+D[0])/2,(A[1]+D[1])/2], M2=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2];
-  b+=qd8hT(W/2,20,EN?'Trapezoid: bases 16 cm and 10 cm':'Трапеция: основания 16 см и 10 см',13.5,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'Trapezoid: bases 16 cm and 10 cm':HE?'טרפז: בסיסים 16 ס"מ ו-10 ס"מ':'Трапеция: основания 16 см и 10 см',13.5,'var(--ink)','middle',true);
   b+=qd8hPoly([A,B,Cc,D],'var(--blue-soft)','var(--ink)',2.5);
   b+=qd8hL(M1[0],M1[1],M2[0],M2[1],'var(--green)',3,' stroke-dasharray="7,5"');
   b+=qd8hDot(A,'A',-10,18,'end'); b+=qd8hDot(B,'B',10,18,'start');
   b+=qd8hDot(Cc,'C',10,-10,'start'); b+=qd8hDot(D,'D',-10,-10,'end');
-  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 16 cm':'AB = 16 см',13,'var(--ink)','middle',true);
-  b+=qd8hT((D[0]+Cc[0])/2,D[1]-16,EN?'DC = 10 cm':'DC = 10 см',13,'var(--ink)','middle',true);
-  b+=qd8hT((M1[0]+M2[0])/2,(M1[1]+M2[1])/2-12,EN?'m = 13 cm':'m = 13 см',13,'var(--green)','middle',true);
-  b+=qd8hT(W/2,H-12,EN?'(10 + 16) : 2 = 13 cm':'(10 + 16) : 2 = 13 см',13,'var(--muted)','middle',false);
-  return qd8hS(W,H,340,EN?'Trapezoid ABCD with bases AB = 16 cm and DC = 10 cm; the dashed line shows the midsegment joining the midpoints of the legs, its length equals the half-sum of the bases — 13 cm':'Трапеция ABCD с основаниями AB = 16 см и DC = 10 см; пунктиром показана средняя линия, соединяющая середины боковых сторон, её длина равна полусумме оснований — 13 см',b);
+  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 16 cm':HE?'AB = 16 ס"מ':'AB = 16 см',13,'var(--ink)','middle',true);
+  b+=qd8hT((D[0]+Cc[0])/2,D[1]-16,EN?'DC = 10 cm':HE?'DC = 10 ס"מ':'DC = 10 см',13,'var(--ink)','middle',true);
+  b+=qd8hT((M1[0]+M2[0])/2,(M1[1]+M2[1])/2-12,EN?'m = 13 cm':HE?'m = 13 ס"מ':'m = 13 см',13,'var(--green)','middle',true);
+  b+=qd8hT(W/2,H-12,EN?'(10 + 16) : 2 = 13 cm':HE?'(10 + 16) : 2 = 13 ס"מ':'(10 + 16) : 2 = 13 см',13,'var(--muted)','middle',false);
+  return qd8hS(W,H,340,EN?'Trapezoid ABCD with bases AB = 16 cm and DC = 10 cm; the dashed line shows the midsegment joining the midpoints of the legs, its length equals the half-sum of the bases — 13 cm':HE?'טרפז ABCD עם בסיסים AB = 16 ס"מ ו-DC = 10 ס"מ; הקו המקווקו מראה את קו האמצע המחבר בין אמצעי השוקיים, אורכו שווה לחצי סכום הבסיסים — 13 ס"מ':'Трапеция ABCD с основаниями AB = 16 см и DC = 10 см; пунктиром показана средняя линия, соединяющая середины боковых сторон, её длина равна полусумме оснований — 13 см',b);
 };
 
 /* ---------- QUADR8_EX5_RECT_DIAG — пример 6: диагональ 13, сторона 5, другая 12 ---------- */
 SVG_LIB.QUADR8_EX5_RECT_DIAG = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=230,b='';
   var A=[60,195],B=[240,195],Cc=[240,120],D=[60,120];
-  b+=qd8hT(W/2,20,EN?'Rectangle: diagonal 13 cm, side 5 cm':'Прямоугольник: диагональ 13 см, сторона 5 см',13,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,20,EN?'Rectangle: diagonal 13 cm, side 5 cm':HE?'מלבן: אלכסון 13 ס"מ, צלע 5 ס"מ':'Прямоугольник: диагональ 13 см, сторона 5 см',13,'var(--ink)','middle',true);
   b+=qd8hPoly([A,B,Cc,D],'var(--blue-soft)','var(--ink)',2.5);
   b+=qd8hPoly([A,B,Cc],'var(--green-soft)','none',0);
   b+=qd8hL(A[0],A[1],Cc[0],Cc[1],'var(--green)',2.4);
   b+='<rect x="'+qd8hN(B[0]-8)+'" y="'+qd8hN(B[1]-8)+'" width="8" height="8" fill="none" stroke="var(--red)" stroke-width="2"/>';
   b+=qd8hDot(A,'A',-10,18,'end'); b+=qd8hDot(B,'B',10,18,'start');
   b+=qd8hDot(Cc,'C',10,-10,'start'); b+=qd8hDot(D,'D',-10,-10,'end');
-  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 12 cm':'AB = 12 см',13,'var(--green)','middle',true);
-  b+=qd8hT(B[0]+28,(B[1]+Cc[1])/2,EN?'5 cm':'5 см',13,'var(--ink)','middle',true);
-  b+=qd8hT((A[0]+Cc[0])/2-30,(A[1]+Cc[1])/2+6,EN?'13 cm':'13 см',13,'var(--ink)','middle',true);
-  b+=qd8hT(W/2,H-12,EN?'√(13² − 5²) = √(169 − 25) = √144 = 12 cm':'√(13² − 5²) = √(169 − 25) = √144 = 12 см',12.5,'var(--muted)','middle',false);
-  return qd8hS(W,H,320,EN?'Rectangle ABCD with side BC = 5 cm and diagonal AC = 13 cm; by the Pythagorean theorem the other side AB is found to equal 12 cm':'Прямоугольник ABCD со стороной BC = 5 см и диагональю AC = 13 см; по теореме Пифагора другая сторона AB найдена и равна 12 см',b);
+  b+=qd8hT((A[0]+B[0])/2,A[1]+28,EN?'AB = 12 cm':HE?'AB = 12 ס"מ':'AB = 12 см',13,'var(--green)','middle',true);
+  b+=qd8hT(B[0]+28,(B[1]+Cc[1])/2,EN?'5 cm':HE?'5 ס"מ':'5 см',13,'var(--ink)','middle',true);
+  b+=qd8hT((A[0]+Cc[0])/2-30,(A[1]+Cc[1])/2+6,EN?'13 cm':HE?'13 ס"מ':'13 см',13,'var(--ink)','middle',true);
+  b+=qd8hT(W/2,H-12,EN?'√(13² − 5²) = √(169 − 25) = √144 = 12 cm':HE?'√(13² − 5²) = √(169 − 25) = √144 = 12 ס"מ':'√(13² − 5²) = √(169 − 25) = √144 = 12 см',12.5,'var(--muted)','middle',false);
+  return qd8hS(W,H,320,EN?'Rectangle ABCD with side BC = 5 cm and diagonal AC = 13 cm; by the Pythagorean theorem the other side AB is found to equal 12 cm':HE?'מלבן ABCD עם צלע BC = 5 ס"מ ואלכסון AC = 13 ס"מ; לפי משפט פיתגורס נמצאת הצלע השנייה AB ושווה 12 ס"מ':'Прямоугольник ABCD со стороной BC = 5 см и диагональю AC = 13 см; по теореме Пифагора другая сторона AB найдена и равна 12 см',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -18618,7 +18618,7 @@ function in8hTick(x,y,label,color){
 
 /* ---------- INEQ8_EX0_GT5 — пример 1: 3x+5>20 → x>5 ---------- */
 SVG_LIB.INEQ8_EX0_GT5 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=140,b='';
   var y=70, x0=30, x1=290;
   b+=in8hT(160,18,'3x + 5 &gt; 20  →  x &gt; 5',14.5,'var(--ink)','middle',true);
@@ -18626,28 +18626,28 @@ SVG_LIB.INEQ8_EX0_GT5 = function(){
   [3,4,5,6,7].forEach(function(v){ b+=in8hTick(x0+(v-3)*52,y,String(v)); });
   b+=in8hOpen(x0+(5-3)*52,y);
   b+=in8hL(x0+(5-3)*52,y,x1-6,y,'var(--gold)',4.5);
-  b+=in8hT(160,122,EN?'the boundary x = 5 is not included in the solution (sign "&gt;")':'граница x = 5 не входит в решение (знак «&gt;»)',11.5,'var(--muted)','middle',false);
-  return in8hS(W,H,320,EN?'A number line: the inequality 3x plus 5 greater than 20 solves to x greater than 5; the point 5 is marked with an open circle, and a ray goes right from it':'Числовая прямая: неравенство 3x плюс 5 больше 20 решается как x больше 5; точка 5 отмечена пустым кружком, и от неё луч идёт вправо',b);
+  b+=in8hT(160,122,EN?'the boundary x = 5 is not included in the solution (sign "&gt;")':HE?'הגבול x = 5 אינו כלול בפתרון (הסימן &gt;)':'граница x = 5 не входит в решение (знак «&gt;»)',11.5,'var(--muted)','middle',false);
+  return in8hS(W,H,320,EN?'A number line: the inequality 3x plus 5 greater than 20 solves to x greater than 5; the point 5 is marked with an open circle, and a ray goes right from it':HE?'ציר מספרים: אי-השוויון 3x ועוד 5 גדול מ-20 נפתר ל-x גדול מ-5; הנקודה 5 מסומנת בעיגול פתוח, וממנה יוצאת קרן ימינה':'Числовая прямая: неравенство 3x плюс 5 больше 20 решается как x больше 5; точка 5 отмечена пустым кружком, и от неё луч идёт вправо',b);
 };
 
 /* ---------- INEQ8_EX1_LTNEG4 — пример 2: −5x>20 → x<−4 ---------- */
 SVG_LIB.INEQ8_EX1_LTNEG4 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=150,b='';
   var y=72, x0=30, x1=290;
   b+=in8hT(160,18,'−5x &gt; 20',14.5,'var(--ink)','middle',true);
-  b+=in8hT(160,36,EN?'divide by −5, the sign flips:  x &lt; −4':'делим на −5, знак меняется:  x &lt; −4',12.5,'var(--gold)','middle',true);
+  b+=in8hT(160,36,EN?'divide by −5, the sign flips:  x &lt; −4':HE?'מחלקים ב-−5, הסימן מתהפך:  x &lt; −4':'делим на −5, знак меняется:  x &lt; −4',12.5,'var(--gold)','middle',true);
   b+=in8hLine(x0,x1,y);
   [-7,-6,-5,-4,-3,-2].forEach(function(v){ b+=in8hTick(x0+(v+7)*42,y,String(v)); });
   b+=in8hOpen(x0+(-4+7)*42,y);
   b+=in8hL(x0+6,y,x0+(-4+7)*42,y,'var(--gold)',4.5);
-  b+=in8hT(160,130,EN?'the boundary x = −4 is not included; the ray goes left':'граница x = −4 не входит; луч идёт влево',11.5,'var(--muted)','middle',false);
-  return in8hS(W,H,320,EN?'A number line: the inequality minus 5x greater than 20, after dividing by the negative number 5, gives x less than minus 4; the point minus 4 is an open circle, with a ray going left':'Числовая прямая: неравенство минус 5x больше 20 после деления на отрицательное число 5 даёт x меньше минус 4; точка минус 4 — пустой кружок, луч уходит влево',b);
+  b+=in8hT(160,130,EN?'the boundary x = −4 is not included; the ray goes left':HE?'הגבול x = −4 אינו כלול; הקרן יוצאת שמאלה':'граница x = −4 не входит; луч идёт влево',11.5,'var(--muted)','middle',false);
+  return in8hS(W,H,320,EN?'A number line: the inequality minus 5x greater than 20, after dividing by the negative number 5, gives x less than minus 4; the point minus 4 is an open circle, with a ray going left':HE?'ציר מספרים: אי-השוויון מינוס 5x גדול מ-20, לאחר חלוקה במספר השלילי 5, נותן x קטן ממינוס 4; הנקודה מינוס 4 היא עיגול פתוח, ומתוכה יוצאת קרן שמאלה':'Числовая прямая: неравенство минус 5x больше 20 после деления на отрицательное число 5 даёт x меньше минус 4; точка минус 4 — пустой кружок, луч уходит влево',b);
 };
 
 /* ---------- INEQ8_EX2_MINGT4 — пример 3: x+5>9 → x>4, наим. целое x=5 ---------- */
 SVG_LIB.INEQ8_EX2_MINGT4 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=150,b='';
   var y=74, x0=30, x1=290;
   b+=in8hT(160,18,'x + 5 &gt; 9  →  x &gt; 4',14.5,'var(--ink)','middle',true);
@@ -18656,13 +18656,13 @@ SVG_LIB.INEQ8_EX2_MINGT4 = function(){
   b+=in8hOpen(x0+(4-2)*43,y);
   b+=in8hL(x0+(4-2)*43,y,x1-6,y,'var(--gold)',4.5);
   b+=in8hClosed(x0+(5-2)*43,y);
-  b+=in8hT(x0+(5-2)*43,y-16,EN?'smallest integer':'наим. целое',11,'var(--green)','middle',true);
-  return in8hS(W,H,320,EN?'A number line: the inequality x plus 5 greater than 9 gives x greater than 4; the point 4 is an open circle with a ray to the right, and the smallest integer solution x=5 is marked with a filled point':'Числовая прямая: неравенство x плюс 5 больше 9 даёт x больше 4; точка 4 — пустой кружок, луч вправо, а наименьшее целое решение x=5 отмечено закрашенной точкой',b);
+  b+=in8hT(x0+(5-2)*43,y-16,EN?'smallest integer':HE?'השלם הקטן ביותר':'наим. целое',11,'var(--green)','middle',true);
+  return in8hS(W,H,320,EN?'A number line: the inequality x plus 5 greater than 9 gives x greater than 4; the point 4 is an open circle with a ray to the right, and the smallest integer solution x=5 is marked with a filled point':HE?'ציר מספרים: אי-השוויון x ועוד 5 גדול מ-9 נותן x גדול מ-4; הנקודה 4 היא עיגול פתוח עם קרן ימינה, והפתרון השלם הקטן ביותר x=5 מסומן בנקודה מלאה':'Числовая прямая: неравенство x плюс 5 больше 9 даёт x больше 4; точка 4 — пустой кружок, луч вправо, а наименьшее целое решение x=5 отмечено закрашенной точкой',b);
 };
 
 /* ---------- INEQ8_EX3_SEGMENT10INT — пример 4: −4<x≤6, 10 целых решений ---------- */
 SVG_LIB.INEQ8_EX3_SEGMENT10INT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=340,H=155,b='';
   var y=76, x0=25, x1=315;
   b+=in8hT(170,18,'−4 &lt; x ≤ 6',14.5,'var(--ink)','middle',true);
@@ -18674,17 +18674,17 @@ SVG_LIB.INEQ8_EX3_SEGMENT10INT = function(){
   b+=in8hClosed(x0+20+10*step,y);
   b+=in8hL(x0+20,y,x0+20+10*step,y,'var(--gold)',4.5);
   for(var i=1;i<vals.length;i++){ b+=in8hC(x0+20+i*step,y,3.2,'var(--green)','var(--green)',1); }
-  b+=in8hT(170,130,EN?'integers from −3 to 6 — 10 numbers in total':'целые от −3 до 6 — всего 10 чисел',12,'var(--green)','middle',true);
-  return in8hS(W,H,340,EN?'A number line: the inequality minus 4 less than x and x no more than 6 defines a segment from the open point minus 4 to the closed point 6; 10 integer solutions from minus 3 to 6 are marked inside':'Числовая прямая: неравенство минус 4 меньше x и x не больше 6 задаёт отрезок от открытой точки минус 4 до закрытой точки 6; внутри отмечены 10 целых решений от минус 3 до 6',b);
+  b+=in8hT(170,130,EN?'integers from −3 to 6 — 10 numbers in total':HE?'שלמים מ-−3 עד 6 — סה״כ 10 מספרים':'целые от −3 до 6 — всего 10 чисел',12,'var(--green)','middle',true);
+  return in8hS(W,H,340,EN?'A number line: the inequality minus 4 less than x and x no more than 6 defines a segment from the open point minus 4 to the closed point 6; 10 integer solutions from minus 3 to 6 are marked inside':HE?'ציר מספרים: אי-השוויון מינוס 4 קטן מ-x ו-x אינו גדול מ-6 מגדיר קטע מהנקודה הפתוחה מינוס 4 עד הנקודה הסגורה 6; בתוכו מסומנים 10 פתרונות שלמים ממינוס 3 עד 6':'Числовая прямая: неравенство минус 4 меньше x и x не больше 6 задаёт отрезок от открытой точки минус 4 до закрытой точки 6; внутри отмечены 10 целых решений от минус 3 до 6',b);
 };
 
 /* ---------- INEQ8_EX4_SYSTEMINTERSECT — пример 5: система x>2 и x<6 → 2<x<6 ---------- */
 SVG_LIB.INEQ8_EX4_SYSTEMINTERSECT = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=330,H=185,b='';
   var x0=30,x1=300,step=(x1-x0)/8;
   function xOf(v){ return x0+(v)*step; }
-  b+=in8hT(165,16,EN?'x + 3 &gt; 5  and  x − 2 &lt; 4':'x + 3 &gt; 5  и  x − 2 &lt; 4',13.5,'var(--ink)','middle',true);
+  b+=in8hT(165,16,EN?'x + 3 &gt; 5  and  x − 2 &lt; 4':HE?'x + 3 &gt; 5  וגם  x − 2 &lt; 4':'x + 3 &gt; 5  и  x − 2 &lt; 4',13.5,'var(--ink)','middle',true);
   // row 1: x>2
   b+=in8hT(50,42,'x&gt;2',11.5,'var(--blue)','end',true);
   b+=in8hLine(x0,x1,52,'var(--line)');
@@ -18701,13 +18701,13 @@ SVG_LIB.INEQ8_EX4_SYSTEMINTERSECT = function(){
   [0,2,4,6,8].forEach(function(v){ b+=in8hTick(xOf(v),132,String(v)); });
   b+=in8hOpen(xOf(2),132); b+=in8hOpen(xOf(6),132);
   b+=in8hL(xOf(2),132,xOf(6),132,'var(--green)',4.5);
-  b+=in8hT(165,172,EN?'intersection: 2 &lt; x &lt; 6':'пересечение: 2 &lt; x &lt; 6',13,'var(--green)','middle',true);
-  return in8hS(W,H,330,EN?'Three number lines: the solution x greater than 2, the solution x less than 6, and their intersection — the interval from 2 to 6, not including the endpoints':'Три числовые прямые: решение x больше 2, решение x меньше 6, и их пересечение — промежуток от 2 до 6, не включая концы',b);
+  b+=in8hT(165,172,EN?'intersection: 2 &lt; x &lt; 6':HE?'חיתוך: 2 &lt; x &lt; 6':'пересечение: 2 &lt; x &lt; 6',13,'var(--green)','middle',true);
+  return in8hS(W,H,330,EN?'Three number lines: the solution x greater than 2, the solution x less than 6, and their intersection — the interval from 2 to 6, not including the endpoints':HE?'שלושה צירי מספרים: הפתרון x גדול מ-2, הפתרון x קטן מ-6, והחיתוך ביניהם — הקטע מ-2 עד 6, ללא הקצוות':'Три числовые прямые: решение x больше 2, решение x меньше 6, и их пересечение — промежуток от 2 до 6, не включая концы',b);
 };
 
 /* ---------- INEQ8_EX5_BRACKETLT8 — пример 6: 2(x−3)<10 → x<8 ---------- */
 SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var W=320,H=150,b='';
   var y=76, x0=30, x1=290;
   b+=in8hT(160,16,'2(x − 3) &lt; 10',14,'var(--ink)','middle',true);
@@ -18716,8 +18716,8 @@ SVG_LIB.INEQ8_EX5_BRACKETLT8 = function(){
   [5,6,7,8,9,10].forEach(function(v){ b+=in8hTick(x0+(v-5)*52,y,String(v)); });
   b+=in8hOpen(x0+(8-5)*52,y);
   b+=in8hL(x0+6,y,x0+(8-5)*52,y,'var(--gold)',4.5);
-  b+=in8hT(160,128,EN?'the boundary x = 8 is not included; the ray goes left':'граница x = 8 не входит; луч идёт влево',11.5,'var(--muted)','middle',false);
-  return in8hS(W,H,320,EN?'A number line: the inequality 2 times the bracket x minus 3 less than 10, after expanding the brackets, gives x less than 8; the point 8 is an open circle, with a ray going left':'Числовая прямая: неравенство 2 умножить на скобку x минус 3 меньше 10 после раскрытия скобок даёт x меньше 8; точка 8 — пустой кружок, луч уходит влево',b);
+  b+=in8hT(160,128,EN?'the boundary x = 8 is not included; the ray goes left':HE?'הגבול x = 8 אינו כלול; הקרן יוצאת שמאלה':'граница x = 8 не входит; луч идёт влево',11.5,'var(--muted)','middle',false);
+  return in8hS(W,H,320,EN?'A number line: the inequality 2 times the bracket x minus 3 less than 10, after expanding the brackets, gives x less than 8; the point 8 is an open circle, with a ray going left':HE?'ציר מספרים: אי-השוויון 2 כפול הסוגריים x פחות 3 קטן מ-10, לאחר פתיחת הסוגריים, נותן x קטן מ-8; הנקודה 8 היא עיגול פתוח, ומתוכה יוצאת קרן שמאלה':'Числовая прямая: неравенство 2 умножить на скобку x минус 3 меньше 10 после раскрытия скобок даёт x меньше 8; точка 8 — пустой кружок, луч уходит влево',b);
 };
 
 /* ===================== Part B: illustration markers on examples ===================== */
@@ -23095,33 +23095,34 @@ SVG_LIB.TRI_ISO = function(){
 
   // ---------- SQRT_SQUARE ----------
   SVG_LIB.SQRT_SQUARE = function(){
+    var HE=getLang()==='he';
     var W=520,H=320,b='';
     var qx=40,qy=54,side=180,cell=side/6;
-    b+=TL(qx+side/2,32,'Площадь квадрата = 36',17,'var(--ink)','middle',true);
+    b+=TL(qx+side/2,32,HE?'שטח הריבוע = 36':'Площадь квадрата = 36',17,'var(--ink)','middle',true);
     b+=R(qx,qy,side,side,'var(--blue-soft)','var(--ink)',0,3);
     for(var i=1;i<6;i++){
       b+=L(qx+i*cell,qy,qx+i*cell,qy+side,'var(--blue)',1);
       b+=L(qx,qy+i*cell,qx+side,qy+i*cell,'var(--blue)',1);
     }
     b+=L(qx,qy+side+14,qx+side,qy+side+14,'var(--ink)',2);
-    b+=TL(qx+side/2,qy+side+34,'сторона = 6',16,'var(--ink)','middle',true);
-    b+=TL(qx+side/2,qy+side+58,'√36 = 6, потому что 6² = 36',16,'var(--green)','middle',true);
+    b+=TL(qx+side/2,qy+side+34,HE?'צלע = 6':'сторона = 6',16,'var(--ink)','middle',true);
+    b+=TL(qx+side/2,qy+side+58,HE?'√36 = 6, מכיוון ש-6² = 36':'√36 = 6, потому что 6² = 36',16,'var(--green)','middle',true);
     var gx=340,gy=90,gs=120;
-    b+=TL(gx+gs/2,32,'В общем виде',17,'var(--ink)','middle',true);
+    b+=TL(gx+gs/2,32,HE?'באופן כללי':'В общем виде',17,'var(--ink)','middle',true);
     b+=R(gx,gy,gs,gs,'var(--gold-soft)','var(--ink)',0,3);
     b+=TL(gx+gs/2,gy+gs/2+6,'a²',22,'var(--gold)','middle',true);
     b+=L(gx,gy+gs+14,gx+gs,gy+gs+14,'var(--ink)',2);
-    b+=TL(gx+gs/2,gy+gs+34,'сторона = a',15,'var(--ink)','middle',true);
-    b+=TL(gx+gs/2,H-34,'√(a²) = a, если a ≥ 0',15,'var(--ink)','middle',true);
-    b+=TL(gx+gs/2,H-12,'(√a)² = a, если a ≥ 0',15,'var(--muted)','middle');
-    return S(W,H,520,'Квадрат площадью 36 разбит на сетку 6 на 6 — его сторона равна 6, потому что квадратный корень из 36 равен 6; в общем виде сторона квадрата площадью a в квадрате равна a',b);
+    b+=TL(gx+gs/2,gy+gs+34,HE?'צלע = a':'сторона = a',15,'var(--ink)','middle',true);
+    b+=TL(gx+gs/2,H-34,HE?'√(a²) = a, אם a ≥ 0':'√(a²) = a, если a ≥ 0',15,'var(--ink)','middle',true);
+    b+=TL(gx+gs/2,H-12,HE?'(√a)² = a, אם a ≥ 0':'(√a)² = a, если a ≥ 0',15,'var(--muted)','middle');
+    return S(W,H,520,HE?'ריבוע ששטחו 36 מחולק לרשת 6 על 6 — צלעו שווה ל-6, מכיוון שהשורש הריבועי של 36 הוא 6; באופן כללי, צלעו של ריבוע ששטחו a בריבוע שווה ל-a':'Квадрат площадью 36 разбит на сетку 6 на 6 — его сторона равна 6, потому что квадратный корень из 36 равен 6; в общем виде сторона квадрата площадью a в квадрате равна a',b);
   };
 
   // ---------- SQRT_NUMLINE ----------
   SVG_LIB.SQRT_NUMLINE = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=560,H=200,x0=30,x1=530,y=112,step=(x1-x0)/10,b='';
-    b+=TL(W/2,24,EN?'Square roots on the number line':'Квадратные корни на числовой прямой',15,'var(--ink)','middle',true);
+    b+=TL(W/2,24,EN?'Square roots on the number line':HE?'שורשים ריבועיים על ציר המספרים':'Квадратные корни на числовой прямой',15,'var(--ink)','middle',true);
     b+=L(x0,y,x1,y,'var(--ink)',2.5);
     for(var i=0;i<=10;i++){
       var x=x0+i*step;
@@ -23129,19 +23130,19 @@ SVG_LIB.TRI_ISO = function(){
       b+=TL(x,y+28,String(i),14,'var(--muted)','middle');
     }
     var pts=[
-      {v:2,label:EN?'√2≈1.41':'√2≈1,41',up:true},
-      {v:5,label:EN?'√5≈2.24':'√5≈2,24',up:false},
-      {v:10,label:EN?'√10≈3.16':'√10≈3,16',up:true},
-      {v:20,label:EN?'√20≈4.47':'√20≈4,47',up:false},
-      {v:50,label:EN?'√50≈7.07':'√50≈7,07',up:true},
-      {v:80,label:EN?'√80≈8.94':'√80≈8,94',up:false}
+      {v:2,label:EN?'√2≈1.41':HE?'√2≈1.41':'√2≈1,41',up:true},
+      {v:5,label:EN?'√5≈2.24':HE?'√5≈2.24':'√5≈2,24',up:false},
+      {v:10,label:EN?'√10≈3.16':HE?'√10≈3.16':'√10≈3,16',up:true},
+      {v:20,label:EN?'√20≈4.47':HE?'√20≈4.47':'√20≈4,47',up:false},
+      {v:50,label:EN?'√50≈7.07':HE?'√50≈7.07':'√50≈7,07',up:true},
+      {v:80,label:EN?'√80≈8.94':HE?'√80≈8.94':'√80≈8,94',up:false}
     ];
     pts.forEach(function(p){
       var val=Math.sqrt(p.v), x=x0+val*step;
       b+=C(x,y,5,'var(--green)','var(--sheet)',2);
       b+=TL(x,p.up?y-18:y+46,p.label,13,'var(--green)','middle',true);
     });
-    return S(W,H,540,EN?'A number line from 0 to 10 with the square roots of 2, 5, 10, 20, 50 and 80 marked, showing which whole numbers they lie between':'Числовая прямая от 0 до 10 с отмеченными точками квадратных корней из 2, 5, 10, 20, 50 и 80, показывающая, между какими целыми числами они лежат',b);
+    return S(W,H,540,EN?'A number line from 0 to 10 with the square roots of 2, 5, 10, 20, 50 and 80 marked, showing which whole numbers they lie between':HE?'ציר מספרים מ-0 עד 10 עם סימון השורשים הריבועיים של 2, 5, 10, 20, 50 ו-80, המראה בין אילו מספרים שלמים הם נמצאים':'Числовая прямая от 0 до 10 с отмеченными точками квадратных корней из 2, 5, 10, 20, 50 и 80, показывающая, между какими целыми числами они лежат',b);
   };
 
   // ---------- QUAD_PARABOLA_CASES ----------
@@ -23166,10 +23167,10 @@ SVG_LIB.TRI_ISO = function(){
 
   // ---------- QUAD_VIETA ----------
   SVG_LIB.QUAD_VIETA = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=520,H=290,b='',unit=24,x1=5,x2=3;
     var rx=90, ry=54, rw=x1*unit, rh=x2*unit;
-    b+=TL(W/2,26,EN?"Vieta's formulas: x² − 8x + 15 = 0, roots 3 and 5":'Теорема Виета: x² − 8x + 15 = 0, корни 3 и 5',16,'var(--ink)','middle',true);
+    b+=TL(W/2,26,EN?"Vieta's formulas: x² − 8x + 15 = 0, roots 3 and 5":HE?'משפט ויאטה: x² − 8x + 15 = 0, שורשים 3 ו-5':'Теорема Виета: x² − 8x + 15 = 0, корни 3 и 5',16,'var(--ink)','middle',true);
     b+=R(rx,ry,rw,rh,'var(--blue-soft)','var(--blue)',4,2.5);
     b+=TL(rx+rw/2,ry-12,'x₁ · x₂ = q = 15',15,'var(--blue)','middle',true);
     b+=TL(rx+rw/2,ry+rh+22,'x₁ = 5',14,'var(--ink)','middle',true);
@@ -23180,14 +23181,14 @@ SVG_LIB.TRI_ISO = function(){
     b+=TL(bx+rw/2,by+bh/2+5,'x₁=5',13,'var(--blue)','middle',true);
     b+=TL(bx+rw+x2*unit/2,by+bh/2+5,'x₂=3',13,'var(--gold)','middle',true);
     b+=TL(bx+(rw+x2*unit)/2,by+bh+22,'x₁ + x₂ = −p = 8',15,'var(--ink)','middle',true);
-    return S(W,H,500,EN?"Vieta's formulas illustrated: a rectangle with sides 5 and 3 shows the product of the roots, 15, and a segment of length 8 split into two parts shows their sum":'Теорема Виета на примере: прямоугольник со сторонами 5 и 3 показывает произведение корней 15, а разбитый на два отрезка отрезок длиной 8 показывает их сумму',b);
+    return S(W,H,500,EN?"Vieta's formulas illustrated: a rectangle with sides 5 and 3 shows the product of the roots, 15, and a segment of length 8 split into two parts shows their sum":HE?'משפט ויאטה להמחשה: מלבן שצלעותיו 5 ו-3 מראה את מכפלת השורשים, 15, וקטע שאורכו 8 המחולק לשני חלקים מראה את סכומם':'Теорема Виета на примере: прямоугольник со сторонами 5 и 3 показывает произведение корней 15, а разбитый на два отрезка отрезок длиной 8 показывает их сумму',b);
   };
 
   // ---------- RATF_ODZ ----------
   SVG_LIB.RATF_ODZ = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=520,H=160,x0=40,x1=480,y=90,b='';
-    b+=TL(W/2,26,EN?'Domain of {x+1|x−2}: x ≠ 2':'ОДЗ дроби {x+1|x−2}: x ≠ 2',16,'var(--ink)','middle',true);
+    b+=TL(W/2,26,EN?'Domain of {x+1|x−2}: x ≠ 2':HE?'תחום ההגדרה של {x+1|x−2}: x ≠ 2':'ОДЗ дроби {x+1|x−2}: x ≠ 2',16,'var(--ink)','middle',true);
     b+=L(x0,y,x1,y,'var(--ink)',2.5);
     for(var i=0;i<=4;i++){
       var x=x0+i*((x1-x0)/4);
@@ -23196,10 +23197,10 @@ SVG_LIB.TRI_ISO = function(){
     }
     var fx=x0+2*((x1-x0)/4);
     b+='<circle cx="'+n(fx)+'" cy="'+n(y)+'" r="7" fill="var(--sheet)" stroke="var(--red)" stroke-width="3"/>';
-    b+=TL(fx,y-20,EN?'not allowed':'запрещено',13,'var(--red)','middle',true);
-    b+=TL(fx,y+46,EN?'denominator = 0 here':'здесь знаменатель = 0',13,'var(--red)','middle');
-    b+=TL(W/2,H-14,EN?'The fraction is defined for every other x':'При всех остальных x дробь имеет смысл',14,'var(--muted)','middle');
-    return S(W,H,500,EN?'A number line from 0 to 4 with a hole at x = 2, where the denominator of the fraction becomes zero — for every other value of x the fraction is defined':'Числовая прямая от 0 до 4 с выколотой точкой x равно 2, где знаменатель дроби обращается в нуль — при всех остальных значениях x дробь определена',b);
+    b+=TL(fx,y-20,EN?'not allowed':HE?'אסור':'запрещено',13,'var(--red)','middle',true);
+    b+=TL(fx,y+46,EN?'denominator = 0 here':HE?'כאן המכנה = 0':'здесь знаменатель = 0',13,'var(--red)','middle');
+    b+=TL(W/2,H-14,EN?'The fraction is defined for every other x':HE?'השבר מוגדר עבור כל שאר ערכי x':'При всех остальных x дробь имеет смысл',14,'var(--muted)','middle');
+    return S(W,H,500,EN?'A number line from 0 to 4 with a hole at x = 2, where the denominator of the fraction becomes zero — for every other value of x the fraction is defined':HE?'ציר מספרים מ-0 עד 4 עם נקודה מוחרגת ב-x שווה 2, שם המכנה של השבר מתאפס — עבור כל שאר ערכי x השבר מוגדר':'Числовая прямая от 0 до 4 с выколотой точкой x равно 2, где знаменатель дроби обращается в нуль — при всех остальных значениях x дробь определена',b);
   };
 
   // ---------- RATF_CANCEL ----------
@@ -23248,21 +23249,21 @@ SVG_LIB.TRI_ISO = function(){
 
   // ---------- PYTH_LADDER ----------
   SVG_LIB.PYTH_LADDER = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=420,H=320,u=18,base=5,height=12,bb='';
     var gx=60, gy=270;
-    bb+=TL(W/2,26,EN?'A ladder against a wall: 5² + 12² = 13²':'Лестница у стены: 5² + 12² = 13²',17,'var(--ink)','middle',true);
+    bb+=TL(W/2,26,EN?'A ladder against a wall: 5² + 12² = 13²':HE?'סולם ליד קיר: 5² + 12² = 13²':'Лестница у стены: 5² + 12² = 13²',17,'var(--ink)','middle',true);
     bb+=L(20,gy,W-20,gy,'var(--ink)',3);
     bb+=L(gx,gy,gx,gy-height*u,'var(--ink)',3);
     var topx=gx, topy=gy-height*u;
     var basex=gx+base*u, basey=gy;
     bb+=L(topx,topy,basex,basey,'var(--gold)',5);
-    bb+=TL(gx-14,(gy+topy)/2,EN?'12 m':'12 м',14,'var(--ink)','end',true);
-    bb+=TL((gx+basex)/2,gy+22,EN?'5 m':'5 м',14,'var(--ink)','middle',true);
-    bb+=TL((topx+basex)/2+22,(topy+basey)/2-8,EN?'13 m':'13 м',14,'var(--gold)','middle',true);
+    bb+=TL(gx-14,(gy+topy)/2,EN?'12 m':HE?'12 מ\'':'12 м',14,'var(--ink)','end',true);
+    bb+=TL((gx+basex)/2,gy+22,EN?'5 m':HE?'5 מ\'':'5 м',14,'var(--ink)','middle',true);
+    bb+=TL((topx+basex)/2+22,(topy+basey)/2-8,EN?'13 m':HE?'13 מ\'':'13 м',14,'var(--gold)','middle',true);
     bb+=R(gx,gy-14,14,14,'none','var(--ink)',0,2);
-    bb+=TL(W/2,H-14,EN?'Ladder length = √(5² + 12²) = √169 = 13 m':'Длина лестницы = √(5² + 12²) = √169 = 13 м',14,'var(--muted)','middle');
-    return S(W,H,400,EN?'A ladder 13 meters long leans against a wall: its base is 5 meters from the wall, and its top touches the wall at a height of 12 meters — 5 squared plus 12 squared equals 13 squared':'Лестница длиной 13 метров стоит у стены: основание отстоит от стены на 5 метров, а верх лестницы касается стены на высоте 12 метров — 5 в квадрате плюс 12 в квадрате равно 13 в квадрате',bb);
+    bb+=TL(W/2,H-14,EN?'Ladder length = √(5² + 12²) = √169 = 13 m':HE?'אורך הסולם = √(5² + 12²) = √169 = 13 מ\'':'Длина лестницы = √(5² + 12²) = √169 = 13 м',14,'var(--muted)','middle');
+    return S(W,H,400,EN?'A ladder 13 meters long leans against a wall: its base is 5 meters from the wall, and its top touches the wall at a height of 12 meters — 5 squared plus 12 squared equals 13 squared':HE?'סולם באורך 13 מטר נשען על קיר: בסיסו במרחק 5 מטר מהקיר, וראשו נוגע בקיר בגובה 12 מטר — 5 בריבוע ועוד 12 בריבוע שווה 13 בריבוע':'Лестница длиной 13 метров стоит у стены: основание отстоит от стены на 5 метров, а верх лестницы касается стены на высоте 12 метров — 5 в квадрате плюс 12 в квадрате равно 13 в квадрате',bb);
   };
 
   // ---------- CIRC8_ANGLES ----------
@@ -23307,7 +23308,7 @@ SVG_LIB.TRI_ISO = function(){
 
   // ---------- CIRC8_TANGENT ----------
   SVG_LIB.CIRC8_TANGENT = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=460,H=340,ox=230,oy=130,u=12,r=6*u,d=10*u,b='';
     function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
     var P=[ox, oy+d];
@@ -23319,7 +23320,7 @@ SVG_LIB.TRI_ISO = function(){
       var p1=[px+u1x,py+u1y], p2=[px+u1x+u2x,py+u1y+u2y], p3=[px+u2x,py+u2y];
       return '<polyline points="'+n(p1[0])+','+n(p1[1])+' '+n(p2[0])+','+n(p2[1])+' '+n(p3[0])+','+n(p3[1])+'" fill="none" stroke="var(--ink)" stroke-width="2"/>';
     }
-    b+=TL(W/2,22,EN?'Tangents from an external point: r=6, d=10, t=8':'Касательные из внешней точки: r=6, d=10, t=8',15,'var(--ink)','middle',true);
+    b+=TL(W/2,22,EN?'Tangents from an external point: r=6, d=10, t=8':HE?'משיקים מנקודה חיצונית: r=6, d=10, t=8':'Касательные из внешней точки: r=6, d=10, t=8',15,'var(--ink)','middle',true);
     b+=C(ox,oy,r,'var(--sheet)','var(--ink)',3);
     b+='<line x1="'+n(ox)+'" y1="'+n(oy)+'" x2="'+n(P[0])+'" y2="'+n(P[1])+'" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5,4"/>';
     b+=L(ox,oy,A[0],A[1],'var(--gold)',3);
@@ -23338,13 +23339,13 @@ SVG_LIB.TRI_ISO = function(){
     b+=TL(B[0]+10,B[1]-6,'B',16,'var(--ink)','start',true);
     b+=TL((ox+A[0])/2-16,(oy+A[1])/2,'r',14,'var(--gold)','middle',true);
     b+=TL((P[0]+A[0])/2-18,(P[1]+A[1])/2,'t',14,'var(--blue)','middle',true);
-    b+=TL(W/2,H-14,EN?'OA ⊥ PA, OB ⊥ PB, segments PA = PB (the tangents are equal)':'OA ⊥ PA, OB ⊥ PB, отрезки PA = PB (касательные равны)',13,'var(--muted)','middle');
-    return S(W,H,440,EN?'A circle centered at O with an external point P, from which two tangents are drawn, touching the circle at points A and B. The radii OA and OB are perpendicular to the tangents. The segments PA and PB are equal to each other':'Окружность с центром O и внешняя точка P, из которой проведены две касательные, касающиеся окружности в точках A и B. Радиусы OA и OB перпендикулярны касательным. Отрезки PA и PB равны между собой',b);
+    b+=TL(W/2,H-14,EN?'OA ⊥ PA, OB ⊥ PB, segments PA = PB (the tangents are equal)':HE?'OA ⊥ PA, OB ⊥ PB, הקטעים PA = PB (המשיקים שווים)':'OA ⊥ PA, OB ⊥ PB, отрезки PA = PB (касательные равны)',13,'var(--muted)','middle');
+    return S(W,H,440,EN?'A circle centered at O with an external point P, from which two tangents are drawn, touching the circle at points A and B. The radii OA and OB are perpendicular to the tangents. The segments PA and PB are equal to each other':HE?'מעגל שמרכזו O עם נקודה חיצונית P, שממנה מועברים שני משיקים, הנוגעים במעגל בנקודות A ו-B. הרדיוסים OA ו-OB ניצבים למשיקים. הקטעים PA ו-PB שווים זה לזה':'Окружность с центром O и внешняя точка P, из которой проведены две касательные, касающиеся окружности в точках A и B. Радиусы OA и OB перпендикулярны касательным. Отрезки PA и PB равны между собой',b);
   };
 
   // ---------- QUADR_PARALLELOGRAM ----------
   SVG_LIB.QUADR_PARALLELOGRAM = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=400,H=330,b='';
     var A=[60,260], B=[300,260], D=[100,100], Cc=[340,100];
     var O=[(A[0]+Cc[0])/2,(A[1]+Cc[1])/2];
@@ -23371,7 +23372,7 @@ SVG_LIB.TRI_ISO = function(){
       }
       return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
     }
-    b+=TL(W/2,22,EN?'Properties of parallelogram ABCD':'Свойства параллелограмма ABCD',15,'var(--ink)','middle',true);
+    b+=TL(W/2,22,EN?'Properties of parallelogram ABCD':HE?'תכונות המקבילית ABCD':'Свойства параллелограмма ABCD',15,'var(--ink)','middle',true);
     b+='<polygon points="'+n(A[0])+','+n(A[1])+' '+n(B[0])+','+n(B[1])+' '+n(Cc[0])+','+n(Cc[1])+' '+n(D[0])+','+n(D[1])+'" fill="var(--blue-soft)" stroke="var(--ink)" stroke-width="3"/>';
     b+=L(A[0],A[1],Cc[0],Cc[1],'var(--muted)',1.5);
     b+=L(B[0],B[1],D[0],D[1],'var(--muted)',1.5);
@@ -23385,9 +23386,9 @@ SVG_LIB.TRI_ISO = function(){
     b+=C(B[0],B[1],3.5,'var(--ink)','var(--ink)',1); b+=TL(B[0]+8,B[1]+18,'B',16,'var(--ink)','start',true);
     b+=C(Cc[0],Cc[1],3.5,'var(--ink)','var(--ink)',1); b+=TL(Cc[0]+8,Cc[1]-10,'C',16,'var(--ink)','start',true);
     b+=C(D[0],D[1],3.5,'var(--ink)','var(--ink)',1); b+=TL(D[0]-8,D[1]-10,'D',16,'var(--ink)','end',true);
-    b+=TL(W/2,H-30,EN?'AB = DC, AD = BC; angle A = angle C, angle B = angle D':'AB = DC, AD = BC; угол A = угол C, угол B = угол D',13,'var(--muted)','middle');
-    b+=TL(W/2,H-12,EN?'AO = OC, BO = OD — the diagonals bisect each other':'AO = OC, BO = OD — диагонали делятся пополам',13,'var(--muted)','middle');
-    return S(W,H,380,EN?'Parallelogram ABCD: opposite sides are equal and marked with matching tick marks, opposite angles are equal and marked with matching arc colors, the diagonals intersect at point O and bisect each other':'Параллелограмм ABCD: противоположные стороны равны и отмечены одинаковыми штрихами, противоположные углы равны и отмечены одинаковым цветом дуги, диагонали пересекаются в точке O и делятся ею пополам',b);
+    b+=TL(W/2,H-30,EN?'AB = DC, AD = BC; angle A = angle C, angle B = angle D':HE?'AB = DC, AD = BC; זווית A = זווית C, זווית B = זווית D':'AB = DC, AD = BC; угол A = угол C, угол B = угол D',13,'var(--muted)','middle');
+    b+=TL(W/2,H-12,EN?'AO = OC, BO = OD — the diagonals bisect each other':HE?'AO = OC, BO = OD — האלכסונים חוצים זה את זה':'AO = OC, BO = OD — диагонали делятся пополам',13,'var(--muted)','middle');
+    return S(W,H,380,EN?'Parallelogram ABCD: opposite sides are equal and marked with matching tick marks, opposite angles are equal and marked with matching arc colors, the diagonals intersect at point O and bisect each other':HE?'מקבילית ABCD: הצלעות הנגדיות שוות ומסומנות באותם סימני חירוץ, הזוויות הנגדיות שוות ומסומנות בצבעי קשת תואמים, האלכסונים נחתכים בנקודה O וחוצים זה את זה':'Параллелограмм ABCD: противоположные стороны равны и отмечены одинаковыми штрихами, противоположные углы равны и отмечены одинаковым цветом дуги, диагонали пересекаются в точке O и делятся ею пополам',b);
   };
 
   // ---------- QUADR_TRAPEZOID ----------
@@ -23463,7 +23464,7 @@ SVG_LIB.TRI_ISO = function(){
 
   // ---------- INEQ_SYSTEM ----------
   SVG_LIB.INEQ_SYSTEM = function(){
-    var EN=getLang()==='en';
+    var EN=getLang()==='en', HE=getLang()==='he';
     var W=520,H=280,x0=40,x1=480,b='';
     function pos(v){ return x0+(v+6)*((x1-x0)/12); }
     function arrow(x,yy,dir,color){
@@ -23477,7 +23478,7 @@ SVG_LIB.TRI_ISO = function(){
       return s;
     }
     var y1=56,y2=140,y3=224;
-    b+=TL(W/2,20,EN?'A system of inequalities — the intersection of solutions':'Система неравенств — пересечение решений',14,'var(--ink)','middle',true);
+    b+=TL(W/2,20,EN?'A system of inequalities — the intersection of solutions':HE?'מערכת אי-שוויונות — חיתוך הפתרונות':'Система неравенств — пересечение решений',14,'var(--ink)','middle',true);
     b+=axisRow(y1);
     b+=L(pos(-1),y1,x1,y1,'var(--blue)',5);
     b+=arrow(x1,y1,1,'var(--blue)');
@@ -23493,8 +23494,8 @@ SVG_LIB.TRI_ISO = function(){
     b+='<circle cx="'+n(pos(-1))+'" cy="'+n(y3)+'" r="6" fill="var(--sheet)" stroke="var(--green)" stroke-width="2.5"/>';
     b+='<circle cx="'+n(pos(4))+'" cy="'+n(y3)+'" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2"/>';
     b+=TL(x0-8,y3+5,'−1 < x ≤ 4',13,'var(--green)','end',true);
-    b+=TL(W/2,H-10,EN?"The system's solution is only the x that fit BOTH inequalities at once":'Решение системы — только x, подходящие ОБОИМ неравенствам одновременно',12,'var(--muted)','middle');
-    return S(W,H,500,EN?'Three number lines: the first shows the solution x greater than −1, the second x less than or equal to 4, the third their intersection: the segment from −1 (not included) to 4 (included), i.e. the solution of the system of two inequalities':'Три числовые прямые: первая показывает решение x больше −1, вторая — x меньше либо равно 4, третья — их пересечение: отрезок от −1 (не включая) до 4 (включая), то есть решение системы двух неравенств',b);
+    b+=TL(W/2,H-10,EN?"The system's solution is only the x that fit BOTH inequalities at once":HE?'פתרון המערכת הוא רק ה-x שמתאימים לשני אי-השוויונות בו-זמנית':'Решение системы — только x, подходящие ОБОИМ неравенствам одновременно',12,'var(--muted)','middle');
+    return S(W,H,500,EN?'Three number lines: the first shows the solution x greater than −1, the second x less than or equal to 4, the third their intersection: the segment from −1 (not included) to 4 (included), i.e. the solution of the system of two inequalities':HE?'שלושה צירי מספרים: הראשון מראה את הפתרון x גדול ממינוס 1, השני x קטן או שווה ל-4, השלישי את החיתוך ביניהם: הקטע ממינוס 1 (לא כולל) עד 4 (כולל), כלומר פתרון מערכת שני אי-השוויונות':'Три числовые прямые: первая показывает решение x больше −1, вторая — x меньше либо равно 4, третья — их пересечение: отрезок от −1 (не включая) до 4 (включая), то есть решение системы двух неравенств',b);
   };
 })();
 
@@ -24371,7 +24372,7 @@ SVG_LIB.PAR_TRANS_ANIM = function(){
 
 /* ---------- SQRT_SQUARE_ANIM — «Квадратные корни»: √25 = 5 как сторона квадрата площадью 25 ---------- */
 SVG_LIB.SQRT_SQUARE_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var GX=185, GY=38, CELL=30, N=5, GW=CELL*N, CX=GX+GW/2, CY=GY+GW/2;
   var b='';
   // сетка из 25 клеток
@@ -24383,10 +24384,10 @@ SVG_LIB.SQRT_SQUARE_ANIM = function(){
   }
   b+=AN.g('data-in="0"',cells);
   b+='<rect x="'+GX+'" y="'+GY+'" width="'+GW+'" height="'+GW+'" fill="none" stroke="var(--ink)" stroke-width="3" data-hl="3" data-hl-stroke="var(--blue)"/>';
-  b+=AN.g('data-in="0" data-pop',AN.t(CX,GY-16,EN?'S = 25 cells':'S = 25 клеток',{size:18,weight:700}));
+  b+=AN.g('data-in="0" data-pop',AN.t(CX,GY-16,EN?'S = 25 cells':HE?'S = 25 תאים':'S = 25 клеток',{size:18,weight:700}));
   // шаг 1: нижний ряд из 5 клеток
   b+='<rect x="'+GX+'" y="'+(GY+4*CELL)+'" width="'+GW+'" height="'+CELL+'" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2" data-in="1" data-out="3"/>';
-  b+=AN.g('data-in="1" data-out="3"',AN.t(CX,GY+GW+24,EN?'5 cells':'5 клеток',{size:15,weight:700,fill:'var(--gold)'}));
+  b+=AN.g('data-in="1" data-out="3"',AN.t(CX,GY+GW+24,EN?'5 cells':HE?'5 תאים':'5 клеток',{size:15,weight:700,fill:'var(--gold)'}));
   // шаг 2: левый столбец из 5 клеток
   b+='<rect x="'+GX+'" y="'+GY+'" width="'+CELL+'" height="'+GW+'" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2" data-in="2" data-out="3"/>';
   b+=AN.g('data-in="2" data-out="3"',AN.t(GX-14,CY+5,'5',{size:18,weight:700,fill:'var(--gold)',anchor:'end'}));
@@ -24395,18 +24396,18 @@ SVG_LIB.SQRT_SQUARE_ANIM = function(){
   b+=AN.g('data-in="3"',AN.t(GX-14,CY+5,'5',{size:18,weight:700,fill:'var(--blue)',anchor:'end'}));
   // шаг 4: итог
   b+=AN.g('data-in="4" data-pop',AN.t(CX,GY+GW+58,'√25 = 5',{size:26,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'A square of 25 cells — area S = 25.':'Квадрат из 25 клеток — площадь S = 25.',{y:272});
-  b+=AN.cap(1,EN?'Count along the bottom — 5 cells in a row.':'По низу считаем — 5 клеток в ряд.',{y:272});
-  b+=AN.cap(2,EN?'And along the left side — also 5 cells.':'И по левой стороне — тоже 5 клеток.',{y:272});
-  b+=AN.cap(3,EN?'The side of the square is 5: 5 × 5 = 25.':'Сторона квадрата равна 5: 5 × 5 = 25.',{y:272});
-  b+=AN.cap(4,EN?'So √25 = 5 — the side of a square with area 25.':'Значит √25 = 5 — сторона квадрата площадью 25.',{y:272,size:16,weight:700,last:true});
+  b+=AN.cap(0,EN?'A square of 25 cells — area S = 25.':HE?'ריבוע מ-25 תאים — שטח S = 25.':'Квадрат из 25 клеток — площадь S = 25.',{y:272});
+  b+=AN.cap(1,EN?'Count along the bottom — 5 cells in a row.':HE?'סופרים לאורך הבסיס — 5 תאים בשורה.':'По низу считаем — 5 клеток в ряд.',{y:272});
+  b+=AN.cap(2,EN?'And along the left side — also 5 cells.':HE?'וגם לאורך הצד השמאלי — גם 5 תאים.':'И по левой стороне — тоже 5 клеток.',{y:272});
+  b+=AN.cap(3,EN?'The side of the square is 5: 5 × 5 = 25.':HE?'צלע הריבוע שווה 5: 5 × 5 = 25.':'Сторона квадрата равна 5: 5 × 5 = 25.',{y:272});
+  b+=AN.cap(4,EN?'So √25 = 5 — the side of a square with area 25.':HE?'לכן √25 = 5 — צלע הריבוע ששטחו 25.':'Значит √25 = 5 — сторона квадрата площадью 25.',{y:272,size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:300,steps:5,dur:'4000,3800,3800,4200',
-    label:EN?'Animation: a square of 25 cells (5 by 5); we count 5 cells along the bottom and the left side; the side of the square is 5, so the square root of 25 is 5':'Анимация: квадрат из 25 клеток (5 на 5); считаем по 5 клеток по нижней и по левой стороне; сторона квадрата равна 5, значит корень квадратный из 25 равен 5'});
+    label:EN?'Animation: a square of 25 cells (5 by 5); we count 5 cells along the bottom and the left side; the side of the square is 5, so the square root of 25 is 5':HE?'אנימציה: ריבוע מ-25 תאים (5 על 5); סופרים 5 תאים לאורך הבסיס והצד השמאלי; צלע הריבוע שווה 5, לכן השורש הריבועי של 25 הוא 5':'Анимация: квадрат из 25 клеток (5 на 5); считаем по 5 клеток по нижней и по левой стороне; сторона квадрата равна 5, значит корень квадратный из 25 равен 5'});
 };
 
 /* ---------- QUAD_DISCRIMINANT_ANIM — «Квадратные уравнения»: x² − 5x + 6 = 0 через дискриминант ---------- */
 SVG_LIB.QUAD_DISCRIMINANT_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var CX=260;
   function chip(cx,cy,label,fill,stroke){
     return '<rect x="'+(cx-46)+'" y="'+(cy-17)+'" width="92" height="34" rx="8" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'+AN.t(cx,cy+6,label,{size:16,weight:700});
@@ -24420,18 +24421,18 @@ SVG_LIB.QUAD_DISCRIMINANT_ANIM = function(){
   b+=AN.g('data-in="2"',AN.t(CX,146,'D = (−5)² − 4·1·6 = 25 − 24 = 1',{size:16,weight:700,fill:'var(--gold)'}));
   b+=AN.g('data-in="3"',AN.t(CX,190,'x = (−b ± √D) / (2a) = (5 ± 1) / 2',{size:16,weight:700}));
   b+=AN.g('data-in="4" data-pop',AN.t(CX,234,'x₁ = 3      x₂ = 2',{size:24,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'The equation x² − 5x + 6 = 0: a=1, b=−5, c=6.':'Уравнение x² − 5x + 6 = 0: a=1, b=−5, c=6.',{y:270});
-  b+=AN.cap(1,EN?'The discriminant: D = b² − 4ac.':'Дискриминант: D = b² − 4ac.',{y:270});
-  b+=AN.cap(2,EN?'We compute: D = 25 − 24 = 1.':'Считаем: D = 25 − 24 = 1.',{y:270});
-  b+=AN.cap(3,EN?'The roots: x = (−b ± √D) / (2a).':'Корни: x = (−b ± √D) / (2a).',{y:270});
-  b+=AN.cap(4,EN?'D = 1 > 0 → two roots: x₁ = 3, x₂ = 2.':'D = 1 > 0 → два корня: x₁ = 3, x₂ = 2.',{y:270,size:16,weight:700,last:true});
+  b+=AN.cap(0,EN?'The equation x² − 5x + 6 = 0: a=1, b=−5, c=6.':HE?'המשוואה x² − 5x + 6 = 0: a=1, b=−5, c=6.':'Уравнение x² − 5x + 6 = 0: a=1, b=−5, c=6.',{y:270});
+  b+=AN.cap(1,EN?'The discriminant: D = b² − 4ac.':HE?'הדיסקרימיננטה: D = b² − 4ac.':'Дискриминант: D = b² − 4ac.',{y:270});
+  b+=AN.cap(2,EN?'We compute: D = 25 − 24 = 1.':HE?'מחשבים: D = 25 − 24 = 1.':'Считаем: D = 25 − 24 = 1.',{y:270});
+  b+=AN.cap(3,EN?'The roots: x = (−b ± √D) / (2a).':HE?'השורשים: x = (−b ± √D) / (2a).':'Корни: x = (−b ± √D) / (2a).',{y:270});
+  b+=AN.cap(4,EN?'D = 1 > 0 → two roots: x₁ = 3, x₂ = 2.':HE?'D = 1 > 0 → שני שורשים: x₁ = 3, x₂ = 2.':'D = 1 > 0 → два корня: x₁ = 3, x₂ = 2.',{y:270,size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:296,steps:5,dur:'3800,4000,3800,4200',
-    label:EN?'Animation: the equation x squared minus 5x plus 6 equals 0; we identify a=1, b=−5, c=6; we compute the discriminant D = 25 − 24 = 1; the quadratic formula gives x1=3, x2=2':'Анимация: уравнение x в квадрате минус 5x плюс 6 равно 0; выделяем a=1, b=−5, c=6; считаем дискриминант D = 25 − 24 = 1; по формуле корней получаем x1=3, x2=2'});
+    label:EN?'Animation: the equation x squared minus 5x plus 6 equals 0; we identify a=1, b=−5, c=6; we compute the discriminant D = 25 − 24 = 1; the quadratic formula gives x1=3, x2=2':HE?'אנימציה: המשוואה x בריבוע פחות 5x ועוד 6 שווה 0; מזהים a=1, b=−5, c=6; מחשבים את הדיסקרימיננטה D=25−24=1; נוסחת השורשים נותנת x1=3, x2=2':'Анимация: уравнение x в квадрате минус 5x плюс 6 равно 0; выделяем a=1, b=−5, c=6; считаем дискриминант D = 25 − 24 = 1; по формуле корней получаем x1=3, x2=2'});
 };
 
 /* ---------- RATF_CANCEL_ANIM — «Рациональные дроби»: сокращение (x²−9)/(x−3) = x+3 ---------- */
 SVG_LIB.RATF_CANCEL_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var CX=220, CY=100, NY=CY-8, DY=CY+27;
   var CXL=CX-42, CXR=CX+42;
   var b='';
@@ -24449,19 +24450,19 @@ SVG_LIB.RATF_CANCEL_ANIM = function(){
   // шаг 2: зачёркиваем одинаковый множитель сверху и снизу
   b+='<line x1="'+(CXL-36)+'" y1="'+(NY-13)+'" x2="'+(CXL+36)+'" y2="'+(NY-13)+'" stroke="var(--red)" stroke-width="2" data-in="2" data-out="3"/>';
   b+='<line x1="'+(CX-30)+'" y1="'+(DY-7)+'" x2="'+(CX+30)+'" y2="'+(DY-7)+'" stroke="var(--red)" stroke-width="2" data-in="2" data-out="3"/>';
-  b+=AN.cap(0,EN?'The fraction (x² − 9) / (x − 3).':'Дробь (x² − 9) / (x − 3).',{y:225});
-  b+=AN.cap(1,EN?'We factor: x² − 9 = (x − 3)(x + 3).':'Раскладываем: x² − 9 = (x − 3)(x + 3).',{y:225});
-  b+=AN.cap(2,EN?'The common factor (x − 3) — we cancel it.':'Одинаковый множитель (x − 3) — сокращаем.',{y:225});
-  b+=AN.cap(3,EN?'What remains: x + 3, but x ≠ 3.':'Осталось: x + 3, но x ≠ 3.',{y:225});
+  b+=AN.cap(0,EN?'The fraction (x² − 9) / (x − 3).':HE?'השבר (x² − 9) / (x − 3).':'Дробь (x² − 9) / (x − 3).',{y:225});
+  b+=AN.cap(1,EN?'We factor: x² − 9 = (x − 3)(x + 3).':HE?'מפרקים: x² − 9 = (x − 3)(x + 3).':'Раскладываем: x² − 9 = (x − 3)(x + 3).',{y:225});
+  b+=AN.cap(2,EN?'The common factor (x − 3) — we cancel it.':HE?'הגורם המשותף (x − 3) — מצמצמים אותו.':'Одинаковый множитель (x − 3) — сокращаем.',{y:225});
+  b+=AN.cap(3,EN?'What remains: x + 3, but x ≠ 3.':HE?'נשאר: x + 3, אבל x ≠ 3.':'Осталось: x + 3, но x ≠ 3.',{y:225});
   b+=AN.g('data-in="4" data-pop',AN.t(CX,180,'x + 3   (x ≠ 3)',{size:24,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(4,EN?'Result: (x² − 9)/(x − 3) = x + 3 (x ≠ 3)':'Итог: (x² − 9)/(x − 3) = x + 3 (x ≠ 3)',{y:225,size:16,weight:700,last:true});
+  b+=AN.cap(4,EN?'Result: (x² − 9)/(x − 3) = x + 3 (x ≠ 3)':HE?'תוצאה: (x² − 9)/(x − 3) = x + 3 (x ≠ 3)':'Итог: (x² − 9)/(x − 3) = x + 3 (x ≠ 3)',{y:225,size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:250,steps:5,dur:'4000,4000,3800,4200',
-    label:EN?'Animation: simplifying the fraction (x squared minus 9) divided by (x minus 3); the numerator factors as (x minus 3)(x plus 3); the common factor x minus 3 cancels top and bottom; what remains is x plus 3, for x not equal to 3':'Анимация: сокращение дроби (x в квадрате минус 9), делённой на (x минус 3); числитель раскладывается как (x минус 3)(x плюс 3); одинаковый множитель x минус 3 сокращается сверху и снизу; остаётся x плюс 3 при x не равном 3'});
+    label:EN?'Animation: simplifying the fraction (x squared minus 9) divided by (x minus 3); the numerator factors as (x minus 3)(x plus 3); the common factor x minus 3 cancels top and bottom; what remains is x plus 3, for x not equal to 3':HE?'אנימציה: צמצום השבר (x בריבוע פחות 9) חלקי (x פחות 3); המונה מתפרק ל-(x פחות 3)(x ועוד 3); הגורם המשותף x פחות 3 מצטמצם למעלה ולמטה; נשאר x ועוד 3, כאשר x שונה מ-3':'Анимация: сокращение дроби (x в квадрате минус 9), делённой на (x минус 3); числитель раскладывается как (x минус 3)(x плюс 3); одинаковый множитель x минус 3 сокращается сверху и снизу; остаётся x плюс 3 при x не равном 3'});
 };
 
 /* ---------- INEQ_FLIP_ANIM — «Неравенства»: −2x > 8 → x < −4 (деление на отрицательное меняет знак) ---------- */
 SVG_LIB.INEQ_FLIP_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var b='';
   b+=AN.g('data-dim="3"',
       AN.t(170,55,'−2x',{size:26,weight:700})
@@ -24490,19 +24491,19 @@ SVG_LIB.INEQ_FLIP_ANIM = function(){
     + '<polygon points="'+x0+','+(ay-7)+' '+x0+','+(ay+7)+' '+(x0-10)+','+ay+'" fill="var(--red)"/>'
     + '<circle cx="'+p4+'" cy="'+ay+'" r="6" fill="var(--sheet)" stroke="var(--red)" stroke-width="3"/>'
     + AN.t(p4,ay-16,'x &lt; −4',{size:14,weight:700,fill:'var(--red)'}));
-  b+=AN.cap(0,EN?'The inequality: −2x &gt; 8.':'Неравенство: −2x &gt; 8.',{y:300});
-  b+=AN.cap(1,EN?'Divide both sides by −2.':'Делим обе части на −2.',{y:300});
+  b+=AN.cap(0,EN?'The inequality: −2x &gt; 8.':HE?'אי-השוויון: −2x &gt; 8.':'Неравенство: −2x &gt; 8.',{y:300});
+  b+=AN.cap(1,EN?'Divide both sides by −2.':HE?'מחלקים את שני האגפים ב-−2.':'Делим обе части на −2.',{y:300});
   b+=AN.cap(2,'−2x ÷ (−2) = x,  8 ÷ (−2) = −4.',{y:300});
-  b+=AN.cap(3,EN?'A negative number — the sign flips: x &lt; −4.':'Отрицательное число — знак меняется: x &lt; −4.',{y:300});
-  b+=AN.cap(4,EN?'On the number line: an open circle at −4, ray to the left.':'На прямой: пустой кружок в −4, луч влево.',{y:300});
-  b+=AN.cap(5,EN?'Dividing by a negative flips the sign!':'При делении на отрицательное знак меняется!',{y:300,size:15,weight:700,last:true});
+  b+=AN.cap(3,EN?'A negative number — the sign flips: x &lt; −4.':HE?'מספר שלילי — הסימן מתהפך: x &lt; −4.':'Отрицательное число — знак меняется: x &lt; −4.',{y:300});
+  b+=AN.cap(4,EN?'On the number line: an open circle at −4, ray to the left.':HE?'על הציר: עיגול פתוח ב-−4, קרן שמאלה.':'На прямой: пустой кружок в −4, луч влево.',{y:300});
+  b+=AN.cap(5,EN?'Dividing by a negative flips the sign!':HE?'חלוקה במספר שלילי הופכת את הסימן!':'При делении на отрицательное знак меняется!',{y:300,size:15,weight:700,last:true});
   return animFigure(b,{w:520,h:322,steps:6,dur:'3600,3600,3800,3600,4200',
-    label:EN?'Animation: the inequality minus 2x greater than 8; we divide both sides by minus 2, giving x and minus 4, but since we divided by a negative number, the greater-than sign flips to less-than: x less than minus 4; on the number line, an open circle at minus 4 with a ray going left':'Анимация: неравенство минус 2x больше 8; делим обе части на минус 2, числа дают x и минус 4, но так как делили на отрицательное число, знак больше меняется на знак меньше: x меньше минус 4; на числовой прямой в точке минус 4 пустой кружок и луч влево'});
+    label:EN?'Animation: the inequality minus 2x greater than 8; we divide both sides by minus 2, giving x and minus 4, but since we divided by a negative number, the greater-than sign flips to less-than: x less than minus 4; on the number line, an open circle at minus 4 with a ray going left':HE?'אנימציה: אי-השוויון מינוס 2x גדול מ-8; מחלקים את שני האגפים במינוס 2, מתקבל x ומינוס 4, אך מכיוון שחילקנו במספר שלילי, הסימן גדול-מ מתהפך לקטן-מ: x קטן ממינוס 4; על ציר המספרים, עיגול פתוח בנקודה מינוס 4 עם קרן שמאלה':'Анимация: неравенство минус 2x больше 8; делим обе части на минус 2, числа дают x и минус 4, но так как делили на отрицательное число, знак больше меняется на знак меньше: x меньше минус 4; на числовой прямой в точке минус 4 пустой кружок и луч влево'});
 };
 
 /* ---------- PYTH_SQUARES_ANIM — «Теорема Пифагора»: треугольник 3-4-5, квадраты 9 + 16 = 25 ---------- */
 SVG_LIB.PYTH_SQUARES_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var A={x:215,y:230}, C={x:311,y:230}, D={x:215,y:158};
   var C2={x:311,y:326}, A2={x:215,y:326};       /* квадрат на катете b=4, площадь 16 */
   var D2={x:143,y:158}, A3={x:143,y:230};       /* квадрат на катете a=3, площадь 9 */
@@ -24527,20 +24528,20 @@ SVG_LIB.PYTH_SQUARES_ANIM = function(){
     + AN.t(265,24,'16',{size:20,weight:700,fill:'var(--gold)'})
     + AN.t(295,24,'=',{size:20,weight:700})
     + AN.t(321,24,'25',{size:20,weight:700,fill:'var(--green)'}));
-  b+=AN.g('data-in="5" data-pop', AN.t(263,46,EN?'So: a² + b² = c²':'Значит: a² + b² = c²',{size:15,weight:700}));
-  b+=AN.cap(0,EN?'A triangle: legs 3 and 4, hypotenuse 5.':'Треугольник: катеты 3 и 4, гипотенуза 5.',{y:346});
-  b+=AN.cap(1,EN?'On leg 3 — a square of area 3×3 = 9.':'На катете 3 — квадрат площадью 3×3 = 9.',{y:346});
-  b+=AN.cap(2,EN?'On leg 4 — a square of area 4×4 = 16.':'На катете 4 — квадрат площадью 4×4 = 16.',{y:346});
-  b+=AN.cap(3,EN?'On hypotenuse 5 — a square of area 5×5 = 25.':'На гипотенузе 5 — квадрат площадью 5×5 = 25.',{y:346});
-  b+=AN.cap(4,EN?'9 + 16 = 25 — the areas on the legs add up to the hypotenuse.':'9 + 16 = 25 — площади катетов дают гипотенузу.',{y:346});
-  b+=AN.cap(5,EN?'The Pythagorean theorem: a² + b² = c²':'Теорема Пифагора: a² + b² = c²',{y:346,size:16,weight:700,last:true});
+  b+=AN.g('data-in="5" data-pop', AN.t(263,46,EN?'So: a² + b² = c²':HE?'לכן: a² + b² = c²':'Значит: a² + b² = c²',{size:15,weight:700}));
+  b+=AN.cap(0,EN?'A triangle: legs 3 and 4, hypotenuse 5.':HE?'משולש: ניצבים 3 ו-4, יתר 5.':'Треугольник: катеты 3 и 4, гипотенуза 5.',{y:346});
+  b+=AN.cap(1,EN?'On leg 3 — a square of area 3×3 = 9.':HE?'על הניצב 3 — ריבוע ששטחו 3×3 = 9.':'На катете 3 — квадрат площадью 3×3 = 9.',{y:346});
+  b+=AN.cap(2,EN?'On leg 4 — a square of area 4×4 = 16.':HE?'על הניצב 4 — ריבוע ששטחו 4×4 = 16.':'На катете 4 — квадрат площадью 4×4 = 16.',{y:346});
+  b+=AN.cap(3,EN?'On hypotenuse 5 — a square of area 5×5 = 25.':HE?'על היתר 5 — ריבוע ששטחו 5×5 = 25.':'На гипотенузе 5 — квадрат площадью 5×5 = 25.',{y:346});
+  b+=AN.cap(4,EN?'9 + 16 = 25 — the areas on the legs add up to the hypotenuse.':HE?'9 + 16 = 25 — שטחי הניצבים נותנים ביחד את שטח היתר.':'9 + 16 = 25 — площади катетов дают гипотенузу.',{y:346});
+  b+=AN.cap(5,EN?'The Pythagorean theorem: a² + b² = c²':HE?'משפט פיתגורס: a² + b² = c²':'Теорема Пифагора: a² + b² = c²',{y:346,size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:368,steps:6,dur:'3600,3600,3600,4000,4200',
-    label:EN?'Animation: a right triangle with sides 3, 4 and 5; on leg 3 we build a square of area 9, on leg 4 a square of area 16, on hypotenuse 5 a square of area 25; 9 plus 16 equals 25, which is the Pythagorean theorem: a squared plus b squared equals c squared':'Анимация: прямоугольный треугольник со сторонами 3, 4 и 5; на катете 3 строится квадрат площадью 9, на катете 4 — квадрат площадью 16, на гипотенузе 5 — квадрат площадью 25; 9 плюс 16 равно 25, это и есть теорема Пифагора: a в квадрате плюс b в квадрате равно c в квадрате'});
+    label:EN?'Animation: a right triangle with sides 3, 4 and 5; on leg 3 we build a square of area 9, on leg 4 a square of area 16, on hypotenuse 5 a square of area 25; 9 plus 16 equals 25, which is the Pythagorean theorem: a squared plus b squared equals c squared':HE?'אנימציה: משולש ישר-זווית שצלעותיו 3, 4 ו-5; על הניצב 3 בונים ריבוע ששטחו 9, על הניצב 4 ריבוע ששטחו 16, על היתר 5 ריבוע ששטחו 25; 9 ועוד 16 שווה 25 — זהו משפט פיתגורס: a בריבוע ועוד b בריבוע שווה c בריבוע':'Анимация: прямоугольный треугольник со сторонами 3, 4 и 5; на катете 3 строится квадрат площадью 9, на катете 4 — квадрат площадью 16, на гипотенузе 5 — квадрат площадью 25; 9 плюс 16 равно 25, это и есть теорема Пифагора: a в квадрате плюс b в квадрате равно c в квадрате'});
 };
 
 /* ---------- CIRC8_ANGLES_ANIM — «Окружность»: центральный угол 80° и вписанный угол 40° на одну дугу ---------- */
 SVG_LIB.CIRC8_ANGLES_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var ox=195, oy=150, r=95;
   function pt(deg){ var a=deg*Math.PI/180; return [ox+r*Math.cos(a), oy-r*Math.sin(a)]; }
   function arcPath(cx,cy,rad,deg1,deg2,steps){
@@ -24580,19 +24581,19 @@ SVG_LIB.CIRC8_ANGLES_ANIM = function(){
   // шаг 4: общая дуга AB подсвечена золотым + формула
   b+='<path d="'+arcPath(ox,oy,r,200,280,30)+'" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" data-in="4"/>';
   b+=AN.g('data-in="4" data-pop', AN.t(400,150,'80° : 2 = 40°',{size:17,weight:700,fill:'var(--gold)'}));
-  b+=AN.cap(0,EN?'A circle, center O, points A and B on it.':'Окружность, центр O, точки A и B на ней.',{y:280});
-  b+=AN.cap(1,EN?'Central angle AOB = 80° — its vertex is at the center.':'Центральный угол AOB = 80° — вершина в центре.',{y:280});
-  b+=AN.cap(2,EN?'Point C is also on the circle — let\'s join it to A and B.':'Точка C тоже на окружности — соединим её с A и B.',{y:280});
-  b+=AN.cap(3,EN?'Inscribed angle ACB = 40°.':'Вписанный угол ACB = 40°.',{y:280});
-  b+=AN.cap(4,EN?'Both angles subtend the same arc AB.':'Оба угла опираются на одну и ту же дугу AB.',{y:280});
-  b+=AN.cap(5,EN?'An inscribed angle is always half the central angle!':'Вписанный угол всегда вдвое меньше центрального!',{y:280,size:16,weight:700,last:true});
+  b+=AN.cap(0,EN?'A circle, center O, points A and B on it.':HE?'מעגל, מרכזו O, נקודות A ו-B עליו.':'Окружность, центр O, точки A и B на ней.',{y:280});
+  b+=AN.cap(1,EN?'Central angle AOB = 80° — its vertex is at the center.':HE?'הזווית המרכזית AOB = 80° — קודקודה במרכז.':'Центральный угол AOB = 80° — вершина в центре.',{y:280});
+  b+=AN.cap(2,EN?'Point C is also on the circle — let\'s join it to A and B.':HE?'הנקודה C גם היא על המעגל — נחבר אותה ל-A ול-B.':'Точка C тоже на окружности — соединим её с A и B.',{y:280});
+  b+=AN.cap(3,EN?'Inscribed angle ACB = 40°.':HE?'הזווית ההיקפית ACB = 40°.':'Вписанный угол ACB = 40°.',{y:280});
+  b+=AN.cap(4,EN?'Both angles subtend the same arc AB.':HE?'שתי הזוויות נשענות על אותה קשת AB.':'Оба угла опираются на одну и ту же дугу AB.',{y:280});
+  b+=AN.cap(5,EN?'An inscribed angle is always half the central angle!':HE?'זווית היקפית תמיד שווה למחצית הזווית המרכזית!':'Вписанный угол всегда вдвое меньше центрального!',{y:280,size:16,weight:700,last:true});
   return animFigure(b,{w:520,h:300,steps:6,dur:'4000,4000,3800,3800,4200',
-    label:EN?'Animation: a circle centered at O, with points A and B on it; the central angle AOB equals 80 degrees; point C on the circle is joined to A and B, the inscribed angle ACB equals 40 degrees; both angles subtend the same arc AB, the inscribed angle is exactly half the central angle':'Анимация: окружность с центром O, точки A и B на ней; центральный угол AOB равен 80 градусов; точка C на окружности соединена с A и B, вписанный угол ACB равен 40 градусов; оба угла опираются на одну и ту же дугу AB, вписанный угол ровно вдвое меньше центрального'});
+    label:EN?'Animation: a circle centered at O, with points A and B on it; the central angle AOB equals 80 degrees; point C on the circle is joined to A and B, the inscribed angle ACB equals 40 degrees; both angles subtend the same arc AB, the inscribed angle is exactly half the central angle':HE?'אנימציה: מעגל שמרכזו O, עם נקודות A ו-B עליו; הזווית המרכזית AOB שווה 80 מעלות; הנקודה C על המעגל מחוברת ל-A ול-B, הזווית ההיקפית ACB שווה 40 מעלות; שתי הזוויות נשענות על אותה קשת AB, הזווית ההיקפית שווה בדיוק למחצית הזווית המרכזית':'Анимация: окружность с центром O, точки A и B на ней; центральный угол AOB равен 80 градусов; точка C на окружности соединена с A и B, вписанный угол ACB равен 40 градусов; оба угла опираются на одну и ту же дугу AB, вписанный угол ровно вдвое меньше центрального'});
 };
 
 /* ---------- QUADR_MIDLINE_ANIM — «Четырёхугольники»: средняя линия трапеции, a=10, b=6, m=8 ---------- */
 SVG_LIB.QUADR_MIDLINE_ANIM = function(){
-  var EN=getLang()==='en';
+  var EN=getLang()==='en', HE=getLang()==='he';
   var A=[120,220], B=[280,220], D=[152,100], Cc=[248,100]; // низ AB=10*16, верх DC=6*16
   var M1=[(A[0]+D[0])/2,(A[1]+D[1])/2], M2=[(B[0]+Cc[0])/2,(B[1]+Cc[1])/2]; // (136,160) (264,160)
   function seg(p1,p2,color,w,attrs){
@@ -24607,7 +24608,7 @@ SVG_LIB.QUADR_MIDLINE_ANIM = function(){
     +AN.t(200,84,'b = 6',{size:16,weight:700,fill:'var(--red)'}));
   // шаг 1: боковые стороны подсвечены
   b+=AN.g('data-in="1"',seg(A,D,'var(--gold)',5)+seg(B,Cc,'var(--gold)',5));
-  b+=AN.cap(1,EN?'The legs — not parallel to the bases.':'Боковые стороны — не параллельны основаниям.',{y:280});
+  b+=AN.cap(1,EN?'The legs — not parallel to the bases.':HE?'השוקיים — אינן מקבילות לבסיסים.':'Боковые стороны — не параллельны основаниям.',{y:280});
   // шаг 2: середины боковых сторон
   b+=AN.g('data-in="2" data-pop','<circle cx="'+M1[0]+'" cy="'+M1[1]+'" r="5" fill="var(--gold)"/>'
     +'<circle cx="'+M2[0]+'" cy="'+M2[1]+'" r="5" fill="var(--gold)"/>');
@@ -24621,13 +24622,13 @@ SVG_LIB.QUADR_MIDLINE_ANIM = function(){
     +AN.t(464,164,'8',{size:14,weight:700,fill:'var(--green)',anchor:'start'})
     +AN.t(446,104,'6',{size:14,weight:700,fill:'var(--red)',anchor:'start'})
     +AN.t(453,250,'(10 + 6) : 2 = 8',{size:14,weight:700,fill:'var(--green)'}));
-  b+=AN.cap(0,EN?'A trapezoid: bases a = 10 (bottom) and b = 6 (top).':'Трапеция: основания a = 10 (низ) и b = 6 (верх).',{y:280});
-  b+=AN.cap(2,EN?"Let's mark the midpoints of the legs.":'Отметим середины боковых сторон.',{y:280});
-  b+=AN.cap(3,EN?'The midsegment joins these midpoints.':'Средняя линия соединяет эти середины.',{y:280});
-  b+=AN.cap(4,EN?'m = (10 + 6) : 2 = 8 — exactly in between.':'m = (10 + 6) : 2 = 8 — как раз посередине.',{y:280});
-  b+=AN.cap(5,EN?"A trapezoid's midsegment always equals (a + b) : 2!":'Средняя линия трапеции всегда равна (a + b) : 2!',{y:280,size:15,weight:700,last:true});
+  b+=AN.cap(0,EN?'A trapezoid: bases a = 10 (bottom) and b = 6 (top).':HE?'טרפז: בסיסים a = 10 (תחתון) ו-b = 6 (עליון).':'Трапеция: основания a = 10 (низ) и b = 6 (верх).',{y:280});
+  b+=AN.cap(2,EN?"Let's mark the midpoints of the legs.":HE?'נסמן את אמצעי השוקיים.':'Отметим середины боковых сторон.',{y:280});
+  b+=AN.cap(3,EN?'The midsegment joins these midpoints.':HE?'קו האמצע מחבר בין האמצעים האלה.':'Средняя линия соединяет эти середины.',{y:280});
+  b+=AN.cap(4,EN?'m = (10 + 6) : 2 = 8 — exactly in between.':HE?'m = (10 + 6) : 2 = 8 — בדיוק באמצע.':'m = (10 + 6) : 2 = 8 — как раз посередине.',{y:280});
+  b+=AN.cap(5,EN?"A trapezoid's midsegment always equals (a + b) : 2!":HE?'קו האמצע של הטרפז תמיד שווה (a + b) : 2!':'Средняя линия трапеции всегда равна (a + b) : 2!',{y:280,size:15,weight:700,last:true});
   return animFigure(b,{w:520,h:300,steps:6,dur:'4000,3800,3600,3800,4200',
-    label:EN?'Animation: a trapezoid with bottom base a=10 and top base b=6; we mark the midpoints of the legs and draw the midsegment through them; its length m equals the half-sum of the bases: (10+6):2=8, exactly halfway between 10 and 6':'Анимация: трапеция с нижним основанием a=10 и верхним основанием b=6; отмечаем середины боковых сторон и проводим через них среднюю линию; её длина m равна полусумме оснований: (10+6):2=8, ровно посередине между 10 и 6'});
+    label:EN?'Animation: a trapezoid with bottom base a=10 and top base b=6; we mark the midpoints of the legs and draw the midsegment through them; its length m equals the half-sum of the bases: (10+6):2=8, exactly halfway between 10 and 6':HE?'אנימציה: טרפז עם בסיס תחתון a=10 ובסיס עליון b=6; מסמנים את אמצעי השוקיים ומעבירים דרכם את קו האמצע; אורכו m שווה לחצי סכום הבסיסים: (10+6):2=8, בדיוק באמצע בין 10 ל-6':'Анимация: трапеция с нижним основанием a=10 и верхним основанием b=6; отмечаем середины боковых сторон и проводим через них среднюю линию; её длина m равна полусумме оснований: (10+6):2=8, ровно посередине между 10 и 6'});
 };
 
 /* ---------- N4_ADD_ANIM — «Многозначные числа»: 48 764 + 35 693 = 84 457 столбиком, с переносом ---------- */
@@ -26122,12 +26123,40 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.100.0';
+var APP_VERSION = '2.101.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.100.0",
+ "current": "2.101.0",
  "versions": [
+  {
+   "v": "2.101.0",
+   "date": "2026-12-22",
+   "title": "Иврит: иллюстрации 8 класса переведены полностью (все 7 тем)",
+   "titleEn": "Hebrew: grade-8 illustrations fully translated (all 7 topics)",
+   "items": [
+    "Тема «Квадратные корни» (sqrt): 6 функций-примеров + 2 общие (SQRT_NUMLINE, SQRT_SQUARE_ANIM) — терминология: שורש ריבועי, השורש האריתמטי, ריבוע שלם, להוציא גורם מתחת לסימן השורש, שורשים דומים, סילוק האי-רציונליות מהמכנה; SQRT_SQUARE подтверждён как мёртвый код.",
+    "Тема «Квадратные уравнения» (quad): 6 функций-примеров + 2 общие (QUAD_VIETA, QUAD_DISCRIMINANT_ANIM) — терминология: משוואה ריבועית, דיסקרימיננטה, משפט ויאטה; в примере с «двумя одинаковыми корнями» использованы прямые кавычки, как в уже переведённом тексте темы (не русские «ёлочки»); QUAD_PARABOLA_CASES подтверждён как мёртвый код.",
+    "Тема «Рациональные дроби» (ratf): 6 функций-примеров + 2 общие (RATF_ODZ, RATF_CANCEL_ANIM) — терминология: שבר רציונלי, תחום ההגדרה (תה\"ג), לצמצם, גורם משותף; десятичные дроби в иврите сохраняют запятую как разделитель (0,7), как и в тексте темы; RATF_CANCEL подтверждён как мёртвый код.",
+    "Тема «Неравенства» (ineq): 6 функций-примеров + 2 общие (INEQ_SYSTEM, INEQ_FLIP_ANIM) — терминология: אי-שוויון, מערכת אי-שוויונות, וגם; INEQ_NUMLINE подтверждён как мёртвый код (не путать с INEQ4_LINE/INEQ4_DOUBLE 4 класса — не трогались).",
+    "Тема «Теорема Пифагора» (pyth): 6 функций-примеров + 2 общие (PYTH_LADDER, PYTH_SQUARES_ANIM) — терминология: יתר, ניצבים, משפט פיתגורס, שלשות פיתגוריות; PYTH_SQUARES подтверждён как мёртвый код.",
+    "Тема «Окружность: углы, касательные» (circ8): 6 функций-примеров + 2 общие (CIRC8_TANGENT, CIRC8_ANGLES_ANIM) — терминология: זווית מרכזית, זווית היקפית, משיק, נקודת השקה; CIRC8_ANGLES подтверждён как мёртвый код.",
+    "Тема «Четырёхугольники» (quadr): 6 функций-примеров + общая QUADR_PARALLELOGRAM + общая анимация QUADR_MIDLINE_ANIM — терминология: מרובע, מקבילית, מלבן, מעוין, ריבוע, טרפז, בסיסים, שוקיים, קו אמצעי; QUADR_TRAPEZOID подтверждён как мёртвый код.",
+    "Этим иллюстрации 8 класса (все 7 тем) переведены на иврит полностью. Классы 2–8 иллюстраций теперь на иврите целиком.",
+    "Полная проверка bidi-движка по всем 572 функциям SVG_LIB: 0 новых регрессий — те же 4 давно известных ложных срабатывания теста на показателях степени (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, все из 7 класса)."
+   ],
+   "itemsEn": [
+    "\"Square roots\" topic (sqrt): 6 example functions + 2 shared (SQRT_NUMLINE, SQRT_SQUARE_ANIM) — terminology: שורש ריבועי (square root), השורש האריתמטי (arithmetic root), ריבוע שלם (perfect square), להוציא גורם מתחת לסימן השורש (factor out from under the root), שורשים דומים (like roots), סילוק האי-רציונליות מהמכנה (rationalize the denominator); SQRT_SQUARE confirmed dead code.",
+    "\"Quadratic equations\" topic (quad): 6 example functions + 2 shared (QUAD_VIETA, QUAD_DISCRIMINANT_ANIM) — terminology: משוואה ריבועית (quadratic equation), דיסקרימיננטה (discriminant), משפט ויאטה (Vieta's theorem); the \"two equal roots\" caption uses straight quotes, matching the topic's own already-translated text (not Russian-style guillemets); QUAD_PARABOLA_CASES confirmed dead code.",
+    "\"Rational fractions\" topic (ratf): 6 example functions + 2 shared (RATF_ODZ, RATF_CANCEL_ANIM) — terminology: שבר רציונלי (rational fraction), תחום ההגדרה / תה\"ג (domain of definition), לצמצם (to cancel/reduce), גורם משותף (common factor); Hebrew decimals keep the comma separator (0,7), matching the topic's own text; RATF_CANCEL confirmed dead code.",
+    "\"Inequalities\" topic (ineq): 6 example functions + 2 shared (INEQ_SYSTEM, INEQ_FLIP_ANIM) — terminology: אי-שוויון (inequality), מערכת אי-שוויונות (system of inequalities), וגם (and); INEQ_NUMLINE confirmed dead code (distinct from grade 4's INEQ4_LINE/INEQ4_DOUBLE — left untouched).",
+    "\"Pythagorean theorem\" topic (pyth): 6 example functions + 2 shared (PYTH_LADDER, PYTH_SQUARES_ANIM) — terminology: יתר (hypotenuse), ניצבים (legs), משפט פיתגורס (Pythagorean theorem), שלשות פיתגוריות (Pythagorean triples); PYTH_SQUARES confirmed dead code.",
+    "\"Circle: angles, tangents\" topic (circ8): 6 example functions + 2 shared (CIRC8_TANGENT, CIRC8_ANGLES_ANIM) — terminology: זווית מרכזית (central angle), זווית היקפית (inscribed angle), משיק (tangent), נקודת השקה (point of tangency); CIRC8_ANGLES confirmed dead code.",
+    "\"Quadrilaterals\" topic (quadr): 6 example functions + the shared QUADR_PARALLELOGRAM + the shared QUADR_MIDLINE_ANIM animation — terminology: מרובע (quadrilateral), מקבילית (parallelogram), מלבן (rectangle), מעוין (rhombus), ריבוע (square), טרפז (trapezoid), בסיסים (bases), שוקיים (legs), קו אמצעי (midsegment); QUADR_TRAPEZOID confirmed dead code.",
+    "This completes Hebrew translation of all of grade 8's illustrations (all 7 topics). Grades 2–8 of illustrations are now fully in Hebrew.",
+    "Full bidi-engine sweep across all 572 SVG_LIB functions: 0 new regressions — the same 4 long-known false positives on exponent superscripts (POW_RULES ×2, FSU_DIFF, FSU_SQUARE_ANIM, all from grade 7)."
+   ]
+  },
   {
    "v": "2.100.0",
    "date": "2026-12-21",
