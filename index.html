@@ -32,6 +32,10 @@
   --green:#17704A; --green-soft:#DDF3E7;
   --gold:#8A6A00; --gold-soft:#FFF3C9;
   --shadow:0 1px 0 rgba(20,33,61,.06), 0 6px 18px rgba(20,33,61,.06);
+  /* в. 2.104.0 — акцентные «чернильные» цвета дизайн-концепта «Тетрадь, доведённая до конца»
+     (канва https://claude.ai/artifact/E54K2uXwSAT7p2uhKgF8fE, одобрено 27.11.2026): печать учителя,
+     обведённый номер, обрез листа. Намеренно отдельные от смысловых --red/--gold/--green выше. */
+  --red-ink:#B23A2E; --gold-stamp:#C98A2B; --green-check:#3F8361;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -42,6 +46,7 @@
     --green:#6FD3A0; --green-soft:#153426;
     --gold:#F2C94C; --gold-soft:#3B3216;
     --shadow:0 1px 0 rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+    --red-ink:#E2897A; --gold-stamp:#E6B468; --green-check:#74CFA0;
   }
 }
 :root[data-theme="dark"]{
@@ -52,6 +57,7 @@
   --green:#6FD3A0; --green-soft:#153426;
   --gold:#F2C94C; --gold-soft:#3B3216;
   --shadow:0 1px 0 rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25);
+  --red-ink:#E2897A; --gold-stamp:#E6B468; --green-check:#74CFA0;
 }
 /* разблокируемое оформление (в. 2.10.0) — трогает только акцентный цвет --blue/--blue-soft/--onblue,
    смысловые --green/--red/--gold (успех/ошибка/предупреждение) не переопределяются */
@@ -119,9 +125,29 @@ a{color:var(--blue)}
 .dot.done{border-color:var(--green);background:var(--green)}
 .dot.soon{border-style:dashed}
 
-.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);box-shadow:var(--shadow)}
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);padding-inline-start:calc(clamp(16px,3vw,28px) + 16px);box-shadow:var(--shadow)}
 .sheet + .sheet{margin-top:16px}
 .tracks .sheet + .sheet{margin-top:0}
+/* в. 2.104.0 — «обрез листа»: ряд пробитых кружков слева у каждой карточки .sheet, как у листа
+   из блокнота на пружине, вместо обычного скругления. Свой border-radius (а не overflow:hidden
+   у .sheet), чтобы не обрезать то, что у некоторых карточек законно выходит за край (напр. .excl
+   у char-badge в <h1> внутри .sheet на странице темы). */
+.sheet::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:16px;
+  border-start-start-radius:13px;border-end-start-radius:13px;
+  background-image:radial-gradient(circle at 8px 13px,var(--paper) 4.5px,transparent 5px);
+  background-size:16px 24px;background-repeat:repeat-y;background-color:var(--sheet2);pointer-events:none}
+/* печать учителя — круглый двойной штамп с небольшим наклоном; использовать только при реально
+   засчитанном результате (серия дней, число освоенных тем), никогда как обычный ярлык-категория */
+.stamp{display:inline-flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;
+  border-radius:50%;border:2px solid var(--red-ink);position:relative;font-family:Caveat,"Comic Sans MS",cursive;
+  font-weight:700;font-size:15px;color:var(--red-ink);line-height:1;transform:rotate(-4deg)}
+.stamp::after{content:"";position:absolute;inset:4px;border:1.5px solid var(--red-ink);border-radius:50%;opacity:.6}
+.stamp.big{width:48px;height:48px;font-size:17px}
+/* обведённый номер — номер шага/задачи в Caveat, обведённый от руки неровным овалом, как учитель
+   отмечает проверенный пункт; только там, где шаги реально идут по порядку */
+.circled-num{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;width:30px;height:28px;margin-inline-end:8px;vertical-align:-7px}
+.circled-num svg{position:absolute;inset:-6px;width:42px;height:40px;overflow:visible}
+.circled-num span{position:relative;font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;font-size:19px;color:var(--red-ink)}
 
 /* home */
 .hero{padding-block:8px 20px;display:grid;gap:14px}
@@ -177,9 +203,9 @@ a{color:var(--blue)}
 .boost-card ul{margin:6px 0 8px;padding-inline-start:18px;font-size:14.5px;color:var(--muted)}
 .boost-card li{margin:3px 0}
 .boost-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
-.how{display:grid;gap:12px;margin-top:0}
+.how{display:grid;gap:14px;margin-top:0}
 @media (min-width:820px){.how{grid-template-columns:repeat(4,1fr)}}
-.how div{border-inline-start:3px solid var(--blue);padding-inline-start:12px;font-size:14.5px;line-height:1.45}
+.how>div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}
 .how b{display:block;font-size:15.5px}
 
 /* карта-путь 5 класса (в. 2.27.0, доработано в 2.28.0 — тропа в стиле приключенческой игры) —
@@ -26154,12 +26180,34 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.103.0';
+var APP_VERSION = '2.104.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.103.0",
+ "current": "2.104.0",
  "versions": [
+  {
+   "v": "2.104.0",
+   "date": "2026-12-22",
+   "title": "Редизайн «Тетрадь урока» перенесён в код (первая часть одобренного дизайн-концепта)",
+   "titleEn": "The \"lesson notebook\" redesign ported into the live app (first half of the approved design concept)",
+   "items": [
+    "Перенесён в index.html одобренный 27.11.2026 дизайн-концепт «Тетрадь в клетку, доведённая до конца» (канва https://claude.ai/artifact/E54K2uXwSAT7p2uhKgF8fE) — первая из двух одобренных, но ещё не внедрённых редизайн-канв; вторая (экран входа — обложка, языковой диск, аватар Клетчика) остаётся следующим шагом.",
+    "«Обрез листа»: ряд пробитых кружков слева у каждой карточки .sheet вместо обычного скругления — как у страницы из блокнота на пружине. Сделано через ::before с собственным border-radius (а не overflow:hidden у .sheet), чтобы не обрезать то, что у некоторых карточек законно выходит за край (например, значок-восклицание у Клетчика в заголовке темы).",
+    "«Печать учителя» — круглый двойной штамп с небольшим наклоном: счётчик серии дней подряд на главной, число освоенных тем у каждого класса (появляется только when доступны реально освоенные темы, не как общий бейдж-декор), и увеличенная печать-трофей у олимпиадного трека.",
+    "«Обведённый номер» — рукописный неровный овал вокруг номера шага в блоке «Как заниматься» на главной (1–4), вместо обычной синей черты слева; номер разбирается программно из уже локализованной строки («1. Прочитай» → овал «1» + «Прочитай»), поэтому работает одинаково на русском, английском и иврите без правки словарей.",
+    "Новые акцентные «чернильные» цвета --red-ink/--gold-stamp/--green-check (и их варианты для тёмной темы) — намеренно отдельные от смысловых --red/--gold/--green, которые остаются без изменений.",
+    "Проверено Playwright: полный путь (создание профиля → 5 класс → главная) — обрез листа и обведённые номера рендерятся без ошибок в консоли; значок-восклицание у Клетчика на странице темы не обрезается; печать с числом освоенных тем появляется корректно при имитации сданного теста и не появляется при нуле; найдена и исправлена ошибка CSS-селектора (.how div ловил и внутренний div с подписью шага, превращая вертикальный текст в горизонтальный) — поймана именно этой проверкой, до показа пользователю."
+   ],
+   "itemsEn": [
+    "Ported into index.html the design concept \"Grid Notebook, Taken All the Way\" approved on 2026-11-27 (canvas https://claude.ai/artifact/E54K2uXwSAT7p2uhKgF8fE) — the first of two approved-but-unshipped redesign canvases; the second (the login screen — notebook cover, language dial, Kletchik avatar) is the next step.",
+    "\"Cut notebook edge\": a row of punched-out circles down the left side of every .sheet card instead of a plain rounded corner — like a page from a spiral notebook. Done via a ::before with its own border-radius (not overflow:hidden on .sheet), so it doesn't clip things that legitimately overflow some cards (e.g. Kletchik's exclamation badge in a topic's heading).",
+    "\"Teacher's stamp\" — a round double-ring stamp with a slight tilt: the streak-day counter on the home page, the count of mastered topics per grade (shown only once something is actually mastered, never as a plain decorative badge), and an enlarged stamp for the olympiad track's trophy.",
+    "\"Circled step number\" — a hand-drawn uneven oval around the step number in the \"How to study\" block on the home page (1–4), replacing the plain blue left-border line; the number is parsed programmatically out of the already-localized label (\"1. Прочитай\" → oval \"1\" + \"Прочитай\"), so it works the same in Russian, English and Hebrew with no dictionary changes.",
+    "New \"ink\" accent colors --red-ink/--gold-stamp/--green-check (plus dark-theme variants) — deliberately separate from the semantic --red/--gold/--green, which are unchanged.",
+    "Verified with Playwright: the full flow (create a profile → grade 5 → home) — the cut edge and circled numbers render with no console errors; Kletchik's exclamation badge on a topic page isn't clipped; the mastered-topics stamp appears correctly when a test is simulated as passed and stays hidden at zero; found and fixed a CSS-selector bug (.how div was also matching the inner step-label div, turning vertical text into a horizontal row) — caught by this very check, before showing the user."
+   ]
+  },
   {
    "v": "2.103.0",
    "date": "2026-12-22",
@@ -31694,6 +31742,19 @@ function jnodeHTML(id,i,W){
     +'</div>';
 }
 var GRADE_CHEVRON_SVG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>';
+/* в. 2.104.0 — «обведённый номер» дизайн-концепта «Тетрадь, доведённая до конца»: неровный
+   рукописный овал вокруг номера шага, как учитель отмечает проверенный пункт по порядку. */
+var CIRCLE_OVAL_SVG='<svg viewBox="0 0 56 52" aria-hidden="true"><path d="M10,26 C7,12 22,5 32,6 C46,7 51,17 49,29 C47,42 31,47 19,44 C9,41 11,36 10,26 Z" fill="none" stroke="var(--red-ink)" stroke-width="2.2"/></svg>';
+function circledNumHTML(n,rot){
+  return '<span class="circled-num" style="transform:rotate('+(rot||0)+'deg)" aria-hidden="true">'+CIRCLE_OVAL_SVG+'<span>'+esc(String(n))+'</span></span>';
+}
+/* разбирает уже локализованную строку вида «1. Прочитай» на номер (в овал) и слово — работает
+   одинаково для ru/en/he, т.к. все три перевода сохраняют формат «N. Слово» (см. HE_DICT). */
+function howStepHTML(label,text,rot){
+  var m=/^(\d+)\.\s*([\s\S]*)$/.exec(label);
+  var num=m?m[1]:'', word=m?m[2]:label;
+  return '<div>'+circledNumHTML(num,rot)+'<div><b>'+word+'</b><p style="margin:2px 0 0">'+text+'</p></div></div>';
+}
 var JFLAG_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h13l-3 4 3 4H5"/></svg>';
 var JTROPHY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4"/><path d="M12 13v3M9 20h6M10 16.5h4v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2z"/></svg>';
 function gradeMapHTML(ids,W,g){
@@ -31721,7 +31782,7 @@ function gradeSection(g,wide,W){
     +'<button class="grade-head" data-grade-toggle="'+g+'" aria-expanded="'+(open?'true':'false')+'">'
       +'<span class="grade-chevron" aria-hidden="true">'+GRADE_CHEVRON_SVG+'</span><h2>'+esc(gradeLabel(g))+'</h2>'
     +'</button>'
-    +'<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="hand">'+esc(gradeSub(g))+'</span><span class="legend" style="margin:0">'+esc(progText)+'</span>'+materialsButtonHTML(g)+'</span>'
+    +'<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="hand">'+esc(gradeSub(g))+'</span>'+(doneN>0?'<span class="stamp" title="'+esc(progText)+'">'+esc(doneN+'/'+avIds.length)+'</span>':'')+'<span class="legend" style="margin:0">'+esc(progText)+'</span>'+materialsButtonHTML(g)+'</span>'
     +'</div>'
     +(open?('<div class="cta" style="justify-content:flex-end;margin:4px 0 10px"><button class="btn ghost small" data-grade-toggle="'+g+'">✕ '+TL('Свернуть карту','Collapse map')+'</button></div>'+gradeMapHTML(ids,W,g)):'')
     +'</section>';
@@ -31731,13 +31792,20 @@ function viewHome(){
   var boost=wids.length?'<section class="sheet" style="margin-bottom:16px"><div class="track-h"><h2>'+TL('Что подкрепить','What to reinforce')+'</h2><span class="hand">'+TL('по итогам диагностики и тестов','from diagnostics and tests')+'</span></div>'
     +'<div class="boost-chips">'+wids.map(function(id){return '<button class="btn small" data-nav="t/'+id+'/explain">'+esc(topicName(id))+'</button>'}).join('')+'</div>'
     +'<div class="cta" style="margin-top:10px"><button class="btn small ghost" data-nav="report">'+TL('Подробный отчёт','Detailed report')+'</button><span class="legend" style="margin:0">'+TL('Сдашь тест по теме — пометка «укрепить» исчезнет.','Pass the test on this topic and the “reinforce” mark will disappear.')+'</span></div></section>':'';
-  /* в. 2.8.0 — «сравнение с собой»: серия дней подряд, без сравнения с другими детьми */
-  var streakLine=(S.streak&&S.streak.count>=2)?'<p class="legend" style="margin-top:6px">🔥 '+TL('Серия','Streak')+': '+S.streak.count+' '+TL(ruDays(S.streak.count),(S.streak.count===1?'day':'days'))+' '+TL('подряд с занятиями (личный рекорд —','in a row of practice (personal best —')+' '+S.streak.best+'). '+TL('Сравниваем только с тобой же вчерашним, не с другими ребятами.','We only compare you with yesterday’s you, not with other kids.')+'</p>':'';
+  /* в. 2.8.0 — «сравнение с собой»: серия дней подряд, без сравнения с другими детьми.
+     в. 2.104.0 — печать учителя со счётчиком серии вместо голого эмодзи (появляется только
+     при реально накопленной серии от 2 дней, как и раньше — не декоративный бейдж). */
+  var streakLine=(S.streak&&S.streak.count>=2)?'<div style="display:flex;align-items:center;gap:14px;margin-top:6px"><span class="stamp big">'+esc(String(S.streak.count))+'</span><p class="legend" style="margin:0">🔥 '+TL('Серия','Streak')+': '+S.streak.count+' '+TL(ruDays(S.streak.count),(S.streak.count===1?'day':'days'))+' '+TL('подряд с занятиями (личный рекорд —','in a row of practice (personal best —')+' '+S.streak.best+'). '+TL('Сравниваем только с тобой же вчерашним, не с другими ребятами.','We only compare you with yesterday’s you, not with other kids.')+'</p></div>':'';
   return '<div class="hero">'
     +'<p class="kick hand">'+TL('Тетрадь открыта — начнём','The notebook is open — let’s start')+'</p>'
     +'<h1>'+TL('Как заниматься','How to study')+'</h1>'
     +'<p class="lead">'+TL('30–40 минут в день, в каждой теме одно и то же: объяснение со схемами, разобранные примеры, не меньше двадцати задач с подсказками, опыт из жизни и тест.','30–40 minutes a day, the same routine for every topic: an explanation with diagrams, worked examples, at least twenty hinted problems, a real-life experiment, and a test.')+'</p>'
-    +'<div class="how"><div><b>'+TL('1. Прочитай','1. Read')+'</b>'+TL('Вкладка «Объяснение» со схемами и примерами. Повтори примеры своей рукой.','The “Explanation” tab with diagrams and examples. Redo the examples by hand.')+'</div><div><b>'+TL('2. Решай','2. Solve')+'</b>'+TL('Не меньше двадцати задач. Подсказка есть, но сначала попробуй сам.','At least twenty problems. A hint is there, but try on your own first.')+'</div><div><b>'+TL('3. Примени','3. Apply')+'</b>'+TL('Один опыт из вкладки «Опыт» — так тема запоминается надолго.','One experiment from the “Experiment” tab — that’s what makes a topic stick.')+'</div><div><b>'+TL('4. Проверься','4. Check')+'</b>'+TL('Тест без подсказок. Ответ проверяет сайт сразу, а решение увидит родитель.','A test with no hints. The site checks the answer right away, and a parent sees the written-out solution.')+'</div></div>'
+    +'<div class="how">'
+    +howStepHTML(TL('1. Прочитай','1. Read'),TL('Вкладка «Объяснение» со схемами и примерами. Повтори примеры своей рукой.','The “Explanation” tab with diagrams and examples. Redo the examples by hand.'),-5)
+    +howStepHTML(TL('2. Решай','2. Solve'),TL('Не меньше двадцати задач. Подсказка есть, но сначала попробуй сам.','At least twenty problems. A hint is there, but try on your own first.'),4)
+    +howStepHTML(TL('3. Примени','3. Apply'),TL('Один опыт из вкладки «Опыт» — так тема запоминается надолго.','One experiment from the “Experiment” tab — that’s what makes a topic stick.'),-3)
+    +howStepHTML(TL('4. Проверься','4. Check'),TL('Тест без подсказок. Ответ проверяет сайт сразу, а решение увидит родитель.','A test with no hints. The site checks the answer right away, and a parent sees the written-out solution.'),5)
+    +'</div>'
     +'<div class="cta" style="margin-top:4px"><button class="btn primary" data-nav="'+ns.nav+'">'+esc(ns.label)+'</button><span style="color:var(--muted);font-size:14.5px">'+esc(ns.why)+'</span></div>'
     +'<p class="legend" style="margin-top:6px">'+TL('Это только подсказка — ниже на карте можно','This is only a suggestion — below on the map you can')+' <a href="#maptop">'+TL('выбрать любую тему самому','pick any topic yourself')+'</a>'+TL(', в своём порядке.',', in whatever order you like.')+'</p>'
     +streakLine
@@ -31758,7 +31826,7 @@ function viewHome(){
     +'<div class="tracks" style="margin-top:16px">'
     +gradeSection(8,0,W)+gradeSection(9,0,W)
     +'</div>'
-    +'<section class="sheet" style="margin-top:16px"><div class="track-h"><h2>'+TL('Олимпиадный трек','Olympiad track')+'</h2><span class="hand">'+olympiadSubtitle()+'</span></div>'
+    +'<section class="sheet" style="margin-top:16px"><div class="track-h"><span style="display:flex;align-items:center;gap:12px"><span class="stamp big" aria-hidden="true">🏆</span><h2>'+TL('Олимпиадный трек','Olympiad track')+'</h2></span><span class="hand">'+olympiadSubtitle()+'</span></div>'
     +'<p class="empty" style="margin:0">'+TL('Задачи на сообразительность, логику и нестандартные приёмы — отдельно от программы класса, доступны в любой момент, без привязки к прогрессу по темам.','Problems on wit, logic, and non-standard tricks — separate from the grade’s program, available any time, with no tie to topic progress.')+'</p>'
     +'<div class="cta" style="margin-top:10px"><button class="btn primary" data-nav="olympiad">'+TL('Перейти к задачам','Go to the problems')+'</button></div></section>';
 }
