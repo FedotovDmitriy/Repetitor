@@ -26231,12 +26231,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.108.0';
+var APP_VERSION = '2.109.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.108.0",
+ "current": "2.109.0",
  "versions": [
+  {
+   "v": "2.109.0",
+   "date": "2026-12-22",
+   "title": "Книги и шпаргалки: видимость по языку + загрузка через админку",
+   "titleEn": "Books & cheat sheets: language-aware visibility + upload from the admin panel",
+   "items": [
+    "По решению «показывать книги/шпаргалки только на том языке, на котором материал реально есть»: встроенные книги (BOOKS) — это PDF-файлы, существующие только на русском (переводились лишь подписи кнопки/описание вокруг ссылки, не сам файл) — теперь на английском и на иврите раздел «Материалы» (кнопка на карточке класса) вообще не показывается, вместо прежнего показа русского PDF под переведённым интерфейсом (`booksVisible()`).",
+    "Новая таблица `materials` в D1 (книги и шпаргалки, добавляемые через /admin) — мягкое отключение (`active`), как у семей/детей, а не жёсткое удаление: книга хранится как файл в новом бакете Cloudflare R2 (`MATERIALS_BUCKET`, 25 МБ на файл), шпаргалка — как текст/HTML прямо в БД, без файла. У каждого материала явно задан язык и (не обязательно) класс — админ сам определяет, для кого он.",
+    "Новый раздел «Материалы: книги и шпаргалки» в /admin: форма загрузки книги (язык, класс, название, описание, файл) и форма добавления шпаргалки (язык, класс, название, описание, текст/HTML), таблица всех материалов с переключателем «включено/отключено».",
+    "Публичные маршруты `GET /api/materials` (список активных, без входа — как и встроенные BOOKS/CHEATSHEETS, это учебное содержимое, а не персональные данные) и `GET /api/materials/file/:id` (отдаёт файл книги из R2). Без привязанного `MATERIALS_BUCKET` загрузка книги отвечает понятной ошибкой 503, а не падает — создание самого бакета и его привязка в панели Cloudflare остаются отдельным шагом за Дмитрием (инструкция — комментарием в начале functions/api/[[route]].js).",
+    "На клиенте загруженные книги и шпаргалки сливаются со встроенными через `booksForGrade()`/`allCheatsheets()`, отфильтрованные по текущему языку интерфейса и (для книг) по классу — существующие функции отрисовки карточек не менялись, им не важно, встроенный материал или от админа.",
+    "Попутно: у диапазона классов в шпаргалке («2–4 класс») был тот же bidi-риск, что и у любого «число-знак-число» в иврите (см. 2.93.0/2.94.0) — он не был защищён. Нашёл и проверил эмпирически через Playwright (неправильный порядок символов без обёртки, правильный — с `<bdi dir=\"ltr\">`), исправил.",
+    "Проверено: синтаксис (`node --check`/`new Function` на все блоки index.html, admin/index.html и functions/api/[[route]].js) чист. Playwright: форма шпаргалки/книги в админке отправляет верный запрос, переключатель включения/отключения работает; на клиенте — кнопка «Материалы» появляется/исчезает по языку и классу, скачивание книги админа ведёт на правильный адрес, шпаргалка админа отображается в списке и открывается с верным содержимым, иврит/английский корректно исключают материалы не на своём языке, ошибок в консоли нет."
+   ],
+   "itemsEn": [
+    "Per the decision to \"only show books/cheat sheets in a language the material actually has\": the built-in books (BOOKS) are PDF files that only ever existed in Russian (only the button caption/description around the link were translated, never the file itself) — now on English and Hebrew the \"Materials\" button on a grade card doesn't appear at all, instead of showing a Russian PDF under a translated interface (`booksVisible()`).",
+    "New `materials` table in D1 (books and cheat sheets added through /admin) — soft-disable (`active`), same as families/kids, not a hard delete: a book is stored as a file in a new Cloudflare R2 bucket (`MATERIALS_BUCKET`, 25 MB per file), a cheat sheet as text/HTML directly in the database, no file. Each material has an explicit language and an optional grade — the admin decides who it's for.",
+    "New \"Materials: books and cheat sheets\" section in /admin: a book-upload form (language, grade, title, description, file) and a cheat-sheet form (language, grade, title, description, text/HTML), plus a table of all materials with an enable/disable toggle.",
+    "Public routes `GET /api/materials` (list of active items, no login required — same as the built-in BOOKS/CHEATSHEETS, this is learning content, not personal data) and `GET /api/materials/file/:id` (serves a book file from R2). Without a bound `MATERIALS_BUCKET`, uploading a book returns a clean 503 instead of crashing — creating the bucket itself and binding it in the Cloudflare dashboard remains Dmitriy's own one-time step (instructions in a comment at the top of functions/api/[[route]].js).",
+    "On the client, admin-uploaded books and cheat sheets are merged with the built-in ones through `booksForGrade()`/`allCheatsheets()`, filtered by the current interface language and (for books) by grade — the existing card-rendering functions were untouched; they don't care whether a material is built-in or admin-added.",
+    "Along the way: a grade range in a cheat sheet (\"grades 2–4\") had the same bidi risk as any \"number-sign-number\" in Hebrew (see 2.93.0/2.94.0) and wasn't protected. Found it, verified it empirically with Playwright (wrong character order unwrapped, correct order wrapped in `<bdi dir=\"ltr\">`), and fixed it.",
+    "Verified: syntax (`node --check`/`new Function` across every index.html script block, admin/index.html, and functions/api/[[route]].js) is clean. Playwright: the admin's cheat-sheet/book forms submit the right request and the enable/disable toggle works; on the client, the Materials button appears/disappears correctly by language and grade, an admin book's download link points to the right address, an admin cheat sheet shows up in the list and opens with the right content, Hebrew/English correctly exclude materials not in that language, and there are no console errors."
+   ]
+  },
   {
    "v": "2.108.0",
    "date": "2026-12-22",
@@ -30916,26 +30940,54 @@ var CHEATSHEETS = [
 function cheatsForTopic(id){
   return CHEATSHEETS.filter(function(c){ return c.topics && c.topics.indexOf(id)>=0; });
 }
+/* в. 2.109.0 — шпаргалка, добавленная админом (текст/HTML прямо в форме, без привязки к теме —
+   поэтому не участвует в cheatsForTopic выше, только в общем списке/поиске по id ниже).
+   icon — просто эмодзи-заглушка (у админа нет своего поля иконки); _adminContent отличает её
+   от встроенных карточек с html()-функцией при рендере в viewCheatsheet(). */
+function adminCheatsheetAsCard(m){
+  return {id:'adm-'+m.id, icon:'📄', title:m.title, titleEn:m.title, blurb:m.description||'', blurbEn:m.description||'',
+    grades:m.grade?[m.grade]:[], _adminContent:m.content||''};
+}
+function allCheatsheets(){
+  var list=CHEATSHEETS.slice();
+  MATERIALS.items.forEach(function(m){
+    if(m.kind==='cheatsheet' && m.lang===getLang()) list.push(adminCheatsheetAsCard(m));
+  });
+  return list;
+}
 /* в. 2.63.0 — резолверы по аналогии с topicName()/topicBlurb() (в. 2.53.0): читают EN-поле
-   в момент рендера, если язык английский и перевод есть, иначе откатываются на русский. */
-function cheatTitle(cs){ return (getLang()==='en' && cs.titleEn) ? cs.titleEn : cs.title; }
-function cheatBlurb(cs){ return (getLang()==='en' && cs.blurbEn) ? cs.blurbEn : cs.blurb; }
+   в момент рендера, если язык английский и перевод есть, иначе откатываются на русский.
+   в. 2.109.0 — переведены на TL(ru,en) (как bookName()/bookDesc()): на иврите теперь берут
+   перевод из HE_DICT по ключу «русский текст», если он там есть (см. задачу «перевод 27
+   шпаргалок на иврит») — без этой правки иврит заранее не мог бы ничего показать, даже после
+   перевода полей html() каждой карточки. */
+function cheatTitle(cs){ return TL(cs.title, cs.titleEn); }
+function cheatBlurb(cs){ return TL(cs.blurb, cs.blurbEn); }
 function cheatGradeLabel(cs){
   var g=cs.grades||[];
   if(!g.length) return '';
-  var range=(g.length>1?(g[0]+'–'+g[g.length-1]):String(g[0]));
-  return getLang()==='en' ? ('Grade '+range) : (range+' класс');
+  if(g.length===1) return esc(gradeLabel(g[0]));
+  // Диапазон классов — два числа с тире; в иврите (RTL) это тот же bidi-риск, что и у любого
+  // «числа-знак-числа» (см. 2.93.0/2.94.0), поэтому оборачиваем в <bdi dir="ltr"> как остальные
+  // такие выражения в контенте тем. Возвращаемая строка — уже готовый HTML, esc() здесь не нужен.
+  var range='<bdi dir="ltr">'+g[0]+'–'+g[g.length-1]+'</bdi>';
+  if(getLang()==='en') return 'Grades '+range;
+  if(getLang()==='he') return 'כיתות '+range;
+  return range+' класс';
 }
 function cheatCardHTML(cs){
   return '<button class="cheat-card" data-nav="cheat/'+cs.id+'"><span class="cheat-icon">'+cs.icon+'</span><span class="cheat-title">'+esc(cheatTitle(cs))+'</span>'
-    +(cheatGradeLabel(cs)?'<span class="cheat-grade">'+esc(cheatGradeLabel(cs))+'</span>':'')
+    +(cheatGradeLabel(cs)?'<span class="cheat-grade">'+cheatGradeLabel(cs)+'</span>':'')
     +'<span class="cheat-sub">'+esc(cheatBlurb(cs))+'</span></button>';
 }
 function viewCheats(){
   // в. 2.18.0 — шпаргалки с полем topics (привязаны к конкретной теме) показываем отдельно
   // от общих справочных таблиц (без topics, не относятся к одной теме программы)
-  var byTopic=CHEATSHEETS.filter(function(cs){return cs.topics&&cs.topics.length});
-  var general=CHEATSHEETS.filter(function(cs){return !(cs.topics&&cs.topics.length)});
+  // в. 2.109.0 — allCheatsheets() подмешивает сюда шпаргалки, добавленные админом (всегда без
+  // topics, попадают только в «Справочник» ниже), отфильтрованные по языку интерфейса.
+  var all=allCheatsheets();
+  var byTopic=all.filter(function(cs){return cs.topics&&cs.topics.length});
+  var general=all.filter(function(cs){return !(cs.topics&&cs.topics.length)});
   return '<div class="sheet"><h1>'+TL('Шпаргалки','Cheat sheets')+'</h1>'
     +'<p class="goal">'+TL('Короткие памятки по формулам и правилам — если забыл(а) термин или формулу, загляни сюда вместо того, чтобы искать в объяснении темы заново.','Short reference cards for formulas and rules — if you forget a term or a formula, check here instead of searching back through a topic’s explanation.')+'</p>'
     +'<div class="cheat-grid">'+byTopic.map(cheatCardHTML).join('')+'</div>'
@@ -30943,13 +30995,17 @@ function viewCheats(){
     +'</div>';
 }
 function viewCheatsheet(){
-  var cs=CHEATSHEETS.filter(function(c){return c.id===view.id})[0];
+  var cs=allCheatsheets().filter(function(c){return c.id===view.id})[0];
   if(!cs) return viewCheats();
   // в. 2.20.0 — карточки теперь могут вставлять картинки/анимации через те же __SVG_ИМЯ__-маркеры,
   // что и объяснения тем (см. renderSvgMarkers); initAnims() в render() подхватывает их так же.
+  // в. 2.109.0 — у карточки, добавленной админом, нет html()-функции: готовый текст/HTML лежит
+  // прямо в _adminContent (проверено на сервере при создании, экранировать не нужно — это тот же
+  // уровень доверия, что и встроенные карточки, которые тоже вставляют сырой HTML).
+  var body=typeof cs.html==='function' ? cs.html() : (cs._adminContent||'');
   return '<div class="sheet"><div class="crumb"><button data-nav="cheats">'+TL('Шпаргалки','Cheat sheets')+'</button><span>/</span><span>'+esc(cheatTitle(cs))+'</span></div>'
     +'<h1>'+esc(cheatTitle(cs))+'</h1>'
-    +renderSvgMarkers(cs.html())
+    +renderSvgMarkers(body)
     +'</div>';
 }
 
@@ -31862,19 +31918,61 @@ function materialsCardHTML(b,g){
       +TL('Скачать','Download')+'</a>'
     +'</div>';
 }
+/* в. 2.109.0 — книги (BOOKS) всегда были PDF-файлами ТОЛЬКО на русском (переводились только
+   подписи кнопки/описание вокруг ссылки, не сам файл); по решению Дмитрия 22.12.2026 правило
+   «показывать только на том языке, на котором материал реально есть» применено явно: на
+   английском/иврите раздел «Материалы» (встроенные книги) теперь не показывается вообще, а не
+   показывается с русским PDF под переведённым интерфейсом. */
+function booksVisible(){ return getLang()==='ru'; }
+/* в. 2.109.0 — материалы, загружаемые админом через /admin (книги-файлы и шпаргалки-текст),
+   см. раздел «Книги и шпаргалки» в статус-документе проекта. Публичный список не требует входа
+   (как и встроенные BOOKS/CHEATSHEETS — это учебное содержимое, а не персональные данные) и
+   грузится один раз при открытии приложения (ensureMaterials() вызывается внизу файла рядом
+   с render()), затем перерисовывает текущий экран, если он мог их показать. Каждый материал
+   уже привязан к одному конкретному языку на стороне админки — здесь остаётся только отфильтровать
+   по языку интерфейса, переводить нечего. */
+var MATERIALS={items:[],loaded:false,loading:false};
+function ensureMaterials(){
+  if(MATERIALS.loaded||MATERIALS.loading) return;
+  MATERIALS.loading=true;
+  fetch('/api/materials',{credentials:'same-origin'})
+    .then(function(r){ return r.json().catch(function(){ return {}; }); })
+    .then(function(j){
+      MATERIALS.loading=false; MATERIALS.loaded=true;
+      MATERIALS.items=(j&&j.ok&&Array.isArray(j.items))?j.items:[];
+      if(MATERIALS.items.length && (view.name==='home'||view.name==='cheats'||view.name==='cheat')) render();
+    })
+    .catch(function(){ MATERIALS.loading=false; MATERIALS.loaded=true; });
+}
+/* Приводим загруженную админом книгу к той же форме, что элементы встроенного BOOKS[g], чтобы
+   materialsCardHTML()/bookCoverSVG()/bookName()/bookDesc() работали без изменений. name===nameEn
+   нарочно — TL(b.name,b.nameEn) в любой ветке (ru/en/he) вернёт один и тот же текст, который
+   админ ввёл именно на языке этой карточки (переводить тут нечего — материал одноязычный).
+   kind:'admin' не входит в MAT_KIND_LABEL — matKindLabel() сама откатится на TL('книга','book'),
+   accent не задан — bookCoverSVG() сама откатится на синий. */
+function adminBookAsCard(m){
+  return {href:m.fileUrl, name:m.title, nameEn:m.title, desc:m.description||'', descEn:m.description||''};
+}
+function booksForGrade(g){
+  var list=booksVisible()?(BOOKS[g]||[]).slice():[];
+  MATERIALS.items.forEach(function(m){
+    if(m.kind==='book' && m.lang===getLang() && (m.grade==null||m.grade===g)) list.push(adminBookAsCard(m));
+  });
+  return list;
+}
 function materialsButtonHTML(g){
-  var list=BOOKS[g]; if(!list||!list.length) return '';
+  if(!booksForGrade(g).length) return '';
   return '<button class="btn ghost small" data-materials-open="'+g+'" title="'+TL('Материалы для скачивания','Downloadable materials')+' — '+esc(gradeLabel(g))+'">'
     +'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:4px"><path d="M2 4.5h6a3 3 0 0 1 3 3v12a2.5 2.5 0 0 0-2.5-2.5H2z"/><path d="M22 4.5h-6a3 3 0 0 0-3 3v12a2.5 2.5 0 0 1 2.5-2.5H22z"/></svg>'
     +TL('Материалы','Materials')+'</button>';
 }
 var MAT=null; // номер класса, для которого открыто модальное окно «Материалы», или null
-function openMaterials(g){ g=+g; if(!(BOOKS[g]&&BOOKS[g].length)) return; MAT=g; drawMaterials(); }
+function openMaterials(g){ g=+g; if(!booksForGrade(g).length) return; MAT=g; drawMaterials(); }
 function closeMaterials(){ MAT=null; drawMaterials(); }
 function drawMaterials(){
   var root=$('#materialsModalRoot'); if(!root) return;
   if(!MAT){ root.innerHTML=''; return; }
-  var g=MAT, list=BOOKS[g]||[];
+  var g=MAT, list=booksForGrade(g);
   var h='<div class="modal" data-mat-bg><div class="dlg matdlg" role="dialog" aria-modal="true" aria-labelledby="matTitle">'
     +'<h2 id="matTitle">'+TL('Материалы','Materials')+' — '+esc(gradeLabel(g))+'</h2>'
     +'<p class="legend" style="margin:2px 0 14px">'+TL('Печатное дополнение к сайту — можно скачать и распечатать.','A printable companion to the site — download and print it.')+'</p>'
@@ -33066,6 +33164,7 @@ document.addEventListener('input',function(ev){
 });
 
 render();
+ensureMaterials();
 </script>
 
 </body>

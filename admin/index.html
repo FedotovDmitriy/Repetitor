@@ -59,14 +59,28 @@ function showLogin(msg){
   document.getElementById('lf').onsubmit=function(e){e.preventDefault();
     api('login','POST',{password:document.getElementById('pw').value}).then(function(j){ if(j.ok) load(); else showLogin(j.error||'Не удалось войти'); });};
 }
-var DATA={fams:[],items:[],vouchers:[],payments:[],planIds:[]};
+var DATA={fams:[],items:[],vouchers:[],payments:[],planIds:[],materials:[]};
+/* в. 2.109.0 — материалы (книги/шпаргалки), загружаемые админом, по решению Дмитрия
+   22.12.2026: книги (файл) и шпаргалки (текст/HTML) показываются только на том языке, на
+   котором материал реально есть — поэтому язык выбирается явно при загрузке, а не угадывается. */
+var MAT_LANG_LABEL={ru:'Русский',en:'English',he:'עברית'};
+function apiUpload(path,formData){
+  return fetch('/api/admin/'+path,{method:'POST',credentials:'same-origin',body:formData})
+    .then(function(r){return r.json().catch(function(){return {ok:false,error:'Ответ не JSON'}}).then(function(j){j._status=r.status;return j})});
+}
+function gradeOpts(sel){
+  var h='<option value=""'+(sel?'':' selected')+'>Любой класс</option>';
+  for(var g=2;g<=9;g++) h+='<option value="'+g+'"'+(sel==g?' selected':'')+'>'+g+' класс</option>';
+  return h;
+}
+function fmtSize(n){ if(!n) return ''; return n>1024*1024?(n/1024/1024).toFixed(1)+' МБ':(Math.ceil(n/1024))+' КБ'; }
 var PLAN_LABEL={basic_2_4:'Базовый, 2–4 класс',full_2_4:'Полный, 2–4 класс',basic_5_9:'Базовый, 5–9 класс',full_5_9:'Полный, 5–9 класс'};
 function planLabel(id){return PLAN_LABEL[id]||id}
 function load(){
-  Promise.all([api('overview'),api('support'),api('vouchers'),api('payments')]).then(function(r){
-    if(r[0]._status===401||r[1]._status===401||r[2]._status===401||r[3]._status===401) return showLogin();
+  Promise.all([api('overview'),api('support'),api('vouchers'),api('payments'),api('materials')]).then(function(r){
+    if(r[0]._status===401||r[1]._status===401||r[2]._status===401||r[3]._status===401||r[4]._status===401) return showLogin();
     if(!r[0].ok) { app.innerHTML='<div class="card"><h2>Ошибка</h2><p>'+esc(r[0].error||'')+'</p></div>'; return; }
-    DATA.fams=r[0].families||[]; DATA.items=r[1].items||[]; DATA.vouchers=r[2].items||[]; DATA.planIds=r[2].planIds||[]; DATA.payments=r[3].items||[];
+    DATA.fams=r[0].families||[]; DATA.items=r[1].items||[]; DATA.vouchers=r[2].items||[]; DATA.planIds=r[2].planIds||[]; DATA.payments=r[3].items||[]; DATA.materials=r[4].items||[];
     draw();
   }).catch(function(){ app.innerHTML='<div class="card"><h2>Нет связи с сервером</h2></div>'; });
 }
@@ -142,6 +156,41 @@ function draw(){
           +'<td>'+esc(p.provider||'—')+'</td><td class="muted small">'+esc(p.provider_ref||'—')+'</td><td>'+(payStatus[p.status]||esc(p.status))+'</td>'
           +'<td class="muted small">'+(p.period_start?dt(p.period_start)+' — '+dt(p.period_end):'—')+'</td></tr>';
       }).join('')+'</tbody></table></div>':'<p class="muted">Платежей пока нет.</p>')+'</div>';
+  // материалы: книги и шпаргалки (в. 2.109.0) — язык выбирается явно при загрузке, т.к. книга
+  // (файл) и шпаргалка (текст) показываются в приложении только на том языке, на котором материал
+  // реально существует, см. комментарий у DATA.materials выше.
+  h+='<div class="card"><h2 style="margin-top:0">Материалы: книги и шпаргалки</h2>'
+    +'<p class="muted small">Выбирайте язык тот, на котором материал РЕАЛЬНО есть — в приложении он покажется только там. «Любой класс» — виден во всех классах.</p>'
+    +'<div class="row" style="gap:24px;align-items:flex-start;flex-wrap:wrap">'
+    +'<form id="mf-book" style="min-width:260px;flex:1 1 320px">'
+      +'<h3 style="margin:0 0 8px;font-size:14px">Добавить книгу (файл)</h3>'
+      +'<div class="row" style="margin-bottom:6px"><select id="mb-lang"><option value="ru">Русский</option><option value="en">English</option><option value="he">עברית</option></select>'
+      +'<select id="mb-grade">'+gradeOpts()+'</select></div>'
+      +'<input id="mb-title" placeholder="Название" style="width:100%;margin-bottom:6px">'
+      +'<input id="mb-desc" placeholder="Описание (необязательно)" style="width:100%;margin-bottom:6px">'
+      +'<input id="mb-file" type="file" accept="application/pdf,image/*" style="width:100%;margin-bottom:8px">'
+      +'<button class="primary" type="submit">Загрузить книгу</button>'
+    +'</form>'
+    +'<form id="mf-cheat" style="min-width:260px;flex:1 1 320px">'
+      +'<h3 style="margin:0 0 8px;font-size:14px">Добавить шпаргалку (текст/HTML)</h3>'
+      +'<div class="row" style="margin-bottom:6px"><select id="mc-lang"><option value="ru">Русский</option><option value="en">English</option><option value="he">עברית</option></select>'
+      +'<select id="mc-grade">'+gradeOpts()+'</select></div>'
+      +'<input id="mc-title" placeholder="Название" style="width:100%;margin-bottom:6px">'
+      +'<input id="mc-desc" placeholder="Описание (необязательно)" style="width:100%;margin-bottom:6px">'
+      +'<textarea id="mc-content" rows="4" placeholder="Текст или HTML (можно <b>, <table> и т.п.)" style="width:100%;margin-bottom:8px;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);color:var(--ink)"></textarea>'
+      +'<button class="primary" type="submit">Добавить шпаргалку</button>'
+    +'</form></div>'
+    +(DATA.materials.length?'<div class="scroll" tabindex="0" role="region" aria-label="Материалы" style="margin-top:14px"><table><thead><tr><th>Тип</th><th>Язык</th><th>Класс</th><th>Название</th><th>Описание</th><th>Файл/текст</th><th>Добавлен</th><th>Статус</th><th></th></tr></thead><tbody>'
+      +DATA.materials.map(function(m){
+        var kindLabel=m.kind==='book'?'Книга':'Шпаргалка';
+        var fileCell=m.kind==='book'?(esc(m.file_name||'')+(m.file_size?' <span class="muted small">('+fmtSize(m.file_size)+')</span>':'')):'<span class="muted small">'+(m.content?m.content.length+' симв.':'—')+'</span>';
+        return '<tr'+(m.active?'':' style="opacity:.55"')+'><td>'+kindLabel+'</td><td>'+esc(MAT_LANG_LABEL[m.lang]||m.lang)+'</td><td>'+(m.grade||'любой')+'</td>'
+          +'<td><b>'+esc(m.title)+'</b></td><td class="muted small">'+esc(m.description||'')+'</td><td>'+fileCell+'</td>'
+          +'<td class="muted small">'+dt(m.created_at)+'</td><td>'+(m.active?'активен':'<span class="tag pin">отключён</span>')+'</td>'
+          +'<td>'+(m.active?'<button class="danger" data-mattoggle="'+m.id+'" data-to="0" data-matname="'+esc(m.title)+'">Отключить</button>'
+                           :'<button data-mattoggle="'+m.id+'" data-to="1" data-matname="'+esc(m.title)+'">Включить</button>')+'</td></tr>';
+      }).join('')+'</tbody></table></div>':'<p class="muted" style="margin-top:14px">Материалов от админа пока нет.</p>')
+    +'</div>';
   // families
   h+='<div class="card"><div class="row" style="margin-bottom:6px"><h2 style="margin:0">Семьи, дети и пароли</h2><span style="flex:1"></span><input id="q" placeholder="Поиск: почта или имя" value="'+esc(Q)+'"></div>';
   var q=Q.trim().toLowerCase();
@@ -166,6 +215,42 @@ function draw(){
   app.innerHTML=h;
   document.getElementById('reload').onclick=load;
   var qi=document.getElementById('q'); qi.oninput=function(){Q=qi.value;var pos=qi.selectionStart;draw();var n=document.getElementById('q');n.focus();n.setSelectionRange(pos,pos)};
+  var mfBook=document.getElementById('mf-book');
+  mfBook.onsubmit=function(e){
+    e.preventDefault();
+    var file=document.getElementById('mb-file').files[0];
+    var title=document.getElementById('mb-title').value.trim();
+    if(!title){toast('Укажите название');return}
+    if(!file){toast('Выберите файл');return}
+    var fd=new FormData();
+    fd.append('lang',document.getElementById('mb-lang').value);
+    fd.append('grade',document.getElementById('mb-grade').value);
+    fd.append('title',title);
+    fd.append('description',document.getElementById('mb-desc').value.trim());
+    fd.append('file',file);
+    var btn=mfBook.querySelector('button'); btn.disabled=true;
+    apiUpload('materials/book',fd).then(function(j){
+      btn.disabled=false;
+      if(j.ok){ toast('Книга добавлена'); load(); } else { toast(j.error||'Не удалось загрузить книгу'); }
+    });
+  };
+  var mfCheat=document.getElementById('mf-cheat');
+  mfCheat.onsubmit=function(e){
+    e.preventDefault();
+    var title=document.getElementById('mc-title').value.trim();
+    var content=document.getElementById('mc-content').value.trim();
+    if(!title){toast('Укажите название');return}
+    if(!content){toast('Укажите текст шпаргалки');return}
+    var btn=mfCheat.querySelector('button'); btn.disabled=true;
+    api('materials/cheatsheet','POST',{
+      lang:document.getElementById('mc-lang').value,
+      grade:document.getElementById('mc-grade').value||undefined,
+      title:title, description:document.getElementById('mc-desc').value.trim(), content:content
+    }).then(function(j){
+      btn.disabled=false;
+      if(j.ok){ toast('Шпаргалка добавлена'); load(); } else { toast(j.error||'Не удалось добавить шпаргалку'); }
+    });
+  };
 }
 app.addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b) return;
@@ -229,6 +314,15 @@ app.addEventListener('click',function(e){
       if(j.ok){MOVE=null;toast('Переведён в '+j.to+(j.renamed?' под именем «'+j.name+'» (имя было занято)':''));load();}
       else{b.disabled=false;toast(j.error||'Не удалось перевести');}
     });
+    return;
+  }
+  if(b.dataset.mattoggle){
+    var toOn3=b.dataset.to==='1';
+    var msg3=toOn3?('Включить материал «'+b.dataset.matname+'»? Он снова появится в приложении.')
+                  :('Отключить материал «'+b.dataset.matname+'»? Он исчезнет из приложения, но данные сохранятся — можно включить обратно в любой момент.');
+    if(!confirm(msg3)) return;
+    b.disabled=true;
+    api('materials/toggle','POST',{id:+b.dataset.mattoggle,active:toOn3?1:0}).then(function(j){ if(j.ok){toast(toOn3?'Материал включён':'Материал отключён'); load();} else {b.disabled=false; toast(j.error||'Не удалось сохранить');} });
     return;
   }
   if(b.dataset.kidtoggle){

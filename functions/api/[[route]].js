@@ -53,6 +53,19 @@
  *                    указать https://dashscope.aliyuncs.com/compatible-mode/v1)
  *   QWEN_MODEL     — необязательно; id модели, по умолчанию «qwen-flash» (самый дешёвый тариф)
  *   (без QWEN_API_KEY чат с ИИ отвечает понятной ошибкой 503, ничего не падает)
+ *
+ *   --- Материалы, загружаемые админом: книги и шпаргалки (в. 2.109.0, по решению Дмитрия
+ *       22.12.2026 — см. раздел «Книги и шпаргалки» в статус-документе проекта) ---
+ *   MATERIALS_BUCKET — привязка R2 (Settings → Functions → R2 bucket bindings, имя
+ *                      переменной именно «MATERIALS_BUCKET»), для PDF/картинок книг,
+ *                      загруженных через /admin. Создать bucket: Cloudflare Dashboard →
+ *                      R2 → Create bucket (бесплатный тариф — 10 ГБ хранения, без платы
+ *                      за скачивание); затем в Pages-проекте: Settings → Functions →
+ *                      R2 bucket bindings → Add binding → переменная MATERIALS_BUCKET →
+ *                      выбрать созданный bucket. Шпаргалки (текст/HTML) в R2 не хранятся —
+ *                      только в D1, как и встроенные CHEATSHEETS. (без MATERIALS_BUCKET
+ *                      загрузка книги через админку отвечает понятной ошибкой 503; шпаргалки
+ *                      и переключение видимости работают без него)
  */
 
 const DEFAULT_TO = 'fnemoy@gmail.com';
@@ -179,6 +192,11 @@ function ensureSchema(env) {
         // ИИ-агент по математике (в. 2.79.0) — история переписки, видна родителю
         `CREATE TABLE IF NOT EXISTS ai_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, family_id TEXT NOT NULL, kid_id TEXT NOT NULL, topic_id TEXT, role TEXT NOT NULL, content TEXT NOT NULL)`,
         `CREATE INDEX IF NOT EXISTS ai_messages_family_kid ON ai_messages(family_id, kid_id, created_at)`,
+        // Материалы, загружаемые админом (в. 2.109.0) — книги (файл в R2, file_key/file_name/
+        // file_size) и шпаргалки (content — HTML/текст прямо в БД, без файла). grade=NULL
+        // означает «для всех классов». active — то же мягкое отключение, что у семей/детей.
+        `CREATE TABLE IF NOT EXISTS materials (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER NOT NULL, kind TEXT NOT NULL, lang TEXT NOT NULL, grade INTEGER, title TEXT NOT NULL, description TEXT, content TEXT, file_key TEXT, file_name TEXT, file_size INTEGER, active INTEGER NOT NULL DEFAULT 1)`,
+        `CREATE INDEX IF NOT EXISTS materials_lang_active ON materials(lang, active, kind)`,
       ];
       for (const q of stmts) await env.DB.prepare(q).run();
       try { await env.DB.prepare('ALTER TABLE families ADD COLUMN active INTEGER NOT NULL DEFAULT 1').run(); } catch (e) { /* колонка уже есть */ }
@@ -1211,6 +1229,101 @@ async function aiClear(req, env) {
   return json({ ok: true, deleted: (r && r.meta && r.meta.changes) || 0 });
 }
 
+/* ---------- материалы: книги/шпаргалки, загружаемые админом (в. 2.109.0) ----------
+   Публичный список — без входа, как и billingConfig: это такое же учебное содержимое, как
+   встроенные BOOKS/CHEATSHEETS в index.html, которые сейчас доступны вообще без авторизации.
+   Клиент сам сливает этот список со встроенными данными и фильтрует по текущему языку —
+   сервер отдаёт все активные материалы разом (их мало, фильтровать на сервере незачем). */
+const MATERIALS_LANGS = ['ru', 'en', 'he'];
+function materialToClient(r) {
+  const out = {
+    id: r.id, kind: r.kind, lang: r.lang, grade: r.grade || null,
+    title: r.title, description: r.description || '',
+  };
+  if (r.kind === 'cheatsheet') out.content = r.content || '';
+  if (r.kind === 'book') { out.fileUrl = '/api/materials/file/' + r.id; out.fileName = r.file_name || ''; }
+  return out;
+}
+async function materialsList(env) {
+  const rows = (await env.DB.prepare(
+    "SELECT id, kind, lang, grade, title, description, content, file_name FROM materials WHERE active = 1 ORDER BY id DESC"
+  ).all()).results || [];
+  return json({ ok: true, items: rows.map(materialToClient) });
+}
+/* Отдача файла книги из R2. Без входа — та же логика, что у встроенных книг (ссылки на
+   статические PDF в репозитории тоже открыты без авторизации): это не персональные данные. */
+async function materialFile(env, id) {
+  const row = await env.DB.prepare('SELECT file_key, file_name, kind, active FROM materials WHERE id = ?').bind(id).first();
+  if (!row || row.kind !== 'book' || !row.active || !row.file_key) return bad(404, 'Материал не найден');
+  if (!env.MATERIALS_BUCKET) return bad(503, 'Хранилище файлов ещё не настроено');
+  const obj = await env.MATERIALS_BUCKET.get(row.file_key);
+  if (!obj) return bad(404, 'Файл не найден в хранилище');
+  const headers = new Headers();
+  obj.writeHttpMetadata(headers);
+  headers.set('content-disposition', 'inline; filename="' + (row.file_name || 'file.pdf').replace(/"/g, '') + '"');
+  headers.set('cache-control', 'private, max-age=3600');
+  return new Response(obj.body, { headers });
+}
+async function materialsRoute(req, env, url, parts) {
+  if (parts[1] === 'file' && parts[2] && req.method === 'GET') return materialFile(env, +parts[2] || 0);
+  if (!parts[1] && req.method === 'GET') return materialsList(env);
+  return bad(404, 'Нет такого адреса');
+}
+
+/* Админская сторона: список всех (включая отключённые), создание шпаргалки (JSON, без файла),
+   создание книги (multipart/form-data с файлом — уходит в R2), переключение видимости. Как и
+   у остальных разделов приложения (кроме истории ИИ-чата, см. aiClear выше) — «удаление» это
+   мягкое отключение (active=0), файл в R2 при этом не стирается. */
+async function adminMaterialsList(env) {
+  const rows = (await env.DB.prepare(
+    'SELECT id, created_at, kind, lang, grade, title, description, content, file_name, file_size, active FROM materials ORDER BY id DESC LIMIT 500'
+  ).all()).results || [];
+  return json({ ok: true, items: rows });
+}
+async function adminMaterialCreateCheatsheet(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const lang = String(b.lang || ''), title = String(b.title || '').trim();
+  if (!MATERIALS_LANGS.includes(lang)) return bad(400, 'Неизвестный язык');
+  if (!title) return bad(400, 'Нужно название');
+  const content = String(b.content || '').trim();
+  if (!content) return bad(400, 'Нужно содержимое шпаргалки');
+  if (content.length > 50000) return bad(400, 'Слишком длинно (максимум 50 000 символов)');
+  const grade = b.grade ? Math.max(2, Math.min(9, +b.grade)) : null;
+  const description = String(b.description || '').slice(0, 500);
+  const r = await env.DB.prepare(
+    'INSERT INTO materials (created_at, kind, lang, grade, title, description, content, active) VALUES (?, ?, ?, ?, ?, ?, ?, 1)'
+  ).bind(Date.now(), 'cheatsheet', lang, grade, title.slice(0, 200), description, content).run();
+  return json({ ok: true, id: r.meta && r.meta.last_row_id });
+}
+const MATERIAL_FILE_MAX = 25 * 1024 * 1024; // 25 МБ — щедрый запас для PDF/картинки учебного материала
+async function adminMaterialCreateBook(req, env) {
+  if (!env.MATERIALS_BUCKET) return bad(503, 'Хранилище файлов ещё не настроено (нужен R2 bucket, см. комментарий в начале файла)');
+  const form = await req.formData().catch(() => null);
+  if (!form) return bad(400, 'Ожидается multipart/form-data');
+  const lang = String(form.get('lang') || ''), title = String(form.get('title') || '').trim();
+  if (!MATERIALS_LANGS.includes(lang)) return bad(400, 'Неизвестный язык');
+  if (!title) return bad(400, 'Нужно название');
+  const file = form.get('file');
+  if (!file || typeof file.arrayBuffer !== 'function') return bad(400, 'Нужен файл');
+  if (file.size > MATERIAL_FILE_MAX) return bad(400, 'Файл слишком большой (максимум 25 МБ)');
+  const grade = form.get('grade') ? Math.max(2, Math.min(9, +form.get('grade'))) : null;
+  const description = String(form.get('description') || '').slice(0, 500);
+  const safeName = String(file.name || 'file.pdf').replace(/[^A-Za-z0-9._-]/g, '_').slice(-120);
+  const key = 'materials/' + crypto.randomUUID() + '-' + safeName;
+  await env.MATERIALS_BUCKET.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type || 'application/pdf' } });
+  const r = await env.DB.prepare(
+    'INSERT INTO materials (created_at, kind, lang, grade, title, description, file_key, file_name, file_size, active) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)'
+  ).bind(Date.now(), 'book', lang, grade, title.slice(0, 200), description, key, safeName, file.size).run();
+  return json({ ok: true, id: r.meta && r.meta.last_row_id });
+}
+async function adminMaterialToggle(req, env) {
+  const b = await req.json().catch(() => ({}));
+  const id = +b.id || 0;
+  if (!id) return bad(400, 'Не хватает данных');
+  await env.DB.prepare('UPDATE materials SET active = ? WHERE id = ?').bind(b.active ? 1 : 0, id).run();
+  return json({ ok: true, active: !!b.active });
+}
+
 async function adminRoute(req, env, url, parts) {
   const sub = parts[1] || '';
   if (sub === 'login') return adminLogin(req, env);
@@ -1343,6 +1456,10 @@ async function adminRoute(req, env, url, parts) {
     ).all()).results || [];
     return json({ ok: true, items: rows, planIds: PLAN_IDS });
   }
+  if (sub === 'materials' && req.method === 'GET') return adminMaterialsList(env);
+  if (sub === 'materials' && parts[2] === 'cheatsheet' && req.method === 'POST') return adminMaterialCreateCheatsheet(req, env);
+  if (sub === 'materials' && parts[2] === 'book' && req.method === 'POST') return adminMaterialCreateBook(req, env);
+  if (sub === 'materials' && parts[2] === 'toggle' && req.method === 'POST') return adminMaterialToggle(req, env);
   return bad(404, 'Нет такого адреса');
 }
 
@@ -1393,6 +1510,7 @@ export async function onRequest(context) {
       if (route === 'ai' && parts[1] === 'chat') return aiChat(req, env);
       if (route === 'ai' && parts[1] === 'history') return aiHistory(req, env, url);
       if (route === 'ai' && parts[1] === 'clear') return aiClear(req, env);
+      if (route === 'materials') return materialsRoute(req, env, url, parts);
       if (route === 'admin') return adminRoute(req, env, url, parts);
       return bad(404, 'Нет такого адреса');
     })());
