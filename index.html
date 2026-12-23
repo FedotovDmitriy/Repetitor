@@ -26231,12 +26231,30 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.110.0';
+var APP_VERSION = '2.111.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.110.0",
+ "current": "2.111.0",
  "versions": [
+  {
+   "v": "2.111.0",
+   "date": "2026-12-23",
+   "title": "Политика конфиденциальности приведена в соответствие с реальным поведением сайта",
+   "titleEn": "Privacy policy brought in line with how the site actually behaves",
+   "items": [
+    "По аудиту «международные стандарты и безопасность» (версия 2.107.0) в `legal/privacy.html` нашлись два фактических расхождения между текстом политики и тем, что код реально делает. Это чисто текстовая правка — поведение сайта не менялось.",
+    "Раздел 7 обещал право «Удалить данные — полностью, без сохранения в неактивном состоянии», а раздел 5 ссылался на это как на отдельную возможность. На деле жёсткое удаление семьи/ребёнка запрещено в коде всегда (мягкое отключение `active=0` — осознанное, постоянное решение проекта): ни один путь в приложении, включая админку, не удаляет данные по-настоящему; единственный способ выполнить такой запрос сегодня — вручную через консоль Cloudflare D1. Текст обоих разделов (RU и EN) переписан: право на удаление сохранено, но описано честно — как отдельный, безвозвратный, вручную обрабатываемый запрос, который не совпадает с обычным отключением доступа.",
+    "Раздел 4 («кто ещё видит данные») называл только Cloudflare/Google/Resend, хотя в коде уже давно есть рабочий вход через Яндекс и Yahoo (`authYandex`/`authYahoo` — та же схема OAuth-email-only, что у Google) и провайдер ИИ-чата Qwen (Alibaba Cloud), которому реально передаётся текст сообщений ребёнка и название темы урока (без имени и email — проверено по `aiChat()`/`aiSystemPrompt()`). Добавлены все три стороны.",
+    "Дата/версия документа (`TERMS_VERSION = '2026-09-24'`) намеренно НЕ изменена в этой правке — её смена форсирует повторное согласие у всех уже активных семей, и решение об этом оставлено отдельно Дмитрию. Правка затронула только `legal/privacy.html` (разделы 4/5/7, обе языковые версии) — `legal/terms.html` и `legal/copyright.html` таких расхождений не содержали и не менялись."
+   ],
+   "itemsEn": [
+    "The \"international standards & security\" audit (version 2.107.0) found two factual mismatches in `legal/privacy.html` between what the policy says and what the code actually does. This is a text-only fix — the site's behavior was not changed.",
+    "Section 7 promised the right to \"Delete data — completely, without keeping it in an inactive state\", and section 5 referred to this as a separate capability. In reality, hard-deleting a family or child is forbidden in the code, always (soft-disable via `active=0` is a deliberate, permanent project decision): no path in the app, including the admin panel, ever truly deletes the data; the only way to fulfill such a request today is manually, through the Cloudflare D1 console. Both sections' text (RU and EN) was rewritten: the right to deletion is kept, but described honestly — as a separate, permanent, manually-processed request, distinct from ordinary access disabling.",
+    "Section 4 (\"who else sees the data\") named only Cloudflare/Google/Resend, even though the code has long had working sign-in via Yandex and Yahoo (`authYandex`/`authYahoo` — the same OAuth-email-only pattern as Google) and the AI chat's Qwen (Alibaba Cloud) provider, which genuinely receives the child's chat text and the lesson topic name (no name or email — verified against `aiChat()`/`aiSystemPrompt()`). All three were added.",
+    "The document's date/version (`TERMS_VERSION = '2026-09-24'`) was deliberately NOT changed in this fix — bumping it forces every already-active family to re-accept the terms, and that decision is left to Dmitriy separately. The fix touched only `legal/privacy.html` (sections 4/5/7, both language versions) — `legal/terms.html` and `legal/copyright.html` had no such mismatches and were not changed."
+   ]
+  },
   {
    "v": "2.110.0",
    "date": "2026-12-22",
