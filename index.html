@@ -294,6 +294,10 @@ a{color:var(--blue)}
 .ai-hist{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;max-height:50vh;overflow:auto;margin-top:10px}
 
 /* topic */
+/* в. 2.113.0 — находка аудита 2.107.0 (heading-order): внутри вкладки темы <h3> шли сразу после
+   <h1>, без <h2>. У h2.sr-only нет никакого визуального следа (как и у остальных sr-only-паттернов) —
+   он нужен только для скринридеров/структуры заголовков, поэтому видимый дизайн не меняется. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .crumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
 .crumb button{background:none;border:0;padding:0;color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .goal{font-size:17px;color:var(--muted);margin:8px 0 0;max-width:62ch}
@@ -26231,12 +26235,28 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.112.0';
+var APP_VERSION = '2.113.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.112.0",
+ "current": "2.113.0",
  "versions": [
+  {
+   "v": "2.113.0",
+   "date": "2026-12-23",
+   "title": "Доступность: исправлен heading-order на странице темы (h1 → h3 без h2)",
+   "titleEn": "Accessibility: fixed heading-order on the topic page (h1 → h3 skipping h2)",
+   "items": [
+    "Последняя из 4 находок аудита 2.107.0, оставленная тогда намеренно нетронутой (`heading-order`: во вкладке темы заголовок шага/раздела — `<h3>`, идёт сразу после `<h1>` названия темы, без `<h2>` между ними). Тогда не правил сам, потому что казалось, что правка затрагивает сами тексты `<h3>` (а значит и визуальный размер шрифта шага). При повторном разборе перед этой правкой выяснилось, что фикс можно сделать не трогая ни одного существующего заголовка: в общей обёртке `viewTopic()` после `<h1>` темы и панели вкладок один раз добавляется `<h2 class=\"sr-only\">` с текстом текущей вкладки («Объяснение»/«Практика»/«Опыт»/«Видео»/«Тест» — тем же, что на кнопке вкладки), а `.sr-only` — стандартный паттерн (`position:absolute;clip:rect(0,0,0,0)` и т.д.) без какого-либо визуального следа. Теперь последовательность заголовков на любой вкладке любой темы — `h1 → h2 → h3 (где есть)`, без пропуска уровня, и ни один видимый заголовок/шрифт не менялся.",
+    "Заодно обнаружена отдельная, не относящаяся к этой находке деталь: боковая панель-рельс с картой тем всех классов (`railHTML()`, `<aside class=\"rail\">`) рисует `<h4>` для каждого класса и физически идёт в HTML раньше `<h1>` темы (это не регрессия и не часть находки 2.107.0 — так было всегда, подтверждено сравнением с версией 2.112.0 тем же способом, что и сама проверка ниже) — если считать строго по всему документу, а не по `<aside>` отдельно, это тоже технически heading-order. Не трогал — это отдельный, более спорный вопрос (разметка значимости сайдбара) и отдельная, более широкая правка, если вообще нужна; просто фиксирую факт.",
+    "Проверено не на глаз: извлёк все `<script>`-блоки `index.html`, выполнил их в jsdom (с минимальным состоянием — тестовый ребёнок, 5 реальных тем 2-го и 6-го классов) и вызвал реальный `viewTopic()` для каждой из 5 вкладок (`explain`/`practice`/`lab`/`video`/`test`) на обычной теме (`neg`, с `C.steps`) и степпер-теме (`n2`) — для всех 5 последовательность тегов `<h1>`/`<h2>`/`<h3>` оказалась строго возрастающей без пропуска, и текст `<h2 class=\"sr-only\">` на каждой вкладке в точности совпал с подписью этой вкладки. Тем же методом подтверждено, что ДО этой правки (версия 2.112.0) последовательность была `h1 → h3` (пропуск) — то есть находка была реальной, а не уже исправленной чем-то другим. Синтаксис всех 4 блоков `<script>` чист."
+   ],
+   "itemsEn": [
+    "The last of the 4 findings from the 2.107.0 audit, deliberately left unfixed at the time (`heading-order`: on the topic page's tab, the step/section heading is an `<h3>` coming right after the topic's `<h1>`, with no `<h2>` in between). It wasn't fixed then because it looked like the fix would have to touch the `<h3>` text itself (and so the step heading's visual font size). Re-examining it before this fix showed it can be solved without touching a single existing heading: `viewTopic()`'s shared wrapper now adds one `<h2 class=\"sr-only\">` right after the topic's `<h1>` and the tab bar, holding the current tab's own label (\"Explanation\"/\"Practice\"/\"Experiment\"/\"Video\"/\"Test\" — the same text as the tab button) — and `.sr-only` is the standard pattern (`position:absolute;clip:rect(0,0,0,0)` etc.) with zero visual footprint. The heading sequence on any tab of any topic is now `h1 → h2 → h3 (where present)`, with no skipped level, and no visible heading or font size changed at all.",
+    "Along the way, found a separate detail unrelated to this finding: the sidebar rail showing the full topic map for every grade (`railHTML()`, `<aside class=\"rail\">`) renders an `<h4>` per grade and physically sits in the HTML before the topic's `<h1>` (not a regression and not part of the 2.107.0 finding — it's always been this way, confirmed by running the same check against version 2.112.0 below) — taken strictly across the whole document rather than per `<aside>`, that's technically heading-order too. Left untouched — a separate, more debatable question (how much semantic weight the sidebar should carry) and a separate, broader change if it's even warranted; just noting the fact.",
+    "Verified, not by eye: extracted every `<script>` block from `index.html`, ran them in jsdom (with minimal state — a test child, 5 real topics from grades 2 and 6), and called the real `viewTopic()` for each of the 5 tabs (`explain`/`practice`/`lab`/`video`/`test`) on a plain-prose topic (`neg`, which has `C.steps`) and a stepper-based topic (`n2`) — for all 5, the sequence of `<h1>`/`<h2>`/`<h3>` tags came out strictly increasing with no skipped level, and each tab's `<h2 class=\"sr-only\">` text matched that tab's own label exactly. The same method confirmed that BEFORE this fix (version 2.112.0) the sequence was `h1 → h3` (a skip) — so the finding was real, not already fixed by something else. All 4 `<script>` blocks are syntax-clean."
+   ]
+  },
   {
    "v": "2.112.0",
    "date": "2026-12-23",
@@ -32273,6 +32293,7 @@ function viewTopic(){
     +'<h1>'+esc(topicName(id))+' '+charBadgeHTML(id)+'</h1><p class="goal">'+esc(C.goal)+readBtn(C.goal)+'</p>'
     +'<p class="legend" style="margin-top:-4px">'+TL('Уровень мастерства','Mastery level')+': <b>'+esc(masteryInfo(topicMastery(id,S)).label)+'</b> '+masteryDotsHTML(id,S)+'</p>'
     +'<div class="tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" aria-selected="'+(t[0]===tab)+'" data-nav="t/'+id+'/'+t[0]+'">'+t[1]+(t[0]==='practice'?'<span class="cnt">'+solved+'/'+C.tasks.length+'</span>':'')+'</button>'}).join('')+'</div>'
+    +'<h2 class="sr-only">'+esc(tabs[tabIdx][1])+'</h2>'
     +body
     +'<div class="foot"><div>'+(prev?'<button class="btn ghost small" data-nav="t/'+prev+'/explain">'+dirBackArrow()+' '+esc(topicName(prev))+'</button>':'')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap">'
     +(nextTab?'<button class="btn small" data-nav="t/'+id+'/'+nextTab[0]+'">'+TL('Дальше','Next')+': '+nextTab[1]+' '+dirFwdArrow()+'</button>':'')
