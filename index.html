@@ -26235,12 +26235,28 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.113.0';
+var APP_VERSION = '2.114.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.113.0",
+ "current": "2.114.0",
  "versions": [
+  {
+   "v": "2.114.0",
+   "date": "2026-12-23",
+   "title": "Админка: в карточке семьи видно число обращений в поддержку и дату последнего",
+   "titleEn": "Admin panel: family card now shows support-message count and last contact date",
+   "items": [
+    "В карточке каждой семьи (раздел «Семьи, дети и пароли» админ-панели) рядом с датой создания и последнего входа добавлена строка «в поддержку: N (посл. дата)» — считается из уже загруженных данных карточки «Обращения в поддержку» (`DATA.items`), без нового запроса к серверу и без изменений в базе данных. Строка показывается только если у семьи есть хотя бы одно обращение (вопрос/предложение/ошибка/запрос PIN) — чтобы не загромождать карточки тех, кто ни разу не писал.",
+    "Честная граница: `GET /api/admin/support` отдаёт последние 200 обращений по ВСЕМ семьям сразу (то же ограничение, что и у самого списка обращений ниже на странице) — у очень активной семьи реальное число обращений может быть больше видимого здесь. Полный счётчик по каждой семье отдельно потребовал бы нового серверного запроса (`SELECT family_id, COUNT(*), MAX(created_at) FROM support GROUP BY family_id`) — не делал, пока это не стало реально нужно: 200 последних обращений на весь проект — редкая ситуация при текущем масштабе.",
+    "Проверено: `node -e \"new Function(...)\"` по единственному `<script>`-блоку `admin/index.html` — синтаксис чист. Логика `supportSummary()` проверена отдельно (три семьи с разным числом/датами обращений, включая семью без единого обращения) — счётчик и дата последнего обращения совпадают с ожидаемым, пустой случай отдаёт `{n:0}` и корректно скрывает строку."
+   ],
+   "itemsEn": [
+    "Each family card (the \"Families, kids & passwords\" section of the admin panel) now shows a line next to the creation/last-login dates: \"support: N (last: date)\" — computed from the support-ticket data the page already loaded for the \"Support messages\" card (`DATA.items`), with no new server request and no database change. The line only appears when that family has at least one message (question/idea/bug/PIN request), so families who never wrote in stay uncluttered.",
+    "Honest limit: `GET /api/admin/support` returns only the latest 200 messages across ALL families (the same limit the support-message list itself already has) — a very active family's true count could exceed what's shown here. A true per-family total would need a new server query (`SELECT family_id, COUNT(*), MAX(created_at) FROM support GROUP BY family_id`) — not built yet, since 200 total messages project-wide is still a rare ceiling at the current scale.",
+    "Verified: `node -e \"new Function(...)\"` over admin/index.html's single `<script>` block — syntax is clean. `supportSummary()`'s logic was checked separately (three families with different message counts/dates, including one with none) — the count and last-message date match expectations, and the empty case returns `{n:0}` and correctly hides the line."
+   ]
+  },
   {
    "v": "2.113.0",
    "date": "2026-12-23",

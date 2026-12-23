@@ -105,6 +105,17 @@ function kidActions(f,k){
       :'<button data-kidtoggle="'+esc(f.id)+'" data-kidid="'+esc(k.id)+'" data-to="1" data-kidname="'+esc(k.name)+'">Включить</button>')
     +'<button data-moveopen="'+esc(f.id)+'" data-kidid="'+esc(k.id)+'">Сменить семью</button></div>';
 }
+// в. 2.114.0: сколько раз семья писала в поддержку и когда последний раз — из уже
+// загруженных DATA.items (как и сама карточка «Обращения в поддержку» ниже), без
+// отдельного запроса. DATA.items — это последние 200 обращений по всем семьям
+// (ограничение самого /api/admin/support), так что у очень активной семьи реальное
+// число обращений может быть больше видимого здесь — то же ограничение, что и у
+// списка обращений.
+function supportSummary(famId){
+  var n=0, last=0;
+  DATA.items.forEach(function(i){ if(i.family_id===famId){ n++; if(i.created_at>last) last=i.created_at; } });
+  return {n:n,last:last};
+}
 function kidStatus(k){
   if(k.movedTo) return '<span class="tag">переведён</span><div class="muted small">в '+esc(famEmail(k.movedTo))+'<br>'+dt(k.movedAt)+'</div>';
   return k.active?'активен':'<span class="tag pin">отключён</span>';
@@ -197,9 +208,11 @@ function draw(){
   var fams=DATA.fams.filter(function(f){return !q||f.email.toLowerCase().indexOf(q)>=0||f.kids.some(function(k){return (k.name||'').toLowerCase().indexOf(q)>=0||(k.email||'').toLowerCase().indexOf(q)>=0})});
   if(!fams.length) h+='<p class="muted">Пока никого нет.</p>';
   h+=fams.map(function(f){
+    var sup=supportSummary(f.id);
     return '<div class="fam"><div class="famh"><b>'+esc(f.email)+'</b>'
       +(f.active?'':'<span class="tag pin">отключена</span>')
-      +'<span class="muted small">создана '+dt(f.createdAt)+' · вход '+dt(f.lastLogin)+'</span><span style="flex:1"></span>'
+      +'<span class="muted small">создана '+dt(f.createdAt)+' · вход '+dt(f.lastLogin)
+      +(sup.n?' · в поддержку: '+sup.n+' (посл. '+dt(sup.last)+')':'')+'</span><span style="flex:1"></span>'
       +'<span>пароль родителя: <span class="pin">'+esc(f.parentPass||'не задан')+'</span></span><button data-pins="'+esc(f.id)+'">Отправить PIN на почту родителя</button>'
       +(f.active
         ?'<button class="danger" data-famtoggle="'+esc(f.id)+'" data-to="0" data-famname="'+esc(f.email)+'">Отключить семью</button>'
