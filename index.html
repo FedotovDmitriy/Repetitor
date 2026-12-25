@@ -593,7 +593,11 @@ textarea.rep{width:100%;min-height:150px;padding:10px;border:1.5px solid var(--l
 .vtag.next{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold)}
 .nextbox{border:2px dashed var(--gold);border-radius:14px;padding:14px 18px;background:var(--sheet)}
 body{padding-bottom:88px}
-.legalfoot{max-width:980px;margin:28px auto 0;padding:14px 16px 0;border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
+/* нижний паддинг освобождает место под два плавающих кружка (.fab+.fab-ai: верхний край
+   на 86+58=144px от низа экрана) — иначе на мобильных экранах текст футера (особенно
+   в несколько строк на иврите) визуально обрезается кружками в углу (найдено QA-прогоном
+   в в. 2.115.0). 160px = 144px + запас; плюс safe-area, как у самих кружков. */
+.legalfoot{max-width:980px;margin:28px auto 0;padding:14px 16px calc(160px + env(safe-area-inset-bottom));border-top:1px dashed var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;text-align:center}
 .legalfoot a{color:inherit}
 .rolecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px;text-align:start}
 .rolecard{border:2px solid var(--line);border-radius:14px;padding:16px;background:var(--sheet);cursor:pointer;font:inherit;font-size:14.5px;color:inherit;text-align:start;line-height:1.45}
@@ -26235,12 +26239,32 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.114.0';
+var APP_VERSION = '2.115.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.114.0",
+ "current": "2.115.0",
  "versions": [
+  {
+   "v": "2.115.0",
+   "date": "2026-12-25",
+   "title": "QA-прогон: футер с копирайтом больше не перекрывается плавающими кружками ИИ/поддержки",
+   "titleEn": "QA pass: the copyright footer no longer sits under the floating AI/support circles",
+   "items": [
+    "По запросу «проведи тест и проверь, что всё хорошо» прогнал полный набор автоматических проверок (см. ниже) поверх текущего кода — отдельно от этого нашёл на скриншотах реальную, не связанную с недавними правками визуальную ошибку: два плавающих кружка (`.fab` «Спросить ИИ» и поддержка) — `position:fixed`, всегда в правом нижнем углу экрана (левом — для иврита/RTL) — на мобильной ширине экрана садятся поверх последних строк футера с копирайтом и ссылками на документы, потому что у `.legalfoot` не было нижнего отступа: страница естественным образом заканчивалась ровно там же, где эти кружки закреплены. Хуже всего было видно на иврите (более длинный текст копирайта сильнее переносится на строки) — кружки буквально перекрывали слова.",
+    "Это не новая ошибка и не регрессия — кружок поддержки существует с версии 2.?? (до аудита 2.107.0), второй кружок «Спросить ИИ» добавлен в 2.81.0 — просто раньше это не проверялось программно, скриншотами реального рендера на мобильной ширине. Задевает все языки (ru/en/he) и любую страницу, где футер виден (включая самую первую — экран выбора профиля).",
+    "Фикс — один отступ в CSS, без изменения разметки и без адресной книги направлений: `.legalfoot` получил `padding-bottom: calc(160px + env(safe-area-inset-bottom))` (160px = высота зоны двух кружков от низа экрана — 86px до верхнего края `.fab-ai` плюс его собственные 58px высоты — с небольшим запасом; `env(safe-area-inset-bottom)` — тот же приём, что уже используют сами `.fab`/`.fab-ai`, на случай вырезов/индикатора жеста снизу экрана). Работает одинаково в RTL и LTR, так как кружки зеркалятся только по горизонтали (уже отдельным правилом `[dir=\"rtl\"] .fab`), а эта правка — только вертикальный отступ.",
+    "Проверено Playwright-скриптом не на глаз: после правки для ru/en/he вычислил фактический нижний край видимого текста футера (через `getBoundingClientRect()` минус `padding-bottom`) и сравнил с верхним краем обоих кружков — разрыв ≥100px во всех трёх языках (был прямой перехлёст прямоугольников до правки). Скриншоты (430×900, как видит реальный телефон) подтвердили визуально: текст и кружки больше не пересекаются ни в одном языке.",
+    "Заодно прогнал полный регрессионный набор, чтобы убедиться, что сама правка ничего не задела: 0 ошибок синтаксиса во всех 4 `<script>`-блоках `index.html`, 1 блоке `admin/index.html` и в серверном `functions/api/[[route]].js` (`node --check`); свежий axe-core скан (landing ru/he, страница темы ru/he) — только уже известные и задокументированные находки `landmark-one-main`/`region`, без единой новой; живой Playwright-рендер темы «Отрицательные числа» по 9 комбинациям язык×вкладка×тема (включая степпер-тему и обычную) — 0 ошибок страницы, верно работающий фикс heading-order из 2.113.0; карточка семьи в админке с счётчиком обращений из 2.114.0 — рендерится как задумано на подставных данных API."
+   ],
+   "itemsEn": [
+    "Following the request \"run a test and check everything's good\", ran the full automated test battery (below) against the current code — and separately found, via screenshots, a real, pre-existing visual bug unrelated to recent edits: the two floating circles (`.fab` \"Ask AI\" and support) — `position:fixed`, always anchored to the bottom-right corner (bottom-left for Hebrew/RTL) — sit directly on top of the last lines of the copyright footer and its policy links on mobile-width screens, because `.legalfoot` had zero bottom padding: the page's natural scroll-end landed exactly where those circles live. Worst on Hebrew (the longer copyright text wraps into more lines) — the circles were literally cutting words off.",
+    "Not a new bug or a regression — the support circle has existed since before the 2.107.0 audit, the second \"Ask AI\" circle was added in 2.81.0 — it simply was never checked programmatically via a real mobile-width render before now. Affects every language (ru/en/he) and any page where the footer is visible, including the very first screen (profile picker).",
+    "The fix is one CSS padding value, no markup change and nothing direction-specific: `.legalfoot` now has `padding-bottom: calc(160px + env(safe-area-inset-bottom))` (160px = the two-circle stack's footprint from the bottom of the screen — 86px to the top of `.fab-ai` plus its own 58px height — with a small margin; `env(safe-area-inset-bottom)` matches the same device-notch-safe pattern `.fab`/`.fab-ai` already use). Works identically in RTL and LTR since the circles are only mirrored horizontally (already handled by the existing `[dir=\"rtl\"] .fab` rule) and this fix is a purely vertical offset.",
+    "Verified via a Playwright script, not by eye: after the fix, for ru/en/he, computed the footer text's real visible bottom edge (via `getBoundingClientRect()` minus `padding-bottom`) and compared it against both circles' top edge — a ≥100px gap in all three languages (versus a direct rectangle overlap before the fix). Screenshots (430×900, matching a real phone) confirmed it visually: text and circles no longer intersect in any language.",
+    "Also re-ran the full regression battery to confirm the fix itself broke nothing: 0 syntax errors across all 4 `<script>` blocks of `index.html`, the 1 block of `admin/index.html`, and the server's `functions/api/[[route]].js` (`node --check`); a fresh axe-core scan (landing ru/he, topic page ru/he) showing only the already-known, already-documented `landmark-one-main`/`region` findings, with no new ones; a live Playwright render of the \"Negative numbers\" topic across 9 language×tab×topic combinations (including both a stepper-based and a plain-prose topic) — 0 page errors, with 2.113.0's heading-order fix confirmed still working; the 2.114.0 admin support-count family card rendering exactly as designed against stubbed API data."
+   ]
+  },
   {
    "v": "2.114.0",
    "date": "2026-12-23",
