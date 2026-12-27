@@ -97,6 +97,12 @@ CREATE INDEX IF NOT EXISTS consents_family ON consents(family_id, role);
 -- plan       — id из PLANS в index.html ('basic_2_4'|'full_2_4'|'basic_5_9'|'full_5_9') или NULL
 --              (NULL = нет активного платного плана, только бесплатный пробный доступ).
 -- paid_until — конец оплаченного периода, unix ms; NULL = нет активной оплаты.
+-- ru_plan / ru_paid_until — в. 2.116.0, то же самое для второго продукта, «Русский язык
+--              в полоску» (/russian/): id 'ru_basic_2_4'|'ru_full_2_4'|'ru_basic_5_9'|'ru_full_5_9'.
+--              Тарифы двух продуктов независимы: покупка/возврат одного не трогает другой.
+-- Там же: ai_messages.subject ('russian' для Полосатика, NULL = математика) — истории
+--              двух помощников не смешиваются; документы docs с путём ru/progress/<kidId> —
+--              прогресс ученика по русскому (математика по-прежнему в progress/<kidId>).
 -- Добавляются как ALTER TABLE к уже существующей families — см. ensureSchema()
 -- в functions/api/[[route]].js, который применяет это сам при первом запросе.
 

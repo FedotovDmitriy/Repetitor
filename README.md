@@ -31,3 +31,7 @@
 1. Загрузите содержимое этой папки в репозиторий GitHub.
 2. В Cloudflare: Workers & Pages → Create → Pages → Connect to Git → выберите репозиторий → Save and Deploy (framework — None, build command — пусто, output directory — `/`).
 3. Каждый `git push` в ветку `main` публикует новую версию автоматически.
+
+## Второй продукт: «Русский язык в полоску»
+
+С версии 2.116.0 в папке `russian/` лежит репетитор по русскому языку (адрес `/russian/`). Он использует тот же сервер, вход, семью и Paddle; отличия и список файлов описаны в `russian/README.md`.

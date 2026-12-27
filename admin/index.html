@@ -74,7 +74,7 @@ function gradeOpts(sel){
   return h;
 }
 function fmtSize(n){ if(!n) return ''; return n>1024*1024?(n/1024/1024).toFixed(1)+' МБ':(Math.ceil(n/1024))+' КБ'; }
-var PLAN_LABEL={basic_2_4:'Базовый, 2–4 класс',full_2_4:'Полный, 2–4 класс',basic_5_9:'Базовый, 5–9 класс',full_5_9:'Полный, 5–9 класс'};
+var PLAN_LABEL={basic_2_4:'Базовый, 2–4 класс',full_2_4:'Полный, 2–4 класс',basic_5_9:'Базовый, 5–9 класс',full_5_9:'Полный, 5–9 класс',ru_basic_2_4:'Русский: Базовый, 2–4 класс',ru_full_2_4:'Русский: Полный, 2–4 класс',ru_basic_5_9:'Русский: Базовый, 5–9 класс',ru_full_5_9:'Русский: Полный, 5–9 класс'};
 function planLabel(id){return PLAN_LABEL[id]||id}
 function load(){
   Promise.all([api('overview'),api('support'),api('vouchers'),api('payments'),api('materials')]).then(function(r){
