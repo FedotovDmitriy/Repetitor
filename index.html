@@ -645,7 +645,7 @@ body{padding-bottom:88px}
 
 <div class="bar"><div class="bar-in" id="bar"></div></div>
 <div class="wrap page" id="app"></div>
-<footer class="legalfoot">© 2026 Дмитрий Федотов. Все права защищены. Копирование, распространение и публикация материалов сайта без письменного разрешения правообладателя запрещены.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Авторские права</a><br>© Дмитрий Федотов, «Математика в клетку». Только для личного использования. Копирование и распространение запрещены.</footer>
+<footer class="legalfoot">© 2026 Дмитрий Федотов. Все права защищены. Копирование, распространение и публикация материалов сайта без письменного разрешения правообладателя запрещены.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Авторские права</a> · <a href="/russian/">Русский язык в полоску</a><br>© Дмитрий Федотов, «Математика в клетку». Только для личного использования. Копирование и распространение запрещены.</footer>
 <div id="fabRoot"></div>
 <div id="modal"></div>
 <div id="charModalRoot"></div>
@@ -26239,12 +26239,36 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.115.0';
+var APP_VERSION = '2.116.0';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.115.0",
+ "current": "2.116.0",
  "versions": [
+  {
+   "v": "2.116.0",
+   "date": "2026-12-27",
+   "title": "Второй продукт на том же сервере: «Русский язык в полоску» (/russian/)",
+   "titleEn": "A second product on the same server: “Russian in Stripes” (/russian/)",
+   "items": [
+    "По запросу «перенеси сайт на сервер математики в клетку, регистрация через Google, оплата через Paddle, сделай всё то же самое» репетитор по русскому языку для 2–9 классов (61 тема, 201 шаг объяснений, 675 заданий) добавлен в репозиторий отдельной папкой `russian/` и открывается по адресу `/russian/`. Код математики (`index.html`) не менялся, кроме ссылки в подвале, пометки «русский язык» в истории ИИ у родителя и номера версии.",
+    "Вход общий: кнопка на `/russian/` ведёт на те же `/api/auth/google|yandex|yahoo` с параметром `next=/russian/`; сервер запоминает его в cookie `mvk_next` и после входа возвращает туда же. Разрешён только адрес из белого списка (`NEXT_PATHS`), любой другой `next` отбрасывается — открытого редиректа нет. Без `next` вход математики работает как раньше.",
+    "Семья и ученики общие: список берётся из того же документа `kids/list`, PIN ученика и пароль родителя те же. Учеников добавляет родитель в кабинете математики; на `/russian/` их нельзя ни создать, ни удалить. Прогресс по русскому хранится отдельно, в документах `ru/progress/<kidId>`, и не пересекается с `progress/<kidId>` математики.",
+    "Оплата: 4 новых тарифа `ru_basic_2_4`, `ru_full_2_4`, `ru_basic_5_9`, `ru_full_5_9` идут через те же `/api/billing/checkout` и вебхук Paddle, но срок пишется в новые колонки `families.ru_plan`/`ru_paid_until`. Покупка, возврат и ваучер одного продукта не трогают тариф другого. Чтобы кнопки «Купить» появились, нужны переменные `PADDLE_PRICE_RU_BASIC_2_4`, `PADDLE_PRICE_RU_FULL_2_4`, `PADDLE_PRICE_RU_BASIC_5_9`, `PADDLE_PRICE_RU_FULL_5_9` в Cloudflare Pages; без них тариф показывается как «пока недоступен». Как и в математике, содержание по тарифу пока не ограничивается: вошедшей семье открыто всё, гостю — первая тема каждого класса.",
+    "ИИ-помощник Полосатик работает через тот же `/api/ai/chat` (Qwen) с `subject: 'russian'`: у него свой системный промпт, своя история (колонка `ai_messages.subject`), общий с математикой лимит 40 сообщений в сутки на ученика. Во время теста и диагностики он не отвечает. Родитель видит переписку в кабинете математики, записи помечены предметом. Голосовой ввод на сайте скрыт (микрофон запрещён заголовком `Permissions-Policy`), озвучка ответа — средствами браузера.",
+    "Админка: тарифы русского языка подписаны в разделах платежей и ваучеров.",
+    "Проверено на локальном стенде (настоящий `functions/api/[[route]].js` поверх SQLite вместо D1, внешние сервисы Google/Paddle/Qwen подменены): 39 серверных проверок и 43 браузерных сценария — гость, новый пользователь, родитель, ученик, PIN, пароль родителя, синхронизация между двумя устройствами, покупка, помощник, выход, работа без сервера. НЕ проверено на живом сайте: настоящий вход Google, настоящая оплата Paddle, ответы Qwen, миграция колонок в боевой D1. Содержание уроков написано ИИ и учителем русского языка пока не проверено."
+   ],
+   "itemsEn": [
+    "Following the request to move the Russian tutor onto the maths app’s server with the same Google sign-in and Paddle payments: the Russian-language tutor for grades 2–9 (61 topics, 201 explanation steps, 675 exercises) now lives in its own `russian/` folder and opens at `/russian/`. The maths code (`index.html`) is unchanged apart from a footer link, a “Russian” tag in the parent’s AI history and the version number.",
+    "Shared sign-in: the button on `/russian/` goes to the same `/api/auth/google|yandex|yahoo` with `next=/russian/`; the server keeps it in the `mvk_next` cookie and returns there after sign-in. Only allow-listed paths (`NEXT_PATHS`) are accepted, so there is no open redirect. Without `next` the maths sign-in behaves as before.",
+    "Shared family and students: the list comes from the same `kids/list` document, with the same student PIN and parent password. Students are added in the maths parent area only. Russian progress is stored separately in `ru/progress/<kidId>` documents.",
+    "Payments: four new plans (`ru_basic_2_4`, `ru_full_2_4`, `ru_basic_5_9`, `ru_full_5_9`) use the same checkout endpoint and Paddle webhook, but the paid period goes to new columns `families.ru_plan`/`ru_paid_until`. A purchase, refund or voucher for one product never touches the other. Buy buttons appear once `PADDLE_PRICE_RU_*` variables are set in Cloudflare Pages. As in the maths app, content is not gated by plan yet: signed-in families get everything, guests get the first topic of each grade.",
+    "The AI helper Stripey uses the same `/api/ai/chat` (Qwen) with `subject: 'russian'`: its own system prompt and history (`ai_messages.subject`), sharing the 40-messages-a-day limit per student. It stays silent during tests and the placement check. Voice input is hidden on the site.",
+    "Admin: Russian plans are labelled in the payments and vouchers sections.",
+    "Verified on a local stand (the real `functions/api/[[route]].js` over SQLite, with Google/Paddle/Qwen stubbed): 39 server checks and 43 browser scenarios. NOT verified on the live site: real Google sign-in, real Paddle payment, Qwen replies, the column migration on production D1. Lesson content was written by AI and has not yet been reviewed by a Russian teacher."
+   ]
+  },
   {
    "v": "2.115.0",
    "date": "2026-12-25",
@@ -31713,10 +31737,10 @@ function paintFooter(){
   var el=$('.legalfoot'); if(!el) return;
   var l=getLang();
   el.innerHTML = l==='en'
-    ? '© 2026 Dmitriy Fedotov. All rights reserved. Copying, distributing, or publishing the site’s materials without the rights holder’s written permission is prohibited.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Copyright</a><br>© Dmitriy Fedotov, “Math in a Grid”. For personal use only. Copying and distribution are prohibited.'
+    ? '© 2026 Dmitriy Fedotov. All rights reserved. Copying, distributing, or publishing the site’s materials without the rights holder’s written permission is prohibited.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Copyright</a> · <a href="/russian/">Russian in Stripes</a><br>© Dmitriy Fedotov, “Math in a Grid”. For personal use only. Copying and distribution are prohibited.'
     : l==='he'
-    ? '© 2026 דמיטרי פדוטוב. כל הזכויות שמורות. העתקה, הפצה או פרסום של חומרי האתר ללא אישור בכתב מבעל הזכויות אסורים.<br><a href="/legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">זכויות יוצרים</a><br>© דמיטרי פדוטוב, „מתמטיקה במשבצות”. לשימוש אישי בלבד. העתקה והפצה אסורות.'
-    : '© 2026 Дмитрий Федотов. Все права защищены. Копирование, распространение и публикация материалов сайта без письменного разрешения правообладателя запрещены.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Авторские права</a><br>© Дмитрий Федотов, «Математика в клетку». Только для личного использования. Копирование и распространение запрещены.';
+    ? '© 2026 דמיטרי פדוטוב. כל הזכויות שמורות. העתקה, הפצה או פרסום של חומרי האתר ללא אישור בכתב מבעל הזכויות אסורים.<br><a href="/legal/terms.html" target="_blank" rel="noopener">תנאי שימוש</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">מדיניות פרטיות</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">זכויות יוצרים</a> · <a href="/russian/">רוסית בפסים</a><br>© דמיטרי פדוטוב, „מתמטיקה במשבצות”. לשימוש אישי בלבד. העתקה והפצה אסורות.'
+    : '© 2026 Дмитрий Федотов. Все права защищены. Копирование, распространение и публикация материалов сайта без письменного разрешения правообладателя запрещены.<br><a href="/legal/terms.html" target="_blank" rel="noopener">Пользовательское соглашение</a> · <a href="/legal/privacy.html" target="_blank" rel="noopener">Политика конфиденциальности</a> · <a href="/legal/copyright.html" target="_blank" rel="noopener">Авторские права</a> · <a href="/russian/">Русский язык в полоску</a><br>© Дмитрий Федотов, «Математика в клетку». Только для личного использования. Копирование и распространение запрещены.';
 }
 function render(){
   applySkin();
@@ -32761,7 +32785,7 @@ function aiHistoryBlockHTML(kidId){
   else if(st.err) h+='<p class="empty">'+esc(st.err)+'</p>';
   else if(!st.messages.length) h+='<p class="empty">'+TL('Переписки пока нет.','No messages yet.')+'</p>';
   else h+='<div class="ai-hist">'+st.messages.map(function(m){
-    return '<div class="ai-msg '+(m.role==='user'?'me':'bot')+'"><div class="b">'+esc(m.content)+(m.topic?' <span class="legend">· '+esc(m.topic)+'</span>':'')+'<div class="legend" style="margin-top:2px">'+ruDate(m.ts)+'</div></div></div>';
+    return '<div class="ai-msg '+(m.role==='user'?'me':'bot')+'"><div class="b">'+esc(m.content)+(m.subject==='russian'?' <span class="legend">· '+TL('русский язык','Russian')+'</span>':'')+(m.topic?' <span class="legend">· '+esc(m.topic)+'</span>':'')+'<div class="legend" style="margin-top:2px">'+ruDate(m.ts)+'</div></div></div>';
   }).join('')+'</div>';
   h+='</div>';
   return h;
