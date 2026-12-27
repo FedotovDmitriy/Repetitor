@@ -272,3 +272,14 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
   .node{width:128px}.nl{font-size:14px}
   .brand span:last-child{font-size:17px}
 }
+
+/* Баннер «Математика в клетку»: лист в клетку и синяя галочка — вид того сайта. */
+.promo-math{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 0;padding:18px 20px;border:2px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;
+  background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px}
+.promo-math:hover,.promo-math:focus-visible{border-color:var(--blue)}
+.promo-math svg{flex:0 0 auto;width:56px;height:56px}
+.promo-math .pm-txt{flex:1 1 220px;min-width:0}
+.promo-math .pm-eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.promo-math .pm-title{display:block;font-family:var(--display);font-size:21px;font-weight:900;margin:2px 0}
+.promo-math .pm-sub{display:block;font-size:16px;color:var(--ink2);background:var(--paper);width:fit-content;max-width:100%}
+.promo-math .pm-go{flex:0 0 auto;background:var(--blue);color:var(--onblue);font-weight:800;border-radius:12px;padding:10px 16px}

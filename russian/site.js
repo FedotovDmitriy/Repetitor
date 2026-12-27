@@ -308,7 +308,17 @@ function helperRefresh() {
   e.hchips.textContent = '';
   chips.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'hchip'; b.textContent = c; b.disabled = H.busy; e.hchips.appendChild(b); });
 }
-X.hooks.rendered = helperRefresh;
+// ---------- баннер «Математика в клетку» внизу главной и лендинга ----------
+function promoMathHTML() {
+  return '<a class="promo-math" href="/"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="1.5" y="1.5" width="53" height="53" rx="11" fill="#EEF2F8" stroke="#2340C8" stroke-width="3"/><path d="M19 6v44M37 6v44M6 19h44M6 37h44" stroke="#CBD5E6" stroke-width="1.5"/><rect x="20" y="20" width="16" height="16" rx="3" fill="#2340C8"/><path d="M23.5 28l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '<span class="pm-txt"><span class="pm-eyebrow">' + TL('Тот же вход, те же ученики', 'Same sign-in, same students') + '</span><span class="pm-title">' + TL('Математика в клетку', 'Math in a Grid') + '</span><span class="pm-sub">' + TL('Математика для 2–9 классов: объяснения по шагам, задачи с разбором, тесты и диагностика.', 'Maths for grades 2–9: step-by-step explanations, worked problems, tests and a placement check.') + '</span></span>' +
+    '<span class="pm-go">' + TL('Открыть', 'Open') + ' →</span></a>';
+}
+X.hooks.rendered = function () {
+  var r = X.U.route, app = document.getElementById('app');
+  if (app && (r === 'home' || /^g[2-9]$/.test(r) || r === '') && !app.querySelector('.promo-math')) app.insertAdjacentHTML('beforeend', promoMathHTML());
+  helperRefresh();
+};
 function toggle(on) {
   var e = H.el; H.open = on; e.hpanel.hidden = !on; e.hfab.hidden = on; helperRefresh();
   if (on) { if (!e.hlog.childNodes.length) bubble('bot', TL('Привет! Я Полосатик, живу на полях тетради. Спроси меня про правило или попроси пример.', 'Hi! I am Stripey, I live in the margin of the notebook. Ask me about a rule or ask for an example.')); try { e.hq.focus(); } catch (x) {} }
