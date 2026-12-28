@@ -363,6 +363,7 @@ function viewHome() {
 function viewTopic(id) {
   var t = RVP.byId[id]; if (!t) return '<div class="card"><p>' + TL('Такой темы нет.', 'No such topic.') + '</p><button class="btn" data-a="go" data-r="home">' + TL('К урокам', 'To lessons') + '</button></div>';
   if (X.hooks.locked && X.hooks.locked(t)) return X.hooks.paywall(t);
+  if (!kid()) return noKid();
   var k = kid(), tabs = [['learn', TL('Объяснение', 'Explanation')], ['practice', TL('Практика', 'Practice')], ['test', TL('Тест', 'Test')], ['game', TL('Игра', 'Game')], ['cheat', TL('Шпаргалка', 'Cheat sheet')]];
   var h = '<button class="back" data-a="go" data-r="g' + t.g + '">← ' + gradeLabel(t.g) + '</button><div class="thead"><div><h1>' + esc(tname(t)) + '</h1><p class="muted">' + esc(S.lang === 'en' ? t.n : t.b) + '</p></div>' + (k ? starsHTML(stars(k, id)) : '') + '</div>';
   h += '<div class="tabs" role="tablist">' + tabs.map(function (x) { return '<button role="tab" class="tab' + (U.tab === x[0] ? ' on' : '') + '" aria-selected="' + (U.tab === x[0]) + '" data-a="tab" data-t="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';

@@ -310,13 +310,15 @@ function helperRefresh() {
 }
 // ---------- баннер «Математика в клетку» внизу главной и лендинга ----------
 function promoMathHTML() {
-  return '<a class="promo-math" href="/"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="1.5" y="1.5" width="53" height="53" rx="11" fill="#EEF2F8" stroke="#2340C8" stroke-width="3"/><path d="M19 6v44M37 6v44M6 19h44M6 37h44" stroke="#CBD5E6" stroke-width="1.5"/><rect x="20" y="20" width="16" height="16" rx="3" fill="#2340C8"/><path d="M23.5 28l3.2 3.2 5.8-6.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-    '<span class="pm-txt"><span class="pm-eyebrow">' + TL('Тот же вход, те же ученики', 'Same sign-in, same students') + '</span><span class="pm-title">' + TL('Математика в клетку', 'Math in a Grid') + '</span><span class="pm-sub">' + TL('Математика для 2–9 классов: объяснения по шагам, задачи с разбором, тесты и диагностика.', 'Maths for grades 2–9: step-by-step explanations, worked problems, tests and a placement check.') + '</span></span>' +
-    '<span class="pm-go">' + TL('Открыть', 'Open') + ' →</span></a>';
+  return '<a class="xp-mk" href="/" aria-label="' + TL('Открыть «Математику в клетку»', 'Open “Math in a Grid”') + '">' +
+    '<span class="xp-mk-coin-slot"><span class="xp-mk-coin"><span class="xp-mk-eye xp-mk-eye-l"></span><span class="xp-mk-eye xp-mk-eye-r"></span><span class="xp-mk-mouth"></span></span></span>' +
+    '<span class="xp-mk-text"><b>' + TL('Привет! Я Клетчик — живу в клетках тетради по математике.', 'Hi! I’m Kletchik — I live in the squares of a maths notebook.') + '</b>' +
+    '<span class="xp-mk-sub">' + TL('Тот же вход и та же семья — только вместо падежей считаем.', 'Same sign-in, same family — only here we count instead of declining nouns.') + '</span>' +
+    '<span class="xp-mk-cta">' + TL('Открыть «Математику в клетку»', 'Open “Math in a Grid”') + '</span></span></a>';
 }
 X.hooks.rendered = function () {
   var r = X.U.route, app = document.getElementById('app');
-  if (app && (r === 'home' || /^g[2-9]$/.test(r) || r === '') && !app.querySelector('.promo-math')) app.insertAdjacentHTML('beforeend', promoMathHTML());
+  if (app && (r === 'home' || /^g[2-9]$/.test(r) || r === '') && !app.querySelector('.xp-mk')) app.insertAdjacentHTML('beforeend', promoMathHTML());
   helperRefresh();
 };
 function toggle(on) {
