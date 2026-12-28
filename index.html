@@ -26254,12 +26254,28 @@ function $$(sel,root){return Array.prototype.slice.call((root||document).querySe
 
 /* ======================= ВЕРСИИ, СЕРВЕР, ПОДДЕРЖКА ======================= */
 var SUPPORT_EMAIL = 'fnemoy@gmail.com';
-var APP_VERSION = '2.116.0';
+var APP_VERSION = '2.116.1';
 /* Версия условий использования — та же дата, что TERMS_VERSION на сервере. */
 var TERMS_VERSION = '2026-09-24';
 var CHANGELOG = {
- "current": "2.116.0",
+ "current": "2.116.1",
  "versions": [
+  {
+   "v": "2.116.1",
+   "date": "2026-12-28",
+   "title": "«Русский язык в полоску»: баннер с Клетчиком и закрытая тема без выбора ученика",
+   "titleEn": "“Russian in Stripes”: the Kletchik banner and topics closed until a student is chosen",
+   "items": [
+    "По просьбе Дмитрия («ставь этот баннер у себя») баннер «Математика в клетку» на `/russian/` заменён на присланный им вариант с Клетчиком: стили `.xp-mk` в `russian/style.css` взяты из его файла без изменений (добавлен только отступ сверху), разметка — в `promoMathHTML()` в `russian/site.js`; тексты переведены на английский для английского интерфейса.",
+    "Исправление, найденное при проверке на живом сайте: вошедшая семья могла открыть тему по прямой ссылке `/russian/#t-…`, не выбрав ученика и не введя PIN. Теперь без выбранного ученика тема показывает выбор ученика. Прогресс при этом и раньше не сохранялся.",
+    "Проверка живого сайта 28.12.2026 в браузере Дмитрия: вход через Google возвращает на `/russian/`; список из трёх учеников семьи загружается; запись и чтение `ru/progress/<kidId>` работают, прогресс математики не меняется; запрос PIN и пароль родителя появляются; без входа сервер отказывает в документах, ИИ и оплате. Найдено: `/api/ai/chat` отвечает `not_configured` — в Cloudflare Pages не задан `QWEN_API_KEY`, поэтому ИИ-помощник на живом сайте не отвечает ни в математике, ни в русском (Полосатик в этом случае напоминает правило темы). Не проверено: ввод PIN и пароля родителя на живом сайте (не вводил чужие пароли), оплата (цены не заданы)."
+   ],
+   "itemsEn": [
+    "At Dmitriy’s request the “Math in a Grid” banner on `/russian/` was replaced with the Kletchik version he supplied: `.xp-mk` styles in `russian/style.css` are taken from his file unchanged (only a top margin added), markup lives in `promoMathHTML()` in `russian/site.js`; the texts are translated for the English interface.",
+    "A fix found while checking the live site: a signed-in family could open a topic by a direct `/russian/#t-…` link without choosing a student or entering a PIN. Now a topic shows the student chooser until a student is chosen. Progress was not saved in that state before either.",
+    "Live-site check on 2026-12-28 in Dmitriy’s browser: Google sign-in returns to `/russian/`; the family’s three students load; writing and reading `ru/progress/<kidId>` work and maths progress is untouched; the PIN and parent-password prompts appear; without a session the server refuses documents, AI and checkout. Found: `/api/ai/chat` answers `not_configured` — `QWEN_API_KEY` is not set in Cloudflare Pages, so the AI helper does not answer on the live site in either product. Not checked: entering the PIN and parent password on the live site, payments (no prices set)."
+   ]
+  },
   {
    "v": "2.116.0",
    "date": "2026-12-27",

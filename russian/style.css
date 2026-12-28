@@ -273,13 +273,31 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin
   .brand span:last-child{font-size:17px}
 }
 
-/* Баннер «Математика в клетку»: лист в клетку и синяя галочка — вид того сайта. */
-.promo-math{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 0;padding:18px 20px;border:2px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;
-  background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:24px 24px}
-.promo-math:hover,.promo-math:focus-visible{border-color:var(--blue)}
-.promo-math svg{flex:0 0 auto;width:56px;height:56px}
-.promo-math .pm-txt{flex:1 1 220px;min-width:0}
-.promo-math .pm-eyebrow{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.promo-math .pm-title{display:block;font-family:var(--display);font-size:21px;font-weight:900;margin:2px 0}
-.promo-math .pm-sub{display:block;font-size:16px;color:var(--ink2);background:var(--paper);width:fit-content;max-width:100%}
-.promo-math .pm-go{flex:0 0 auto;background:var(--blue);color:var(--onblue);font-weight:800;border-radius:12px;padding:10px 16px}
+/* Баннер «Математика в клетку» — рекламирует сайт-сосед на сайте «Русский язык в полоску».
+   Цвета и мини-Клетчик — точная копия из index.html математики (var(--blue) #2340C8 и т.д.),
+   но зашиты как литералы: этот блок не должен зависеть от переменных темы хоста. */
+.xp-mk{display:flex;align-items:center;gap:16px;max-width:460px;padding:18px 20px;
+  background-color:#EEF2F8;
+  background-image:linear-gradient(#D8E0EE 1px,transparent 1px),linear-gradient(90deg,#D8E0EE 1px,transparent 1px);
+  background-size:24px 24px;
+  border:1px solid #CBD5E6;border-radius:16px;text-decoration:none;color:#14213D;
+  font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.xp-mk:hover{border-color:#2340C8}
+.xp-mk-coin-slot{flex:none;width:72px;height:72px;position:relative}
+.xp-mk-coin{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#9BB0FF,#2340C8 55%,#142A80 100%);
+  box-shadow:inset 0 -5px 9px rgba(0,0,0,.3),inset 0 5px 8px rgba(255,255,255,.35),0 9px 16px rgba(20,33,61,.3)}
+@media (prefers-reduced-motion: no-preference){.xp-mk-coin{animation:xpMkBob 4.5s ease-in-out infinite}}
+@keyframes xpMkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.xp-mk-eye{position:absolute;width:7px;height:9px;background:#fff;border-radius:50%;top:25px}
+.xp-mk-eye::after{content:"";position:absolute;width:4px;height:4px;background:#14213D;border-radius:50%;top:3px;left:1.5px}
+.xp-mk-eye-l{left:20px}.xp-mk-eye-r{right:20px}
+.xp-mk-mouth{position:absolute;left:28px;top:38px;width:16px;height:8px;border-bottom:2.3px solid #14213D;border-radius:0 0 50% 50%}
+@media (prefers-reduced-motion: no-preference){.xp-mk-eye{animation:xpMkBlink 4.2s infinite}}
+@keyframes xpMkBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.xp-mk-text{display:flex;flex-direction:column;gap:5px;min-width:0}
+.xp-mk-text b{font-size:15.5px;line-height:1.35}
+.xp-mk-sub{font-size:13px;color:#55627F;line-height:1.4}
+.xp-mk-cta{display:inline-flex;align-self:flex-start;margin-top:2px;background:#2340C8;color:#fff;
+  font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px}
+.xp-mk{margin:24px 0 0}
